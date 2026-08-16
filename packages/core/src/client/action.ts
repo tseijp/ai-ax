@@ -1,5 +1,4 @@
-import { PATH_HEADER, SUB_HEADER } from './const'
-import type { ActionDef, ActMeta, Grant, Side } from './types'
+import type { ActionDef, ActMeta, Side } from '../types'
 import type * as Y from 'yjs'
 type Action<I, R> = (input: I) => R | Promise<R>
 export type Call = (name: string, input: any) => Promise<any>
@@ -46,15 +45,4 @@ export const init = (doc: Y.Doc, wrap: (run: () => Promise<any>) => Promise<any>
                 })
         }
         return current
-}
-export const grantOf = (request: Request): Grant => {
-        return {
-                sub: request.headers.get(SUB_HEADER) ?? '',
-                path: decodeURIComponent(request.headers.get(PATH_HEADER) ?? ''),
-        }
-}
-export const serve = async (request: Request, call: Call): Promise<Response> => {
-        if (request.method !== 'POST') return new Response('Not Found', { status: 404 })
-        const { name, input } = (await request.json()) as { name: string; input: any }
-        return Response.json({ ok: true, result: await call(name, input) })
 }

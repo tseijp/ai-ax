@@ -5,7 +5,19 @@ import { createMiddleware } from 'hono/factory'
 import { getServerByName } from 'partyserver'
 import { readGrant } from './auth'
 import { BINDING, MCP_VERSION, PATH_HEADER, SUB_HEADER } from './const'
+import type { Call } from './client/action'
 import type { ActionDef, AxConfig, Grant } from './types'
+export const grantOf = (request: Request): Grant => {
+        return {
+                sub: request.headers.get(SUB_HEADER) ?? '',
+                path: decodeURIComponent(request.headers.get(PATH_HEADER) ?? ''),
+        }
+}
+export const serve = async (request: Request, call: Call): Promise<Response> => {
+        if (request.method !== 'POST') return new Response('Not Found', { status: 404 })
+        const { name, input } = (await request.json()) as { name: string; input: any }
+        return Response.json({ ok: true, result: await call(name, input) })
+}
 const callRoom = async (binding: any, room: string, grant: Grant, name: string, input: any) => {
         const stub = await getServerByName(binding, room)
         const headers = { [SUB_HEADER]: grant.sub, [PATH_HEADER]: encodeURIComponent(grant.path) }

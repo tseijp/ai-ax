@@ -1,5 +1,5 @@
 import { YServer } from 'y-partyserver'
-import { init, serve } from 'aiax'
+import { init, serve } from 'aiax/src/index'
 import { bind } from './utils/game'
 export class PartyServer extends YServer {
         doc = bind(this.document)

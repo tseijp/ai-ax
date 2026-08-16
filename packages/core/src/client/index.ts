@@ -1,3 +1,2 @@
-export * from '../types'
-export * from '../const'
-export * from '../act'
+export * from './action'
+export type { ActionDef, ActMeta, Grant, Side } from '../types'

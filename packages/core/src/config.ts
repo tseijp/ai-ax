@@ -1,4 +1,4 @@
-import { actions } from './act'
+import { actions } from './client/action'
 import { auth } from './auth'
 import { llm } from './llm'
 import { mcp } from './mcp'

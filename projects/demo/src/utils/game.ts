@@ -1,5 +1,5 @@
 import YProvider from 'y-partyserver/provider'
-import { init } from 'aiax/client'
+import { init } from 'aiax/src/client/index'
 import { atom, setAtom } from './share/atom'
 import type * as Y from 'yjs'
 export interface ChatMsg {
@@ -56,7 +56,14 @@ export const sendChat = async ({ prompt }: { prompt: string }): Promise<string> 
         push({ role: 'user', text: prompt })
         push({ role: 'agent', text: '' })
         setAtom(busyAtom, true)
-        const res = await fetch('/api/llm', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt }) })
+        const res = await fetch('/api/llm', {
+                method: 'POST',
+                headers: {
+                        'content-type': 'application/json',
+                        'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms',
+                },
+                body: JSON.stringify({ prompt }),
+        })
         const reader = res.body!.getReader()
         const decoder = new TextDecoder()
         while (true) {
