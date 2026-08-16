@@ -1,27 +1,22 @@
 {
-        "name": "core",
+        "name": "aiax-root",
         "author": "tseijp",
         "version": "0.1.0",
         "license": "MIT",
-        "private": false,
+        "private": true,
         "type": "module",
         "sideEffects": false,
         "scripts": {
                 "dev": "cd projects/demo && npm run dev",
-                "tsup": "cd packages/core && npm run build",
-                "test": "cd packages/core && npm run test",
-                "tee": "NO_COLOR=1 FORCE_COLOR=0 NODE_DISABLE_COLORS=1 npm run test -- --no-color 2>&1 | tee log.md",
-                "it": "cd integrations && npm run test",
+                "build": "cd packages/core && npm run build",
                 "pub": "cd packages/core && npm publish",
-                "ls": "cd packages/core && npm publish --dry-run",
-                "bundle": "npm run tsup && npm run share && npm run next & npm run rollup & npm run vite & npm run prettier"
+                "ls": "cd packages/core && npm publish --dry-run"
         },
         "workspaces": [
                 "packages/*",
                 "projects/*"
         ],
         "devDependencies": {
-                "@vitest/coverage-v8": "^4.1.10",
                 "@types/node": "^26.2.0",
                 "prettier": "3.9.6",
                 "tsdown": "0.22.14",

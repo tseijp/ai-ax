@@ -1,21 +1,33 @@
-```txt
-npm install
-npm run dev
+# demo — マルバツゲーム vs Claude
+
+aiax の設計を最小の app で検証する demo。人間は盤面を click して ○ を置き (UI/UX)、Claude は MCP tool の place_mark で × を置く (AI/AX)。どちらも同じ act に合流し、盤面は yjs で realtime 同期される。
+
+- 認可は `ownSelf()`。room = 認証した本人の sub であり、他人の対局には websocket でも MCP でも到達できない
+- lobby を設定していないため、websocket / MCP / LLM の全経路が認証必須
+- worker は `createAiax` の 4 middleware と `/api/v1/me` だけで構成される (src/index.tsx)
+
+## setup
+
+`.dev.vars` に以下を設定する。
+
+```
+AUTH_URL = "http://localhost:5173/api/auth"
+AUTH_SECRET = "openssl rand -base64 32 の出力"
+GOOGLE_CLIENT_ID = "xxxx.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET = "GOCSPX-xxxx"
+ANTHROPIC_API_KEY = "sk-ant-xxxx"
 ```
 
-```txt
-npm run deploy
+```sh
+pnpm install
+npx wrangler d1 create my-d1-demo   # 出力の database_id を wrangler.jsonc へ
+pnpm migrate
+pnpm dev
 ```
 
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
+## 遊びかた
 
-```txt
-npm run cf-typegen
-```
-
-Pass the `CloudflareBindings` as generics when instantiation `Hono`:
-
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: CloudflareBindings }>()
-```
+1. Google でログインすると自分の room の盤面が開く
+2. マスを click して ○ を置く
+3. chat 欄で「あなたの番だよ」と送ると、Claude が get_tree で盤面を観測し place_mark で × を置く
+4. 別 tab で同じ URL を開くと、Claude の手も自分の手も realtime に同期されている
