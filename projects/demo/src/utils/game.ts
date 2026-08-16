@@ -1,5 +1,5 @@
 import YProvider from 'y-partyserver/provider'
-import { init } from 'aiax'
+import { init } from 'aiax/client'
 import { atom, setAtom } from './share/atom'
 import type * as Y from 'yjs'
 export interface ChatMsg {

@@ -18,7 +18,7 @@ const Board = () => {
         return (
                 <div className="grid grid-cols-3">
                         {board.map((v, i) => (
-                                <button key={i} onClick={() => void placeMark({ cell: i })} className="flex size-24 cursor-pointer items-center justify-center border border-neutral-300 text-5xl hover:bg-neutral-100">
+                                <button key={i} onClick={() => void placeMark({ cell: i })} className="flex size-12 cursor-pointer items-center justify-center border border-neutral-300 text-2xl hover:bg-neutral-100">
                                         {marks[v] ?? ''}
                                 </button>
                         ))}

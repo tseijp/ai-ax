@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { action } from 'aiax'
+import { action } from 'aiax/client'
 import * as game from './utils/game'
 export const getTree = action(game.getTree, 'both', {
         name: 'get_tree',

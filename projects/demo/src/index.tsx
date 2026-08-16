@@ -3,7 +3,7 @@ import { Hono } from 'hono'
 import { logger } from 'hono/logger'
 import { validator } from 'hono/validator'
 import { createAiax, ownSelf } from 'aiax'
-import { PROMPT } from './const'
+import { PROMPT } from './prompt'
 import './actions'
 type Env = { my_d1_demo: D1Database }
 const ax = createAiax({

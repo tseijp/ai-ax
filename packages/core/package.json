@@ -4,7 +4,16 @@
         "version": "0.1.0",
         "license": "MIT",
         "description": "AI Agent Experience (AI/AX) library for Hono + Cloudflare. One act surface for both human UI/UX and LLM MCP tools, with authentication, authorization, realtime sync and Claude API relay.",
-        "keywords": ["hono", "cloudflare", "mcp", "llm", "claude", "yjs", "durable-objects", "auth"],
+        "keywords": [
+                "hono",
+                "cloudflare",
+                "mcp",
+                "llm",
+                "claude",
+                "yjs",
+                "durable-objects",
+                "auth"
+        ],
         "repository": {
                 "type": "git",
                 "url": "https://github.com/tseijp/ai-ax.git",
@@ -15,9 +24,63 @@
         "main": "./src/index.ts",
         "types": "./src/index.ts",
         "exports": {
-                ".": "./src/index.ts"
+                "./package.json": "./package.json",
+                ".": {
+                        "types": "./dist/index.d.ts",
+                        "import": {
+                                "types": "./dist/index.d.ts",
+                                "default": "./dist/index.js"
+                        },
+                        "module": {
+                                "types": "./dist/index.d.ts",
+                                "default": "./dist/index.js"
+                        },
+                        "require": "./dist/index.cjs",
+                        "default": "./dist/index.js"
+                },
+                "./client": {
+                        "types": "./src/client/index.ts",
+                        "import": "./src/client/index.ts",
+                        "module": "./src/client/index.ts",
+                        "default": "./src/client/index.ts"
+                },
+                "./client/*": {
+                        "types": "./src/client/*.ts",
+                        "import": "./src/client/*.ts",
+                        "module": "./src/client/*.ts",
+                        "default": "./src/client/*.ts"
+                },
+                "./src": {
+                        "types": "./src/index.ts",
+                        "import": "./src/index.ts",
+                        "module": "./src/index.ts",
+                        "default": "./src/index.ts"
+                },
+                "./src/*": {
+                        "types": "./src/*.ts",
+                        "import": "./src/*.ts",
+                        "module": "./src/*.ts",
+                        "default": "./src/*.ts"
+                },
+                "./*": {
+                        "types": "./dist/index.d.ts",
+                        "import": {
+                                "types": "./dist/index.d.ts",
+                                "default": "./dist/index.js"
+                        },
+                        "module": {
+                                "types": "./dist/index.d.ts",
+                                "default": "./dist/index.js"
+                        },
+                        "require": "./dist/index.cjs",
+                        "default": "./dist/index.js"
+                }
         },
-        "files": ["dist", "src", "README.md"],
+        "files": [
+                "dist",
+                "src",
+                "README.md"
+        ],
         "publishConfig": {
                 "main": "./dist/index.cjs",
                 "module": "./dist/index.js",
