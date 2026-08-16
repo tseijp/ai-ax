@@ -81,7 +81,7 @@ export const relay = async (res: Response, write: (text: string) => Promise<any>
                         if (data.type === 'content_block_delta' && data.delta?.type === 'thinking_delta') cur.thinking = (cur.thinking ?? '') + data.delta.thinking
                         if (data.type === 'content_block_delta' && data.delta?.type === 'signature_delta') cur.signature = (cur.signature ?? '') + data.delta.signature
                         if (data.type === 'content_block_stop' && cur?.partial !== undefined) {
-                                cur.input = JSON.parse(cur.partial)
+                                cur.input = cur.partial ? JSON.parse(cur.partial) : {}
                                 delete cur.partial
                         }
                 }

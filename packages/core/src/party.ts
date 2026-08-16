@@ -3,7 +3,7 @@ import { createMiddleware } from 'hono/factory'
 import { routePartykitRequest } from 'partyserver'
 import { userSub } from './auth'
 import { ALIAS, PATH_HEADER, SUB_HEADER } from './const'
-import type { AxConfig } from './types'
+import type { Config } from './types'
 const forward = async (c: any, room: string, sub: string, path: string) => {
         const headers = new Headers(c.req.raw.headers)
         headers.set(SUB_HEADER, sub)
@@ -16,7 +16,7 @@ const forward = async (c: any, room: string, sub: string, path: string) => {
         const res = await routePartykitRequest(req, env(c))
         return res ?? c.text('Not Found', 404)
 }
-export const party = (config: AxConfig) => {
+export const party = (config: Config) => {
         return createMiddleware(async (c) => {
                 const room = decodeURIComponent(c.req.path.split('/')[3] ?? '')
                 const path = c.req.query('path') ?? ''

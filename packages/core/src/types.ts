@@ -18,7 +18,7 @@ export interface Cookie {
         apex: string
         services: string[]
 }
-export interface AxConfig {
+export interface Config {
         name: string
         own: Own
         database?: (env: any) => any

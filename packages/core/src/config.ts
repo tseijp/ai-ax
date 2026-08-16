@@ -3,8 +3,8 @@ import { auth } from './auth'
 import { llm } from './llm'
 import { mcp } from './mcp'
 import { party } from './party'
-import type { AxConfig } from './types'
-export const createAiax = (config: AxConfig) => {
+import type { Config } from './types'
+export const createAiax = (config: Config) => {
         return {
                 config,
                 auth: () => auth(config),

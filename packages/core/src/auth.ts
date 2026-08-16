@@ -5,8 +5,8 @@ import { getAuthUser, initAuthConfig } from '@hono/auth-js'
 import { drizzle } from 'drizzle-orm/d1'
 import { env } from 'hono/adapter'
 import { MAX_AGE, SALT } from './const'
-import type { AxConfig, Grant, Own } from './types'
-export const auth = (config: AxConfig) => {
+import type { Config, Grant, Own } from './types'
+export const auth = (config: Config) => {
         return initAuthConfig((c: any) => {
                 const host = new URL(c.req.url).host
                 const shared = !!config.cookie && config.cookie.services.some((id) => host === `${id}.${config.cookie!.apex}`)
@@ -22,10 +22,10 @@ export const auth = (config: AxConfig) => {
         })
 }
 export const userSub = async (c: any): Promise<string> => (await getAuthUser(c))?.token?.sub ?? ''
-export const signGrant = (c: any, sub: string, path: string, config?: AxConfig): Promise<string> => {
+export const signGrant = (c: any, sub: string, path: string, config?: Config): Promise<string> => {
         return encode<Grant>({ token: { sub, path }, secret: env<any>(c).AUTH_SECRET, salt: config?.salt ?? SALT, maxAge: config?.maxAge ?? MAX_AGE })
 }
-export const readGrant = async (c: any, config?: AxConfig): Promise<Grant | null> => {
+export const readGrant = async (c: any, config?: Config): Promise<Grant | null> => {
         const token = (c.req.header('Authorization') ?? '').replace(/^Bearer\s+/i, '')
         if (!token) return null
         const jwt = await decode<Grant>({ token, secret: env<any>(c).AUTH_SECRET, salt: config?.salt ?? SALT }).catch(() => null)

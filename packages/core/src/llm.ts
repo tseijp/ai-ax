@@ -4,8 +4,8 @@ import { streamText } from 'hono/streaming'
 import { signGrant, userSub } from './auth'
 import { callClaude, converse } from './claude'
 import { CLAUDE_MODEL, CLAUDE_URL, MAX_TOKENS, MAX_TURNS, MCP_PATH } from './const'
-import type { AxConfig } from './types'
-export const llm = (config: AxConfig) => {
+import type { Config } from './types'
+export const llm = (config: Config) => {
         return createMiddleware(async (c) => {
                 const sub = await userSub(c)
                 const { path = '', prompt } = await c.req.json<{ path?: string; prompt: string }>()
