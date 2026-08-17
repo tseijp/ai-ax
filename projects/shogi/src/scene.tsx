@@ -38,7 +38,7 @@ const Rig = () => {
 const Lights = () => (
         <group>
                 <directionalLight position={rig.sunPosition} color={rig.sunColor} intensity={rig.sunIntensity} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0003} shadow-normalBias={0.002} shadow-radius={8}>
-                        <orthographicCamera attach='shadow-camera' args={[-0.7, 0.7, 0.7, -0.7, 0.2, 4]} />
+                        <orthographicCamera attach="shadow-camera" args={[-0.7, 0.7, 0.7, -0.7, 0.2, 4]} />
                 </directionalLight>
                 <hemisphereLight args={[rig.skyColor, rig.groundColor, rig.hemiIntensity]} />
                 <ambientLight color={rig.ambientColor} intensity={rig.ambientIntensity} />
@@ -128,8 +128,8 @@ export const Scene = () => {
                         <Lights />
                         <Table mode={mode} />
                         <Pieces />
-                        <Hand side='sente' mode={mode} />
-                        <Hand side='gote' mode={mode} />
+                        <Hand side="sente" mode={mode} />
+                        <Hand side="gote" mode={mode} />
                         <Highlights />
                         <Picker />
                 </group>

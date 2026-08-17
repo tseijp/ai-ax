@@ -1,20 +1,5 @@
 import { Color, MeshPhysicalNodeMaterial } from 'three/webgpu'
-import {
-        clamp,
-        float,
-        mix,
-        normalLocal,
-        normalize,
-        positionLocal,
-        smoothstep,
-        step,
-        texture,
-        transformNormalToView,
-        uniform,
-        uv,
-        vec2,
-        vec3,
-} from 'three/tsl'
+import { clamp, float, mix, normalLocal, normalize, oneMinus, positionLocal, smoothstep, step, texture, transformNormalToView, uniform, uv, vec2, vec3 } from 'three/tsl'
 import { shade3, softNoise, stripe, warpNoise } from './wood'
 import { sdfTexture } from './sdf'
 import { ENGRAVE_DEPTH, SDF_SIZE } from '../const'
@@ -33,7 +18,8 @@ export const pieceMaterial = (type: PieceType, side: Side, seed: number) => {
         const gx = texture(map, u.add(vec2(e, 0))).r.sub(texture(map, u.sub(vec2(e, 0))).r)
         const gy = texture(map, u.add(vec2(0, e))).r.sub(texture(map, u.sub(vec2(0, e))).r)
         const ink = smoothstep(0.49, 0.53, sdf)
-        const carve = smoothstep(0.44, 0.62, sdf)
+        const carve = smoothstep(0.49, 0.56, sdf)
+        const wall = smoothstep(0.46, 0.49, sdf).mul(oneMinus(smoothstep(0.56, 0.6, sdf)))
         const back = step(0.5, u.x)
         const p = positionLocal.add(vec3(seedU.mul(0.731), seedU.mul(0.413), seedU.mul(1.077)))
         const wob = warpNoise(p, 40, 12, 40, 3, 1)
@@ -44,7 +30,7 @@ export const pieceMaterial = (type: PieceType, side: Side, seed: number) => {
         const base = mix(shade3(grain, '#c9ad74', '#e0cc96', '#f1e3b2'), shade3(grain, '#d8bd80', '#eedcaa', '#f8eec8'), tora)
         const inkCol = mix(inkFront, inkBack, back)
         const tSign = mix(float(1), float(-1), back)
-        const grad = vec3(gx.mul(tSign), gy, 0).mul(7)
+        const grad = vec3(gx.mul(tSign), float(0), gy.negate()).mul(wall).mul(6)
         m.colorNode = mix(base, inkCol, ink.mul(0.94))
         m.roughnessNode = mix(float(0.5).sub(tora.mul(0.12)).sub(fine.mul(0.04)), float(0.2), carve)
         m.normalNode = transformNormalToView(normalize(normalLocal.add(grad)))
