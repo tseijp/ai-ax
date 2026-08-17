@@ -1,6 +1,6 @@
 # demo — マルバツゲーム vs Claude
 
-aiax の設計を最小の app で検証する demo。人間は盤面を click して ○ を置き (UI/UX)、Claude は MCP tool の place_mark で × を置く (AI/AX)。どちらも同じ act に合流し、盤面は yjs で realtime 同期される。
+aiax の設計を最小の app で検証する demo。人間は盤面を click して ○ を置き (UI/UX)、Claude は MCP tool の place_mark で × を置く (AI/AX)。どちらも同じ action に合流し、盤面は yjs で realtime 同期される。
 
 - 認可は `ownSelf()`。room = 認証した本人の sub であり、他人の対局には websocket でも MCP でも到達できない
 - lobby を設定していないため、websocket / MCP / LLM の全経路が認証必須

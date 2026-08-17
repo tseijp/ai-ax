@@ -2,7 +2,7 @@ import { defineConfig } from 'tsdown/config'
 
 export default defineConfig({
         cwd: process.cwd(),
-        entry: ['src/index.ts', 'src/*.js'],
+        entry: ['src/index.ts', 'src/action.ts'],
         outDir: 'dist',
         format: ['esm', 'cjs'],
         dts: true,

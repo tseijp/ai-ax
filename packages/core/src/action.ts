@@ -1,9 +1,10 @@
-import type { ActionDef, ActMeta, Side } from '../types'
+import type { ActionDef, ActMeta, Side } from './types'
 import type * as Y from 'yjs'
 type Action<I, R> = (input: I) => R | Promise<R>
 export type Call = (name: string, input: any) => Promise<any>
 export const actions = new Map<string, ActionDef>()
 export const side: Side = typeof window === 'undefined' ? 'server' : 'client'
+export * from './types'
 let current: Call
 export function action<I extends object, R>(load: Action<I, R> | ((input?: I) => any), at: Side, meta: ActMeta) {
         const run = async (input: any) => {

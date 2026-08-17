@@ -5,7 +5,7 @@ import { createMiddleware } from 'hono/factory'
 import { getServerByName } from 'partyserver'
 import { readGrant } from './auth'
 import { BINDING, MCP_VERSION, PATH_HEADER, SUB_HEADER } from './const'
-import type { Call } from './client/action'
+import type { Call } from './action'
 import type { ActionDef, Config, Grant } from './types'
 export const grantOf = (request: Request): Grant => {
         return {
