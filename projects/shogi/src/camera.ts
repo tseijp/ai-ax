@@ -1,10 +1,10 @@
 import { BOARD_D, BOARD_H, BOARD_W, STAND_PC_X, STAND_SP_Z, STAND_SIZE } from './const'
 import type { LayoutMode } from './const'
-const FOV = 60
+const FOV = 30
 const MARGIN = 0.9
 const TILT = 10
 export const modeOf = (w: number, h: number): LayoutMode => (w >= h ? 'pc' : 'sp')
-export const fitCamera = (camera: any, w: number, h: number) => {
+export const fitOf = (w: number, h: number) => {
         const aspect = w / h
         const half = Math.tan((FOV * Math.PI) / 360)
         const tilt = (TILT * Math.PI) / 180
@@ -14,12 +14,16 @@ export const fitCamera = (camera: any, w: number, h: number) => {
         const dh = (spanD * MARGIN * Math.cos(tilt)) / half + spanD * Math.sin(tilt)
         const dw = (spanW * MARGIN) / (half * aspect)
         const d = Math.max(dh, dw)
+        return { aspect, half, tilt, mode, spanW, spanD, d }
+}
+export const fitCamera = (camera: any, w: number, h: number) => {
+        const fit = fitOf(w, h)
         camera.up.set(0, 0, -1)
         camera.fov = FOV
-        camera.aspect = aspect
+        camera.aspect = fit.aspect
         camera.near = 0.02
         camera.far = 8
-        camera.position.set(0, BOARD_H + d * Math.cos(tilt), d * Math.sin(tilt))
+        camera.position.set(0, BOARD_H + fit.d * Math.cos(fit.tilt), fit.d * Math.sin(fit.tilt))
         camera.lookAt(0, BOARD_H, 0)
         camera.updateProjectionMatrix()
 }
