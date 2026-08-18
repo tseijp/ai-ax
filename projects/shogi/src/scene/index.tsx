@@ -6,7 +6,6 @@ import { fitCamera, modeOf } from './camera'
 import { CameraSway } from './effect'
 import { FpsStats } from './utils'
 import { applyEnvironment, applyShadow, applyShadowMode, createRenderer, hourNow, pieceMat, tableAssets } from './setup'
-import { animateMove, animateDrop } from './anime'
 import { gameAtom } from '../core/chat'
 import { lastFrom } from '../core/tree'
 import { useAtomValue } from '../core/share/atom'
@@ -67,8 +66,9 @@ const Table = ({ mode }: { mode: LayoutMode }) => {
 const PieceM = ({ p, seed, position, entry, onClick, mode }: any) => {
         const ref = useRef<any>(null)
         useEffect(() => {
-                if (entry >= 0) return animateMove(ref.current, entry)
-                if (entry === -1) animateDrop(ref.current)
+                if (entry < -1) return
+                const obj = ref.current
+                void import('./anime').then((m) => (entry >= 0 ? m.animateMove(obj, entry) : m.animateDrop(obj)))
         }, [])
         const size = PIECE_SIZES[p.type as PieceType]
         return (
@@ -131,6 +131,7 @@ const Picker = () => (
 const Root = () => {
         const size = useThree((s) => s.size)
         const mode = modeOf(size.width, size.height)
+        useEffect(() => void import('./anime'), [])
         return (
                 <>
                         <Rig />
