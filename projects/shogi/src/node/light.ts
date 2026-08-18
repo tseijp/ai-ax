@@ -1,6 +1,36 @@
 import { BoxGeometry, Color, Mesh, MeshBasicNodeMaterial, PlaneGeometry, Scene } from 'three/webgpu'
 import { abs, clamp, color, fract, min, mix, oneMinus, smoothstep, uv, vec2 } from 'three/tsl'
+import { Fn, If, Loop, float, int, max, texture, interleavedGradientNoise, screenCoordinate, vogelDiskSample } from 'three/tsl'
 import { FLOOR_SIZE } from '../const'
+
+const BLOCKERS = 8
+const TAPS = 16
+const SEARCH = 0.008
+const SPREAD = 0.7
+const BASE = 0.0005
+const CAP = 0.03
+
+export const pcssFilter = Fn(({ depthTexture, shadowCoord }: any) => {
+        const phi = interleavedGradientNoise(screenCoordinate.xy).mul(6.28318530718)
+        const sumDepth = float(0).toVar()
+        const count = float(0).toVar()
+        Loop(BLOCKERS, ({ i }: any) => {
+                const duv = shadowCoord.xy.add(vogelDiskSample(i, int(BLOCKERS), phi).mul(SEARCH))
+                const d = texture(depthTexture, duv).toVar()
+                If(d.lessThan(shadowCoord.z), () => {
+                        sumDepth.addAssign(d)
+                        count.addAssign(1)
+                })
+        })
+        const zBlocker = sumDepth.div(max(count, 1))
+        const radius = clamp(shadowCoord.z.sub(zBlocker).mul(SPREAD).add(BASE), BASE, CAP)
+        const lit = float(0).toVar()
+        Loop(TAPS, ({ i }: any) => {
+                const duv = shadowCoord.xy.add(vogelDiskSample(i, int(TAPS), phi.add(2.399963)).mul(radius))
+                lit.addAssign(texture(depthTexture, duv).compare(shadowCoord.z))
+        })
+        return count.greaterThan(0).select(lit.div(TAPS), float(1))
+})
 
 export interface LightRig {
         sunPosition: [number, number, number]
@@ -24,15 +54,15 @@ const key = (pos: [number, number, number], sun: string, si: number, amb: string
         hemiIntensity: hi,
 })
 
-const NIGHT = key([-0.9, 1.5, 0.4], '#ffb26a', 0.5, '#41372b', 0.4, '#2b2a33', '#3e3524', 0.18)
+const NIGHT = key([-0.9, 1.5, 0.4], '#ffb26a', 0.5, '#41372b', 0.3, '#2b2a33', '#3e3524', 0.14)
 
 const KEYS: [number, LightRig][] = [
         [5, NIGHT],
-        [6, key([-2.6, 0.7, 0.9], '#ffc98f', 1.8, '#e5cfae', 0.5, '#b8c4d8', '#8d7c4c', 0.35)],
-        [9, key([-2.4, 1.6, 0.6], '#ffe0b0', 2.6, '#dfe3e8', 0.65, '#c2d2e6', '#93824f', 0.5)],
-        [12, key([-2.0, 2.6, 0.1], '#fff2df', 3.0, '#dde4ec', 0.75, '#cfdcea', '#98874f', 0.6)],
-        [15, key([-2.4, 1.7, -0.5], '#ffe3b4', 2.6, '#e2e0da', 0.65, '#c8d2de', '#93824f', 0.5)],
-        [18, key([-2.7, 0.6, -1.0], '#ffb877', 1.7, '#e8d0a8', 0.5, '#b0a9b8', '#8a7748', 0.3)],
+        [6, key([-2.6, 0.7, 0.9], '#ffc98f', 1.8, '#e5cfae', 0.38, '#b8c4d8', '#8d7c4c', 0.26)],
+        [9, key([-2.4, 1.6, 0.6], '#ffe0b0', 2.9, '#dfe3e8', 0.44, '#c2d2e6', '#93824f', 0.38)],
+        [12, key([-2.0, 1.3, 0.35], '#fff2df', 3.3, '#dde4ec', 0.5, '#cfdcea', '#98874f', 0.45)],
+        [15, key([-2.4, 1.5, -0.5], '#ffe3b4', 2.9, '#e2e0da', 0.44, '#c8d2de', '#93824f', 0.38)],
+        [18, key([-2.7, 0.6, -1.0], '#ffb877', 1.7, '#e8d0a8', 0.38, '#b0a9b8', '#8a7748', 0.22)],
         [19, NIGHT],
 ]
 

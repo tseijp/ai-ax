@@ -20,7 +20,7 @@ export const contactMaterial = () => {
         const m = new MeshBasicNodeMaterial()
         const d = length(uv().sub(0.5)).mul(2)
         m.colorNode = color('#0a0806')
-        m.opacityNode = pow(oneMinus(smoothstep(0.1, 0.95, d)), 1.5).mul(0.4)
+        m.opacityNode = pow(oneMinus(smoothstep(0.1, 0.95, d)), 1.5).mul(0.5)
         m.transparent = true
         m.depthWrite = false
         return m

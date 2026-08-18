@@ -2,6 +2,7 @@ import { BOARD_W, BOARD_D, BOARD_H } from '../const'
 import { createGeometry } from './merge'
 
 const CHAMFER = 0.003
+const BEVEL = 0.004
 const LIFT = 0.02
 const SEG = 9
 
@@ -27,6 +28,7 @@ export const boardGeometry = () => {
                         p,
                         p.map((q) => top(q[0], q[2])),
                 )
+        const topTri = (a: number[], b: number[], c: number[]) => tri(a, b, c, top(a[0], a[2]), top(b[0], b[2]), top(c[0], c[2]))
         for (let i = 0; i < SEG; i++)
                 for (let j = 0; j < SEG; j++) {
                         const x0 = -iw + (2 * iw * i) / SEG
@@ -52,35 +54,23 @@ export const boardGeometry = () => {
                 [-iw, -idp],
                 [iw, -idp],
         ]
-        const norm = (a: number[], b: number[]) => {
-                const l = Math.hypot(b[0] - a[0], b[1] - a[1])
-                return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]
-        }
+        const octA: number[][] = []
+        const octB: number[][] = []
         for (let k = 0; k < 4; k++) {
                 const k1 = (k + 1) % 4
-                const k2 = (k + 2) % 4
-                const n1 = norm(full[k], full[k1])
-                const n2 = norm(full[k1], full[k2])
-                const [ax, az] = inset[k]
-                const [bx, bz] = inset[k1]
-                topQuad([
-                        [ax, BOARD_H, az],
-                        [bx, BOARD_H, bz],
-                        [bx + n1[0] * CHAMFER, rimY, bz + n1[1] * CHAMFER],
-                        [ax + n1[0] * CHAMFER, rimY, az + n1[1] * CHAMFER],
-                ])
-                const apex = [bx, BOARD_H, bz]
-                const outEnd = [bx + n1[0] * CHAMFER, rimY, bz + n1[1] * CHAMFER]
-                const crim = [full[k1][0], rimY, full[k1][1]]
-                const outNext = [bx + n2[0] * CHAMFER, rimY, bz + n2[1] * CHAMFER]
-                tri(apex, outNext, crim, top(apex[0], apex[2]), top(outNext[0], outNext[2]), top(crim[0], crim[2]))
-                tri(apex, crim, outEnd, top(apex[0], apex[2]), top(crim[0], crim[2]), top(outEnd[0], outEnd[2]))
+                const dx = full[k1][0] - full[k][0]
+                const dz = full[k1][1] - full[k][1]
+                const l = Math.hypot(dx, dz)
+                octA.push([full[k][0] + (dx / l) * BEVEL, full[k][1] + (dz / l) * BEVEL])
+                octB.push([full[k1][0] - (dx / l) * BEVEL, full[k1][1] - (dz / l) * BEVEL])
+        }
+        const wall = (a: number[], b: number[]) =>
                 quad(
                         [
-                                [full[k][0], rimY, full[k][1]],
-                                [full[k1][0], rimY, full[k1][1]],
-                                [full[k1][0], LIFT, full[k1][1]],
-                                [full[k][0], LIFT, full[k][1]],
+                                [a[0], rimY, a[1]],
+                                [b[0], rimY, b[1]],
+                                [b[0], LIFT, b[1]],
+                                [a[0], LIFT, a[1]],
                         ],
                         [
                                 [0, 1],
@@ -89,6 +79,17 @@ export const boardGeometry = () => {
                                 [0, 0],
                         ],
                 )
+        for (let k = 0; k < 4; k++) {
+                const k1 = (k + 1) % 4
+                topQuad([
+                        [inset[k][0], BOARD_H, inset[k][1]],
+                        [inset[k1][0], BOARD_H, inset[k1][1]],
+                        [octB[k][0], rimY, octB[k][1]],
+                        [octA[k][0], rimY, octA[k][1]],
+                ])
+                topTri([inset[k1][0], BOARD_H, inset[k1][1]], [octA[k1][0], rimY, octA[k1][1]], [octB[k][0], rimY, octB[k][1]])
+                wall(octA[k], octB[k])
+                wall(octB[k], octA[k1])
         }
         const low = [
                 [-hw, LIFT, -hd],

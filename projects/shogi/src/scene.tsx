@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useThree } from '@react-three/fiber'
-import { boardGeometry, legGeometry, legPositions, pieceGeometry, standGeometry, floorGeometry, cellToWorld, standCenter, handSlot } from './model'
-import { boardMaterial, standMaterial, tatamiMaterial, highlightMaterial, contactMaterial, lightRig } from './node'
+import { boardGeometry, legGeometry, legPositions, pieceGeometry, standGeometry, cellToWorld, standCenter, handSlot } from './model'
+import { highlightMaterial, contactMaterial, lightRig } from './node'
 import { fitCamera, modeOf } from './camera'
 import { CameraSway } from './effect'
-import { applyEnvironment, hourNow, pieceMat } from './setup'
+import { applyEnvironment, applyShadow, applyShadowMode, hourNow, pieceMat, tableAssets } from './setup'
 import { animateMove, animateDrop } from './anim'
 import { gameAtom } from './utils/chat'
 import { lastFrom } from './utils/shogi'
@@ -16,10 +16,6 @@ import type { PieceType, Side, LayoutMode } from './const'
 const geoBoard = boardGeometry()
 const geoLeg = legGeometry()
 const geoStand = standGeometry()
-const geoFloor = floorGeometry()
-const matBoard = boardMaterial()
-const matStand = standMaterial()
-const matTatami = tatamiMaterial()
 const matHi = highlightMaterial()
 const matContact = contactMaterial()
 const rig = lightRig(hourNow())
@@ -33,30 +29,41 @@ const Rig = () => {
         const scene = useThree((s) => s.scene)
         const size = useThree((s) => s.size)
         useLayoutEffect(() => fitCamera(camera, size.width, size.height), [camera, size])
+        useLayoutEffect(() => applyShadowMode(gl, scene, modeOf(size.width, size.height)), [gl, scene, size])
         useEffect(() => applyEnvironment(gl, scene), [gl, scene])
         return null
 }
-const Lights = () => (
-        <group>
-                <directionalLight position={rig.sunPosition} color={rig.sunColor} intensity={rig.sunIntensity} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0003} shadow-normalBias={0.002} shadow-radius={8}>
-                        <orthographicCamera attach="shadow-camera" args={[-0.7, 0.7, 0.7, -0.7, 0.2, 4]} />
-                </directionalLight>
-                <hemisphereLight args={[rig.skyColor, rig.groundColor, rig.hemiIntensity]} />
-                <ambientLight color={rig.ambientColor} intensity={rig.ambientIntensity} />
-        </group>
-)
-const Table = ({ mode }: { mode: LayoutMode }) => (
-        <group>
-                <mesh geometry={geoBoard} material={matBoard} castShadow receiveShadow />
-                {legPositions().map((p, k) => (
-                        <mesh key={k} geometry={geoLeg} material={matBoard} position={p as any} castShadow />
-                ))}
-                <mesh geometry={geoStand} material={matStand} position={standCenter('sente', mode) as any} castShadow receiveShadow />
-                <mesh geometry={geoStand} material={matStand} position={standCenter('gote', mode) as any} castShadow receiveShadow />
-                <mesh geometry={geoFloor} material={matTatami} receiveShadow />
-        </group>
-)
-const PieceM = ({ p, seed, position, entry, onClick }: any) => {
+const Lights = ({ mode }: { mode: LayoutMode }) => {
+        const ref = useRef<any>(null)
+        const pc = mode === 'pc'
+        useLayoutEffect(() => applyShadow(ref.current, mode), [mode])
+        return (
+                <group>
+                        <directionalLight ref={ref} position={rig.sunPosition} color={rig.sunColor} intensity={rig.sunIntensity} castShadow={pc} shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0002} shadow-normalBias={0.001} shadow-radius={12} shadow-blurSamples={16}>
+                                <orthographicCamera attach="shadow-camera" args={[-0.7, 0.7, 0.7, -0.7, 0.5, 6.5]} />
+                        </directionalLight>
+                        {pc && <rectAreaLight position={[-1.5, 1.15, 0]} rotation={[0, -Math.PI / 2, 0]} color='#ffedd2' intensity={0.6} width={2.8} height={2.1} />}
+                        <hemisphereLight args={[rig.skyColor, rig.groundColor, rig.hemiIntensity]} />
+                        <ambientLight color={rig.ambientColor} intensity={rig.ambientIntensity} />
+                </group>
+        )
+}
+const Table = ({ mode }: { mode: LayoutMode }) => {
+        const assets = tableAssets(mode)
+        const pc = mode === 'pc'
+        return (
+                <group>
+                        <mesh geometry={geoBoard} material={assets.matBoard} castShadow={pc} receiveShadow={pc} />
+                        {legPositions().map((p, k) => (
+                                <mesh key={k} geometry={geoLeg} material={assets.matBoard} position={p as any} castShadow={pc} />
+                        ))}
+                        <mesh geometry={geoStand} material={assets.matStand} position={standCenter('sente', mode) as any} castShadow={pc} receiveShadow={pc} />
+                        <mesh geometry={geoStand} material={assets.matStand} position={standCenter('gote', mode) as any} castShadow={pc} receiveShadow={pc} />
+                        <mesh geometry={assets.geoFloor} material={assets.matFloor} receiveShadow={pc} />
+                </group>
+        )
+}
+const PieceM = ({ p, seed, position, entry, onClick, mode }: any) => {
         const ref = useRef<any>(null)
         useEffect(() => {
                 if (entry >= 0) return animateMove(ref.current, entry)
@@ -65,7 +72,7 @@ const PieceM = ({ p, seed, position, entry, onClick }: any) => {
         const size = PIECE_SIZES[p.type as PieceType]
         return (
                 <group ref={ref} position={position}>
-                        <mesh geometry={pieceGeometry(p.type)} material={pieceMat(p.type, p.side, seed)} rotation={rotationOf(p)} castShadow receiveShadow onClick={onClick} />
+                        <mesh geometry={pieceGeometry(p.type)} material={pieceMat(p.type, p.side, seed, mode)} rotation={rotationOf(p)} castShadow={mode === 'pc'} receiveShadow={mode === 'pc'} onClick={onClick} />
                         <mesh material={matContact} position={[0, -size.t / 2 + 0.0004, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[size.w * 1.6, size.h * 1.6, 1]}>
                                 <planeGeometry args={[1, 1]} />
                         </mesh>
@@ -81,12 +88,12 @@ const Hand = ({ side, mode }: { side: Side; mode: LayoutMode }) => {
                                 const k = (counts[t] = (counts[t] ?? 0) + 1)
                                 const [x, y, z] = handSlot(n)
                                 const piece = { type: t, side, promoted: false }
-                                return <PieceM key={`${t}-${k}`} p={piece} seed={100 + n} position={[x, y + PIECE_SIZES[t].t / 2, z]} entry={-1} onClick={side === 'sente' ? pickHand(t) : undefined} />
+                                return <PieceM key={`${t}-${k}`} p={piece} seed={100 + n} position={[x, y + PIECE_SIZES[t].t / 2, z]} entry={-1} mode={mode} onClick={side === 'sente' ? pickHand(t) : undefined} />
                         })}
                 </group>
         )
 }
-const Pieces = () => {
+const Pieces = ({ mode }: { mode: LayoutMode }) => {
         const game = useAtomValue(gameAtom)
         return (
                 <group>
@@ -94,7 +101,7 @@ const Pieces = () => {
                                 if (!p) return null
                                 const [x, y, z] = cellToWorld(i)
                                 const entry = game.last === i ? lastFrom() : -2
-                                return <PieceM key={`${i}-${p.side}-${p.type}-${p.promoted}`} p={p} seed={i} position={[x, y + PIECE_SIZES[p.type].t / 2, z]} entry={entry} onClick={pickCell(i)} />
+                                return <PieceM key={`${i}-${p.side}-${p.type}-${p.promoted}`} p={p} seed={i} position={[x, y + PIECE_SIZES[p.type].t / 2, z]} entry={entry} mode={mode} onClick={pickCell(i)} />
                         })}
                 </group>
         )
@@ -127,9 +134,9 @@ export const Scene = () => {
                 <group>
                         <Rig />
                         <CameraSway />
-                        <Lights />
+                        <Lights mode={mode} />
                         <Table mode={mode} />
-                        <Pieces />
+                        <Pieces mode={mode} />
                         <Hand side="sente" mode={mode} />
                         <Hand side="gote" mode={mode} />
                         <Highlights />

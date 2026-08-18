@@ -5,14 +5,26 @@ import type { PieceType, PieceSize } from '../const'
 
 const NX = 44
 const NZ = 56
+const RAD = Math.PI / 180
+const COS81 = Math.cos(81 * RAD)
+const SIN81 = Math.sin(81 * RAD)
+const COS72 = Math.cos(72 * RAD)
+const SIN72 = Math.sin(72 * RAD)
+const COS153 = Math.cos(153 * RAD)
 
-const outlineOf = ({ w, h }: PieceSize) => [
-        [0, -h / 2],
-        [w * 0.44, h * -0.2],
-        [w / 2, h / 2],
-        [-w / 2, h / 2],
-        [-w * 0.44, h * -0.2],
-]
+const outlineOf = ({ w, h }: PieceSize) => {
+        const mu = h / w
+        const a = (w * (mu * COS81 - SIN81 / 2)) / COS153
+        const sx = a * SIN72
+        const sz = a * COS72 - h / 2
+        return [
+                [0, -h / 2],
+                [sx, sz],
+                [w / 2, h / 2],
+                [-w / 2, h / 2],
+                [-sx, sz],
+        ]
+}
 
 const insetOutline = (pts: number[][], e: number) =>
         pts.map((p, i) => {
