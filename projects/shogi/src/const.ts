@@ -23,6 +23,10 @@ export const STAND_SP_Z = BOARD_D / 2 + STAND_SIZE / 2 + 0.002
 export const HAND_PITCH = 0.034
 export const ENGRAVE_DEPTH = 0.0005
 export const SDF_SIZE = 512
+export const SDF_BOX = 0.72
+export const TEXT_PAD = 0.17
+export const PIECE_UV_W = 0.4
+export const PIECE_UV_H = 0.9
 export const PIECE_SIZES: Record<PieceType, PieceSize> = {
         OU: { w: 0.0286, h: 0.0324, t: 0.0092 },
         HI: { w: 0.0276, h: 0.0313, t: 0.009 },

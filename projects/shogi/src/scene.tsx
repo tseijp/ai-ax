@@ -39,10 +39,10 @@ const Lights = ({ mode }: { mode: LayoutMode }) => {
         useLayoutEffect(() => applyShadow(ref.current, mode), [mode])
         return (
                 <group>
-                        <directionalLight ref={ref} position={rig.sunPosition} color={rig.sunColor} intensity={rig.sunIntensity} castShadow={pc} shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0002} shadow-normalBias={0.001} shadow-radius={12} shadow-blurSamples={16}>
+                        <directionalLight ref={ref} position={rig.sunPosition} color={rig.sunColor} intensity={rig.sunIntensity} castShadow={pc} shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0001} shadow-normalBias={0.0003} shadow-radius={7} shadow-blurSamples={16}>
                                 <orthographicCamera attach="shadow-camera" args={[-0.7, 0.7, 0.7, -0.7, 0.5, 6.5]} />
                         </directionalLight>
-                        {pc && <rectAreaLight position={[-1.5, 1.15, 0]} rotation={[0, -Math.PI / 2, 0]} color='#ffedd2' intensity={0.6} width={2.8} height={2.1} />}
+                        {pc && <rectAreaLight position={[-1.5, 1.15, 0]} rotation={[0, -Math.PI / 2, 0]} color="#ffedd2" intensity={0.6} width={2.8} height={2.1} />}
                         <hemisphereLight args={[rig.skyColor, rig.groundColor, rig.hemiIntensity]} />
                         <ambientLight color={rig.ambientColor} intensity={rig.ambientIntensity} />
                 </group>
@@ -55,10 +55,10 @@ const Table = ({ mode }: { mode: LayoutMode }) => {
                 <group>
                         <mesh geometry={geoBoard} material={assets.matBoard} castShadow={pc} receiveShadow={pc} />
                         {legPositions().map((p, k) => (
-                                <mesh key={k} geometry={geoLeg} material={assets.matBoard} position={p as any} castShadow={pc} />
+                                <mesh key={k} geometry={geoLeg} material={assets.matBoard} position={p} castShadow={pc} />
                         ))}
-                        <mesh geometry={geoStand} material={assets.matStand} position={standCenter('sente', mode) as any} castShadow={pc} receiveShadow={pc} />
-                        <mesh geometry={geoStand} material={assets.matStand} position={standCenter('gote', mode) as any} castShadow={pc} receiveShadow={pc} />
+                        <mesh geometry={geoStand} material={assets.matStand} position={standCenter('sente', mode)} castShadow={pc} receiveShadow={pc} />
+                        <mesh geometry={geoStand} material={assets.matStand} position={standCenter('gote', mode)} castShadow={pc} receiveShadow={pc} />
                         <mesh geometry={assets.geoFloor} material={assets.matFloor} receiveShadow={pc} />
                 </group>
         )
@@ -83,7 +83,7 @@ const Hand = ({ side, mode }: { side: Side; mode: LayoutMode }) => {
         const game = useAtomValue(gameAtom)
         const counts: Record<string, number> = {}
         return (
-                <group position={standCenter(side, mode) as any}>
+                <group position={standCenter(side, mode)}>
                         {game.hands[side].map((t, n) => {
                                 const k = (counts[t] = (counts[t] ?? 0) + 1)
                                 const [x, y, z] = handSlot(n)

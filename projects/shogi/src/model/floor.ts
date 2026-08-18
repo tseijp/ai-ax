@@ -64,7 +64,7 @@ const tatamiFloor = () => {
 
 const cache = new Map<LayoutMode, BufferGeometry>()
 
-export const floorGeometry = (mode: LayoutMode) => {
+export const floorGeometry = (mode: LayoutMode = 'pc') => {
         const hit = cache.get(mode)
         if (hit) return hit
         const geometry = mode === 'sp' ? plane(1, 1) : tatamiFloor()

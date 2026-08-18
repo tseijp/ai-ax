@@ -2,12 +2,10 @@ import { Color, MeshPhysicalNodeMaterial } from 'three/webgpu'
 import { clamp, cos, float, mix, normalLocal, normalize, oneMinus, positionLocal, smoothstep, step, texture, transformNormalToView, uniform, uv, vec2, vec3 } from 'three/tsl'
 import { shade3, stripe } from './wood'
 import { fbm4, fbm8, fbm16, soft4 } from './noise'
-import { sdfTexture } from './sdf'
+import { sdfTexture, sdfUv } from './sdf'
 import { ENGRAVE_DEPTH, SDF_SIZE } from '../const'
 import type { PieceType, Side } from '../const'
 
-const FRONT_A = 0.6
-const BACK_A: Partial<Record<PieceType, number>> = { FU: 0.66, KA: 0.59, HI: 0.62 }
 const frac = (x: number) => x - Math.floor(x)
 
 export const pieceMaterial = (type: PieceType, side: Side, seed: number) => {
@@ -16,10 +14,8 @@ export const pieceMaterial = (type: PieceType, side: Side, seed: number) => {
         const inkFront = uniform(new Color('#150e08'))
         const inkBack = uniform(new Color('#8f2318'))
         const map = sdfTexture(name)
-        const u = uv()
-        const back = step(0.5, u.x)
-        const lift = mix(float(FRONT_A - 0.5), float((BACK_A[type] ?? FRONT_A) - 0.5), back)
-        const su = vec2(u.x, u.y.add(lift))
+        const back = step(0.5, uv().x)
+        const su = sdfUv(type)
         const e = 1.5 / SDF_SIZE
         const sdf = texture(map, su).r
         const gx = texture(map, su.add(vec2(e, 0))).r.sub(texture(map, su.sub(vec2(e, 0))).r)

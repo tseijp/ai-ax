@@ -1,4 +1,4 @@
-import { PIECE_SIZES } from '../const'
+import { PIECE_SIZES, PIECE_UV_H, PIECE_UV_W } from '../const'
 import { createGeometry } from './merge'
 import type { BufferGeometry } from 'three/webgpu'
 import type { PieceType, PieceSize } from '../const'
@@ -12,9 +12,12 @@ const COS72 = Math.cos(72 * RAD)
 const SIN72 = Math.sin(72 * RAD)
 const COS153 = Math.cos(153 * RAD)
 
-const outlineOf = ({ w, h }: PieceSize) => {
-        const mu = h / w
-        const a = (w * (mu * COS81 - SIN81 / 2)) / COS153
+const slantOf = ({ w, h }: PieceSize) => (w * ((h / w) * COS81 - SIN81 / 2)) / COS153
+
+export const headOf = (size: PieceSize) => (slantOf(size) * COS72) / size.h
+
+const outlineOf = ({ w, h, t }: PieceSize) => {
+        const a = slantOf({ w, h, t })
         const sx = a * SIN72
         const sz = a * COS72 - h / 2
         return [
@@ -70,7 +73,8 @@ const buildPiece = ({ w, h, t }: PieceSize) => {
                                 const x = -xr + (2 * xr * ix) / NX
                                 position.push(x, sign * half(z), z)
                                 normal.push(0, sign, 0)
-                                uv.push(sign > 0 ? 0.25 + (0.4 * x) / w : 0.75 - (0.4 * x) / w, 0.5 - (0.9 * z) / h)
+                                const s = (PIECE_UV_W * x) / w
+                                uv.push(sign > 0 ? 0.25 + s : 0.75 - s, 0.5 - (PIECE_UV_H * z) / h)
                         }
                 }
                 for (let iz = 0; iz < NZ; iz++)
