@@ -3,7 +3,7 @@ import { useThree } from '@react-three/fiber'
 import { boardGeometry, legGeometry, legPositions, pieceGeometry, standGeometry, cellToWorld, standCenter, handSlot } from './model'
 import { highlightMaterial, contactMaterial, lightRig } from './node'
 import { fitCamera, modeOf } from './camera'
-import { CameraSway } from './effect'
+import { CameraSway, FpsStats } from './effect'
 import { applyEnvironment, applyShadow, applyShadowMode, hourNow, pieceMat, tableAssets } from './setup'
 import { animateMove, animateDrop } from './anim'
 import { gameAtom } from './utils/chat'
@@ -134,6 +134,7 @@ export const Scene = () => {
                 <group>
                         <Rig />
                         <CameraSway />
+                        <FpsStats />
                         <Lights mode={mode} />
                         <Table mode={mode} />
                         <Pieces mode={mode} />
