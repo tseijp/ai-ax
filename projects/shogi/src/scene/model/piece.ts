@@ -1,7 +1,8 @@
 import { PIECE_SIZES, PIECE_UV_H, PIECE_UV_W } from '../const'
 import { createGeometry } from './merge'
 import type { BufferGeometry } from 'three/webgpu'
-import type { PieceType, PieceSize } from '../const'
+import type { PieceType } from '../../game'
+import type { PieceSize } from '../const'
 
 const NX = 44
 const NZ = 56

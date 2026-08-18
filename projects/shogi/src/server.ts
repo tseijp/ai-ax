@@ -1,6 +1,6 @@
 import { YServer } from 'y-partyserver'
 import { init, serve } from 'aiax/src/index'
-import { bind } from './utils/shogi'
+import { bind } from './core/tree'
 export class PartyServer extends YServer {
         doc = bind(this.document)
         call = init(this.document)

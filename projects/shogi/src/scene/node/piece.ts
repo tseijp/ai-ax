@@ -4,7 +4,7 @@ import { shade3, stripe } from './wood'
 import { fbm4, fbm8, fbm16, soft4 } from './noise'
 import { sdfTexture, sdfUv } from './sdf'
 import { ENGRAVE_DEPTH, SDF_SIZE } from '../const'
-import type { PieceType, Side } from '../const'
+import type { PieceType, Side } from '../../game'
 
 const frac = (x: number) => x - Math.floor(x)
 
@@ -46,7 +46,11 @@ export const pieceMaterial = (type: PieceType, side: Side, seed: number) => {
         const tora = smoothstep(toraLo, toraLo + 0.4, fbm4(uvC)).mul(toraAmt)
         const micro = fbm16(uvC)
         const knot = smoothstep(0.48, 0.8, micro)
-        const phase = px.add(drift.mul(driftAmp)).mul(1700 * freqK).add(sway.mul(1.8)).add(streak.mul(0.6))
+        const phase = px
+                .add(drift.mul(driftAmp))
+                .mul(1700 * freqK)
+                .add(sway.mul(1.8))
+                .add(streak.mul(0.6))
         const fine = stripe(phase)
         const vis = smoothstep(-0.45, 0.35, streak.add(drift.mul(0.35)).add(micro.mul(0.25)))
         const line = smoothstep(0.5, 0.68, fine).mul(vis)
@@ -54,7 +58,10 @@ export const pieceMaterial = (type: PieceType, side: Side, seed: number) => {
         const plain = shade3(grain, '#b0824f', '#dcb787', '#f4deb0')
         const flame = shade3(grain, '#bd8c55', '#e6c691', '#f9e8bd')
         const hue = mix(vec3(0.985, 0.99, 1.015), vec3(1.03, 1.0, 0.955), streak.mul(0.5).add(0.5))
-        const base = mix(plain, flame, tora).mul(hue).mul(vec3((1 + warm) * tint, tint, (1 - warm) * tint)).mul(oneMinus(knot.mul(knotAmt)))
+        const base = mix(plain, flame, tora)
+                .mul(hue)
+                .mul(vec3((1 + warm) * tint, tint, (1 - warm) * tint))
+                .mul(oneMinus(knot.mul(knotAmt)))
         const inkCol = mix(inkFront, inkBack, back)
         const tSign = mix(float(1), float(-1), back)
         const bump = cos(phase).mul(vis).mul(0.07)

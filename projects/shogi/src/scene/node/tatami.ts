@@ -1,22 +1,5 @@
 import { MeshPhysicalNodeMaterial } from 'three/webgpu'
-import {
-        color,
-        cos,
-        float,
-        floor,
-        fract,
-        hash,
-        min,
-        mix,
-        normalLocal,
-        normalize,
-        oneMinus,
-        sin,
-        smoothstep,
-        transformNormalToView,
-        uv,
-        vec3,
-} from 'three/tsl'
+import { color, cos, float, floor, fract, hash, min, mix, normalLocal, normalize, oneMinus, sin, smoothstep, transformNormalToView, uv, vec3 } from 'three/tsl'
 import { fbm4, soft4 } from './noise'
 import { TATAMI_PITCH, TATAMI_MAT_W, TATAMI_MAT_L, TATAMI_HERI } from '../model/floor'
 import { FLOOR_SIZE } from '../const'
@@ -38,7 +21,9 @@ export const tatamiMaterial = () => {
         const ridgePhase = pz.mul(RIDGE)
         const ridge = sin(ridgePhase)
         const rib = sin(ribPhase)
-        const tint = hash(ix.add(iz.mul(63.1))).mul(0.05).add(0.975)
+        const tint = hash(ix.add(iz.mul(63.1)))
+                .mul(0.05)
+                .add(0.975)
         const brightness = float(0.95).add(rib.mul(0.025)).add(ridge.mul(0.03)).mul(tint)
         const base = mix(color('#b9b494'), color('#d6cfae'), wear).mul(brightness)
         const heriDist = min(min(cx, float(TATAMI_MAT_W).sub(cx)), min(cz, float(TATAMI_MAT_L).sub(cz)))

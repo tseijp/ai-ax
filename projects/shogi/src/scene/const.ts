@@ -1,11 +1,4 @@
-export type Side = 'sente' | 'gote'
-export type PieceType = 'FU' | 'KY' | 'KE' | 'GI' | 'KI' | 'KA' | 'HI' | 'OU'
-export type LayoutMode = 'pc' | 'sp'
-export interface PieceSize {
-        w: number
-        h: number
-        t: number
-}
+import type { PieceType } from '../game'
 export const BOARD_W = 0.333
 export const BOARD_D = 0.364
 export const BOARD_H = 0.24
@@ -27,6 +20,12 @@ export const SDF_BOX = 0.72
 export const TEXT_PAD = 0.17
 export const PIECE_UV_W = 0.4
 export const PIECE_UV_H = 0.9
+export type LayoutMode = 'pc' | 'sp'
+export interface PieceSize {
+        w: number
+        h: number
+        t: number
+}
 export const PIECE_SIZES: Record<PieceType, PieceSize> = {
         OU: { w: 0.0286, h: 0.0324, t: 0.0092 },
         HI: { w: 0.0276, h: 0.0313, t: 0.009 },

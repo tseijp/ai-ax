@@ -1,7 +1,7 @@
 import { initial, movable, droppable, promotion, move, drop } from '../game'
-import { read, commit, statusOf } from './shogi'
+import { read, commit, statusOf } from './tree'
 import { CHARS, NAMES, cellOf, fileOf, rankOf, nameCell, charOf, renderRows, renderHand } from './text'
-import type { PieceType } from '../const'
+import type { PieceType } from '../game'
 export const getBoard = async () => {
         const s = read()
         return {

@@ -1,5 +1,6 @@
 import { BOARD_H, CELL_W, CELL_D, STAND_PC_X, STAND_PC_Z, STAND_SP_X, STAND_SP_Z, STAND_TOP, HAND_PITCH } from '../const'
-import type { Side, LayoutMode } from '../const'
+import type { Side } from '../../game'
+import type { LayoutMode } from '../const'
 
 export const cellToWorld = (i: number): [number, number, number] => [
         ((i % 9) - 4) * CELL_W,

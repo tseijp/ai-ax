@@ -3,7 +3,7 @@ import { step, uv, vec2 } from 'three/tsl'
 import { headOf } from '../model/piece'
 import { PIECE_SIZES, PIECE_UV_H, SDF_BOX, TEXT_PAD } from '../const'
 import type { Texture } from 'three/webgpu'
-import type { PieceType } from '../const'
+import type { PieceType } from '../../game'
 
 const loader = new TextureLoader()
 const cache = new Map<string, Texture>()

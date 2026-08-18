@@ -1,7 +1,7 @@
 import YProvider from 'y-partyserver/provider'
 import { init } from 'aiax/src/action'
 import { atom, setAtom } from './share/atom'
-import { bind, read, observe } from './shogi'
+import { bind, read, observe } from './tree'
 import { initial } from '../game'
 import type { GameState } from '../game'
 export const gameAtom = atom<GameState>(initial())

@@ -4,7 +4,8 @@ import { extend } from '@react-three/fiber'
 import { envScene, pieceMaterial, boardMaterial, standMaterial, tatamiMaterial, pcssFilter } from './node'
 import { spBoardMaterial, spPieceMaterial, spStandMaterial, spFloorMaterial } from './node/sp'
 import { floorGeometry } from './model'
-import type { PieceType, Side, LayoutMode } from './const'
+import type { PieceType, Side } from '../game'
+import type { LayoutMode } from './const'
 extend(THREE as any)
 const mats = new Map<string, any>()
 export const pieceMat = (type: PieceType, side: Side, seed: number, mode: LayoutMode) => {

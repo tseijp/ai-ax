@@ -1,5 +1,4 @@
-import type { GameState, Piece } from '../game'
-import type { PieceType } from '../const'
+import type { GameState, Piece, PieceType } from '../game'
 export const CHARS: Record<PieceType, string> = { FU: '歩', KY: '香', KE: '桂', GI: '銀', KI: '金', KA: '角', HI: '飛', OU: '玉' }
 export const PROMO: Record<string, string> = { FU: 'と', KY: '杏', KE: '圭', GI: '全', KA: '馬', HI: '龍' }
 export const NAMES: Record<string, PieceType> = { 歩: 'FU', 香: 'KY', 桂: 'KE', 銀: 'GI', 金: 'KI', 角: 'KA', 飛: 'HI' }

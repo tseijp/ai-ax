@@ -13,7 +13,9 @@ export const boardMaterial = () => {
         const p = positionLocal
         const n = normalLocal
         const side = oneMinus(abs(n.y))
-        const endMask = step(0.5, abs(n.z)).mul(step(abs(n.x), abs(n.z))).mul(step(abs(n.y), 0.5))
+        const endMask = step(0.5, abs(n.z))
+                .mul(step(abs(n.x), abs(n.z)))
+                .mul(step(abs(n.y), 0.5))
         const q = project(p)
         const t1 = noiseTex(q.mul(1.2))
         const t2 = noiseTex(q.mul(3))
@@ -45,7 +47,9 @@ export const boardMaterial = () => {
         const ge = clamp(float(0.54).add(broadL.mul(0.46)).sub(ring.mul(ringAmp).mul(0.4)), 0, 1)
         const grain = mix(gm, ge, endMask)
         const tint = mix(vec3(0.97, 1.0, 1.04), vec3(1.05, 0.98, 0.92), hueT)
-        const base = shade3(grain, '#b98d5c', '#e3c69a', '#f2e0c0').mul(tint).mul(oneMinus(side.mul(0.06)))
+        const base = shade3(grain, '#b98d5c', '#e3c69a', '#f2e0c0')
+                .mul(tint)
+                .mul(oneMinus(side.mul(0.06)))
         const gx = uv().x.sub(0.5).mul(BOARD_W)
         const gz = uv().y.sub(0.5).mul(BOARD_D)
         const lx = gx.add(GRID_W / 2).div(CELL_W)

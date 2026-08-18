@@ -1,6 +1,6 @@
 import { initial, inCheck } from '../game'
-import type * as Y from 'yjs'
 import type { GameState } from '../game'
+import type * as Y from 'yjs'
 let doc: Y.Doc
 export const bind = (d: Y.Doc) => (doc = d)
 const tree = () => doc.getMap<any>('tree')

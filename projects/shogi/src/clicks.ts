@@ -1,11 +1,11 @@
 import { movable, droppable, promotion } from './game'
-import { atom, setAtom } from './utils/share/atom'
-import { read } from './utils/shogi'
-import { humanMove, humanDrop } from './utils/acts'
-import { renderRows, renderHand } from './utils/text'
+import { atom, setAtom } from './core/share/atom'
+import { read } from './core/tree'
+import { humanMove, humanDrop } from './core/acts'
+import { renderRows, renderHand } from './core/text'
 import { sendChat } from './actions'
-import { CELL_W, CELL_D, GRID_W, GRID_D } from './const'
-import type { PieceType } from './const'
+import { CELL_W, CELL_D, GRID_W, GRID_D } from './scene/const'
+import type { PieceType } from './game'
 export const selAtom = atom<number | PieceType | null>(null)
 export const hiAtom = atom<number[]>([])
 export const pendingAtom = atom<{ from: number; to: number } | null>(null)
@@ -30,7 +30,7 @@ const finishDrop = (type: PieceType, to: number) => {
         clear()
         send(humanDrop(type, to))
 }
-export const clickCell = (i: number) => {
+const clickCell = (i: number) => {
         const s = read()
         if (s.winner || s.turn !== 'sente' || pendingAtom.value) return
         const sel = selAtom.value
@@ -44,7 +44,7 @@ export const clickCell = (i: number) => {
         }
         clear()
 }
-export const clickHand = (type: PieceType) => {
+const clickHand = (type: PieceType) => {
         const s = read()
         if (s.winner || s.turn !== 'sente' || pendingAtom.value) return
         if (!s.hands.sente.includes(type)) return

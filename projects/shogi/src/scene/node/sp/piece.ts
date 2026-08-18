@@ -2,7 +2,7 @@ import { MeshPhysicalNodeMaterial } from 'three/webgpu'
 import { color, float, mix, smoothstep, step, texture, uv, vec2 } from 'three/tsl'
 import { woodTexture } from './texture'
 import { sdfTexture, sdfUv } from '../sdf'
-import type { PieceType, Side } from '../../const'
+import type { PieceType, Side } from '../../../game'
 
 export const spPieceMaterial = (type: PieceType, side: Side, seed: number) => {
         const name = type === 'OU' && side === 'gote' ? 'GYOKU' : type

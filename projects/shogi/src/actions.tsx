@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { action } from 'aiax/src/action'
-import * as acts from './utils/acts'
-import * as chat from './utils/chat'
+import * as acts from './core/acts'
+import * as chat from './core/chat'
 const file = z.number().min(1).max(9).describe('筋 (1-9)。先手から見て右端が 1、左端が 9')
 const rank = z.number().min(1).max(9).describe('段 (1-9)。後手陣の最奥が 1、先手陣の最奥が 9')
 export const getBoard = action(acts.getBoard, 'both', {

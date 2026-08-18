@@ -1,18 +1,19 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { useThree } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
 import { boardGeometry, legGeometry, legPositions, pieceGeometry, standGeometry, cellToWorld, standCenter, handSlot } from './model'
 import { highlightMaterial, contactMaterial, lightRig } from './node'
 import { fitCamera, modeOf } from './camera'
-import { CameraSway, FpsStats } from './effect'
-import { applyEnvironment, applyShadow, applyShadowMode, hourNow, pieceMat, tableAssets } from './setup'
-import { animateMove, animateDrop } from './anim'
-import { gameAtom } from './utils/chat'
-import { lastFrom } from './utils/shogi'
-import { useAtomValue } from './utils/share/atom'
-import { hiAtom, pickCell, pickHand, pickBoard } from './store'
+import { CameraSway } from './effect'
+import { FpsStats } from './utils'
+import { applyEnvironment, applyShadow, applyShadowMode, createRenderer, hourNow, pieceMat, tableAssets } from './setup'
+import { animateMove, animateDrop } from './anime'
+import { gameAtom } from '../core/chat'
+import { lastFrom } from '../core/tree'
+import { useAtomValue } from '../core/share/atom'
+import { hiAtom, pickCell, pickHand, pickBoard } from '../clicks'
 import { BOARD_H, CELL_W, CELL_D, GRID_W, GRID_D, PIECE_SIZES } from './const'
-import type { Piece } from './game'
-import type { PieceType, Side, LayoutMode } from './const'
+import type { Piece, PieceType, Side } from '../game'
+import type { LayoutMode } from './const'
 const geoBoard = boardGeometry()
 const geoLeg = legGeometry()
 const geoStand = standGeometry()
@@ -127,11 +128,11 @@ const Picker = () => (
                 <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
 )
-export const Scene = () => {
+const Root = () => {
         const size = useThree((s) => s.size)
         const mode = modeOf(size.width, size.height)
         return (
-                <group>
+                <>
                         <Rig />
                         <CameraSway />
                         <FpsStats />
@@ -142,6 +143,11 @@ export const Scene = () => {
                         <Hand side="gote" mode={mode} />
                         <Highlights />
                         <Picker />
-                </group>
+                </>
         )
 }
+export const Scene = () => (
+        <Canvas gl={createRenderer as any} camera={{ fov: 35 }}>
+                <Root />
+        </Canvas>
+)

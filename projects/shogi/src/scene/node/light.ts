@@ -68,11 +68,7 @@ const KEYS: [number, LightRig][] = [
 
 const mixN = (a: number, b: number, t: number) => a + (b - a) * t
 const mixC = (a: string, b: string, t: number) => '#' + new Color(a).lerp(new Color(b), t).getHexString()
-const mixV = (a: [number, number, number], b: [number, number, number], t: number): [number, number, number] => [
-        mixN(a[0], b[0], t),
-        mixN(a[1], b[1], t),
-        mixN(a[2], b[2], t),
-]
+const mixV = (a: [number, number, number], b: [number, number, number], t: number): [number, number, number] => [mixN(a[0], b[0], t), mixN(a[1], b[1], t), mixN(a[2], b[2], t)]
 
 const mixRig = (a: LightRig, b: LightRig, t: number): LightRig => ({
         sunPosition: mixV(a.sunPosition, b.sunPosition, t),
