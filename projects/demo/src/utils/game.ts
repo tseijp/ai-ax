@@ -1,7 +1,5 @@
-import YProvider from 'y-partyserver/provider'
-import { init } from 'aiax/src/action'
+import { ALIAS, connect, data } from 'aiax/src/client'
 import { atom, setAtom } from './share/atom'
-import type * as Y from 'yjs'
 export interface ChatMsg {
         role: 'agent' | 'user'
         text: string
@@ -9,10 +7,7 @@ export interface ChatMsg {
 export const gameAtom = atom({ board: Array(9).fill('') as string[], turn: 'o', status: '' })
 export const chatAtom = atom<ChatMsg[]>([])
 export const busyAtom = atom(false)
-let doc: Y.Doc
-export const bind = (d: Y.Doc) => (doc = d)
-const tree = () => doc.getMap<any>('tree')
-const cells = (): string[] => Array.from({ length: 9 }, (_, i) => tree().get(`board/${i}`) ?? '')
+const board = (): string[] => Array.from({ length: 9 }, (_, i) => data().get(`board/${i}`) ?? '')
 const lines = [
         [0, 1, 2],
         [3, 4, 5],
@@ -34,20 +29,20 @@ export const captionOf = (g: { turn: string; status: string }): string => {
         if (g.turn === 'x') return 'Claude の番 (×)'
         return 'あなたの番 (○)'
 }
-export const getTree = async () => ({ board: cells(), turn: tree().get('turn') ?? 'o', status: tree().get('status') ?? '' })
+export const getTree = async () => ({ board: board(), turn: data().get('turn') ?? 'o', status: data().get('status') ?? '' })
 export const placeMark = async ({ cell }: { cell: number }): Promise<string> => {
         const { turn, status } = await getTree()
         if (status) return `finished: ${status}`
-        if (tree().get(`board/${cell}`)) return `taken: ${cell}`
-        tree().set(`board/${cell}`, turn)
-        tree().set('turn', turn === 'o' ? 'x' : 'o')
-        const win = winnerOf(cells())
-        if (win) tree().set('status', win)
+        if (data().get(`board/${cell}`)) return `taken: ${cell}`
+        data().set(`board/${cell}`, turn)
+        data().set('turn', turn === 'o' ? 'x' : 'o')
+        const win = winnerOf(board())
+        if (win) data().set('status', win)
         return `placed ${turn} at ${cell}${win ? ` / result: ${win}` : ''}`
 }
 export const resetBoard = async (): Promise<string> => {
-        tree().forEach((_, k) => tree().delete(k))
-        tree().set('turn', 'o')
+        data().forEach((_, k) => data().delete(k))
+        data().set('turn', 'o')
         return 'board reset'
 }
 const push = (m: ChatMsg) => setAtom(chatAtom, (prev) => [...prev, m])
@@ -78,11 +73,9 @@ let booted = false
 export const boot = () => {
         if (booted) return
         booted = true
-        const provider = new YProvider(location.host, 'my-room', undefined, { party: 'v1' })
-        bind(provider.doc)
-        init(provider.doc)
+        connect({ room: ALIAS })
         const sync = async () => setAtom(gameAtom, await getTree())
-        tree().observe(sync)
+        data().observe(sync)
         sync()
 }
 export const me = async () => {

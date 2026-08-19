@@ -89,7 +89,7 @@ const Hand = ({ side, mode }: { side: Side; mode: LayoutMode }) => {
                                 const k = (counts[t] = (counts[t] ?? 0) + 1)
                                 const [x, y, z] = handSlot(n)
                                 const piece = { type: t, side, promoted: false }
-                                return <PieceM key={`${t}-${k}`} p={piece} seed={100 + n} position={[x, y + PIECE_SIZES[t].t / 2, z]} entry={-1} mode={mode} onClick={side === 'sente' ? pickHand(t) : undefined} />
+                                return <PieceM key={`${t}-${k}`} p={piece} seed={100 + n} position={[x, y + PIECE_SIZES[t].t / 2, z]} entry={-1} mode={mode} onClick={pickHand(t, side)} />
                         })}
                 </group>
         )
@@ -136,7 +136,7 @@ const Root = () => {
                 <>
                         <Rig />
                         <CameraSway />
-                        <FpsStats />
+                        {/* <FpsStats /> */}
                         <Lights mode={mode} />
                         <Table mode={mode} />
                         <Pieces mode={mode} />

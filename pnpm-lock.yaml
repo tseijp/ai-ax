@@ -47,6 +47,9 @@ importers:
       partyserver:
         specifier: 0.5.8
         version: 0.5.8(@cloudflare/workers-types@5.20260815.1)
+      y-partyserver:
+        specifier: 2.2.0
+        version: 2.2.0(@cloudflare/workers-types@5.20260815.1)(partyserver@0.5.8(@cloudflare/workers-types@5.20260815.1))(yjs@13.6.31)
       yjs:
         specifier: 13.6.31
         version: 13.6.31
@@ -173,7 +176,7 @@ importers:
         version: 0.185.1
       y-partyserver:
         specifier: 2.2.0
-        version: 2.2.0(partyserver@0.5.8)(yjs@13.6.31)
+        version: 2.2.0(@cloudflare/workers-types@5.20260815.1)(partyserver@0.5.8(@cloudflare/workers-types@5.20260815.1))(yjs@13.6.31)
       yjs:
         specifier: 13.6.31
         version: 13.6.31
@@ -4977,21 +4980,22 @@ snapshots:
 
   ws@8.21.0: {}
 
+  y-partyserver@2.2.0(@cloudflare/workers-types@5.20260815.1)(partyserver@0.5.8(@cloudflare/workers-types@5.20260815.1))(yjs@13.6.31):
+    dependencies:
+      '@cloudflare/workers-types': 5.20260815.1
+      lib0: 0.2.117
+      lodash.debounce: 4.0.8
+      nanoid: 5.1.16
+      partyserver: 0.5.8(@cloudflare/workers-types@5.20260815.1)
+      y-protocols: 1.0.7(yjs@13.6.31)
+      yjs: 13.6.31
+
   y-partyserver@2.2.0(partyserver@0.5.10)(yjs@13.6.31):
     dependencies:
       lib0: 0.2.117
       lodash.debounce: 4.0.8
       nanoid: 5.1.16
       partyserver: 0.5.10
-      y-protocols: 1.0.7(yjs@13.6.31)
-      yjs: 13.6.31
-
-  y-partyserver@2.2.0(partyserver@0.5.8)(yjs@13.6.31):
-    dependencies:
-      lib0: 0.2.117
-      lodash.debounce: 4.0.8
-      nanoid: 5.1.16
-      partyserver: 0.5.8(@cloudflare/workers-types@5.20260815.1)
       y-protocols: 1.0.7(yjs@13.6.31)
       yjs: 13.6.31
 

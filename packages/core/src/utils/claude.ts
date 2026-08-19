@@ -1,4 +1,5 @@
-import { CLAUDE_BETA, CLAUDE_VERSION, MAX_TURNS } from './const'
+// this file is used only by llm.ts
+import { CLAUDE_BETA, CLAUDE_VERSION, MAX_TURNS } from '../const'
 export interface Claude {
         key: string
         api: string
@@ -40,7 +41,7 @@ export const callClaude = (ai: Claude, token: string, messages: any[]) => {
                 }),
         })
 }
-export const relay = async (res: Response, write: (text: string) => Promise<any>): Promise<Turn> => {
+const relay = async (res: Response, write: (text: string) => Promise<any>): Promise<Turn> => {
         const blocks: any[] = []
         let cur: any = null
         let input = 0

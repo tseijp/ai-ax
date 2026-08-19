@@ -1,5 +1,5 @@
 {
-        "name": "aiax",
+        "name": "ai-ax",
         "author": "tseijp",
         "version": "0.1.0",
         "license": "MIT",
@@ -21,78 +21,44 @@
         },
         "type": "module",
         "sideEffects": false,
-        "main": "./src/index.ts",
-        "types": "./src/index.ts",
+        "main": "./dist/index.js",
+        "module": "./dist/index.js",
+        "types": "./dist/index.d.ts",
         "exports": {
                 "./package.json": "./package.json",
                 ".": {
                         "types": "./dist/index.d.ts",
-                        "import": {
-                                "types": "./dist/index.d.ts",
-                                "default": "./dist/index.js"
-                        },
-                        "module": {
-                                "types": "./dist/index.d.ts",
-                                "default": "./dist/index.js"
-                        },
-                        "require": "./dist/index.cjs",
                         "default": "./dist/index.js"
                 },
-                "./client": {
-                        "types": "./src/client/index.ts",
-                        "import": "./src/client/index.ts",
-                        "module": "./src/client/index.ts",
-                        "default": "./src/client/index.ts"
+                "./action": {
+                        "types": "./dist/action.d.ts",
+                        "default": "./dist/action.js"
                 },
-                "./client/*": {
-                        "types": "./src/client/*.ts",
-                        "import": "./src/client/*.ts",
-                        "module": "./src/client/*.ts",
-                        "default": "./src/client/*.ts"
+                "./server": {
+                        "types": "./dist/server.d.ts",
+                        "default": "./dist/server.js"
+                },
+                "./client": {
+                        "types": "./dist/client.d.ts",
+                        "default": "./dist/client.js"
                 },
                 "./src": {
                         "types": "./src/index.ts",
-                        "import": "./src/index.ts",
-                        "module": "./src/index.ts",
                         "default": "./src/index.ts"
                 },
                 "./src/*": {
                         "types": "./src/*.ts",
-                        "import": "./src/*.ts",
-                        "module": "./src/*.ts",
                         "default": "./src/*.ts"
                 },
                 "./*": {
                         "types": "./dist/index.d.ts",
-                        "import": {
-                                "types": "./dist/index.d.ts",
-                                "default": "./dist/index.js"
-                        },
-                        "module": {
-                                "types": "./dist/index.d.ts",
-                                "default": "./dist/index.js"
-                        },
-                        "require": "./dist/index.cjs",
                         "default": "./dist/index.js"
                 }
         },
         "files": [
                 "dist",
-                "src",
                 "README.md"
         ],
-        "publishConfig": {
-                "main": "./dist/index.cjs",
-                "module": "./dist/index.js",
-                "types": "./dist/index.d.ts",
-                "exports": {
-                        ".": {
-                                "types": "./dist/index.d.ts",
-                                "import": "./dist/index.js",
-                                "require": "./dist/index.cjs"
-                        }
-                }
-        },
         "scripts": {
                 "build": "tsdown --config ../../tsdown.config.ts"
         },
@@ -105,6 +71,7 @@
                 "drizzle-orm": "0.45.2",
                 "hono": "4.12.30",
                 "partyserver": "0.5.8",
+                "y-partyserver": "2.2.0",
                 "yjs": "13.6.31",
                 "zod": "4.4.3"
         },
@@ -117,6 +84,7 @@
                 "drizzle-orm": ">=0.40.0",
                 "hono": ">=4.0.0",
                 "partyserver": ">=0.5.0",
+                "y-partyserver": ">=2.0.0",
                 "yjs": ">=13.0.0",
                 "zod": ">=3.25.0"
         },
