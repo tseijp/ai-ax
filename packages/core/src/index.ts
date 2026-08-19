@@ -30,7 +30,7 @@ export const createAiax = (config: Config) => {
         return {
                 config,
                 Server: AiaxServer,
-                use: () => all,
+                all: () => all,
                 auth: () => one.auth,
                 party: () => one.party,
                 mcp: () => one.mcp,
