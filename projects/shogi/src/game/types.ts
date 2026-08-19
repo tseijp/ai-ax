@@ -1,6 +1,6 @@
-import type { Side, PieceType } from '../const'
+export type Side = 'sente' | 'gote'
 
-export type { Side, PieceType }
+export type PieceType = 'FU' | 'KY' | 'KE' | 'GI' | 'KI' | 'KA' | 'HI' | 'OU'
 
 export interface Piece {
         type: PieceType

@@ -1,0 +1,8 @@
+export { boardMaterial } from './board'
+export { pieceMaterial } from './piece'
+export { standMaterial } from './stand'
+export { tatamiMaterial } from './tatami'
+export { highlightMaterial, contactMaterial } from './marker'
+export { lightRig, envScene, pcssFilter } from './light'
+export { sdfTexture } from './sdf'
+export type { LightRig } from './light'

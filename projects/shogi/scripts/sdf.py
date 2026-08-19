@@ -7,6 +7,9 @@ SIZE = 512
 SS = 2
 N = SIZE * SS
 SPREAD = 32.0
+BOX = 0.72
+SOLO = 0.56
+GAP = 1.04
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'sdf')
 PIECES = {
         'FU': (['歩', '兵'], ['と']),
@@ -26,18 +29,31 @@ def font_at(size):
                 return ImageFont.truetype(yuji, size)
         return ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc', size, index=2)
 
-def draw_column(draw, chars, cx):
-        if not chars:
-                return
-        size = 230 * SS if len(chars) == 1 else 172 * SS
-        gap = size * 1.04
-        top = 256 * SS - gap * (len(chars) - 1) / 2
+def render(chars, size, cx, cy):
+        img = Image.new('L', (N, N), 0)
+        draw = ImageDraw.Draw(img)
         font = font_at(size)
+        gap = size * GAP
+        top = cy - gap * (len(chars) - 1) / 2
         for k, ch in enumerate(chars):
                 draw.text((cx, top + gap * k), ch, fill=255, font=font, anchor='mm')
+        return np.asarray(img)
 
-def encode(img):
-        mask = np.asarray(img) > 127
+def bounds(a):
+        m = a > 127
+        xs = np.nonzero(m.any(axis=0))[0]
+        ys = np.nonzero(m.any(axis=1))[0]
+        return (xs[0] + xs[-1]) / 2, (ys[0] + ys[-1]) / 2, ys[-1] - ys[0] + 1
+
+def draw_column(chars, cx):
+        want = BOX * N * (SOLO if len(chars) == 1 else 1)
+        size = round(want / (1 + GAP * (len(chars) - 1)))
+        size = round(size * want / bounds(render(chars, size, cx, N / 2))[2])
+        mx, my, _ = bounds(render(chars, size, cx, N / 2))
+        return render(chars, size, 2 * cx - mx, N - my)
+
+def encode(a):
+        mask = a > 127
         d_in = distance_transform_edt(mask)
         d_out = distance_transform_edt(~mask)
         sd = (d_in - d_out) / SS
@@ -46,9 +62,9 @@ def encode(img):
 
 os.makedirs(OUT, exist_ok=True)
 for name, (front, back) in PIECES.items():
-        img = Image.new('L', (N, N), 0)
-        draw = ImageDraw.Draw(img)
-        draw_column(draw, front, 128 * SS)
-        draw_column(draw, back, 384 * SS)
+        img = np.zeros((N, N), np.uint8)
+        for chars, cx in ((front, N / 4), (back, N * 3 / 4)):
+                if chars:
+                        img = np.maximum(img, draw_column(chars, cx))
         Image.fromarray(encode(img)).save(os.path.join(OUT, name + '.png'))
         print(name, 'ok')
