@@ -4,21 +4,16 @@ import { env } from 'hono/adapter'
 import { createMiddleware } from 'hono/factory'
 import { getServerByName } from 'partyserver'
 import { readGrant } from './auth'
-import { BINDING, MCP_VERSION, PATH_HEADER, SUB_HEADER } from './const'
-import type { ActionDef, Config, Grant } from './types'
-export const grantOf = (request: Request): Grant => {
-        return {
-                sub: request.headers.get(SUB_HEADER) ?? '',
-                path: decodeURIComponent(request.headers.get(PATH_HEADER) ?? ''),
-        }
-}
+import { BINDING, MCP_VERSION, PATH_HEADER, SUB_HEADER } from '../const'
+import type { Config, Grant } from '../types'
+import { actions } from '../action'
 const callRoom = async (binding: any, room: string, grant: Grant, name: string, input: any) => {
         const stub = await getServerByName(binding, room)
         const headers = { [SUB_HEADER]: grant.sub, [PATH_HEADER]: encodeURIComponent(grant.path) }
         const res = await stub.fetch('https://internal/act', { method: 'POST', headers, body: JSON.stringify({ name, input }) })
         return res.json()
 }
-export const mcp = (Config: Config, actions: Map<string, ActionDef>) => {
+export const mcp = (Config: Config) => {
         return createMiddleware(async (c) => {
                 const grant = await readGrant(c, Config)
                 const sub = grant?.sub ?? ''

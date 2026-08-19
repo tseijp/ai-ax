@@ -2,8 +2,8 @@ import { env } from 'hono/adapter'
 import { createMiddleware } from 'hono/factory'
 import { routePartykitRequest } from 'partyserver'
 import { userSub } from './auth'
-import { ALIAS, PATH_HEADER, SUB_HEADER } from './const'
-import type { Config } from './types'
+import { ALIAS, PATH_HEADER, SUB_HEADER } from '../const'
+import type { Config } from '../types'
 const forward = async (c: any, room: string, sub: string, path: string) => {
         const headers = new Headers(c.req.raw.headers)
         headers.set(SUB_HEADER, sub)

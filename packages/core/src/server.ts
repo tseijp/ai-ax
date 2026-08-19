@@ -1,5 +1,13 @@
 import { YServer } from 'y-partyserver'
 import { actions, bind, init } from './action'
+import { PATH_HEADER, SUB_HEADER } from './const'
+import { Grant } from './types'
+export const grantOf = (request: Request): Grant => {
+        return {
+                sub: request.headers.get(SUB_HEADER) ?? '',
+                path: decodeURIComponent(request.headers.get(PATH_HEADER) ?? ''),
+        }
+}
 export class AiaxServer extends YServer {
         wrap = (run: () => Promise<any>) => run()
         call = init(this.document, (run) => this.wrap(run))

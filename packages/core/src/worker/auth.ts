@@ -4,8 +4,8 @@ import { DrizzleAdapter } from '@auth/drizzle-adapter'
 import { getAuthUser, initAuthConfig } from '@hono/auth-js'
 import { drizzle } from 'drizzle-orm/d1'
 import { env } from 'hono/adapter'
-import { MAX_AGE, SALT } from './const'
-import type { Config, Grant, Own } from './types'
+import { MAX_AGE, SALT } from '../const'
+import type { Config, Grant, Own } from '../types'
 export const auth = (config: Config) => {
         return initAuthConfig((c) => {
                 const host = new URL(c.req.url).host
