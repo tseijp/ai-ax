@@ -2,9 +2,9 @@ import { defineConfig } from 'tsdown/config'
 
 export default defineConfig({
         cwd: process.cwd(),
-        entry: ['src/index.ts', 'src/action.ts'],
+        entry: ['src/index.ts', 'src/action.ts', 'src/client.ts', 'src/server.ts'],
         outDir: 'dist',
-        format: ['esm', 'cjs'],
+        format: ['esm'],
         dts: true,
         minify: true,
         clean: true,
@@ -12,8 +12,8 @@ export default defineConfig({
                 skipNodeModulesBundle: true,
                 onlyBundle: [],
         },
-        outExtensions: ({ format }) => ({
-                js: format === 'cjs' ? '.cjs' : '.js',
+        outExtensions: () => ({
+                js: '.js',
                 dts: '.d.ts',
         }),
 })

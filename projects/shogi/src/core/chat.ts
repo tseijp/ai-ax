@@ -1,7 +1,4 @@
-import YProvider from 'y-partyserver/provider'
-import { init } from 'aiax/src/action'
 import { atom, setAtom } from './share/atom'
-import { bind, read, observe } from './tree'
 import { initial } from '../game'
 import type { GameState } from '../game'
 export const gameAtom = atom<GameState>(initial())
@@ -46,17 +43,6 @@ export const sendChat = async ({ prompt }: { prompt: string }): Promise<string> 
         const { prose } = split(text)
         if (prose) speak(prose)
         return `chat sent: ${prompt}`
-}
-let booted = false
-export const boot = () => {
-        if (booted) return
-        booted = true
-        const provider = new YProvider(location.host, 'my-room', undefined, { party: 'v1' })
-        bind(provider.doc)
-        init(provider.doc)
-        const sync = () => setAtom(gameAtom, read())
-        observe(sync)
-        sync()
 }
 export const me = async () => {
         const res = await fetch('/api/v1/me')

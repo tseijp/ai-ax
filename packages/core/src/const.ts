@@ -8,6 +8,7 @@ export const MAX_AGE =
         60 // sec
 export const BINDING = 'v1'
 export const MCP_PATH = '/api/mcp'
+export const LLM_PATH = '/api/llm'
 export const MCP_VERSION = '1.0.0'
 export const CLAUDE_URL = 'https://api.anthropic.com/v1/messages'
 export const CLAUDE_MODEL = 'claude-sonnet-5'
