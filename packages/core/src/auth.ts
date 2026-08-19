@@ -7,7 +7,7 @@ import { env } from 'hono/adapter'
 import { MAX_AGE, SALT } from './const'
 import type { Config, Grant, Own } from './types'
 export const auth = (config: Config) => {
-        return initAuthConfig((c: any) => {
+        return initAuthConfig((c) => {
                 const host = new URL(c.req.url).host
                 const shared = !!config.cookie && config.cookie.services.some((id) => host === `${id}.${config.cookie!.apex}`)
                 const cookies = { sessionToken: { options: { domain: `.${config.cookie?.apex}` } } }
