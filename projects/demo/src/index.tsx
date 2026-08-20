@@ -1,7 +1,7 @@
 import { authHandler, verifyAuth } from '@hono/auth-js'
 import { Hono } from 'hono'
 import { logger } from 'hono/logger'
-import { createAiax, ownSelf } from 'aiax/src'
+import { createAiax, ownSelf } from 'ai-ax/src'
 import { PROMPT } from './prompt'
 import './actions'
 type Env = { my_d1_demo: D1Database }

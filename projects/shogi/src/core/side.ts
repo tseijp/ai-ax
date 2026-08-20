@@ -1,4 +1,4 @@
-import { data } from 'aiax/src/action'
+import { data } from 'ai-ax/src/action'
 import { inCheck } from '../game'
 import type { GameState, Side } from '../game'
 export const MARKS: Record<Side, string> = { sente: '▲', gote: '△' }

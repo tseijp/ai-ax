@@ -65,7 +65,7 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: 1.29.0
         version: 1.29.0(zod@4.4.3)
-      aiax:
+      ai-ax:
         specifier: workspace:*
         version: link:../../packages/core
       hono:
@@ -150,7 +150,7 @@ importers:
       '@react-three/fiber':
         specifier: ^9.7.0
         version: 9.7.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.185.1)
-      aiax:
+      ai-ax:
         specifier: workspace:*
         version: link:../../packages/core
       gsap:

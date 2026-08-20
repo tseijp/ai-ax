@@ -1,7 +1,7 @@
 import { authHandler, verifyAuth } from '@hono/auth-js'
 import { Hono } from 'hono'
 import { logger } from 'hono/logger'
-import { createAiax } from 'aiax/src'
+import { createAiax } from 'ai-ax/src'
 import { ownRoom } from './multi/route'
 import { PROMPT } from './prompt'
 import './actions'

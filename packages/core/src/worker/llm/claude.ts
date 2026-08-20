@@ -1,6 +1,6 @@
 // this file is used only by llm.ts
-import { CLAUDE_BETA, CLAUDE_VERSION, MAX_TURNS } from '../const'
-export interface Claude {
+import { CLAUDE_BETA, CLAUDE_VERSION, MAX_TURNS } from '../../const'
+interface Claude {
         key: string
         api: string
         name: string
@@ -9,7 +9,7 @@ export interface Claude {
         system: string
         maxTokens: number
 }
-export interface Turn {
+interface Turn {
         blocks: any[]
         input: number
         cached: number

@@ -1,4 +1,4 @@
-import { data } from 'aiax/src/action'
+import { data } from 'ai-ax/src/action'
 import { setAtom } from '../core/share/atom'
 import { subtitleAtom } from '../core/chat'
 import { read, commit, observe } from '../core/tree'

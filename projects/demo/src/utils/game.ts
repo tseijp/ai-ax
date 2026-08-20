@@ -1,4 +1,4 @@
-import { ALIAS, connect, data } from 'aiax/src/client'
+import { ALIAS, connect, data } from 'ai-ax/src/client'
 import { atom, setAtom } from './share/atom'
 export interface ChatMsg {
         role: 'agent' | 'user'

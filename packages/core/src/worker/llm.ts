@@ -2,9 +2,9 @@ import { env } from 'hono/adapter'
 import { createMiddleware } from 'hono/factory'
 import { streamText } from 'hono/streaming'
 import { signGrant, userSub } from './auth'
-import { callClaude, converse } from './utils/claude'
-import { CLAUDE_MODEL, CLAUDE_URL, MAX_TOKENS, MAX_TURNS, MCP_PATH } from './const'
-import type { Config } from './types'
+import { callClaude, converse } from './llm/claude'
+import { CLAUDE_MODEL, CLAUDE_URL, MAX_TOKENS, MAX_TURNS, MCP_PATH } from '../const'
+import type { Config } from '../types'
 export const llm = (config: Config) => {
         return createMiddleware(async (c) => {
                 const sub = await userSub(c)

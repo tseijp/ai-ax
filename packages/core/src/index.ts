@@ -1,21 +1,13 @@
 import { createMiddleware } from 'hono/factory'
-import { actions } from './action'
-import { auth } from './auth'
-import { llm } from './llm'
-import { mcp } from './mcp'
-import { party } from './party'
-import { AiaxServer } from './server'
+import { auth } from './worker/auth'
+import { llm } from './worker/llm'
+import { mcp } from './worker/mcp'
+import { party } from './worker/party'
 import { LLM_PATH, MCP_PATH } from './const'
 import type { Config } from './types'
-export { action, actions, bind, data, init, side } from './action'
-export { ownSelf, ownSite } from './auth'
-export { grantOf } from './mcp'
-export { AiaxServer } from './server'
-export { ALIAS, BINDING } from './const'
-export type { Call } from './action'
-export type { ActMeta, ActionDef, Config, Cookie, Grant, Own, Side } from './types'
+export { ownSelf, ownSite } from './worker/auth'
 export const createAiax = (config: Config) => {
-        const one = { auth: auth(config), party: party(config), mcp: mcp(config, actions), llm: llm(config) }
+        const one = { auth: auth(config), party: party(config), mcp: mcp(config), llm: llm(config) }
         const all = createMiddleware(async (c, next) => {
                 const dispatch = () => {
                         if (c.req.path.startsWith('/parties/')) return one.party(c, next)
@@ -29,8 +21,7 @@ export const createAiax = (config: Config) => {
         })
         return {
                 config,
-                Server: AiaxServer,
-                use: () => all,
+                all: () => all,
                 auth: () => one.auth,
                 party: () => one.party,
                 mcp: () => one.mcp,

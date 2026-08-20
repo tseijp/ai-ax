@@ -1,4 +1,4 @@
-import { ALIAS, connect as link, onLeave } from 'aiax/src/client'
+import { ALIAS, connect as link, onLeave } from 'ai-ax/src/client'
 import { setAtom } from '../core/share/atom'
 import { gameAtom } from '../core/chat'
 import { read, observe } from '../core/tree'

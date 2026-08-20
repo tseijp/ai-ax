@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
-import { boardGeometry, legGeometry, legPositions, pieceGeometry, standGeometry, cellToWorld, standCenter, handSlot } from './model'
+import { boardGeometry, legGeometry, legPositions, pieceGeometry, standGeometry, cellToWorld, standCenter, handSlot, handWorld } from './model'
 import { highlightMaterial, contactMaterial, lightRig } from './node'
 import { fitCamera, modeOf } from './camera'
 import { CameraSway } from './effect'
@@ -9,7 +9,7 @@ import { applyEnvironment, applyShadow, applyShadowMode, createRenderer, hourNow
 import { gameAtom } from '../core/chat'
 import { lastFrom } from '../core/tree'
 import { useAtomValue } from '../core/share/atom'
-import { hiAtom, pickCell, pickHand, pickBoard } from '../clicks'
+import { hiAtom, selAtom, hoverAtom, boardHints, overCell, overHand, outPiece, pickCell, pickHand, pickBoard } from '../clicks'
 import { BOARD_H, CELL_W, CELL_D, GRID_W, GRID_D, PIECE_SIZES } from './const'
 import type { Piece, PieceType, Side } from '../game'
 import type { LayoutMode } from './const'
@@ -29,7 +29,7 @@ const Rig = () => {
         const scene = useThree((s) => s.scene)
         const size = useThree((s) => s.size)
         useLayoutEffect(() => fitCamera(camera, size.width, size.height), [camera, size])
-        useLayoutEffect(() => applyShadowMode(gl, scene, modeOf(size.width, size.height)), [gl, scene, size])
+        useLayoutEffect(() => applyShadowMode(gl, scene, modeOf(size.width)), [gl, scene, size])
         useEffect(() => applyEnvironment(gl, scene), [gl, scene])
         return null
 }
@@ -63,7 +63,7 @@ const Table = ({ mode }: { mode: LayoutMode }) => {
                 </group>
         )
 }
-const PieceM = ({ p, seed, position, entry, onClick, mode }: any) => {
+const PieceM = ({ p, seed, position, entry, onClick, onOver, mode }: any) => {
         const ref = useRef<any>(null)
         useEffect(() => {
                 if (entry < -1) return
@@ -73,7 +73,7 @@ const PieceM = ({ p, seed, position, entry, onClick, mode }: any) => {
         const size = PIECE_SIZES[p.type as PieceType]
         return (
                 <group ref={ref} position={position}>
-                        <mesh geometry={pieceGeometry(p.type)} material={pieceMat(p.type, p.side, seed, mode)} rotation={rotationOf(p)} castShadow={mode === 'pc'} receiveShadow={mode === 'pc'} onClick={onClick} />
+                        <mesh geometry={pieceGeometry(p.type)} material={pieceMat(p.type, p.side, seed, mode)} rotation={rotationOf(p)} castShadow={mode === 'pc'} receiveShadow={mode === 'pc'} onClick={onClick} onPointerOver={onOver} onPointerOut={outPiece} />
                         <mesh material={matContact} position={[0, -size.t / 2 + 0.0004, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[size.w * 1.6, size.h * 1.6, 1]}>
                                 <planeGeometry args={[1, 1]} />
                         </mesh>
@@ -87,9 +87,9 @@ const Hand = ({ side, mode }: { side: Side; mode: LayoutMode }) => {
                 <group position={standCenter(side, mode)}>
                         {game.hands[side].map((t, n) => {
                                 const k = (counts[t] = (counts[t] ?? 0) + 1)
-                                const [x, y, z] = handSlot(n)
+                                const [x, y, z] = handSlot(n, side)
                                 const piece = { type: t, side, promoted: false }
-                                return <PieceM key={`${t}-${k}`} p={piece} seed={100 + n} position={[x, y + PIECE_SIZES[t].t / 2, z]} entry={-1} mode={mode} onClick={pickHand(t, side)} />
+                                return <PieceM key={`${t}-${k}`} p={piece} seed={100 + n} position={[x, y + PIECE_SIZES[t].t / 2, z]} entry={-1} mode={mode} onClick={pickHand(t, side)} onOver={overHand(t, side)} />
                         })}
                 </group>
         )
@@ -102,23 +102,26 @@ const Pieces = ({ mode }: { mode: LayoutMode }) => {
                                 if (!p) return null
                                 const [x, y, z] = cellToWorld(i)
                                 const entry = game.last === i ? lastFrom() : -2
-                                return <PieceM key={`${i}-${p.side}-${p.type}-${p.promoted}`} p={p} seed={i} position={[x, y + PIECE_SIZES[p.type].t / 2, z]} entry={entry} mode={mode} onClick={pickCell(i)} />
+                                return <PieceM key={`${i}-${p.side}-${p.type}-${p.promoted}`} p={p} seed={i} position={[x, y + PIECE_SIZES[p.type].t / 2, z]} entry={entry} mode={mode} onClick={pickCell(i)} onOver={overCell(i)} />
                         })}
                 </group>
         )
 }
-const Highlights = () => {
+const Highlights = ({ mode }: { mode: LayoutMode }) => {
         const hi = useAtomValue(hiAtom)
+        const sel = useAtomValue(selAtom)
+        const hover = useAtomValue(hoverAtom)
+        const game = useAtomValue(gameAtom)
+        const slot = typeof sel === 'string' ? game.hands[game.turn].indexOf(sel) : -1
+        const spots = boardHints(game, sel, hi, hover).map((i) => cellToWorld(i))
+        if (hover && slot >= 0) spots.push(handWorld(slot, game.turn, mode))
         return (
                 <group>
-                        {hi.map((i) => {
-                                const [x, y, z] = cellToWorld(i)
-                                return (
-                                        <mesh key={i} material={matHi} position={[x, y + 0.0008, z]} rotation={[-Math.PI / 2, 0, 0]} scale={[CELL_W, CELL_D, 1]}>
-                                                <planeGeometry args={[1, 1]} />
-                                        </mesh>
-                                )
-                        })}
+                        {spots.map(([x, y, z], k) => (
+                                <mesh key={k} material={matHi} position={[x, y + 0.0008, z]} rotation={[-Math.PI / 2, 0, 0]} scale={[CELL_W, CELL_D, 1]}>
+                                        <planeGeometry args={[1, 1]} />
+                                </mesh>
+                        ))}
                 </group>
         )
 }
@@ -130,7 +133,7 @@ const Picker = () => (
 )
 const Root = () => {
         const size = useThree((s) => s.size)
-        const mode = modeOf(size.width, size.height)
+        const mode = modeOf(size.width)
         useEffect(() => void import('./anime'), [])
         return (
                 <>
@@ -142,7 +145,7 @@ const Root = () => {
                         <Pieces mode={mode} />
                         <Hand side="sente" mode={mode} />
                         <Hand side="gote" mode={mode} />
-                        <Highlights />
+                        <Highlights mode={mode} />
                         <Picker />
                 </>
         )
