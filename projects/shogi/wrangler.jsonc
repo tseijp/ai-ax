@@ -11,7 +11,7 @@
         "d1_databases": [
                 {
                         "binding": "my_d1_demo",
-                        "database_name": "my-d1-demo",
+                        "database_name": "my-d1-driver",
                         "database_id": "00000000-0000-0000-0000-000000000000",
                         "migrations_dir": "migrations",
                 },

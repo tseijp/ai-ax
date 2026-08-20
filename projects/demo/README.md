@@ -20,7 +20,7 @@ ANTHROPIC_API_KEY = "sk-ant-xxxx"
 
 ```sh
 pnpm install
-npx wrangler d1 create my-d1-demo   # 出力の database_id を wrangler.jsonc へ
+npx wrangler d1 create my-d1-driver   # 出力の database_id を wrangler.jsonc へ
 pnpm migrate
 pnpm dev
 ```
