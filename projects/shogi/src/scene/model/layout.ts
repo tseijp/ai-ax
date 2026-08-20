@@ -14,8 +14,13 @@ export const standCenter = (side: Side, mode: LayoutMode): [number, number, numb
         return [s * STAND_SP_X, 0, s * STAND_SP_Z]
 }
 
-export const handSlot = (n: number): [number, number, number] => [
-        ((n % 4) - 1.5) * HAND_PITCH,
-        STAND_TOP,
-        (Math.floor(n / 4) - 1.5) * HAND_PITCH,
-]
+export const handSlot = (n: number, side: Side): [number, number, number] => {
+        const s = side === 'sente' ? 1 : -1
+        return [s * ((n % 4) - 1.5) * HAND_PITCH, STAND_TOP, s * (Math.floor(n / 4) - 1.5) * HAND_PITCH]
+}
+
+export const handWorld = (n: number, side: Side, mode: LayoutMode): [number, number, number] => {
+        const [cx, , cz] = standCenter(side, mode)
+        const [sx, sy, sz] = handSlot(n, side)
+        return [cx + sx, sy, cz + sz]
+}

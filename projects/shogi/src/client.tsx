@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useAtomValue } from './core/share/atom'
 import { subtitleAtom, busyAtom } from './core/chat'
-import { pendingAtom, choosePromote } from './clicks'
+import { pendingAtom, choosePromote, trackPointer } from './clicks'
 import { solo } from './room/solo'
 import { Menu, Clock, Ask, Debug } from './hud'
 const Scene = lazy(() => import('./scene').then((m) => ({ default: m.Scene })))
@@ -36,7 +36,7 @@ const Promote = () => {
 const App = () => {
         useEffect(solo, [])
         return (
-                <main className="fixed inset-0 bg-black">
+                <main className="fixed inset-0 bg-black" onPointerEnter={trackPointer(true)} onPointerLeave={trackPointer(false)}>
                         <Suspense fallback={null}>
                                 <Scene />
                         </Suspense>

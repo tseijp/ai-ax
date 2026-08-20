@@ -1,5 +1,7 @@
+import { play } from '../room/play'
 import { BOARD_D, BOARD_H, BOARD_W, STAND_PC_X, STAND_SP_Z, STAND_SIZE } from './const'
 import type { LayoutMode } from './const'
+export const facing = () => (play.side() === 'gote' ? -1 : 1)
 const FOV = 30
 const MARGIN = 0.9
 const TILT = 10
@@ -19,12 +21,13 @@ export const fitOf = (w: number, h: number) => {
 }
 export const fitCamera = (camera: any, w: number, h: number) => {
         const fit = fitOf(w, h)
-        camera.up.set(0, 0, -1)
+        const f = facing()
+        camera.up.set(0, 0, -f)
         camera.fov = FOV
         camera.aspect = fit.aspect
         camera.near = 0.02
         camera.far = 8
-        camera.position.set(0, BOARD_H + fit.d * Math.cos(fit.tilt), fit.d * Math.sin(fit.tilt))
+        camera.position.set(0, BOARD_H + fit.d * Math.cos(fit.tilt), f * fit.d * Math.sin(fit.tilt))
         camera.lookAt(0, BOARD_H, 0)
         camera.updateProjectionMatrix()
 }
