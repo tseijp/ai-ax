@@ -25,7 +25,7 @@ export const sendChat = async ({ prompt }: { prompt: string }): Promise<string> 
         setAtom(subtitleAtom, '')
         const res = await fetch('/api/llm', {
                 method: 'POST',
-                headers: { 'content-type': 'application/json', 'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms' },
+                headers: { 'content-type': 'application/json' }, // 'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms' }, // @TODO FIX
                 body: JSON.stringify({ prompt }),
         })
         const reader = res.body!.getReader()
