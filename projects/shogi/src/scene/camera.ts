@@ -3,12 +3,13 @@ import type { LayoutMode } from './const'
 const FOV = 30
 const MARGIN = 0.9
 const TILT = 10
-export const modeOf = (w: number, h: number): LayoutMode => (w >= h ? 'pc' : 'sp')
+const PC_MIN_W = 640
+export const modeOf = (w: number): LayoutMode => (w >= PC_MIN_W ? 'pc' : 'sp')
 export const fitOf = (w: number, h: number) => {
         const aspect = w / h
         const half = Math.tan((FOV * Math.PI) / 360)
         const tilt = (TILT * Math.PI) / 180
-        const mode = modeOf(w, h)
+        const mode = modeOf(w)
         const spanW = mode === 'pc' ? STAND_PC_X + STAND_SIZE / 2 : BOARD_W / 2
         const spanD = mode === 'pc' ? BOARD_D / 2 : STAND_SP_Z + STAND_SIZE / 2
         const dh = (spanD * MARGIN * Math.cos(tilt)) / half + spanD * Math.sin(tilt)

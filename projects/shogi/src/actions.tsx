@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { action } from 'aiax/src/action'
+import { action } from 'ai-ax/src/action'
 import * as acts from './core/acts'
 import * as chat from './core/chat'
 const file = z.number().min(1).max(9).describe('筋 (1-9)。先手から見て右端が 1、左端が 9')

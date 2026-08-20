@@ -1,4 +1,4 @@
-import { data } from 'aiax/src/action'
+import { data } from 'ai-ax/src/action'
 import { initial } from '../game'
 import type { GameState } from '../game'
 export const read = (): GameState => {

@@ -13,7 +13,7 @@
         "dependencies": {
                 "@hono/mcp": "0.3.1",
                 "@modelcontextprotocol/sdk": "1.29.0",
-                "aiax": "workspace:*",
+                "ai-ax": "workspace:*",
                 "hono": "4.12.30",
                 "react": "^19.2.7",
                 "react-dom": "^19.2.7",

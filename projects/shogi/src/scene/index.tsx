@@ -29,7 +29,7 @@ const Rig = () => {
         const scene = useThree((s) => s.scene)
         const size = useThree((s) => s.size)
         useLayoutEffect(() => fitCamera(camera, size.width, size.height), [camera, size])
-        useLayoutEffect(() => applyShadowMode(gl, scene, modeOf(size.width, size.height)), [gl, scene, size])
+        useLayoutEffect(() => applyShadowMode(gl, scene, modeOf(size.width)), [gl, scene, size])
         useEffect(() => applyEnvironment(gl, scene), [gl, scene])
         return null
 }
@@ -130,7 +130,7 @@ const Picker = () => (
 )
 const Root = () => {
         const size = useThree((s) => s.size)
-        const mode = modeOf(size.width, size.height)
+        const mode = modeOf(size.width)
         useEffect(() => void import('./anime'), [])
         return (
                 <>
