@@ -10,10 +10,9 @@
         },
         "d1_databases": [
                 {
-                        "binding": "my_d1_demo",
-                        "database_name": "my-d1-demo",
-                        "database_id": "00000000-0000-0000-0000-000000000000",
-                        "migrations_dir": "migrations",
+                        "binding": "my_d1_aiax",
+                        "database_name": "my-d1-aiax",
+                        "database_id": "110e2fdf-d2e3-41d4-88cc-8f6a33bfe517",
                 },
         ],
         "durable_objects": {

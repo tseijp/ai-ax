@@ -17,9 +17,9 @@ node_modules/
 .wrangler
 
 # env
-.env
-.env.production
-.dev.vars
+*.env*
+*.env
+*.dev.vars*
 
 # logs
 logs/

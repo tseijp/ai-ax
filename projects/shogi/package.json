@@ -8,7 +8,7 @@
                 "preview": "$npm_execpath run build && vite preview",
                 "deploy": "$npm_execpath run build && wrangler deploy",
                 "cf-typegen": "wrangler types --env-interface CloudflareBindings",
-                "migrate": "wrangler d1 migrations apply --local my-d1-demo"
+                "migrate": "wrangler d1 migrations apply --local my-d1-aiax"
         },
         "dependencies": {
                 "@hono/mcp": "0.3.1",
