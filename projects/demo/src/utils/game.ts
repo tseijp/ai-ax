@@ -55,7 +55,7 @@ export const sendChat = async ({ prompt }: { prompt: string }): Promise<string> 
                 method: 'POST',
                 headers: {
                         'content-type': 'application/json',
-                        'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms',
+                        // 'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms',
                 },
                 body: JSON.stringify({ prompt }),
         })
