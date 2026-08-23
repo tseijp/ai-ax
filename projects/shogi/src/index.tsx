@@ -5,11 +5,11 @@ import { createAiax } from 'ai-ax/src'
 import { ownRoom } from './multi/route'
 import { PROMPT } from './prompt'
 import './actions'
-type Env = { my_d1_demo: D1Database }
+type Env = { my_d1_aiax: D1Database }
 const ai = createAiax({
         name: 'shogi',
         own: ownRoom(),
-        database: (e: Env) => e.my_d1_demo,
+        database: (e: Env) => e.my_d1_aiax,
         system: PROMPT,
 })
 const app = new Hono<{ Bindings: Env }>()
