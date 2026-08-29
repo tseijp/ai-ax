@@ -16,7 +16,7 @@ export class AiaxServer extends YServer {
         async onRequest(request: Request): Promise<Response> {
                 bind(this.document)
                 if (request.method !== 'POST') return new Response('Not Found', { status: 404 })
-                const { name, input } = await request.json()
+                const { name, input } = (await request.json()) as { name: string; input: any }
                 if (actions.get(name)?.side === 'client') return Response.json({ ok: true, result: await this.call(name, input) })
                 await this.onAct(this.grantOf(request), request)
                 return Response.json({ ok: true, result: await this.wrap(() => this.call(name, input)) })

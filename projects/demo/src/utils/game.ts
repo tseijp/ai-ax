@@ -1,4 +1,4 @@
-import { ALIAS, connect, data } from 'ai-ax/src/client'
+import { ALIAS, connect, createStream, data } from 'ai-ax/src/client'
 import { atom, setAtom } from './share/atom'
 export interface ChatMsg {
         role: 'agent' | 'user'
@@ -46,26 +46,19 @@ export const resetBoard = async (): Promise<string> => {
         return 'board reset'
 }
 const push = (m: ChatMsg) => setAtom(chatAtom, (prev) => [...prev, m])
-const append = (delta: string) => setAtom(chatAtom, (prev) => prev.map((m, i) => (i === prev.length - 1 ? { ...m, text: m.text + delta } : m)))
+const write = (text: string) => setAtom(chatAtom, (prev) => prev.map((m, i) => (i === prev.length - 1 ? { ...m, text } : m)))
+const stream = createStream()
 export const sendChat = async ({ prompt }: { prompt: string }): Promise<string> => {
         push({ role: 'user', text: prompt })
         push({ role: 'agent', text: '' })
         setAtom(busyAtom, true)
-        const res = await fetch('/api/llm', {
-                method: 'POST',
-                headers: {
-                        'content-type': 'application/json',
-                        // 'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms',
+        await stream.send(
+                {
+                        prompt,
+                        // headers: { 'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms' },
                 },
-                body: JSON.stringify({ prompt }),
-        })
-        const reader = res.body!.getReader()
-        const decoder = new TextDecoder()
-        while (true) {
-                const { done, value } = await reader.read()
-                if (done) break
-                append(decoder.decode(value, { stream: true }))
-        }
+                (u) => write(u.items.map((it) => it.text).filter(Boolean).join('\n')),
+        )
         setAtom(busyAtom, false)
         return `chat sent: ${prompt}`
 }
