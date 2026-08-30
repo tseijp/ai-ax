@@ -107,7 +107,7 @@ export const converse = async (ai: Claude, mint: () => Promise<string>, messages
                 messages.push({ role: 'assistant', content: t.blocks.filter((b) => b.type !== 'thinking' || b.thinking || b.signature) })
                 res = await callClaude(ai, await mint(), messages)
                 if (!res.ok) {
-                        await write(await res.text())
+                        await write(`\n[error] ${(await res.text()).replace(/\n/g, ' ')}\n`)
                         break
                 }
         }

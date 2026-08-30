@@ -6,11 +6,13 @@ export interface StreamTool {
 export interface StreamItem {
         text: string
         tools: StreamTool[]
+        error?: boolean
 }
 export interface StreamSend {
         prompt: string
         path?: string
         model?: string
+        messages?: any[]
         headers?: Record<string, string>
 }
 export interface StreamUpdate {
@@ -45,6 +47,12 @@ export const createStream = (endpoint = LLM_PATH) => {
         const send = async (input: StreamSend, update?: (u: StreamUpdate) => void): Promise<StreamItem[]> => {
                 const { headers = {}, ...body } = input
                 const res = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) })
+                if (!res.ok) {
+                        const raw = (await res.text()).replace(/\n/g, ' ')
+                        const items: StreamItem[] = [{ text: raw, tools: [], error: true }]
+                        update?.({ items, delta: raw, raw })
+                        return items
+                }
                 const reader = res.body!.getReader()
                 const decoder = new TextDecoder()
                 let raw = ''
