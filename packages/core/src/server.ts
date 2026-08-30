@@ -2,6 +2,7 @@ import { YServer } from 'y-partyserver'
 import { actions, bind, init } from './action'
 import { PATH_HEADER, SUB_HEADER } from './const'
 import type { Grant } from './types'
+export { BINDING } from './const'
 export type { Grant } from './types'
 export class AiaxServer extends YServer {
         wrap = (run: () => Promise<any>) => run()

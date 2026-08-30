@@ -1,7 +1,7 @@
 {
         "name": "ai-ax",
         "author": "tseijp",
-        "version": "0.3.0",
+        "version": "0.4.2",
         "license": "MIT",
         "description": "AI Agent Experience (AI/AX) library for Hono + Cloudflare. One act surface for both human UI/UX and LLM MCP tools, with authentication, authorization, realtime sync and Claude API relay.",
         "keywords": [
@@ -34,13 +34,17 @@
                         "types": "./dist/action.d.ts",
                         "default": "./dist/action.js"
                 },
-                "./server": {
-                        "types": "./dist/server.d.ts",
-                        "default": "./dist/server.js"
-                },
                 "./client": {
                         "types": "./dist/client.d.ts",
                         "default": "./dist/client.js"
+                },
+                "./const": {
+                        "types": "./dist/const.d.ts",
+                        "default": "./dist/const.js"
+                },
+                "./server": {
+                        "types": "./dist/server.d.ts",
+                        "default": "./dist/server.js"
                 },
                 "./src": {
                         "types": "./src/index.ts",
