@@ -1,5 +1,5 @@
 // this file is used only by llm.ts
-import { CLAUDE_BETA, CLAUDE_VERSION, MAX_TURNS } from '../../const'
+import { MAX_TURNS } from '../../const'
 interface Claude {
         key: string
         api: string
@@ -16,6 +16,8 @@ interface Turn {
         output: number
         stop: string
 }
+const CLAUDE_BETA = 'mcp-client-2025-11-20'
+const CLAUDE_VERSION = '2023-06-01'
 const parseLine = (line: string) => {
         if (!line.startsWith('data:')) return null
         return JSON.parse(line.slice(5))
@@ -72,7 +74,7 @@ const relay = async (res: Response, write: (text: string) => Promise<any>): Prom
                         if (data.type === 'content_block_start') {
                                 cur = { ...data.content_block }
                                 blocks.push(cur)
-                                if (cur.type === 'mcp_tool_use') await write(`\n[tool] ${cur.name}\n`)
+                                if (cur.type === 'mcp_tool_use') await write(`\n[tool] ${cur.server_name} ${cur.name}\n`)
                         }
                         if (data.type === 'content_block_delta' && data.delta?.type === 'text_delta') {
                                 cur.text = (cur.text ?? '') + data.delta.text
@@ -105,7 +107,7 @@ export const converse = async (ai: Claude, mint: () => Promise<string>, messages
                 messages.push({ role: 'assistant', content: t.blocks.filter((b) => b.type !== 'thinking' || b.thinking || b.signature) })
                 res = await callClaude(ai, await mint(), messages)
                 if (!res.ok) {
-                        await write(await res.text())
+                        await write(`\n[error] ${(await res.text()).replace(/\n/g, ' ')}\n`)
                         break
                 }
         }

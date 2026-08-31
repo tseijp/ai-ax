@@ -10,7 +10,8 @@
                 "dev": "cd projects/demo && npm run dev",
                 "build": "cd packages/core && npm run build",
                 "pub": "cd packages/core && npm publish",
-                "ls": "cd packages/core && npm publish --dry-run"
+                "ls": "cd packages/core && npm publish --dry-run",
+                "mmd": "cd packages/core && npm run mmd"
         },
         "workspaces": [
                 "packages/*",

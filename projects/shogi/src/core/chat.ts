@@ -1,3 +1,4 @@
+import { createStream } from 'ai-ax/src/client'
 import { atom, setAtom } from './share/atom'
 import { initial } from '../game'
 import type { GameState } from '../game'
@@ -5,11 +6,15 @@ export const gameAtom = atom<GameState>(initial())
 export const subtitleAtom = atom('')
 export const debugAtom = atom<string[]>([])
 export const busyAtom = atom(false)
+const stream = createStream()
 const split = (raw: string) => {
-        const prose: string[] = []
-        const debug: string[] = []
-        raw.split('\n').forEach((line) => (line.startsWith('[') ? debug.push(line) : prose.push(line)))
-        return { prose: prose.join('\n').replace(/\n+/g, '\n').trim(), debug: debug.slice(-5) }
+        const prose = stream
+                .parse(raw)
+                .map((it) => it.text)
+                .filter(Boolean)
+                .join('\n')
+        const debug = raw.split('\n').filter((line) => line.startsWith('['))
+        return { prose, debug: debug.slice(-5) }
 }
 const speak = (text: string) => {
         if (!('speechSynthesis' in window)) return
@@ -23,22 +28,19 @@ const speak = (text: string) => {
 export const sendChat = async ({ prompt }: { prompt: string }): Promise<string> => {
         setAtom(busyAtom, true)
         setAtom(subtitleAtom, '')
-        const res = await fetch('/api/llm', {
-                method: 'POST',
-                headers: { 'content-type': 'application/json' }, // 'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms' }, // @TODO FIX
-                body: JSON.stringify({ prompt }),
-        })
-        const reader = res.body!.getReader()
-        const decoder = new TextDecoder()
         let text = ''
-        while (true) {
-                const { done, value } = await reader.read()
-                if (done) break
-                text += decoder.decode(value, { stream: true })
-                const { prose, debug } = split(text)
-                setAtom(subtitleAtom, prose)
-                setAtom(debugAtom, debug)
-        }
+        await stream.send(
+                {
+                        prompt,
+                        // headers: { 'x-original-host': 'c8514zph-5173.jpe1.devtunnels.ms' }, // @TODO FIX
+                },
+                (u) => {
+                        text = u.raw
+                        const { prose, debug } = split(text)
+                        setAtom(subtitleAtom, prose)
+                        setAtom(debugAtom, debug)
+                },
+        )
         setAtom(busyAtom, false)
         const { prose } = split(text)
         if (prose) speak(prose)

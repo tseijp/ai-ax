@@ -4,6 +4,7 @@ import { logger } from 'hono/logger'
 import { createAiax, ownSelf } from 'ai-ax/src'
 import { PROMPT } from './prompt'
 import './actions'
+import { AiaxServer } from 'ai-ax/src/server'
 type Env = { my_d1_aiax: D1Database }
 const ai = createAiax({
         name: 'demo',
@@ -24,4 +25,4 @@ const app = new Hono<{ Bindings: Env }>()
         })
 export type AppType = typeof app
 export default app
-export const PartyServer = ai.Server
+export const PartyServer = AiaxServer
