@@ -2,9 +2,11 @@
 
 aiax の設計を最小の app で検証する demo。人間は盤面を click して ○ を置き (UI/UX)、Claude は MCP tool の place_mark で × を置く (AI/AX)。どちらも同じ action に合流し、盤面は yjs で realtime 同期される。
 
-- 認可は `ownSelf()`。room = 認証した本人の sub であり、他人の対局には websocket でも MCP でも到達できない
+- app の全体は src/client.tsx の 1 file。`aiax(params, config)` の宣言、盤面の action、chat、UI が 1 枚に収まる
+- worker は src/index.tsx の `hono(ai)` と `/api/v1/me` だけで構成され、`Server` を PartyServer として re-export する
+- 認可は `own: ({ sub }) => sub`。room = 認証した本人の sub であり、他人の対局には websocket でも MCP でも到達できない
 - lobby を設定していないため、websocket / MCP / LLM の全経路が認証必須
-- worker は `createAiax` の 4 middleware と `/api/v1/me` だけで構成される (src/index.tsx)
+- get_tree は ai-ax の built-in。config.tree の文言が tool の説明になる
 
 ## setup
 

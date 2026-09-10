@@ -1,27 +1,34 @@
 import type { ZodRawShape } from 'zod'
 export type Side = 'server' | 'client' | 'both'
-export interface ActMeta {
+export interface ActionDef {
         name: string
         description: string
-        input?: ZodRawShape
-}
-export interface ActionDef extends ActMeta {
         side: Side
+        input?: ZodRawShape
         run: (input: any) => Promise<any>
 }
 export interface Grant {
         sub: string
         path: string
 }
-export type Own = (env: any, sub: string, path: string) => Promise<string> | string
+export interface Peer {
+        env: any
+        sub: string
+        path: string
+}
+export interface Saved extends Peer {
+        room: string
+}
+export type Own = (at: Peer) => Promise<string> | string
 export interface Cookie {
         apex: string
         services: string[]
 }
 export interface Config {
-        name: string
-        own: Own
-        database?: (env: any) => any
+        name?: string
+        tree?: string
+        own?: Own
+        adapter?: (env: any) => any
         lobby?: string
         alias?: string
         system?: string
@@ -31,9 +38,13 @@ export interface Config {
         maxTurns?: number
         binding?: string
         endpoint?: string
+        relay?: string
         version?: string
         salt?: string
         maxAge?: number
         cookie?: Cookie
         providers?: any[]
+        keys?: string[]
+        load?: (at: Saved) => Promise<any>
+        save?: (at: Saved, buf: Uint8Array) => Promise<any>
 }

@@ -2,9 +2,9 @@
 
 AI Agent Experience (AI/AX) library for Hono + Cloudflare.
 
-ai-ax は、web アプリの「人間向けの体験 (UI/UX)」と「AI agent 向けの体験 (AI/AX)」を 1 つの操作面として実装するための library。操作は 1 度だけ宣言され、その宣言が人間には click handler、LLM には MCP tool として同時に機能する。両者は同じ realtime 状態を読み書きする。
+ai-ax は、web アプリの「人間向けの体験 (UI/UX)」と「AI agent 向けの体験 (AI/AX)」を 1 つの操作面として実装するための library。操作は単一の `ai` object 上で 1 度だけ宣言され、その宣言が人間には click handler、LLM には MCP tool として同時に機能する。両者は同じ realtime 状態を読み書きする。
 
-library 全体を支える考えは 3 つ。**one action**、**one tree**、**one resolver**。
+library 全体を支える考えは 3 つ。**one action**、**one tree**、**one road**。
 
 ## Why
 
@@ -12,136 +12,138 @@ web は「操作するのは人間」という前提で UI/UX を積み上げて
 
 ai-ax は 2 つ目の実装を管理するのではなく、消す。AI agent をアプリのユーザーの一人として扱い、画面を見る人間と同じ状態を読ませ、同じ操作を呼ばせる。開発者が UI のボタンを click して debug すれば、その debug 済みコードがそのまま MCP 経由で agent が実行するコードになる。ずれていく「もう 1 つの実装」は存在しない。
 
-![one action, one tree](https://r.tsei.jp/ai-ax/concept.svg)
-
-**one action** — 操作の最小単位を 1 度だけ宣言し、UI と MCP の両方から同じ実装に到達させる。**one tree** — 全状態は単一の yjs の木であり、人間には描画された画面として、LLM には `get_tree` の観測結果として同じ木が見える。**one resolver** — 認可は「誰がどの部屋に入れるか」を決める 1 つの関数に集約され、人間も AI もすべての経路がそこを通る。
+**one action** — 操作の最小単位を 1 度だけ宣言し、UI と MCP の両方から同じ実装に到達させる。**one tree** — 全状態は単一の yjs の木であり、人間には描画された画面として、LLM には木の dump として同じものが見える。**one road** — アプリが library に触れる道は `aiax()` が返す 1 つの `ai` object だけであり、tool も状態も context も設定もすべてこの道を通る。
 
 ## What
 
-前提となる構成は Hono + Cloudflare Workers。realtime 同期は partyserver (Durable Objects) + yjs、認証は Auth.js、LLM は Claude API の MCP connector。ai-ax はその接続部 — 認証、認可、realtime 同期、MCP server、LLM 中継 — を Hono middleware として提供する。
-
-![stack](https://r.tsei.jp/ai-ax/stack.svg)
-
-worker 側は合成 middleware を 1 つ置くだけでよく、Durable Object は re-export で済む。
-
-```ts
-import { Hono } from 'hono'
-import { createAiax, ownSelf } from 'ai-ax'
-import { PROMPT } from './prompt'
-import './actions'
-
-const ai = createAiax({ name: 'demo', own: ownSelf(), database: (e) => e.my_d1, system: PROMPT })
-const app = new Hono().use('*', ai.all())
-
-export default app
-export { AiaxServer } from 'ai-ax/server'
-```
-
-`ai.all()` は `/parties/*` を websocket 同期へ、`/api/mcp` を MCP server へ、`POST /api/llm` を Claude 中継へ振り分け、Auth.js の session も処理する。それ以外はすべて自作の route へ素通しする。export した `AiaxServer` は binding 名 `v1` の Durable Object として deploy する。
+前提となる構成は Hono + Cloudflare Workers。realtime 同期は partyserver (Durable Objects) + yjs、認証は Auth.js、LLM は Claude API の MCP connector。Hono への依存は `ai-ax/hono` entry に閉じ込められており、他の entry は framework に依存しない。
 
 ### one action
 
+`aiax(params, config)` が `ai` object を組み立てる。第一引数は型付きの状態 key とその初期値の宣言 (初期値を持たない key は `aiax<Keys>()` の型引数で宣言する)、第二引数が service の config。
+
+<!-- prettier-ignore -->
 ```ts
-import { action } from 'ai-ax/action'
+// actions.ts
+import { aiax } from 'ai-ax'
 import { z } from 'zod'
 
-export const placeMark = action<{ cell: number }, string>(() => import('./actions/place-mark'), 'both', {
-        name: 'place_mark',
-        description: '空いているマスに現在の手番の印を置く',
-        input: { cell: z.number().describe('マス番号 0-8') },
-})
+const game = (a) => a
+        .action('place_mark', '空きマスへ印を置く', { cell: z.number().min(0).max(8) }, ({ cell }, ai) => ai.data().set(`board/${cell}`, ai.turn))
+        .action('reset_board', '盤面を初期化する', () => import('./reset'))
+
+export default aiax(
+        { turn: 'o', status: '' },
+        { name: 'demo', own: ({ sub }) => sub },
+)
+        .describe('マルバツゲーム。o が人間、x が AI。', game)
+        .client('send_chat', 'Claude へ prompt を送る', { prompt: z.string() }, () => import('./chat'))
 ```
 
-この 1 つの宣言から 2 つのものが生まれる。UI の event handler から呼べる async 関数と、LLM に公開される MCP tool (name / description / zod input schema)。第 1 引数は dynamic import でも実装関数そのものでもよく、bundle を分けたい service にも 1 file で書きたいアプリにも合う。
+`.action` は両側で、`.client` は browser のみで、`.server` は Durable Object のみで動き、反対側からの呼び出しは共有 doc 上の act-req / act-res で届けられる。各宣言は `(name, description?, schema?, 実装)` を取り、実装は inline の関数か、default export が `(input, ai)` を受ける dynamic import。関数を file に分けたいときは dynamic import を使い、他所から呼ぶときは実装関数ではなく `ai.xxx` を呼ぶ。説明文は `.describe(text, fn)` の入れ子で階層的に連結され、MCP tool の description になる。tool 名・入力 schema・結果は `ai` の型に流れ込み、`ai.place_mark({ cell: 4 })` は型が通り `ai.place_mark(true)` は通らない。
 
-`side` は「その実装がどこでなら動けるか」を表し、反対側から呼ばれたときは ai-ax が境界を越えて実行を届ける。
+第一引数で宣言した状態は yjs の木に住み、ただの property として読み書きする — `ai.turn = 'x'` は全 browser と agent の次の観測に同期される。path を key にするアプリ向けには `ai.data()` が生の `Y.Map` を返し、`rows / scan / wipe / tx / history` が prefix 検索・transaction・UndoManager を同じ道の上で提供する。`get_tree` は library 組み込みの tool であり、説明文だけを `config.tree` で差し替える。
 
-| side     | 動作場所                          | 反対側から呼ばれたとき                             |
-| -------- | --------------------------------- | -------------------------------------------------- |
-| `both`   | browser と Durable Object の両方  | 呼んだ側でそのまま実行                             |
-| `client` | browser のみ (browser API が必要) | yjs 上の act-req / act-res で接続中 browser へ委譲 |
-| `server` | Durable Object のみ               | Durable Object へ転送                              |
+### context と abstract / override
 
-action の中では `data()` が共有の `Y.Map` (`tree`) を返す。ここへの書き込みは接続中の全 browser に realtime 同期され、LLM が観測するのも全く同じ木。だから agent の操作は人間の画面にその場で現れる。
-
-browser 側は 1 度接続すればすべてが動き出す。
+実行時にしか存在しない値 — Cloudflare binding、認可済み user、room — は module の global 変数ではなく、同じ `ai` object を通って action 実装に届く。server は `ai.use({ ... })` で注入し、すべての実装は第二引数に `ai` を受け取る。
 
 ```ts
-import { ALIAS, connect } from 'ai-ax/client'
+// server.ts
+import { Server } from 'ai-ax/server'
+import ai from './actions'
 
-const link = connect({ room: ALIAS })
-link.synced(() => boot())
+export class PartyServer extends Server {
+        r2 = createR2(this.env.my_r2_driver)
+        hook = (run: () => Promise<any>) => (ai.use({ r2: this.r2, sub: this.name }), run())
+}
 ```
 
-client は常に別名 `my-room` で接続する。server が認可済みの room 名へ書き換えるため、client が実際の room 名を選ぶことはない。
+`.abstract(name)` は実装より先に action から呼べる関数を宣言し、`.override(name, (input, next, ai) => ...)` が onion 型でその実装を与える・包む — `next(input)` は下にあった関数を実行し、override のない abstract は reject する。override は tool 自身にも割り込めるため、Claude API が送ってくる変数を browser 側で書き換えてから実行する用途もこの 1 つの機構で賄う。
+
+### worker と Durable Object
+
+```ts
+// index.ts
+import { Hono } from 'hono'
+import { hono } from 'ai-ax/hono'
+import ai from './actions'
+
+export default new Hono().use('*', hono(ai))
+export { Server as PartyServer } from 'ai-ax/server'
+```
+
+`hono(ai, extra?)` は `/parties/*` を websocket 同期へ、`/api/mcp` を MCP server へ、`POST /api/llm` を Claude 中継へ振り分け、Auth.js の session も処理する。それ以外はすべて自作の route へ素通しする。`extra` には system prompt や Auth.js の `adapter` など server 専用の config を merge でき、browser の bundle には入らない。app の route と衝突する場合は config の `endpoint` / `relay` で MCP と中継の path を移せる。
+
+`Server` が Durable Object。hibernation をまたいで所有 user を記録し、grant ごとに action 実行を直列化し、config の `load` / `save` hook で doc を永続化する — `load` は doc の初回起動時に snapshot を復元し、`save` は更新の debounce・durable alarm・切断のたびに走る。`snapshot(doc, keys?)` は doc 全体または指定した map だけを encode する。`lobby` の room は永続化を素通しするため、匿名の top page を R2 なしで遊べる状態にできる。
+
+```ts
+aiax(
+        {},
+        {
+                name: 'keeper',
+                lobby: 'keeper',
+                own: async ({ env, sub, path }) => (await env.my_r2_driver.head(`${sub}/${path}`))?.customMetadata?.site ?? '',
+                load: async ({ env, sub, path }) => (await env.my_r2_driver.get(`${sub}/${path}`))?.arrayBuffer(),
+                save: ({ env, sub, path, room }, buf) => env.my_r2_driver.put(`${sub}/${path}`, buf, { customMetadata: { kind: 'keeper', site: room } }),
+        },
+)
+```
 
 ### one resolver
 
-credential は 2 種類だけ。どちらも `AUTH_SECRET` で署名された jwt であり、平文の user id が network を渡ることはない。
+認可は上の `own` 1 つの関数に集約される。`{ env, sub, path }` を受けて「この user がどの部屋に入れるか」だけを答え、空文字は拒否。credential は 2 種類だけで、どちらも `AUTH_SECRET` で署名された jwt — browser 経路の Auth.js session cookie と、llm 中継が turn ごとに発行して Claude API が `/api/mcp` へ運ぶ grant jwt `{ sub, path }`。LLM は token の中身を選べず、書き換えれば署名が壊れる。つまり agent はその瞬間に認可された 1 部屋の中に封じられる。Durable Object へは worker binding 経由でのみ到達でき、worker が room 名と user header を認可済みの値で必ず上書きする。
 
-| 経路                       | credential                   | 発行                              | 検証                                  |
-| -------------------------- | ---------------------------- | --------------------------------- | ------------------------------------- |
-| Browser → Worker           | session cookie (Auth.js jwt) | `/api/auth` (Google OAuth)        | `userSub()`                           |
-| Claude → Worker `/api/mcp` | grant jwt `{ sub, path }`    | llm middleware が認可後に発行     | `readGrant()`                         |
-| Worker → Durable Object    | room 名 + `x-user-sub`       | worker が認可済みの値で必ず上書き | DO へは worker binding 経由でのみ到達 |
+### browser と React
 
-認可は 1 つの関数に集約される。
+```tsx
+import { useClient } from 'ai-ax/react'
+import ai from './actions'
 
-```ts
-type Own = (env: any, sub: string, path: string) => Promise<string> | string
+const App = () => {
+        const { turn, status } = useClient(ai)
+        return <button onClick={() => ai.place_mark({ cell: 0 })}>{turn}</button>
+}
 ```
 
-答えるのは「この user はこの path に対してどの部屋を得るか」だけで、空文字は拒否。`ownSelf()` は user 本人の id を返す (個人アプリ: 全員が自分だけの部屋を持つ)。`ownSite(bucket)` は R2 の file metadata を引く (editor アプリ: file を所有していればその部屋が開く)。D1 の所属 table を join する resolver も同じ型で書ける。
-
-grant jwt は llm middleware が turn ごとに発行し、Claude API がすべての MCP request に載せて `/api/mcp` へ運ぶ。MCP server は毎回署名を検証してから操作を実行する。LLM は token の中身を選べず、書き換えれば署名が壊れる。つまり agent はその瞬間に認可された 1 部屋の中に封じられる。
-
-![grant sequence](https://r.tsei.jp/ai-ax/grant.svg)
-
-### LLM 中継
-
-`POST /api/llm` に `{ path, prompt, model?, messages? }` を送ると、認可 → grant 発行 → MCP server 付きで Claude API 呼び出し → text stream 中継、が 1 本で流れる。`messages` は prompt の前に積む過去の会話。library は履歴を保存しない — 何をどこへどんな形で永続化するかはアプリの決めごとであり、ここに渡されたものをそのまま再生するだけ。
-
-stream は素の text で、`[tool] server name` の行が tool 呼び出しを、末尾の `[usage] ...` の行が turn の終わりを表す。この wire format の browser 側の相棒が `createStream()`。
-
-```ts
-import { createStream } from 'ai-ax/client'
-
-const stream = createStream()
-const items = await stream.send({ prompt, path, model, messages }, (u) => draw(u.items))
-```
-
-`parse` は raw text を `{ text, tools }` の item 列に分解して usage を隠し、`send` は POST しながら parse 済みの update を流す。対になる `pack` / `unpack` は完成した応答を保存可能な `{ reply, tools }` 形式と相互変換する。アプリは wire format そのものに触れずに、会話の描画・永続化・再生ができる。
+`useClient(ai, route?)` は 1 度だけ接続し、木を購読し、変化のたびに component を再描画する。hook を使わずに状態を取り出す component 形が `Client`。React の外では `ai-ax/client` の `client(ai, route?)` が同じ接続を行い、`hydrate(ai, entries, wake?)` は公開済みの JSON snapshot から Durable Object を起こさずに local doc を組み立てる。`createStream()` は中継の text protocol (`[tool]` 行が tool 呼び出し、`[usage]` 行が turn の終わり) の browser 側の相棒。共有の木にも snapshot にも載せたくない browser local の状態のために、小さな atom store (`atom` / `setAtom` / `useAtomValue`) も同じ entry から使える。
 
 ## How
 
-| entry          | 主な export                         | 動作場所                 |
-| -------------- | ----------------------------------- | ------------------------ |
-| `ai-ax`        | `createAiax`, `ownSelf`, `ownSite`  | worker (Hono middleware) |
-| `ai-ax/client` | `connect`, `createStream`, `ALIAS`  | browser                  |
-| `ai-ax/action` | `action`, `actions`, `data`, `side` | 共有の action 宣言       |
-| `ai-ax/server` | `AiaxServer`                        | Durable Object           |
-| `ai-ax/const`  | protocol 定数 (path と header 名)   | 両方                     |
+| entry          | 主な export                                              | 動作場所              |
+| -------------- | -------------------------------------------------------- | --------------------- |
+| `ai-ax`        | `aiax`                                                   | どこでも (isomorphic) |
+| `ai-ax/hono`   | `hono`                                                   | worker                |
+| `ai-ax/server` | `Server`, `snapshot`                                     | Durable Object        |
+| `ai-ax/client` | `client`, `hydrate`, `createStream`, `ALIAS`             | browser               |
+| `ai-ax/react`  | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue` | browser (React)       |
+| `ai-ax/const`  | protocol 定数 (path と header 名)                        | 両方                  |
 
-`createAiax(config)` は以下を受け取り `{ all, auth, party, mcp, llm }` を返す。`all()` が上で示した合成 middleware で、4 つの factory は個別にも使える。
+`aiax(params, config)` と `hono(ai, extra)` の config key:
 
-| key       | 型                    | 既定値                                    | 説明                                                        |
-| --------- | --------------------- | ----------------------------------------- | ----------------------------------------------------------- |
-| name      | `string`              | 必須                                      | service id。MCP server 名になる                             |
-| own       | `Own`                 | 必須                                      | 認可 resolver。`''` で拒否                                  |
-| database  | `(env) => D1Database` | なし                                      | Auth.js DrizzleAdapter に渡す D1。省略時は adapter なし jwt |
-| lobby     | `string`              | なし                                      | 匿名で開放する demo 部屋 1 つ。省略時は全経路で認証必須     |
-| alias     | `string`              | `'my-room'`                               | 「自分の部屋」を指す接続名。`own` の結果へ書き換えられる    |
-| system    | `string`              | `''`                                      | LLM の system prompt                                        |
-| model     | `string`              | `'claude-sonnet-5'`                       | Claude API の model id                                      |
-| claude    | `string`              | `'https://api.anthropic.com/v1/messages'` | Claude API の URL。AI Gateway 経由に差し替え可              |
-| maxTokens | `number`              | `32000`                                   | 1 応答の max_tokens                                         |
-| maxTurns  | `number`              | `10`                                      | pause_turn 継続の上限回数                                   |
-| binding   | `string`              | `'v1'`                                    | Durable Object binding 名                                   |
-| endpoint  | `string`              | `'/api/mcp'`                              | MCP endpoint の path                                        |
-| version   | `string`              | `'1.0.0'`                                 | MCP server の version 表記                                  |
-| salt      | `string`              | `'authjs.mcp-token'`                      | grant jwt の salt。service ごとの分離                       |
-| maxAge    | `number`              | `43200` (12h)                             | grant jwt の有効秒数                                        |
-| cookie    | `{ apex, services }`  | なし                                      | subdomain 間で session cookie を共有する service 群         |
-| providers | `any[]`               | Google                                    | Auth.js providers の差し替え                                |
+| key       | 型                         | 既定値                                    | 説明                                                     |
+| --------- | -------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| name      | `string`                   | `'aiax'`                                  | service id。MCP server 名になる                          |
+| tree      | `string`                   | 汎用の説明文                              | 組み込み get_tree tool の説明文                          |
+| own       | `(at: Peer) => string`     | 全拒否                                    | 認可 resolver。`''` で拒否                               |
+| adapter   | `(env) => Adapter`         | なし                                      | Auth.js adapter の factory。省略時は jwt のみ            |
+| lobby     | `string`                   | なし                                      | 匿名で開放する非永続の部屋 1 つ                          |
+| load      | `(at: Saved) => buf`       | なし                                      | doc 初回起動時の snapshot 復元                           |
+| save      | `(at: Saved, buf) => void` | なし                                      | debounce / alarm / 切断時の snapshot 永続化              |
+| keys      | `string[]`                 | doc 全体                                  | snapshot に含める map 名                                 |
+| alias     | `string`                   | `'my-room'`                               | 「自分の部屋」を指す接続名。`own` の結果へ書き換えられる |
+| system    | `string`                   | `''`                                      | LLM の system prompt                                     |
+| model     | `string`                   | `'claude-sonnet-5'`                       | Claude API の model id                                   |
+| claude    | `string`                   | `'https://api.anthropic.com/v1/messages'` | Claude API の URL。AI Gateway 経由に差し替え可           |
+| maxTokens | `number`                   | `32000`                                   | 1 応答の max_tokens                                      |
+| maxTurns  | `number`                   | `10`                                      | pause_turn 継続の上限回数                                |
+| binding   | `string`                   | `'v1'`                                    | Durable Object binding 名                                |
+| endpoint  | `string`                   | `'/api/mcp'`                              | MCP endpoint の path                                     |
+| relay     | `string`                   | `'/api/llm'`                              | LLM 中継の path                                          |
+| version   | `string`                   | `'1.0.0'`                                 | MCP server の version 表記                               |
+| salt      | `string`                   | `'authjs.mcp-token'`                      | grant jwt の salt。service ごとの分離                    |
+| maxAge    | `number`                   | `43200` (12h)                             | grant jwt の有効秒数                                     |
+| cookie    | `{ apex, services }`       | なし                                      | subdomain 間で session cookie を共有する service 群      |
+| providers | `any[]`                    | Google                                    | Auth.js providers の差し替え                             |
 
 `x-user-sub` / `x-user-path` の header 名と anthropic-version は library 内部の protocol 定数であり、意図的に設定不可。protocol の両端は同時に変わる必要があるため。
