@@ -1,7 +1,7 @@
 {
         "name": "ai-ax",
         "author": "tseijp",
-        "version": "0.4.3",
+        "version": "0.5.0",
         "license": "MIT",
         "description": "AI Agent Experience (AI/AX) library for Hono + Cloudflare. One act surface for both human UI/UX and LLM MCP tools, with authentication, authorization, realtime sync and Claude API relay.",
         "keywords": [
@@ -30,10 +30,6 @@
                         "types": "./dist/index.d.ts",
                         "default": "./dist/index.js"
                 },
-                "./action": {
-                        "types": "./dist/action.d.ts",
-                        "default": "./dist/action.js"
-                },
                 "./client": {
                         "types": "./dist/client.d.ts",
                         "default": "./dist/client.js"
@@ -42,9 +38,21 @@
                         "types": "./dist/const.d.ts",
                         "default": "./dist/const.js"
                 },
+                "./hono": {
+                        "types": "./dist/hono.d.ts",
+                        "default": "./dist/hono.js"
+                },
+                "./react": {
+                        "types": "./dist/react.d.ts",
+                        "default": "./dist/react.js"
+                },
                 "./server": {
                         "types": "./dist/server.d.ts",
                         "default": "./dist/server.js"
+                },
+                "./types": {
+                        "types": "./dist/types.d.ts",
+                        "default": "./dist/types.js"
                 },
                 "./src": {
                         "types": "./src/index.ts",
@@ -61,40 +69,48 @@
                 "README.md"
         ],
         "scripts": {
-                "build": "tsdown --config ../../tsdown.config.ts",
+                "build": "tsdown --config ../../tsdown.config.ts && rm -f dist/*-*.d.ts",
                 "mmd": "for f in concept stack grant; do mmdc -i media/$f.mmd -o media/$f.svg; done"
         },
         "devDependencies": {
                 "@auth/core": "0.34.3",
-                "@auth/drizzle-adapter": "1.11.2",
                 "@hono/auth-js": "1.1.1",
                 "@hono/mcp": "0.3.1",
                 "@modelcontextprotocol/sdk": "1.29.0",
-                "drizzle-orm": "0.45.2",
+                "@types/react": "^19.2.17",
                 "hono": "4.12.30",
                 "partyserver": "0.5.8",
+                "react": "^19.2.7",
                 "y-partyserver": "2.2.0",
                 "yjs": "13.6.31",
                 "zod": "4.4.3"
         },
         "peerDependencies": {
                 "@auth/core": ">=0.34.0",
-                "@auth/drizzle-adapter": ">=1.0.0",
                 "@hono/auth-js": ">=1.0.0",
                 "@hono/mcp": ">=0.3.0",
                 "@modelcontextprotocol/sdk": ">=1.0.0",
-                "drizzle-orm": ">=0.40.0",
                 "hono": ">=4.0.0",
                 "partyserver": ">=0.5.0",
+                "react": ">=18.0.0",
                 "y-partyserver": ">=2.0.0",
                 "yjs": ">=13.0.0",
                 "zod": ">=3.25.0"
         },
         "peerDependenciesMeta": {
-                "@auth/drizzle-adapter": {
+                "@hono/auth-js": {
                         "optional": true
                 },
-                "drizzle-orm": {
+                "@hono/mcp": {
+                        "optional": true
+                },
+                "@modelcontextprotocol/sdk": {
+                        "optional": true
+                },
+                "hono": {
+                        "optional": true
+                },
+                "react": {
                         "optional": true
                 }
         }

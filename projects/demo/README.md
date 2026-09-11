@@ -1,10 +1,12 @@
 # demo — マルバツゲーム vs Claude
 
-aiax の設計を最小の app で検証する demo。人間は盤面を click して ○ を置き (UI/UX)、Claude は MCP tool の place_mark で × を置く (AI/AX)。どちらも同じ action に合流し、盤面は yjs で realtime 同期される。
+ai-ax の設計を最小の app で検証する demo。人間は盤面を click して ○ を置き (UI/UX)、Claude は MCP tool の place_mark で × を置く (AI/AX)。どちらも同じ action に合流し、盤面は yjs で realtime 同期される。
 
-- 認可は `ownSelf()`。room = 認証した本人の sub であり、他人の対局には websocket でも MCP でも到達できない
+- app の全体は src/client.tsx の 1 file。`x(params, config)` の宣言、盤面の action、chat、UI が 1 枚に収まる
+- worker は src/index.tsx の `hono(ai)` と `/api/v1/me` だけで構成され、`Server` を PartyServer として re-export する
+- 認可は `own: ({ sub }) => sub`。room = 認証した本人の sub であり、他人の対局には websocket でも MCP でも到達できない
 - lobby を設定していないため、websocket / MCP / LLM の全経路が認証必須
-- worker は `createAiax` の 4 middleware と `/api/v1/me` だけで構成される (src/index.tsx)
+- get_tree は ai-ax の built-in。config.tree の文言が tool の説明になる
 
 ## setup
 
@@ -28,6 +30,6 @@ pnpm dev
 ## 遊びかた
 
 1. Google でログインすると自分の room の盤面が開く
-2. マスを click して ○ を置く
-3. chat 欄で「あなたの番だよ」と送ると、Claude が get_tree で盤面を観測し place_mark で × を置く
+2. マスを click して ○ を置くと、そのまま Claude へ手番が渡る
+3. Claude が get_tree で盤面を観測し place_mark で × を置く (chat 欄から自由に話しかけることもできる)
 4. 別 tab で同じ URL を開くと、Claude の手も自分の手も realtime に同期されている

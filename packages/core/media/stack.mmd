@@ -1,7 +1,0 @@
-flowchart TB
-    B[Browser<br>React UI] -->|session cookie| W[Hono Worker<br>aiax middleware]
-    C[Claude API] -->|grant jwt| W
-    W -->|/api/llm| C
-    B <-->|websocket sync| DO[Durable Object<br>y-partyserver]
-    W --> D1[(D1<br>Auth.js tables)]
-    W -->|authorized room name<br>x-user-sub header| DO

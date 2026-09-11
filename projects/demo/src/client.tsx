@@ -1,29 +1,22 @@
 import './style.css'
 import { signIn } from '@hono/auth-js/react'
-import { useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import useSWRImmutable from 'swr/immutable'
-import { useAtomValue } from './utils/share/atom'
-import { placeMark, resetBoard, sendChat } from './actions'
-import { boot, busyAtom, captionOf, chatAtom, gameAtom, me } from './utils/game'
+import { useAtomValue, useClient } from 'ai-ax/src/react'
+import { ai, board, busyAtom, chatAtom, play } from './action'
+const captionOf = (turn: string, status: string): string => {
+        if (status === 'draw') return '引き分け'
+        if (status === 'o') return 'あなたの勝ち！'
+        if (status === 'x') return 'Claude の勝ち！'
+        if (turn === 'x') return 'Claude の番 (×)'
+        return 'あなたの番 (○)'
+}
 const marks: Record<string, string> = { o: '○', x: '×' }
 const submit = (e: any) => {
         e.preventDefault()
         const text = e.currentTarget.prompt.value.trim()
         e.currentTarget.prompt.value = ''
-        if (text) void sendChat({ prompt: text })
-}
-const Board = () => {
-        const { board } = useAtomValue(gameAtom)
-        return (
-                <div className="grid grid-cols-3">
-                        {board.map((v, i) => (
-                                <button key={i} onClick={() => void placeMark({ cell: i })} className="flex size-12 cursor-pointer items-center justify-center border border-neutral-300 text-2xl hover:bg-neutral-100">
-                                        {marks[v] ?? ''}
-                                </button>
-                        ))}
-                </div>
-        )
+        if (text) void ai.send_chat({ prompt: text })
 }
 const Chat = () => {
         const chats = useAtomValue(chatAtom)
@@ -45,19 +38,28 @@ const Chat = () => {
         )
 }
 const Game = () => {
-        const game = useAtomValue(gameAtom)
-        useEffect(boot, [])
+        const { turn, status } = useClient(ai)
         return (
                 <main className="flex min-h-dvh flex-col items-center gap-6 p-8">
                         <h1 className="text-2xl font-bold">マルバツゲーム vs Claude</h1>
-                        <p className="text-lg font-bold">{captionOf(game)}</p>
-                        <Board />
-                        <button onClick={() => void resetBoard({})} className="cursor-pointer rounded-lg border border-neutral-300 px-4 py-2 hover:bg-neutral-100">
+                        <p className="text-lg font-bold">{captionOf(turn, status)}</p>
+                        <div className="grid grid-cols-3">
+                                {board().map((v, i) => (
+                                        <button key={i} onClick={() => void play(i)} className="flex size-12 cursor-pointer items-center justify-center border border-neutral-300 text-2xl hover:bg-neutral-100">
+                                                {marks[v] ?? ''}
+                                        </button>
+                                ))}
+                        </div>
+                        <button onClick={() => void ai.reset_board()} className="cursor-pointer rounded-lg border border-neutral-300 px-4 py-2 hover:bg-neutral-100">
                                 はじめから
                         </button>
                         <Chat />
                 </main>
         )
+}
+const me = async () => {
+        const res = await fetch('/api/v1/me')
+        return res.ok ? res.json() : null
 }
 const App = () => {
         const { data } = useSWRImmutable('me', me)

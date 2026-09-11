@@ -1,13 +1,11 @@
 import YProvider from 'y-partyserver/provider'
 import * as Y from 'yjs'
-import { init } from './action'
-import { BINDING } from './const'
-import type { Call } from './action'
-export { action, actions, bind, data, init, side } from './action'
-export { createStream } from './browser/stream'
-export { ALIAS, BINDING } from './const'
-export type { ActMeta, ActionDef, Side } from './types'
-export type { StreamItem, StreamSend, StreamTool, StreamUpdate } from './browser/stream'
+import { init } from './index'
+import { BINDING, ALIAS } from './const'
+import type { Ai } from './types'
+import type { Call } from './index'
+export { createStream } from './client/stream'
+export type { StreamItem, StreamSend, StreamTool, StreamUpdate } from './client/stream'
 export interface Route {
         room?: string
         path?: string
@@ -23,8 +21,7 @@ export interface Link {
 }
 let current: Link | null = null
 let leaves = new Set<() => void>()
-export const onLeave = (fn: () => void) => void leaves.add(fn)
-export const connect = (route: Route = {}): Link => {
+const connect = (route: Route = {}): Link => {
         current?.leave()
         const { room = '', path = '', host = location.host, party = BINDING, doc } = route
         const provider = room ? new YProvider(host, room, doc, { party, params: { path } }) : null
@@ -42,4 +39,20 @@ export const connect = (route: Route = {}): Link => {
                         provider?.destroy()
                 },
         })
+}
+const opened = new WeakSet<object>()
+export const client = <T extends object>(ai: T, route: Route = {}): T => {
+        if (opened.has(ai)) return ai
+        opened.add(ai)
+        const link = connect({ room: ALIAS, ...route })
+        ;(ai as Ai).use({ link })
+        return ai
+}
+export const hydrate = <T extends object>(ai: T, entries: Record<string, any>, wake: (key: string, value: any) => any = (_key, value) => value): T => {
+        if (opened.has(ai)) return ai
+        opened.add(ai)
+        const link = connect({})
+        link.doc.transact(() => Object.entries(entries).forEach(([k, v]) => link.doc.getMap('tree').set(k, wake(k, v))))
+        ;(ai as Ai).use({ link })
+        return ai
 }
