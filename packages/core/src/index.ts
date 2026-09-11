@@ -1,40 +1,46 @@
 import * as Y from 'yjs'
-import { actions, call, data, isBound, side } from './index/action'
-import type { ZodRawShape, ZodType } from 'zod'
-import type { Config, Side } from './types'
-export type { ActionDef, Config, Cookie, Grant, Own, Peer, Saved, Side } from './types'
-type AnyFn = (...args: any[]) => any
-type Shape = ZodRawShape | ZodType
-type Value<Z> = Z extends ZodType<infer O> ? O : any
-type Opt<S> = { [K in keyof S]: undefined extends Value<S[K]> ? K : never }[keyof S]
-type Input<S> = S extends ZodType<infer O> ? O : { [K in Exclude<keyof S, Opt<S>>]: Value<S[K]> } & { [K in Opt<S>]?: Value<S[K]> }
-type Result<F> = F extends AnyFn ? (Awaited<ReturnType<F>> extends { default: infer D } ? (D extends AnyFn ? Awaited<ReturnType<D>> : Awaited<ReturnType<F>>) : Awaited<ReturnType<F>>) : never
-type Part = string | Shape | AnyFn
-type FnOf<A> = A extends readonly [infer H, ...infer R] ? (H extends AnyFn ? H : FnOf<R>) : never
-type SchemaOf<A> = A extends readonly [infer H, ...infer R] ? (H extends AnyFn ? SchemaOf<R> : H extends string ? SchemaOf<R> : H) : unknown
-type Tool<S, F> = unknown extends S ? (input?: any) => Promise<Result<F>> : (input: Input<S>) => Promise<Result<F>>
-export interface Define<T extends object> {
-        <N extends string, A extends readonly [Part, ...Part[]]>(name: N, ...parts: A): Ai<T & Record<N, Tool<SchemaOf<A>, FnOf<A>>>>
-}
-export type Ai<T extends object = {}> = T & {
-        config: Config
-        context: Record<string, any>
-        side: Side
-        action: Define<T>
-        client: Define<T>
-        server: Define<T>
-        describe(text: string): Ai<T>
-        describe<U extends object>(text: string, fn: (ai: Ai<T>) => Ai<U>): Ai<T & U>
-        abstract<N extends string>(name: N, schema?: Shape): Ai<T & Record<N, (input?: any) => Promise<any>>>
-        override(name: string, fn: (input: any, next: (input: any) => Promise<any>, ai: any) => any): Ai<T>
-        use(context: object): Ai<T>
-        data<V = any>(name?: string): Y.Map<V>
-        rows<V = any>(prefix: string): V[]
-        scan<V = any>(prefix: string): V[]
-        wipe(prefix: string): void
-        tx(fn: () => void, origin?: any): void
-        history(options?: object): Y.UndoManager
-        call(name: string, input?: any): Promise<any>
+import type { ActionDef, Ai, Config, Side } from './types'
+export type { ActionDef, Ai, Config, Cookie, Define, Grant, Own, Peer, Saved, Side } from './types'
+export type Call = (name: string, input: any) => Promise<any>
+export const actions = new Map<string, ActionDef>()
+export const side: Side = typeof window === 'undefined' ? 'server' : 'client'
+let invoke: Call
+let active: Y.Doc | undefined
+export const bind = (doc: Y.Doc): Y.Doc => (active = doc)
+export const isBound = (): boolean => !!active
+export const data = <T = any>(name = 'tree'): Y.Map<T> => active!.getMap<T>(name)
+export const call: Call = (name, input) => invoke(name, input)
+export const init = (doc: Y.Doc, wrap: (run: () => Promise<any>) => Promise<any> = (run) => run()): Call => {
+        bind(doc)
+        const reqs = doc.getMap<any>('act-req')
+        const ress = doc.getMap<any>('act-res')
+        const waiters = new Map<string, (value: any) => void>()
+        const respond = async (id: string) => {
+                const req = reqs.get(id)
+                const def = actions.get(req?.name)
+                if (!def || def.side !== side) return
+                reqs.delete(id)
+                ress.set(id, { value: await wrap(() => (bind(doc), def.run(req.input))) })
+        }
+        const resolve = (id: string) => {
+                const waiter = waiters.get(id)
+                if (!waiter || !ress.has(id)) return
+                waiters.delete(id)
+                waiter(ress.get(id).value)
+                ress.delete(id)
+        }
+        reqs.observe((e) => e.keysChanged.forEach(respond))
+        ress.observe((e) => e.keysChanged.forEach(resolve))
+        invoke = (name, input) => {
+                const def = actions.get(name)!
+                if (def.side === side || def.side === 'both') return (bind(doc), def.run(input))
+                return new Promise((res) => {
+                        const id = crypto.randomUUID()
+                        waiters.set(id, res)
+                        reqs.set(id, { name, input })
+                })
+        }
+        return invoke
 }
 const registry: { ai: any } = { ai: null }
 export const current = (): any => registry.ai
@@ -51,7 +57,7 @@ export function x<P extends object>(params: P, config?: Config): Ai<P>
 export function x<P extends object = {}>(params?: Partial<P>, config?: Config): Ai<P>
 export function x(params: any = {}, config: Config = {}): any {
         const context: Record<string, any> = {}
-        const overrides = new Map<string, AnyFn>()
+        const overrides = new Map<string, (...args: any[]) => any>()
         const abstracts = new Set<string>()
         let prefix: string[] = []
         const chain = (name: string, base: (input: any) => Promise<any>) => (input: any) => {
@@ -92,7 +98,7 @@ export function x(params: any = {}, config: Config = {}): any {
                         return ai
                 },
                 abstract: (name: string) => (abstracts.add(name), ai),
-                override: (name: string, fn: AnyFn) => (overrides.set(name, fn), ai),
+                override: (name: string, fn: (...args: any[]) => any) => (overrides.set(name, fn), ai),
                 use: (next: object) => (Object.assign(context, next), ai),
                 data: (name?: string) => data(name),
                 rows(prefix: string) {

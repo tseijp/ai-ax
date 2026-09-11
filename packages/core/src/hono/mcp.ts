@@ -6,7 +6,7 @@ import { getServerByName } from 'partyserver'
 import { readGrant } from './auth'
 import { BINDING, PATH_HEADER, SUB_HEADER } from '../const'
 import type { Config, Grant } from '../types'
-import { actions } from '../index/action'
+import { actions } from '../index'
 const MCP_VERSION = '1.0.0'
 const callRoom = async (binding: any, room: string, grant: Grant, name: string, input: any) => {
         const stub = await getServerByName(binding, room)

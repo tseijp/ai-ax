@@ -1,11 +1,9 @@
 import { YServer } from 'y-partyserver'
 import * as Y from 'yjs'
-import { actions, bind, init } from './index/action'
+import { actions, bind, init } from './index'
 import { current } from './index'
 import { PATH_HEADER, SUB_HEADER } from './const'
 import type { Config, Grant } from './types'
-export { BINDING } from './const'
-export type { Config, Grant } from './types'
 const ALARM_MS = 70000
 export const snapshot = (doc: Y.Doc, keys?: string[]): Uint8Array => {
         if (!keys) return Y.encodeStateAsUpdate(doc)

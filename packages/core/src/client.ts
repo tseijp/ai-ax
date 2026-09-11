@@ -1,11 +1,10 @@
 import YProvider from 'y-partyserver/provider'
 import * as Y from 'yjs'
-import { init } from './index/action'
+import { init } from './index'
 import { BINDING, ALIAS } from './const'
-import type { Ai } from './index'
-import type { Call } from './index/action'
+import type { Ai } from './types'
+import type { Call } from './index'
 export { createStream } from './client/stream'
-export { ALIAS } from './const'
 export type { StreamItem, StreamSend, StreamTool, StreamUpdate } from './client/stream'
 export interface Route {
         room?: string

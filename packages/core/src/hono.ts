@@ -4,7 +4,7 @@ import { llm } from './hono/llm'
 import { mcp } from './hono/mcp'
 import { party } from './hono/party'
 import { LLM_PATH, MCP_PATH } from './const'
-import type { Ai } from './index'
+import type { Ai } from './types'
 import type { Config } from './types'
 export const hono = (ai: Ai<any>, extra: Partial<Config> = {}) => {
         const config = Object.assign(ai.config, extra) as Config
