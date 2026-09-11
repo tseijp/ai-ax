@@ -28,23 +28,14 @@ export const AtomValue = <T>({ atom, children }: { atom: Atom<T>; children: (v: 
 }
 export const useClient = <T extends object>(ai: T, route?: Route): T => {
         const [, bump] = useState(0)
+        const link = (ai as any).link
         useEffect(() => {
-                let map: any
-                let gone = false
                 const fn = () => bump((x: number) => x + 1)
-                const wire = () => {
-                        if (gone) return
-                        map = (ai as any).link.doc.getMap('tree')
-                        map.observe(fn)
-                        fn()
-                }
-                if ((ai as any).link) wire()
-                else void import('./client').then(({ client }) => (client(ai, route), wire()))
-                return () => {
-                        gone = true
-                        map?.unobserve(fn)
-                }
-        }, [ai])
+                if (!link) return void import('./client').then(({ client }) => (client(ai, route), fn()))
+                const map = link.doc.getMap('tree')
+                map.observe(fn)
+                return () => map.unobserve(fn)
+        }, [link])
         return ai
 }
 export const Client = <T extends object>({ ai, route, children }: { ai: T; route?: Route; children: (ai: T) => ReactNode }): ReactNode => {
