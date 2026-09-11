@@ -2,129 +2,166 @@
 
 AI Agent Experience (AI/AX) library for Hono + Cloudflare.
 
-ai-ax lets you build the human experience (UI/UX) and the AI agent experience (AI/AX) of a web app as one surface. Every operation is declared exactly once on a single `ai` object, and that single declaration becomes a click handler for humans and an MCP tool for LLMs at the same time, backed by one realtime state that both sides read and write.
+ai-ax builds the human experience (UI/UX) and the AI agent experience (AI/AX) of a web app as one surface. An operation is declared exactly once, and that one declaration is a click handler for the person watching the screen and an MCP tool for the LLM at the same time, backed by one realtime state that both of them read and write.
 
-Three ideas carry the whole library: **one action**, **one tree**, **one road**.
+Three ideas carry the library — **one action**, **one tree**, **one road** — and each of them is a mechanism you can point at, not a slogan: one action is a single tool registry that serves the UI, the MCP server and the cross-side transport; one tree is a single yjs map that is rendered as the screen, dumped as the agent's observation and encoded as the persistence snapshot; one road is a single `ai` object that every runtime adapter receives.
 
 ## Why
 
-The web has been built on the assumption that a human is the one operating it. When an LLM path is bolted onto such an app afterwards, everything doubles: two operation surfaces, two auth stacks, two sets of bugs. The two copies inevitably drift apart, and the drift is usually discovered weeks later in a log.
+The AI agent has become one more user of the web site. The web, however, was built on the assumption that a human is the one operating it, so when an agent path is bolted onto an app as a second route beside the browser, everything doubles: two operation surfaces, two auth stacks, two sets of bugs, roughly twice the code to manage. The two copies inevitably drift apart, and the drift is usually discovered weeks later in a log.
 
-ai-ax removes the second copy instead of maintaining it. The AI agent is treated as one more user of the app: it reads the same state and calls the same operations as the person watching the screen. When a developer debugs a button by clicking it in the UI, that debugged code is literally what the agent runs through MCP. There is no second implementation left to drift.
+ai-ax removes the second copy instead of maintaining it. The person and the agent read the same state and call the same operations, so the declaration of an operation _is_ its MCP tool, and the implementation lives in exactly one place. Every operation is synchronized in realtime through partyserver, whether it arrived from a browser click or from an MCP request, so the agent's moves appear on the human's screen as they happen.
 
-**One action** — the smallest unit of operation is declared once and reached from both the UI and MCP. **One tree** — all state lives in a single yjs tree, which humans see as the rendered screen and the LLM observes as a tree dump. **One road** — the app touches the library through exactly one object: the `ai` returned by `aiax()`. Tools, state, context and configuration all travel on it.
+Authentication is the one place where the two users genuinely differ, because an MCP request from the Claude API cannot carry the browser's session. ai-ax closes that gap with a signed token: when the user sends a prompt, the Hono side mints a token and hands it to the Claude API, the token comes back on every MCP request, and the MCP server verifies the signature before executing anything.
 
 ## What
 
-The assumed stack is Hono + Cloudflare Workers. Realtime sync is partyserver (Durable Objects) with yjs, authentication is Auth.js, and the LLM is the Claude API with its MCP connector. Hono is confined to the `ai-ax/hono` entry, so every other entry stays framework free.
+The assumed stack is Hono on Cloudflare Workers. Realtime sync is partyserver — the successor of partykit, which was deprecated after becoming a Cloudflare product — running yjs docs on Durable Objects deployed straight to Cloudflare. Authentication is Auth.js, and the LLM is the Claude API with its MCP connector. Hono itself is confined to the `ai-ax/hono` entry, so every other entry stays framework free.
+
+The whole library is one loop: the browser and the agent join the same room, and every operation — clicked or tool-called — lands on the same doc and syncs back to both.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Browser
+    participant Worker as Worker (hono(ai))
+    participant DO as Durable Object (Server / yjs)
+    participant Claude as Claude API
+
+    Browser->>Worker: websocket /parties/v1/my-room (session cookie)
+    Worker->>Worker: own({ env, sub, path })
+    alt room denied
+        Worker-->>Browser: 401 / 403
+    else room granted
+        Worker->>DO: forward with x-user-sub / x-user-path, alias rewritten to the granted room
+        DO->>DO: onLoad = config.load(snapshot)
+        DO-->>Browser: yjs sync (tree = screen)
+    end
+
+    Browser->>Worker: POST /api/llm { prompt } (session cookie)
+    Worker->>Worker: own() again, then mint grant jwt { sub, path }
+    Worker->>Claude: messages + mcp_servers { url: /api/mcp, authorization_token: grant }
+    loop every tool call
+        Claude->>Worker: POST /api/mcp (Bearer grant)
+        Worker->>Worker: verify signature, own() decides the room
+        Worker->>DO: act { name, input } with user headers
+        DO->>DO: run the same action the UI calls (client-side acts round-trip over the doc)
+        DO-->>Browser: yjs sync (the agent's move appears on screen)
+        DO-->>Claude: tool result
+    end
+    Claude-->>Worker: streamed reply
+    Worker-->>Browser: text stream ([tool] lines, [usage] line)
+    DO->>DO: onSave = config.save(snapshot) on debounce / alarm / disconnect
+```
 
 ### One action
 
-`aiax(params, config)` builds the `ai` object. The first argument declares typed state keys with their initial values (write `aiax<Keys>()` when a key has no initial value), and the second argument is the service config.
+`x(params, config)` builds the `ai` object. The first argument declares typed state keys with their initial values (write `x<Keys>()` when a key should start undefined), and the second argument is the service config.
 
 <!-- prettier-ignore -->
 ```ts
 // actions.ts
-import { aiax } from 'ai-ax'
+import { x } from 'ai-ax'
 import { z } from 'zod'
 
-const game = (a) => a
-        .action('place_mark', 'Place the current mark on an empty cell', { cell: z.number().min(0).max(8) }, ({ cell }, ai) => ai.data().set(`board/${cell}`, ai.turn))
-        .action('reset_board', 'Reset the board and start a new game', () => import('./reset'))
-
-export default aiax(
-        { turn: 'o', status: '' },
-        { name: 'demo', own: ({ sub }) => sub },
+export default x(
+        { count: 0 },
+        { name: 'counter', tree: 'count is the current value. Observe before acting', own: ({ sub }) => sub },
 )
-        .describe('Tic-tac-toe. o is the human, x is the AI.', game)
-        .client('send_chat', 'Send a prompt to Claude over MCP', { prompt: z.string() }, () => import('./chat'))
+        .describe('A counting app.', (a) =>
+                a
+                        .action('increment', 'Add 1 to the current value', () => ++ai.count)
+                        .action('overwrite', 'Overwrite the current value', { count: z.number() }, ({ count }) => (ai.count = count)),
+        )
+        .client('notify', 'Show an alert in the browser', { text: z.string() }, ({ text }) => alert(text))
+        .server('heavy', 'Run heavy work on the server', { src: z.string() }, () => import('./heavy'))
 ```
 
-`.action` runs on both sides, `.client` only in the browser, `.server` only in the Durable Object; calls from the other side are forwarded over the shared doc (act-req / act-res). Each definition takes `(name, description?, schema?, implementation)` where the implementation is an inline function or a dynamic import whose default export receives `(input, ai)` — split a function into its own file through a dynamic import, and call it from elsewhere as `ai.xxx`, never as a raw import. Descriptions nest through `.describe(text, fn)` blocks and concatenate hierarchically into the MCP tool description. Tool names, input schemas and results flow into the type of `ai`, so `ai.place_mark({ cell: 4 })` typechecks and `ai.place_mark(true)` does not.
+Each definition takes `(name, description?, schema?, implementation)`. The implementation is either an inline function or a dynamic import whose default export receives `(input, ai)`, so heavy or browser-incompatible code stays out of the other side's bundle. `.action` runs on whichever side called it, `.client` only in the browser, `.server` only in the Durable Object; when the other side calls it, the request travels over the shared doc and the result travels back, so a tool call from the LLM can open a dialog in the connected browser and return what the user did. `.describe(text, fn)` blocks nest, and their texts concatenate hierarchically into the MCP tool description. `get_tree` is built in — every service exposes the same observation tool, and `config.tree` replaces its description.
 
-State declared in the first argument lives on the yjs tree and is read and written through plain properties — `ai.turn = 'x'` syncs to every browser and to the agent's next observation. Write `aiax<Keys>()` to declare keys that start without an initial value. For path-keyed apps `ai.data()` exposes the underlying `Y.Map`, and `rows / scan / wipe / tx / history` carry prefix queries, transactions and the UndoManager on the same road. `get_tree` is a built-in tool that dumps the whole tree; only its description is replaced through `config.tree`.
+The declared names and schemas flow into the type of `ai`: `ai.overwrite({ count: 3 })` typechecks, `ai.overwrite(true)` and `ai.missing()` do not.
 
-### Context, abstract and override
+### One tree
 
-Values that exist only at runtime — Cloudflare bindings, the authorized user, the room — reach action implementations through the same `ai` object instead of module-level globals. The server injects them with `ai.use({ ... })`, and every implementation receives `ai` as its second argument.
+All shared state lives in a single yjs map. State declared in the first argument is read and written through plain properties — `ai.count = 3` above syncs to every connected browser and to the agent's next `get_tree` — and `ai.data()` exposes the underlying `Y.Map` for apps that key their state by screen paths. `ai.rows(prefix)`, `ai.scan(prefix)` and `ai.wipe(prefix)` query and clear repeated entries, `ai.tx(fn, origin?)` groups writes into one transaction, and `ai.history(options?)` is the undo manager over the same map.
 
-```ts
-// server.ts
-import { Server } from 'ai-ax/server'
-import ai from './actions'
-
-export class PartyServer extends Server {
-        r2 = createR2(this.env.my_r2_driver)
-        hook = (run: () => Promise<any>) => (ai.use({ r2: this.r2, sub: this.name }), run())
-}
-```
-
-`.abstract(name)` declares a function that actions may call before anyone can implement it, and `.override(name, (input, next, ai) => ...)` supplies or wraps the implementation onion-style — `next(input)` runs whatever was underneath, and an abstract with no override rejects. Overrides also intercept tools themselves, which is how a browser rewrites the variables the Claude API sends before an action runs.
-
-### Worker and Durable Object
+The tree is also the persistence unit. `config.load` restores a snapshot when the doc first wakes, `config.save` persists one on the update debounce, on a durable alarm and on every disconnect — which is what survives Durable Object hibernation — and `snapshot(doc, keys?)` encodes the whole doc or only the named maps. A `lobby` room skips persistence entirely, so an anonymous top page stays playable without touching storage. State that should stay out of the shared tree and out of snapshots deliberately steps off the road: the `ai-ax/react` entry ships a small atom store (`atom`, `setAtom`, `useAtomValue`) for browser-local values like an IME buffer or an open popup.
 
 ```ts
-// index.ts
-import { Hono } from 'hono'
-import { hono } from 'ai-ax/hono'
-import ai from './actions'
-
-export default new Hono().use('*', hono(ai))
-export { Server as PartyServer } from 'ai-ax/server'
-```
-
-`hono(ai, extra?)` routes `/parties/*` to websocket sync, `/api/mcp` to the MCP server, `POST /api/llm` to the Claude relay, and handles Auth.js sessions; everything else falls through to the app's own routes. `extra` merges server-only config — the system prompt or an Auth.js `adapter` — so they never enter the browser bundle. `endpoint` and `relay` in the config move the MCP and relay paths when they would collide with app routes.
-
-`Server` is the Durable Object. It records the owning user across hibernation, serializes action execution per grant, and persists the doc through the config's `load` / `save` hooks: `load` restores a snapshot when the doc first wakes, `save` runs on the update debounce, on a durable alarm and on every disconnect. `snapshot(doc, keys?)` encodes the whole doc or only the named maps. A `lobby` room skips persistence entirely, which keeps an anonymous top page playable without R2.
-
-```ts
-aiax(
+x(
         {},
         {
-                name: 'keeper',
-                lobby: 'keeper',
-                own: async ({ env, sub, path }) => (await env.my_r2_driver.head(`${sub}/${path}`))?.customMetadata?.site ?? '',
-                load: async ({ env, sub, path }) => (await env.my_r2_driver.get(`${sub}/${path}`))?.arrayBuffer(),
-                save: ({ env, sub, path, room }, buf) => env.my_r2_driver.put(`${sub}/${path}`, buf, { customMetadata: { kind: 'keeper', site: room } }),
+                name: 'notes',
+                lobby: 'notes',
+                own: async ({ env, sub, path }) => (await env.my_bucket.head(`${sub}/${path}`))?.customMetadata?.site ?? '',
+                load: async ({ env, sub, path }) => (await env.my_bucket.get(`${sub}/${path}`))?.arrayBuffer(),
+                save: ({ env, sub, path, room }, buf) => env.my_bucket.put(`${sub}/${path}`, buf, { customMetadata: { site: room } }),
         },
 )
 ```
 
-### One resolver
+### One road
 
-Authorization concentrates into the single `own` function above: given `{ env, sub, path }` it answers which room this user may enter, and an empty string denies. Only two kinds of credentials exist, both jwt signed with `AUTH_SECRET` — the Auth.js session cookie on the browser path, and a per-turn grant jwt `{ sub, path }` that the llm relay mints and the Claude API carries to `/api/mcp`. The LLM cannot choose the token's contents, and rewriting it breaks the signature, so at any moment the agent is sealed inside the one room that was just authorized. The Durable Object is reachable only through the worker, which overwrites the room and user headers with authorized values.
+The app touches the library through the one `ai` object, and each runtime has exactly one adapter that receives it.
 
-### Browser and React
+<!-- prettier-ignore -->
+```ts
+// index.ts (worker + Durable Object)
+import { Hono } from 'hono'
+import { hono } from 'ai-ax/hono'
+import { PROMPT } from './prompt'
+import ai from './actions'
+
+export default new Hono().use('*', hono(ai, { system: PROMPT }))
+export { Server as PartyServer } from 'ai-ax/server'
+```
 
 ```tsx
+// client.tsx (browser)
 import { useClient } from 'ai-ax/react'
 import ai from './actions'
 
 const App = () => {
-        const { turn, status } = useClient(ai)
-        return <button onClick={() => ai.place_mark({ cell: 0 })}>{turn}</button>
+        const { count } = useClient(ai)
+        return <button onClick={() => ai.increment()}>{count}</button>
 }
 ```
 
-`useClient(ai, route?)` connects once, subscribes to the tree, and re-renders the component on every change; `Client` is the component form for pulling state without a hook. `client(ai, route?)` from `ai-ax/client` does the same connection outside React, `hydrate(ai, entries, wake?)` fills a local doc from a published JSON snapshot without ever waking a Durable Object, and `createStream()` is the browser side of the relay's text protocol (`[tool]` lines mark tool calls, a `[usage]` line closes the turn). The entry also ships the small atom store (`atom`, `setAtom`, `useAtomValue`) for browser-local state that should stay out of the shared tree and out of snapshots.
+`hono(ai, extra?)` routes `/parties/*` to websocket sync, the MCP endpoint, the LLM relay and the Auth.js session, and lets everything else fall through to the app's own routes; `extra` merges server-only config such as the system prompt or an Auth.js `adapter`, so they never enter the browser bundle. `Server` is the Durable Object: it records the owning user across hibernation, serializes action execution, and drives the `load` / `save` hooks. `useClient(ai)` connects once and re-renders on every tree change (`Client` is the component form, `client(ai)` the non-React form), and `hydrate(ai, entries)` fills a local doc from a published JSON snapshot without waking a Durable Object at all.
+
+Runtime-only values — Cloudflare bindings, the authorized user, the room — travel the same road instead of module globals: the server injects them with `ai.use({ ... })`, and every implementation receives `ai` as its second argument. `.abstract(name)` declares a function that actions may call before anyone has implemented it, and `.override(name, (input, next, ai) => ...)` supplies or wraps implementations onion-style, where `next(input)` runs whatever was underneath. Overrides intercept tools too, which is how a browser rewrites the variables the Claude API sends before an action runs.
+
+`createStream()` from `ai-ax/client` is the browser side of the relay's wire format: `POST` to the relay streams plain text in which a `[tool]` line marks each MCP call and a trailing `[usage]` line closes the turn, and `parse` / `send` / prior-`messages` replay are the pieces an app needs to render and continue conversations without touching the format itself.
+
+### One resolver
+
+Authorization concentrates into the single `own` function: given `{ env, sub, path }` it answers which room this user may enter, and an empty string denies. Only two kinds of credentials exist, both jwt signed with `AUTH_SECRET` — a plain user id never crosses the network.
+
+| path                    | credential                   | issued by                                    | verified by                                 |
+| ----------------------- | ---------------------------- | -------------------------------------------- | ------------------------------------------- |
+| Browser → Worker        | session cookie (Auth.js jwt) | `/api/auth` (Google OAuth by default)        | the Auth.js session                         |
+| Claude → Worker MCP     | grant jwt `{ sub, path }`    | the LLM relay, minted per prompt             | signature check before every tool execution |
+| Worker → Durable Object | room name + user headers     | the worker overwrites with authorized values | the DO is reachable only through the worker |
+
+Browsers always connect to the alias room `my-room`, and the worker rewrites it to the room `own` returned, so no client ever picks a real room name. The grant jwt is minted when the user sends a prompt and is carried by the Claude API back on every MCP request; the LLM cannot choose the token's contents, and rewriting it breaks the signature, so at any moment the agent is sealed inside the one room that was just authorized, for at most `maxAge` seconds.
 
 ## How
 
 | entry          | main exports                                             | where it runs           |
 | -------------- | -------------------------------------------------------- | ----------------------- |
-| `ai-ax`        | `aiax`                                                   | everywhere (isomorphic) |
+| `ai-ax`        | `x`                                                      | everywhere (isomorphic) |
 | `ai-ax/hono`   | `hono`                                                   | worker                  |
 | `ai-ax/server` | `Server`, `snapshot`                                     | Durable Object          |
 | `ai-ax/client` | `client`, `hydrate`, `createStream`, `ALIAS`             | browser                 |
 | `ai-ax/react`  | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue` | browser (React)         |
 | `ai-ax/const`  | protocol constants (paths, header names)                 | both                    |
 
-Config keys of `aiax(params, config)` and `hono(ai, extra)`:
+The worker expects a Durable Object binding named `v1` pointing at the exported `Server` class, and the environment needs `AUTH_SECRET`, the OAuth client credentials and `ANTHROPIC_API_KEY`. Config keys of `x(params, config)` and `hono(ai, extra)`:
 
 | key       | type                       | default                                   | meaning                                               |
 | --------- | -------------------------- | ----------------------------------------- | ----------------------------------------------------- |
-| name      | `string`                   | `'aiax'`                                  | service id, becomes the MCP server name               |
-| tree      | `string`                   | generic text                              | description of the built-in get_tree tool             |
+| name      | `string`                   | `'x'`                                     | service id, becomes the MCP server name               |
+| tree      | `string`                   | generic text                              | description of the built-in `get_tree` tool           |
 | own       | `(at: Peer) => string`     | deny all                                  | authorization resolver, `''` denies                   |
 | adapter   | `(env) => Adapter`         | none                                      | Auth.js adapter factory, jwt-only when omitted        |
 | lobby     | `string`                   | none                                      | one anonymous room without persistence                |
