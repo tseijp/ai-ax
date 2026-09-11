@@ -68,8 +68,8 @@ export default x(
         { count: 0 },
         { name: 'counter', tree: 'count is the current value. Observe before acting', own: ({ sub }) => sub },
 )
-        .describe('A counting app.', (a) =>
-                a
+        .describe('A counting app.', (ai) =>
+                ai
                         .action('increment', 'Add 1 to the current value', () => ++ai.count)
                         .action('overwrite', 'Overwrite the current value', { count: z.number() }, ({ count }) => (ai.count = count)),
         )

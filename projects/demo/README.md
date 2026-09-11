@@ -30,6 +30,6 @@ pnpm dev
 ## 遊びかた
 
 1. Google でログインすると自分の room の盤面が開く
-2. マスを click して ○ を置く
-3. chat 欄で「あなたの番だよ」と送ると、Claude が get_tree で盤面を観測し place_mark で × を置く
+2. マスを click して ○ を置くと、そのまま Claude へ手番が渡る
+3. Claude が get_tree で盤面を観測し place_mark で × を置く (chat 欄から自由に話しかけることもできる)
 4. 別 tab で同じ URL を開くと、Claude の手も自分の手も realtime に同期されている

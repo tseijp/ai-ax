@@ -3,7 +3,7 @@ import { signIn } from '@hono/auth-js/react'
 import { createRoot } from 'react-dom/client'
 import useSWRImmutable from 'swr/immutable'
 import { useAtomValue, useClient } from 'ai-ax/src/react'
-import { ai, board, busyAtom, chatAtom } from './action'
+import { ai, board, busyAtom, chatAtom, play } from './action'
 const captionOf = (turn: string, status: string): string => {
         if (status === 'draw') return '引き分け'
         if (status === 'o') return 'あなたの勝ち！'
@@ -45,7 +45,7 @@ const Game = () => {
                         <p className="text-lg font-bold">{captionOf(turn, status)}</p>
                         <div className="grid grid-cols-3">
                                 {board().map((v, i) => (
-                                        <button key={i} onClick={() => void ai.place_mark({ cell: i })} className="flex size-12 cursor-pointer items-center justify-center border border-neutral-300 text-2xl hover:bg-neutral-100">
+                                        <button key={i} onClick={() => void play(i)} className="flex size-12 cursor-pointer items-center justify-center border border-neutral-300 text-2xl hover:bg-neutral-100">
                                                 {marks[v] ?? ''}
                                         </button>
                                 ))}

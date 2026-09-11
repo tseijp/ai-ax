@@ -1,6 +1,0 @@
-flowchart TB
-    UI[UI/UX<br>human click] -->|same act| ACT[action declaration<br>one operation, one definition]
-    AX[AI/AX<br>LLM tool call] -->|same act| ACT
-    ACT <-->|read / write| TREE[yjs Y.Map 'tree'<br>all state = one tree]
-    TREE -->|as the screen| UI
-    TREE -->|as get_tree| AX

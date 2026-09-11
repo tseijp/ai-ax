@@ -20,39 +20,7 @@ The assumed stack is Hono on Cloudflare Workers. Realtime sync is partyserver �
 
 The whole library is one loop: the browser and the agent join the same room, and every operation — clicked or tool-called — lands on the same doc and syncs back to both.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Browser
-    participant Worker as Worker (hono(ai))
-    participant DO as Durable Object (Server / yjs)
-    participant Claude as Claude API
-
-    Browser->>Worker: websocket /parties/v1/my-room (session cookie)
-    Worker->>Worker: own({ env, sub, path })
-    alt room denied
-        Worker-->>Browser: 401 / 403
-    else room granted
-        Worker->>DO: forward with x-user-sub / x-user-path, alias rewritten to the granted room
-        DO->>DO: onLoad = config.load(snapshot)
-        DO-->>Browser: yjs sync (tree = screen)
-    end
-
-    Browser->>Worker: POST /api/llm { prompt } (session cookie)
-    Worker->>Worker: own() again, then mint grant jwt { sub, path }
-    Worker->>Claude: messages + mcp_servers { url: /api/mcp, authorization_token: grant }
-    loop every tool call
-        Claude->>Worker: POST /api/mcp (Bearer grant)
-        Worker->>Worker: verify signature, own() decides the room
-        Worker->>DO: act { name, input } with user headers
-        DO->>DO: run the same action the UI calls (client-side acts round-trip over the doc)
-        DO-->>Browser: yjs sync (the agent's move appears on screen)
-        DO-->>Claude: tool result
-    end
-    Claude-->>Worker: streamed reply
-    Worker-->>Browser: text stream ([tool] lines, [usage] line)
-    DO->>DO: onSave = config.save(snapshot) on debounce / alarm / disconnect
-```
+![diagram](https://r.tsei.jp/ai-ax/diagram.svg)
 
 ### One action
 

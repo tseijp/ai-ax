@@ -64,4 +64,10 @@ export const ai = x<State>({ turn: 'o', status: '' }, { name: 'demo', tree: '盤
                 setAtom(busyAtom, false)
                 return `chat sent: ${prompt}`
         })
+export const play = async (cell: number) => {
+        if (busyAtom.value || ai.turn !== 'o') return
+        await ai.place_mark({ cell })
+        if (ai.status || (ai.turn as string) !== 'x') return
+        void ai.send_chat({ prompt: 'あなたの番だよ' })
+}
 export default ai
