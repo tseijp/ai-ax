@@ -46,7 +46,8 @@ export interface Config {
         maxAge?: number
         cookie?: Cookie
         providers?: any[]
-        keys?: string[]
+        ui?: string[]
+        history?: object
         load?: (at: Saved) => Promise<any>
         save?: (at: Saved, buf: Uint8Array) => Promise<any>
 }
@@ -65,22 +66,22 @@ export interface Define<T extends object> {
 }
 export type Ai<T extends object = {}> = T & {
         config: Config
-        context: Record<string, any>
         side: Side
+        actions: Map<string, ActionDef>
         action: Define<T>
         client: Define<T>
         server: Define<T>
         describe(text: string): Ai<T>
         describe<U extends object>(text: string, fn: (ai: Ai<T>) => Ai<U>): Ai<T & U>
-        abstract<N extends string>(name: N, schema?: Shape): Ai<T & Record<N, (input?: any) => Promise<any>>>
+        abstract<N extends string>(name: N): Ai<T & Record<N, (input?: any) => any>>
         override(name: string, fn: (input: any, next: (input: any) => Promise<any>, ai: any) => any): Ai<T>
-        use(context: object): Ai<T>
         data<V = any>(name?: string): Y.Map<V>
+        open(doc?: Y.Doc, wrap?: (run: () => Promise<any>) => Promise<any>): Ai<T>
+        call(name: string, input?: any): Promise<any>
         rows<V = any>(prefix: string): V[]
         scan<V = any>(prefix: string): V[]
         wipe(prefix: string): void
         tx(fn: () => void, origin?: any): void
         history(options?: object): Y.UndoManager
-        call(name: string, input?: any): Promise<any>
+        snapshot(): Uint8Array
 }
-

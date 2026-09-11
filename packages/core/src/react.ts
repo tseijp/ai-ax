@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import type { Ai } from './types'
 import type { Route } from './client'
 import type { ReactNode } from 'react'
 export const atom = <T>(initial: T) => ({ value: initial, listeners: new Set<(v: T) => void>() })
@@ -28,14 +29,13 @@ export const AtomValue = <T>({ atom, children }: { atom: Atom<T>; children: (v: 
 }
 export const useClient = <T extends object>(ai: T, route?: Route): T => {
         const [, bump] = useState(0)
-        const link = (ai as any).link
         useEffect(() => {
+                void import('./client').then(({ client }) => client(ai, route))
+                const map = (ai as Ai).data()
                 const fn = () => bump((x: number) => x + 1)
-                if (!link) return void import('./client').then(({ client }) => (client(ai, route), fn()))
-                const map = link.doc.getMap('tree')
                 map.observe(fn)
                 return () => map.unobserve(fn)
-        }, [link])
+        }, [ai])
         return ai
 }
 export const Client = <T extends object>({ ai, route, children }: { ai: T; route?: Route; children: (ai: T) => ReactNode }): ReactNode => {

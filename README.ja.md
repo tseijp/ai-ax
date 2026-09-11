@@ -83,9 +83,9 @@ export default x(
 
 ### One tree
 
-共有されるすべての state は単一の yjs map に住む。第一引数で宣言した state は素の property として読み書きでき — 上の `ai.count = 3` は接続中のすべてのブラウザと、agent の次の `get_tree` に同期する — 画面の path を key にする app のためには `ai.data()` が下層の `Y.Map` を露出する。`ai.rows(prefix)`・`ai.scan(prefix)`・`ai.wipe(prefix)` は反復 entry の照会と削除、`ai.tx(fn, origin?)` は書き込みの 1 transaction 化、`ai.history(options?)` は同じ map の上の undo manager。
+共有されるすべての state は単一の yjs map に住む。第一引数で宣言した state は素の property として読み書きでき — 上の `ai.count = 3` は接続中のすべてのブラウザと、agent の次の `get_tree` に同期する — 宣言していない key も同じ proxy を通る。反復する行は `name/id` の key 規約で `ai['files/a.txt'] = entry`・`ai['files/a.txt']`・`delete ai['files/a.txt']` と読み書きする。`ai.rows(prefix)` は prefix 直下の子を `pos` 順に列挙し、`ai.scan(prefix)` は子孫すべてを列挙し、`ai.wipe(prefix)` はそれらを削除する。`ai.tx(fn, origin?)` は書き込みの 1 transaction 化、`ai.history(options?)` は同じ map の上の undo manager。`ai.data()` が下層の `Y.Map` を露出するのは、property では表現できない `observe` 購読と全 key の走査のためだけ。
 
-tree は永続化の単位でもある。`config.load` は doc が最初に起きたとき snapshot を復元し、`config.save` は update の debounce・durable な alarm・切断のたびに snapshot を保存する — これが Durable Object の hibernation を生き延びる仕組み — `snapshot(doc, keys?)` は doc 全体または指定した map だけを encode する。`lobby` room は永続化を完全に skip するので、匿名の top page は storage に触れずに遊べる。共有 tree にも snapshot にも入れたくない state は、意図して道から降りる。`ai-ax/react` entry は IME の buffer や開いている popup のような browser local な値のための小さな atom store (`atom`、`setAtom`、`useAtomValue`) を同梱する。
+tree は永続化の単位でもある。`config.load` は doc が最初に起きたとき snapshot を復元し、`config.save` は update の debounce・durable な alarm・切断のたびに snapshot を保存する — これが Durable Object の hibernation を生き延びる仕組み — `ai.snapshot()` がそれを encode する。`config.ui` は揮発 key を宣言する (末尾 `/` は prefix 扱い)。揮発 key は同期され `get_tree` にも現れるが、snapshot と undo の capture からは除外されるので、保存された file には制作物だけが残り、開いていた menu は残らない。`config.history` は `captureTimeout` などの `Y.UndoManager` option を merge する。`lobby` room は永続化を完全に skip するので、匿名の top page は storage に触れずに遊べる。共有 tree に入れたくない state は、意図して道から降りる。`ai-ax/react` entry は IME の buffer や chat stream のような browser local な値のための小さな atom store (`atom`、`setAtom`、`useAtomValue`) を同梱する。
 
 ```ts
 x(
@@ -109,11 +109,14 @@ app が library に触れるのは 1 つの `ai` object を通してだけで、
 // index.ts (worker + Durable Object)
 import { Hono } from 'hono'
 import { hono } from 'ai-ax/hono'
+import { Server } from 'ai-ax/server'
 import { PROMPT } from './prompt'
 import ai from './actions'
 
 export default new Hono().use('*', hono(ai, { system: PROMPT }))
-export { Server as PartyServer } from 'ai-ax/server'
+export class PartyServer extends Server {
+        ai = ai
+}
 ```
 
 ```tsx
@@ -127,9 +130,9 @@ const App = () => {
 }
 ```
 
-`hono(ai, extra?)` は `/parties/*` を websocket 同期へ、MCP endpoint・LLM relay・Auth.js session をそれぞれの処理へ routing し、それ以外はすべて app 自身の route に fall through させる。`extra` には system prompt や Auth.js の `adapter` のような server 専用 config を merge でき、これらはブラウザの bundle に入らない。`Server` は Durable Object で、hibernation をまたいで所有ユーザーを記録し、action の実行を直列化し、`load` / `save` hook を駆動する。`useClient(ai)` は 1 回だけ接続して tree の変化ごとに再描画し (`Client` が component 形、`client(ai)` が React なしの形)、`hydrate(ai, entries)` は公開済みの JSON snapshot から local doc を満たし、Durable Object を一切起こさない。
+`hono(ai, extra?)` は `/parties/*` を websocket 同期へ、MCP endpoint・LLM relay・Auth.js session をそれぞれの処理へ routing し、それ以外はすべて app 自身の route に fall through させる。`extra` には system prompt や Auth.js の `adapter` のような server 専用 config を merge でき、これらはブラウザの bundle に入らない。`Server` は Durable Object で、app の subclass が唯一の `ai` を代入し (`class PartyServer extends Server { ai = ai }`)、hibernation をまたいで所有ユーザーを記録し、action の実行を直列化し、`load` / `save` hook を駆動する。`useClient(ai)` は 1 回だけ接続して tree の変化ごとに再描画し (`Client` が component 形、`client(ai)` が React なしの形。`route.synced` は最初の同期後に呼ばれ、`route.room: ''` は接続せず local doc を開く)、`hydrate(ai, entries)` はその local doc を公開済みの JSON snapshot から満たし、Durable Object を一切起こさない。
 
-runtime にしか存在しない値 — Cloudflare の binding、認可されたユーザー、room — も module の global 変数ではなく同じ道を通る。server が `ai.use({ ... })` で注入し、すべての implementation は第二引数として `ai` を受け取る。`.abstract(name)` は誰かが実装する前から action が呼べる関数を宣言し、`.override(name, (input, next, ai) => ...)` は onion 型で実装を供給または wrap する。`next(input)` は下にあったものを実行する。override は tool 自体にも割り込めるので、Claude API が送ってきた変数を action の実行前にブラウザ側で書き換えるのはこの仕組み。
+runtime にしか存在しない値 — Cloudflare の binding、認可されたユーザー、room — も module の global 変数ではなく同じ道を通る。`.abstract(name)` は誰かが実装する前から action が呼べる関数を宣言し、`.override(name, (input, next, ai) => ...)` は onion 型で実装を供給または wrap する。`next(input)` は下にあったものを実行する。Durable Object は毎回の実行前に既知の abstract を 1 つだけ override する: `ai.peer()` は認可済みの `{ env, room, sub, path }` を返し、それ以外に app が必要とするもの (R2 client や sandbox runner) は app が actions で宣言し `PartyServer` で override する abstract になる。override は tool 自体にも割り込めるので、Claude API が送ってきた変数を action の実行前にブラウザ側で書き換えるのはこの仕組み。
 
 `ai-ax/client` の `createStream()` は relay の wire format のブラウザ側。relay への `POST` は plain text を stream し、`[tool]` 行が各 MCP call を、末尾の `[usage]` 行が turn の終わりを示す。`parse` / `send` / 過去 `messages` の replay が、app が format 自体に触れずに会話を描画・継続するために必要な部品になる。
 
@@ -151,8 +154,8 @@ runtime にしか存在しない値 — Cloudflare の binding、認可された
 | -------------- | -------------------------------------------------------- | --------------------- |
 | `ai-ax`        | `x`                                                      | どこでも (isomorphic) |
 | `ai-ax/hono`   | `hono`                                                   | worker                |
-| `ai-ax/server` | `Server`, `snapshot`                                     | Durable Object        |
-| `ai-ax/client` | `client`, `hydrate`, `createStream`, `ALIAS`             | browser               |
+| `ai-ax/server` | `Server`                                                 | Durable Object        |
+| `ai-ax/client` | `client`, `hydrate`, `createStream`                      | browser               |
 | `ai-ax/react`  | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue` | browser (React)       |
 | `ai-ax/const`  | protocol 定数 (path、header 名)                          | 両方                  |
 
@@ -167,7 +170,8 @@ worker は export した `Server` class を指す `v1` という名前の Durabl
 | lobby     | `string`                   | なし                                      | 永続化しない匿名 room を 1 つ                       |
 | load      | `(at: Saved) => buf`       | なし                                      | doc 初回 load 時の snapshot 復元                    |
 | save      | `(at: Saved, buf) => void` | なし                                      | debounce / alarm / 切断時の snapshot 保存           |
-| keys      | `string[]`                 | doc 全体                                  | snapshot に含める map 名                            |
+| ui        | `string[]`                 | `[]`                                      | 揮発 key (末尾 `/` は prefix)。undo / save の対象外 |
+| history   | `object`                   | なし                                      | `Y.UndoManager` の追加 option (`captureTimeout` 等) |
 | alias     | `string`                   | `'my-room'`                               | 「自分の room」を意味する接続名。`own` が書き換える |
 | system    | `string`                   | `''`                                      | LLM の system prompt                                |
 | model     | `string`                   | `'claude-sonnet-5'`                       | Claude API の model id                              |
