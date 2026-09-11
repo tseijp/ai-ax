@@ -9,7 +9,7 @@ import { ai } from './action'
 type Env = { my_d1_aiax: D1Database }
 const app = new Hono<{ Bindings: Env }>()
         .use(logger())
-        .use('*', hono(ai, { system: PROMPT, host: 'c8514zph-5173.jpe1.devtunnels.ms', adapter: (e: Env) => DrizzleAdapter(drizzle(e.my_d1_aiax)) }))
+        .use('*', hono(ai, { system: PROMPT, adapter: (e: Env) => DrizzleAdapter(drizzle(e.my_d1_aiax)) }))
         .get('/api/res', (c) => c.text('ok'))
         .use('/api/auth/*', authHandler())
         .use('/api/v1/*', verifyAuth())
