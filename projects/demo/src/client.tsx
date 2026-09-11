@@ -4,7 +4,6 @@ import { createRoot } from 'react-dom/client'
 import useSWRImmutable from 'swr/immutable'
 import { useAtomValue, useClient } from 'ai-ax/src/react'
 import { ai, board, busyAtom, chatAtom, play } from './action'
-import { client } from 'ai-ax/client'
 const captionOf = (turn: string, status: string): string => {
         if (status === 'draw') return '引き分け'
         if (status === 'o') return 'あなたの勝ち！'
@@ -39,7 +38,7 @@ const Chat = () => {
         )
 }
 const Game = () => {
-        const { turn, status } = useClient(client(ai))
+        const { turn, status } = useClient(ai)
         return (
                 <main className="flex min-h-dvh flex-col items-center gap-6 p-8">
                         <h1 className="text-2xl font-bold">マルバツゲーム vs Claude</h1>
