@@ -9,11 +9,12 @@ type Value<Z> = Z extends ZodType<infer O> ? O : any
 type Opt<S> = { [K in keyof S]: undefined extends Value<S[K]> ? K : never }[keyof S]
 type Input<S> = S extends ZodType<infer O> ? O : { [K in Exclude<keyof S, Opt<S>>]: Value<S[K]> } & { [K in Opt<S>]?: Value<S[K]> }
 type Result<F> = F extends AnyFn ? (Awaited<ReturnType<F>> extends { default: infer D } ? (D extends AnyFn ? Awaited<ReturnType<D>> : Awaited<ReturnType<F>>) : Awaited<ReturnType<F>>) : never
+type Part = string | Shape | AnyFn
+type FnOf<A> = A extends readonly [infer H, ...infer R] ? (H extends AnyFn ? H : FnOf<R>) : never
+type SchemaOf<A> = A extends readonly [infer H, ...infer R] ? (H extends AnyFn ? SchemaOf<R> : H extends string ? SchemaOf<R> : H) : unknown
+type Tool<S, F> = unknown extends S ? (input?: any) => Promise<Result<F>> : (input: Input<S>) => Promise<Result<F>>
 export interface Define<T extends object> {
-        <N extends string, F extends AnyFn>(name: N, fn: F): Ai<T & Record<N, (input?: any) => Promise<Result<F>>>>
-        <N extends string, F extends AnyFn>(name: N, desc: string, fn: F): Ai<T & Record<N, (input?: any) => Promise<Result<F>>>>
-        <N extends string, S extends Shape, F extends AnyFn>(name: N, schema: S, fn: F): Ai<T & Record<N, (input: Input<S>) => Promise<Result<F>>>>
-        <N extends string, S extends Shape, F extends AnyFn>(name: N, desc: string, schema: S, fn: F): Ai<T & Record<N, (input: Input<S>) => Promise<Result<F>>>>
+        <N extends string, A extends readonly [Part, ...Part[]]>(name: N, ...parts: A): Ai<T & Record<N, Tool<SchemaOf<A>, FnOf<A>>>>
 }
 export type Ai<T extends object = {}> = T & {
         config: Config
@@ -46,9 +47,9 @@ const manager = (options?: object): Y.UndoManager => {
 const isZod = (schema: any) => !!schema && typeof schema.parse === 'function'
 const shaped = (schema: any) => (isZod(schema) ? { value: schema } : schema)
 const unwrap = (schema: any, input: any) => (isZod(schema) && input && typeof input === 'object' && 'value' in input ? input.value : input)
-export function aiax<P extends object>(params: P, config?: Config): Ai<P>
-export function aiax<P extends object = {}>(params?: Partial<P>, config?: Config): Ai<P>
-export function aiax(params: any = {}, config: Config = {}): any {
+export function x<P extends object>(params: P, config?: Config): Ai<P>
+export function x<P extends object = {}>(params?: Partial<P>, config?: Config): Ai<P>
+export function x(params: any = {}, config: Config = {}): any {
         const context: Record<string, any> = {}
         const overrides = new Map<string, AnyFn>()
         const abstracts = new Set<string>()
@@ -61,9 +62,9 @@ export function aiax(params: any = {}, config: Config = {}): any {
         const define =
                 (at: Side) =>
                 (name: string, ...rest: any[]) => {
-                        const fn = rest.pop()
-                        const desc = typeof rest[0] === 'string' ? rest.shift() : ''
-                        const schema = rest.shift()
+                        const desc = rest.find((part) => typeof part === 'string') ?? ''
+                        const fn = rest.find((part) => typeof part === 'function')
+                        const schema = rest.find((part) => part && typeof part === 'object')
                         const base = async (input: any) => {
                                 const raw = unwrap(schema, input)
                                 const loaded = await fn(raw, ai)

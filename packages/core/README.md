@@ -77,7 +77,7 @@ export default x(
         .server('heavy', 'Run heavy work on the server', { src: z.string() }, () => import('./heavy'))
 ```
 
-Each definition takes `(name, description?, schema?, implementation)`. The implementation is either an inline function or a dynamic import whose default export receives `(input, ai)`, so heavy or browser-incompatible code stays out of the other side's bundle. `.action` runs on whichever side called it, `.client` only in the browser, `.server` only in the Durable Object; when the other side calls it, the request travels over the shared doc and the result travels back, so a tool call from the LLM can open a dialog in the connected browser and return what the user did. `.describe(text, fn)` blocks nest, and their texts concatenate hierarchically into the MCP tool description. `get_tree` is built in — every service exposes the same observation tool, and `config.tree` replaces its description.
+Each definition takes the tool name first, and after that the description, the zod schema and the implementation in any order — each part is recognized by its type, so an inline handler reads hono-like as `(name, schema, fn)` while a dynamic import reads `(name, () => import('./x'), description, schema)` with the schema at the end where the whole list scans best. The implementation is either an inline function or a dynamic import whose default export receives `(input, ai)`, so heavy or browser-incompatible code stays out of the other side's bundle. `.action` runs on whichever side called it, `.client` only in the browser, `.server` only in the Durable Object; when the other side calls it, the request travels over the shared doc and the result travels back, so a tool call from the LLM can open a dialog in the connected browser and return what the user did. `.describe(text, fn)` blocks nest, and their texts concatenate hierarchically into the MCP tool description. `get_tree` is built in — every service exposes the same observation tool, and `config.tree` replaces its description.
 
 The declared names and schemas flow into the type of `ai`: `ai.overwrite({ count: 3 })` typechecks, `ai.overwrite(true)` and `ai.missing()` do not.
 
@@ -175,6 +175,7 @@ The worker expects a Durable Object binding named `v1` pointing at the exported 
 | maxTokens | `number`                   | `32000`                                   | max_tokens per response                               |
 | maxTurns  | `number`                   | `10`                                      | upper bound of pause_turn continuations               |
 | binding   | `string`                   | `'v1'`                                    | Durable Object binding name                           |
+| host      | `string`                   | request host                              | public host the Claude API reaches the MCP through    |
 | endpoint  | `string`                   | `'/api/mcp'`                              | MCP endpoint path                                     |
 | relay     | `string`                   | `'/api/llm'`                              | LLM relay path                                        |
 | version   | `string`                   | `'1.0.0'`                                 | MCP server version string                             |

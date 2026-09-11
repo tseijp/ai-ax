@@ -77,7 +77,7 @@ export default x(
         .server('heavy', 'Run heavy work on the server', { src: z.string() }, () => import('./heavy'))
 ```
 
-各定義は `(name, description?, schema?, implementation)` を取る。implementation は inline の関数か、default export が `(input, ai)` を受ける dynamic import のどちらかで、重いコードやブラウザで動かないコードは反対側の bundle から外れる。`.action` は呼んだ側で、`.client` はブラウザだけで、`.server` は Durable Object だけで実行される。反対側から呼ばれた場合は共有 doc の上を request が渡り、結果が返ってくるので、LLM からの tool call が接続中のブラウザで dialog を開き、ユーザーが選んだ結果を返すこともできる。`.describe(text, fn)` block は入れ子にでき、その text は階層的に連結されて MCP tool の説明文になる。`get_tree` は built-in — すべての service が同じ観測 tool を持ち、`config.tree` がその説明文を差し替える。
+各定義は tool 名だけを先頭に取り、それ以降の description・zod schema・implementation は順不同 — 各部分は型で判別されるため、inline handler は hono 風に `(name, schema, fn)`、dynamic import は schema を末尾に置いた `(name, () => import('./x'), description, schema)` と、全体が最も読みやすい並びで書ける。implementation は inline の関数か、default export が `(input, ai)` を受ける dynamic import のどちらかで、重いコードやブラウザで動かないコードは反対側の bundle から外れる。`.action` は呼んだ側で、`.client` はブラウザだけで、`.server` は Durable Object だけで実行される。反対側から呼ばれた場合は共有 doc の上を request が渡り、結果が返ってくるので、LLM からの tool call が接続中のブラウザで dialog を開き、ユーザーが選んだ結果を返すこともできる。`.describe(text, fn)` block は入れ子にでき、その text は階層的に連結されて MCP tool の説明文になる。`get_tree` は built-in — すべての service が同じ観測 tool を持ち、`config.tree` がその説明文を差し替える。
 
 宣言した名前と schema は `ai` の型に流れ込む。`ai.overwrite({ count: 3 })` は型検査を通り、`ai.overwrite(true)` と `ai.missing()` は通らない。
 
@@ -175,6 +175,7 @@ worker は export した `Server` class を指す `v1` という名前の Durabl
 | maxTokens | `number`                   | `32000`                                   | 応答あたりの max_tokens                             |
 | maxTurns  | `number`                   | `10`                                      | pause_turn 継続の上限                               |
 | binding   | `string`                   | `'v1'`                                    | Durable Object の binding 名                        |
+| host      | `string`                   | request の host                           | Claude API が MCP へ到達する公開 host               |
 | endpoint  | `string`                   | `'/api/mcp'`                              | MCP endpoint の path                                |
 | relay     | `string`                   | `'/api/llm'`                              | LLM relay の path                                   |
 | version   | `string`                   | `'1.0.0'`                                 | MCP server の version 文字列                        |

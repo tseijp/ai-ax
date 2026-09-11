@@ -37,6 +37,7 @@ export interface Config {
         maxTokens?: number
         maxTurns?: number
         binding?: string
+        host?: string
         endpoint?: string
         relay?: string
         version?: string
