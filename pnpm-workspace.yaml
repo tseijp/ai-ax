@@ -5,3 +5,5 @@ allowBuilds:
 packages:
         - 'packages/*'
         - 'projects/*'
+minimumReleaseAgeExclude:
+        - ai-ax

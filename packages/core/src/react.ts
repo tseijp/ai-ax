@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { Ai } from './types'
-import type { Route } from './client'
+import type { Ai, Route } from './types'
 import type { ReactNode } from 'react'
 export const atom = <T>(initial: T) => ({ value: initial, listeners: new Set<(v: T) => void>() })
 export type Atom<T> = ReturnType<typeof atom<T>>

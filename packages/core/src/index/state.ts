@@ -16,7 +16,7 @@ export const createState = (config: Config, data: () => Y.Map<any>) => {
                 },
                 history(options?: object) {
                         const map = data()
-                        if (!_managers.has(map)) _managers.set(map, new Y.UndoManager(map, { _captureTransaction: _capture, ...config.history, ...options } as any))
+                        if (!_managers.has(map)) _managers.set(map, new Y.UndoManager(map, { captureTransaction: _capture, ...config.history, ...options } as any))
                         return _managers.get(map)!
                 },
                 snapshot(): Uint8Array {

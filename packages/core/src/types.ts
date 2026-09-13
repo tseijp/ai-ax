@@ -25,6 +25,13 @@ export interface Cookie {
         apex: string
         services: string[]
 }
+export interface Route {
+        room?: string
+        path?: string
+        host?: string
+        party?: string
+        synced?: () => void
+}
 export interface Config {
         name?: string
         tree?: string
