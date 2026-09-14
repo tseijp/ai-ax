@@ -2,14 +2,16 @@ import * as Y from 'yjs'
 import type { ActionDef, Side } from '../types'
 type Wrap = (run: () => Promise<any>) => Promise<any>
 export const createSync = (side: Side, actions: Map<string, ActionDef>) => {
-        let _active = new Y.Doc()
+        // @MEMO worker の global scope (module 評価時) は乱数生成が禁止されており、Y.Doc は client id に乱数を引くため、doc は最初の handler 実行まで遅延生成する
+        let _active: Y.Doc | null = null
+        const _doc = () => (_active ??= new Y.Doc())
         const _wired = new WeakSet<Y.Doc>()
         const _wraps = new WeakMap<Y.Doc, Wrap>()
         const _waiters = new Map<string, (value: any) => void>()
         const open = (doc?: Y.Doc, wrap?: Wrap) => {
                 if (doc) _active = doc
-                if (wrap) _wraps.set(_active, wrap)
-                const d = _active
+                if (wrap) _wraps.set(_doc(), wrap)
+                const d = _doc()
                 if (_wired.has(d)) return
                 _wired.add(d)
                 const reqs = d.getMap<any>('act-req')
@@ -34,7 +36,7 @@ export const createSync = (side: Side, actions: Map<string, ActionDef>) => {
         }
         return {
                 open,
-                data: <T = any>(name = 'tree'): Y.Map<T> => _active.getMap<T>(name),
+                data: <T = any>(name = 'tree'): Y.Map<T> => _doc().getMap<T>(name),
                 call(name: string, input?: any): Promise<any> {
                         const found = actions.get(name)
                         if (!found) return Promise.reject(new Error(`unknown action: ${name}`))
@@ -42,7 +44,7 @@ export const createSync = (side: Side, actions: Map<string, ActionDef>) => {
                         return new Promise((res) => {
                                 const id = crypto.randomUUID()
                                 _waiters.set(id, res)
-                                _active.getMap<any>('act-req').set(id, { name, input })
+                                _doc().getMap<any>('act-req').set(id, { name, input })
                         })
                 },
         }
