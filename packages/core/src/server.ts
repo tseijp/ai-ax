@@ -1,44 +1,33 @@
 import { YServer } from 'y-partyserver'
 import * as Y from 'yjs'
-import { actions, bind, init } from './index'
-import { current } from './index'
 import { PATH_HEADER, SUB_HEADER } from './const'
-import type { Config, Grant } from './types'
+import type { Ai, Config, Grant } from './types'
 const ALARM_MS = 70000
-export const snapshot = (doc: Y.Doc, keys?: string[]): Uint8Array => {
-        if (!keys) return Y.encodeStateAsUpdate(doc)
-        const out = new Y.Doc()
-        out.transact(() => {
-                keys.forEach((name) => {
-                        const from = doc.getMap<any>(name)
-                        const to = out.getMap<any>(name)
-                        from.forEach((v, k) => to.set(k, v instanceof Y.AbstractType ? (v as any).clone() : v))
-                })
-        })
-        return Y.encodeStateAsUpdate(out)
-}
 export class Server extends YServer {
         static options = { hibernate: true }
         static callbackOptions = { debounceWait: 60000, debounceMaxWait: 60000 }
         declare env: any
         declare ctx: any
-        ai = current()
+        ai: Ai = null as any
         sub = ''
         path = ''
         grant: Grant | null = null
         queue: Promise<any> = Promise.resolve()
         hook = (run: () => Promise<any>) => run()
+        wire = () => this.ai.open(this.document, (run: () => Promise<any>) => this.wrap(run))
         wrap = (run: () => Promise<any>) => {
                 const grant = this.grant
                 this.grant = null
                 const exec = async () => {
-                        this.ai.use({ env: this.env, room: this.name, ...(grant ?? (await this.owner())) })
+                        const peer = { env: this.env, room: this.name, ...(grant ?? (await this.owner())) }
+                        this.wire()
+                        this.ai.override('peer', () => peer)
                         return this.hook(run)
                 }
                 this.queue = this.queue.then(exec, exec)
                 return this.queue
         }
-        call = init(this.document, (run) => this.wrap(run))
+        call = (name: string, input?: any) => (this.wire(), this.ai.call(name, input))
         conf(): Config {
                 return this.ai?.config ?? {}
         }
@@ -73,6 +62,7 @@ export class Server extends YServer {
                 await this.remember(grant.sub, grant.path)
         }
         async onStart() {
+                this.wire()
                 await super.onStart()
                 if (!this.conf().save) return
                 this.document.on('update', () => {
@@ -86,6 +76,7 @@ export class Server extends YServer {
                 return super.onConnect(conn, ctx)
         }
         async onLoad() {
+                this.wire()
                 const load = this.conf().load
                 if (!load || this.isLobby()) return
                 const buf = await load(this.saved(await this.owner()))
@@ -96,7 +87,8 @@ export class Server extends YServer {
                 if (!save || this.isLobby()) return
                 const grant = await this.owner()
                 if (!grant.sub) return
-                await save(this.saved(grant), snapshot(this.document, this.conf().keys))
+                this.wire()
+                await save(this.saved(grant), this.ai.snapshot())
         }
         async onAlarm() {
                 await this.onSave()
@@ -106,10 +98,10 @@ export class Server extends YServer {
                 await this.onSave()
         }
         async onRequest(request: Request): Promise<Response> {
-                bind(this.document)
+                this.wire()
                 if (request.method !== 'POST') return new Response('Not Found', { status: 404 })
                 const { name, input } = (await request.json()) as { name: string; input: any }
-                if (actions.get(name)?.side === 'client') return Response.json({ ok: true, result: await this.call(name, input) })
+                if (this.ai.actions.get(name)?.side === 'client') return Response.json({ ok: true, result: await this.call(name, input) })
                 await this.onAct(this.grantOf(request), request)
                 return Response.json({ ok: true, result: await this.wrap(() => this.call(name, input)) })
         }

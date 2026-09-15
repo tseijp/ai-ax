@@ -51,9 +51,9 @@ The declared names and schemas flow into the type of `ai`: `ai.overwrite({ count
 
 ### One tree
 
-All shared state lives in a single yjs map. State declared in the first argument is read and written through plain properties — `ai.count = 3` above syncs to every connected browser and to the agent's next `get_tree` — and `ai.data()` exposes the underlying `Y.Map` for apps that key their state by screen paths. `ai.rows(prefix)`, `ai.scan(prefix)` and `ai.wipe(prefix)` query and clear repeated entries, `ai.tx(fn, origin?)` groups writes into one transaction, and `ai.history(options?)` is the undo manager over the same map.
+All shared state lives in a single yjs map. State declared in the first argument is read and written through plain properties — `ai.count = 3` above syncs to every connected browser and to the agent's next `get_tree` — and any undeclared key travels the same proxy: `ai['files/a.txt'] = entry`, `ai['files/a.txt']` and `delete ai['files/a.txt']` are how repeated rows live under a `name/id` convention. `ai.rows(prefix)` lists the direct children of a prefix sorted by `pos`, `ai.scan(prefix)` lists every descendant, `ai.wipe(prefix)` clears them, `ai.tx(fn, origin?)` groups writes into one transaction, and `ai.history(options?)` is the undo manager over the same map. `ai.data()` exposes the underlying `Y.Map` only for what a property can never express — `observe` subscriptions and whole-tree iteration.
 
-The tree is also the persistence unit. `config.load` restores a snapshot when the doc first wakes, `config.save` persists one on the update debounce, on a durable alarm and on every disconnect — which is what survives Durable Object hibernation — and `snapshot(doc, keys?)` encodes the whole doc or only the named maps. A `lobby` room skips persistence entirely, so an anonymous top page stays playable without touching storage. State that should stay out of the shared tree and out of snapshots deliberately steps off the road: the `ai-ax/react` entry ships a small atom store (`atom`, `setAtom`, `useAtomValue`) for browser-local values like an IME buffer or an open popup.
+The tree is also the persistence unit. `config.load` restores a snapshot when the doc first wakes, `config.save` persists one on the update debounce, on a durable alarm and on every disconnect — which is what survives Durable Object hibernation — and `ai.snapshot()` encodes it. `config.ui` names the volatile keys (a trailing `/` marks a prefix): they still sync and still show up in `get_tree`, but they are excluded from both the snapshot and the undo capture, so a saved file holds the work and not the open menus. `config.history` merges extra `Y.UndoManager` options such as `captureTimeout`. A `lobby` room skips persistence entirely, so an anonymous top page stays playable without touching storage. State that should stay out of the shared tree entirely deliberately steps off the road: the `ai-ax/react` entry ships a small atom store (`atom`, `setAtom`, `useAtomValue`) for browser-local values like an IME buffer or a chat stream.
 
 ```ts
 x(
@@ -77,11 +77,14 @@ The app touches the library through the one `ai` object, and each runtime has ex
 // index.ts (worker + Durable Object)
 import { Hono } from 'hono'
 import { hono } from 'ai-ax/hono'
+import { Server } from 'ai-ax/server'
 import { PROMPT } from './prompt'
 import ai from './actions'
 
 export default new Hono().use('*', hono(ai, { system: PROMPT }))
-export { Server as PartyServer } from 'ai-ax/server'
+export class PartyServer extends Server {
+        ai = ai
+}
 ```
 
 ```tsx
@@ -95,9 +98,9 @@ const App = () => {
 }
 ```
 
-`hono(ai, extra?)` routes `/parties/*` to websocket sync, the MCP endpoint, the LLM relay and the Auth.js session, and lets everything else fall through to the app's own routes; `extra` merges server-only config such as the system prompt or an Auth.js `adapter`, so they never enter the browser bundle. `Server` is the Durable Object: it records the owning user across hibernation, serializes action execution, and drives the `load` / `save` hooks. `useClient(ai)` connects once and re-renders on every tree change (`Client` is the component form, `client(ai)` the non-React form), and `hydrate(ai, entries)` fills a local doc from a published JSON snapshot without waking a Durable Object at all.
+`hono(ai, extra?)` routes `/parties/*` to websocket sync, the MCP endpoint, the LLM relay and the Auth.js session, and lets everything else fall through to the app's own routes; `extra` merges server-only config such as the system prompt or an Auth.js `adapter`, so they never enter the browser bundle. `Server` is the Durable Object: the app subclass assigns it the one `ai` (`class PartyServer extends Server { ai = ai }`), and it records the owning user across hibernation, serializes action execution, and drives the `load` / `save` hooks. `useClient(ai)` connects once and re-renders on every tree change (`Client` is the component form, `client(ai)` the non-React form; `route.synced` fires after the first sync, and `route.room: ''` opens the local doc without any connection), and `hydrate(ai, entries)` fills that local doc from a published JSON snapshot without waking a Durable Object at all.
 
-Runtime-only values — Cloudflare bindings, the authorized user, the room — travel the same road instead of module globals: the server injects them with `ai.use({ ... })`, and every implementation receives `ai` as its second argument. `.abstract(name)` declares a function that actions may call before anyone has implemented it, and `.override(name, (input, next, ai) => ...)` supplies or wraps implementations onion-style, where `next(input)` runs whatever was underneath. Overrides intercept tools too, which is how a browser rewrites the variables the Claude API sends before an action runs.
+Runtime-only values — Cloudflare bindings, the authorized user, the room — travel the same road instead of module globals. `.abstract(name)` declares a function that actions may call before anyone has implemented it, and `.override(name, (input, next, ai) => ...)` supplies or wraps implementations onion-style, where `next(input)` runs whatever was underneath. The Durable Object overrides one well-known abstract before every execution: `ai.peer()` returns the authorized `{ env, room, sub, path }`, and everything else an app needs (an R2 client, a sandbox runner) is an abstract the app declares in its actions and overrides in its `PartyServer`. Overrides intercept tools too, which is how a browser rewrites the variables the Claude API sends before an action runs.
 
 `createStream()` from `ai-ax/client` is the browser side of the relay's wire format: `POST` to the relay streams plain text in which a `[tool]` line marks each MCP call and a trailing `[usage]` line closes the turn, and `parse` / `send` / prior-`messages` replay are the pieces an app needs to render and continue conversations without touching the format itself.
 
@@ -119,8 +122,8 @@ Browsers always connect to the alias room `my-room`, and the worker rewrites it 
 | -------------- | -------------------------------------------------------- | ----------------------- |
 | `ai-ax`        | `x`                                                      | everywhere (isomorphic) |
 | `ai-ax/hono`   | `hono`                                                   | worker                  |
-| `ai-ax/server` | `Server`, `snapshot`                                     | Durable Object          |
-| `ai-ax/client` | `client`, `hydrate`, `createStream`, `ALIAS`             | browser                 |
+| `ai-ax/server` | `Server`                                                 | Durable Object          |
+| `ai-ax/client` | `client`, `hydrate`, `createStream`                      | browser                 |
 | `ai-ax/react`  | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue` | browser (React)         |
 | `ai-ax/const`  | protocol constants (paths, header names)                 | both                    |
 
@@ -135,7 +138,8 @@ The worker expects a Durable Object binding named `v1` pointing at the exported 
 | lobby     | `string`                   | none                                      | one anonymous room without persistence                |
 | load      | `(at: Saved) => buf`       | none                                      | snapshot restore on first doc load                    |
 | save      | `(at: Saved, buf) => void` | none                                      | snapshot persist on debounce / alarm / disconnect     |
-| keys      | `string[]`                 | whole doc                                 | map names included in the snapshot                    |
+| ui        | `string[]`                 | `[]`                                      | volatile keys (trailing `/` = prefix), no undo / save |
+| history   | `object`                   | none                                      | extra `Y.UndoManager` options (e.g. `captureTimeout`) |
 | alias     | `string`                   | `'my-room'`                               | connection name meaning "my room", rewritten by `own` |
 | system    | `string`                   | `''`                                      | system prompt for the LLM                             |
 | model     | `string`                   | `'claude-sonnet-5'`                       | Claude API model id                                   |

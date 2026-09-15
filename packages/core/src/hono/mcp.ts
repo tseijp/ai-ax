@@ -5,8 +5,7 @@ import { createMiddleware } from 'hono/factory'
 import { getServerByName } from 'partyserver'
 import { readGrant } from './auth'
 import { BINDING, PATH_HEADER, SUB_HEADER } from '../const'
-import type { Config, Grant } from '../types'
-import { actions } from '../index'
+import type { ActionDef, Ai, Config, Grant } from '../types'
 const MCP_VERSION = '1.0.0'
 const callRoom = async (binding: any, room: string, grant: Grant, name: string, input: any) => {
         const stub = await getServerByName(binding, room)
@@ -14,7 +13,7 @@ const callRoom = async (binding: any, room: string, grant: Grant, name: string, 
         const res = await stub.fetch('https://internal/act', { method: 'POST', headers, body: JSON.stringify({ name, input }) })
         return res.json()
 }
-export const mcp = (config: Config) => {
+export const mcp = (ai: Ai<any>, config: Config) => {
         return createMiddleware(async (c) => {
                 const grant = await readGrant(c, config)
                 const sub = grant?.sub ?? ''
@@ -27,7 +26,7 @@ export const mcp = (config: Config) => {
                 }
                 const server = new McpServer({ name: config.name ?? 'aiax', version: config.version ?? MCP_VERSION })
                 const transport = new StreamableHTTPTransport()
-                actions.forEach((def, name) =>
+                ai.actions.forEach((def: ActionDef, name: string) =>
                         server.registerTool(name, { description: def.description, inputSchema: { ...def.input } }, async (input: any) => {
                                 const result = await callRoom(env<any>(c)[config.binding ?? BINDING], room, { sub, path }, name, input)
                                 return { content: [{ type: 'text' as const, text: JSON.stringify(result) }] }
