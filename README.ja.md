@@ -159,7 +159,7 @@ runtime にしか存在しない値 — Cloudflare の binding、認可された
 | `ai-ax/react`  | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue` | browser (React)       |
 | `ai-ax/const`  | protocol 定数 (path、header 名)                          | 両方                  |
 
-worker は export した `Server` class を指す `v1` という名前の Durable Object binding を期待し、環境には `AUTH_SECRET`・OAuth の client credential・`ANTHROPIC_API_KEY` が必要。`x(params, config)` と `hono(ai, extra)` の config key は以下。
+worker は export した `Server` class を指す `v1` という名前の Durable Object binding を期待し、環境には `AUTH_SECRET`・OAuth の client credential・`ANTHROPIC_API_KEY` が必要。`x(params, config)` と `hono(ai, extra)` の config key は以下。 環境依存の値は全て `(env) => string` の config resolver で渡し、どの環境変数を読むかは app が決める — `domain: (env) => env.AUTH_DOMAIN` は慣例であって強制ではない。`domain` は service 名の後ろに続く host の残り (本番 `.glre.dev`、検証 `-dev.glre.dev`) を返し、その環境の全 service で session cookie を共有する。値の最初の `.` 以降が cookie の domain、`.` より前が環境ごとの cookie 名 suffix になるため、同じ apex の下でも本番と検証の session は混ざらない。`apiKey` も同様に Claude API key の取り出し方で、ai-ax 側に固定の変数名はない。`secret` だけは Auth.js 自身が `AUTH_SECRET` (と `AUTH_URL`) を読む慣例を持つため、省略時はそれに従う。
 
 | key       | type                       | default                                   | 意味                                                |
 | --------- | -------------------------- | ----------------------------------------- | --------------------------------------------------- |
@@ -185,7 +185,9 @@ worker は export した `Server` class を指す `v1` という名前の Durabl
 | version   | `string`                   | `'1.0.0'`                                 | MCP server の version 文字列                        |
 | salt      | `string`                   | `'authjs.mcp-token'`                      | grant jwt の salt。service を分離する               |
 | maxAge    | `number`                   | `43200` (12h)                             | grant jwt の寿命 (秒)                               |
-| cookie    | `{ apex, services }`       | なし                                      | subdomain 間で session cookie を共有する service 群 |
 | providers | `any[]`                    | Google                                    | Auth.js の provider                                 |
+| domain    | `(env) => string`          | なし                                      | service 名の後ろに続く host の残り。cookie を共有   |
+| apiKey    | `(env) => string`          | なし                                      | Claude API key の取り出し方                         |
+| secret    | `(env) => string`          | `env.AUTH_SECRET`                         | Auth.js / grant jwt secret の取り出し方             |
 
 `x-user-sub` / `x-user-path` の header 名と anthropic-version は内部 protocol 定数であり、意図的に設定不可。protocol の両端は必ず同時に変わる必要があるため。

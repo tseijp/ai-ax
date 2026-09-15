@@ -21,10 +21,6 @@ export interface Saved extends Peer {
         room: string
 }
 export type Own = (at: Peer) => Promise<string> | string
-export interface Cookie {
-        apex: string
-        services: string[]
-}
 export interface Route {
         room?: string
         path?: string
@@ -51,8 +47,10 @@ export interface Config {
         version?: string
         salt?: string
         maxAge?: number
-        cookie?: Cookie
         providers?: any[]
+        domain?: (env: any) => string
+        apiKey?: (env: any) => string
+        secret?: (env: any) => string
         ui?: string[]
         history?: object
         load?: (at: Saved) => Promise<any>

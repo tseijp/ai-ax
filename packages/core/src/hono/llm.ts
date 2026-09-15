@@ -16,7 +16,7 @@ export const llm = (config: Config) => {
                 if (!open && !sub) return c.text('Unauthorized', 401)
                 if (!open && !(await (config.own ?? (() => ''))({ env: env(c), sub, path }))) return c.text('Forbidden', 403)
                 const host = config.host ?? c.req.header('x-original-host') ?? c.req.header('x-forwarded-host') ?? new URL(c.req.url).host
-                const ai = { key: env(c).ANTHROPIC_API_KEY, api: config.claude ?? CLAUDE_URL, name: config.name ?? 'aiax', url: `https://${host}${config.endpoint ?? MCP_PATH}`, model: model || config.model || CLAUDE_MODEL, system: config.system ?? '', maxTokens: config.maxTokens ?? MAX_TOKENS }
+                const ai = { key: config.apiKey?.(env(c)) ?? '', api: config.claude ?? CLAUDE_URL, name: config.name ?? 'aiax', url: `https://${host}${config.endpoint ?? MCP_PATH}`, model: model || config.model || CLAUDE_MODEL, system: config.system ?? '', maxTokens: config.maxTokens ?? MAX_TOKENS }
                 const mint = () => (open ? Promise.resolve('') : signGrant(c, sub, path, config))
                 const messages = [...past, { role: 'user', content: prompt }]
                 const first = await callClaude(ai, await mint(), messages)
