@@ -2,7 +2,7 @@ import { createState } from './index/state'
 import { createSync } from './index/sync'
 import { createTools } from './index/tools'
 import type { ActionDef, Ai, Config, Side } from './types'
-export type { ActionDef, Ai, Config, Cookie, Define, Grant, Own, Peer, Saved, Side } from './types'
+export type { ActionDef, Ai, Config, Define, Grant, Own, Peer, Saved, Side } from './types'
 export const side: Side = typeof window === 'undefined' ? 'server' : 'client'
 export function x<P extends object>(params: P, config?: Config): Ai<P>
 export function x<P extends object = {}>(params?: Partial<P>, config?: Config): Ai<P>

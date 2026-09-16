@@ -127,7 +127,7 @@ Browsers always connect to the alias room `my-room`, and the worker rewrites it 
 | `ai-ax/react`  | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue` | browser (React)         |
 | `ai-ax/const`  | protocol constants (paths, header names)                 | both                    |
 
-The worker expects a Durable Object binding named `v1` pointing at the exported `Server` class, and the environment needs `AUTH_SECRET`, the OAuth client credentials and `ANTHROPIC_API_KEY`. Config keys of `x(params, config)` and `hono(ai, extra)`:
+The worker expects a Durable Object binding named `v1` pointing at the exported `Server` class, and the environment needs `AUTH_SECRET`, the OAuth client credentials and `ANTHROPIC_API_KEY`. Every environment-dependent value is a config resolver of the shape `(env) => string`, so the app decides which variable to read — `domain: (env) => env.AUTH_DOMAIN` is only a convention, not a requirement. `domain` returns the host tail that follows the service name (`.glre.dev` in production, `-dev.glre.dev` in staging) and shares the session cookie across every service of that environment: its first `.` onward becomes the cookie domain and the part before it becomes a per-environment cookie name suffix, so production and staging sessions never mix even under one apex. `apiKey` resolves the Claude API key the same way and has no built-in variable name at all; `secret` falls back to `AUTH_SECRET` only because Auth.js itself owns that convention (as it owns `AUTH_URL`). Config keys of `x(params, config)` and `hono(ai, extra)`:
 
 | key       | type                       | default                                   | meaning                                               |
 | --------- | -------------------------- | ----------------------------------------- | ----------------------------------------------------- |
@@ -153,7 +153,9 @@ The worker expects a Durable Object binding named `v1` pointing at the exported 
 | version   | `string`                   | `'1.0.0'`                                 | MCP server version string                             |
 | salt      | `string`                   | `'authjs.mcp-token'`                      | grant jwt salt, separates services                    |
 | maxAge    | `number`                   | `43200` (12h)                             | grant jwt lifetime in seconds                         |
-| cookie    | `{ apex, services }`       | none                                      | services sharing a session cookie across subdomains   |
 | providers | `any[]`                    | Google                                    | Auth.js providers                                     |
+| domain    | `(env) => string`          | none                                      | host tail after the service name, shares the cookie   |
+| apiKey    | `(env) => string`          | none                                      | Claude API key resolver                               |
+| secret    | `(env) => string`          | `env.AUTH_SECRET`                         | Auth.js / grant jwt secret resolver                   |
 
 The `x-user-sub` / `x-user-path` header names and the anthropic-version are internal protocol constants and intentionally not configurable, because both ends of each protocol must change together.

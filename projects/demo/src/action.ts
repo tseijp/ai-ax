@@ -25,7 +25,7 @@ interface State {
         status: string
         [cell: number]: string
 }
-export const ai = x<State>({ turn: 'o', status: '' }, { name: 'demo', tree: '盤面を返す。key 0..8 が盤面 ("" | "o" | "x")、turn は手番、status は勝敗 ("" | "o" | "x" | "draw")。操作前の観測用', own: ({ sub }) => sub })
+export const ai = x<State>({ turn: 'o', status: '' }, { name: 'demo', apiKey: (env: any) => env.ANTHROPIC_API_KEY, tree: '盤面を返す。key 0..8 が盤面 ("" | "o" | "x")、turn は手番、status は勝敗 ("" | "o" | "x" | "draw")。操作前の観測用', own: ({ sub }) => sub })
         .describe('マルバツゲーム。o が人間、x が AI。', (a) =>
                 a
                         .action('place_mark', '空いているマスへ現在の手番の印を置く。縦横斜めに 3 つ並ぶと勝敗が確定する', { cell: z.number().min(0).max(8).describe('マス番号 0-8 (0 が左上、右へ 1, 2、次の行が 3, 4, 5)') }, async ({ cell }) => {
