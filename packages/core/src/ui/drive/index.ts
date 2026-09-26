@@ -1,0 +1,6 @@
+export { config as driveConfig, configure as configureDrive } from './config'
+export { r2, url } from './client'
+export { ancestors, entryOf, extOf, freeName, idOf, kindOf, parentOf, pathname } from './path'
+export { crumbSegs, folderRows, isFolder, kindRows, recentRows, storageRows, treeOf, trashRows, usedOf } from './tree'
+export { emptyTrash, mirrorFile, mkdirp, moveFile, removeFile, renameFile, restoreFile, saveFile, storeFiles, syncFiles, usedBytes } from './acts'
+export type { DriveConfig, Entry, Obj } from './types'

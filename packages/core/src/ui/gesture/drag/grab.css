@@ -1,0 +1,4 @@
+body.dropping {
+        user-select: none;
+        cursor: grabbing;
+}

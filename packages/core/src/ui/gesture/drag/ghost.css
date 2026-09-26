@@ -1,0 +1,37 @@
+.drag-ghost {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 60;
+        overflow: hidden;
+        pointer-events: none;
+        background: #fff;
+        transition:
+                width 0.16s ease,
+                height 0.16s ease,
+                left 0.16s ease,
+                top 0.16s ease;
+}
+.drag-ghost > * {
+        width: 100%;
+        height: 100%;
+}
+.drag-ghost.small {
+        width: 264px !important;
+        height: 62px !important;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.drag-ghost.small > * {
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        height: 100% !important;
+        padding: 12px !important;
+        border: 1px solid var(--gesture-edge, #d9d9d9) !important;
+        border-radius: 12px !important;
+        background: #fff !important;
+}
+.drag-ghost.small [data-ghost-hide] {
+        display: none !important;
+}

@@ -61,6 +61,18 @@
                 "./src/*": {
                         "types": "./src/*.ts",
                         "default": "./src/*.ts"
+                },
+                "./ui": {
+                        "types": "./dist/ui.d.ts",
+                        "default": "./dist/ui.js"
+                },
+                "./r2": {
+                        "types": "./dist/r2.d.ts",
+                        "default": "./dist/r2.js"
+                },
+                "./d1": {
+                        "types": "./dist/d1.d.ts",
+                        "default": "./dist/d1.js"
                 }
         },
         "files": [
@@ -76,6 +88,7 @@
                 "@auth/core": "0.34.3",
                 "@hono/auth-js": "1.1.1",
                 "@hono/mcp": "0.3.1",
+                "@material-symbols/svg-400": "^0.45.8",
                 "@modelcontextprotocol/sdk": "1.29.0",
                 "@types/react": "^19.2.17",
                 "hono": "4.12.30",
@@ -83,7 +96,9 @@
                 "react": "^19.2.7",
                 "y-partyserver": "2.2.0",
                 "yjs": "13.6.31",
-                "zod": "4.4.3"
+                "zod": "4.4.3",
+                "markdown-it": "^14.2.0",
+                "drizzle-orm": "^0.45.2"
         },
         "peerDependencies": {
                 "@auth/core": ">=0.34.0",
@@ -95,13 +110,19 @@
                 "react": ">=18.0.0",
                 "y-partyserver": ">=2.0.0",
                 "yjs": ">=13.0.0",
-                "zod": ">=3.25.0"
+                "zod": ">=3.25.0",
+                "@material-symbols/svg-400": ">=0.45.0",
+                "markdown-it": ">=14.0.0",
+                "drizzle-orm": ">=0.44.0"
         },
         "peerDependenciesMeta": {
                 "@hono/auth-js": {
                         "optional": true
                 },
                 "@hono/mcp": {
+                        "optional": true
+                },
+                "@material-symbols/svg-400": {
                         "optional": true
                 },
                 "@modelcontextprotocol/sdk": {
@@ -111,6 +132,12 @@
                         "optional": true
                 },
                 "react": {
+                        "optional": true
+                },
+                "markdown-it": {
+                        "optional": true
+                },
+                "drizzle-orm": {
                         "optional": true
                 }
         }
