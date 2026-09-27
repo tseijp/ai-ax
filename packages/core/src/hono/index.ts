@@ -1,10 +1,10 @@
 import { createMiddleware } from 'hono/factory'
-import { auth } from './hono/auth'
-import { llm } from './hono/llm'
-import { mcp } from './hono/mcp'
-import { party } from './hono/party'
-import { LLM_PATH, MCP_PATH } from './const'
-import type { Ai, Config } from './types'
+import { auth } from './auth'
+import { llm } from './llm'
+import { mcp } from './mcp'
+import { party } from './party'
+import { LLM_PATH, MCP_PATH } from '../const'
+import type { Ai, Config } from '../types'
 export const hono = (ai: Ai<any>, extra: Partial<Config> = {}) => {
         const config = Object.assign(ai.config, extra) as Config
         const one = { auth: auth(config), party: party(config), mcp: mcp(ai, config), llm: llm(config) }

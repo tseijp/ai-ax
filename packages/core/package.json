@@ -1,7 +1,7 @@
 {
         "name": "ai-ax",
         "author": "tseijp",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "license": "MIT",
         "description": "AI Agent Experience (AI/AX) library for Hono + Cloudflare. One act surface for both human UI/UX and LLM MCP tools, with authentication, authorization, realtime sync and Claude API relay.",
         "keywords": [
@@ -34,6 +34,14 @@
                         "types": "./dist/client.d.ts",
                         "default": "./dist/client.js"
                 },
+                "./client/react": {
+                        "types": "./dist/client/react.d.ts",
+                        "default": "./dist/client/react.js"
+                },
+                "./client/ui": {
+                        "types": "./dist/client/ui.d.ts",
+                        "default": "./dist/client/ui.js"
+                },
                 "./const": {
                         "types": "./dist/const.d.ts",
                         "default": "./dist/const.js"
@@ -42,9 +50,13 @@
                         "types": "./dist/hono.d.ts",
                         "default": "./dist/hono.js"
                 },
-                "./react": {
-                        "types": "./dist/react.d.ts",
-                        "default": "./dist/react.js"
+                "./hono/r2": {
+                        "types": "./dist/hono/r2.d.ts",
+                        "default": "./dist/hono/r2.js"
+                },
+                "./hono/d1": {
+                        "types": "./dist/hono/d1.d.ts",
+                        "default": "./dist/hono/d1.js"
                 },
                 "./server": {
                         "types": "./dist/server.d.ts",
@@ -69,16 +81,20 @@
                 "README.md"
         ],
         "scripts": {
-                "build": "tsdown --config ../../tsdown.config.ts && rm -f dist/*-*.d.ts",
+                "build": "tsdown --config ../../tsdown.config.ts",
                 "mmd": "for f in concept stack grant; do mmdc -i media/$f.mmd -o media/$f.svg; done"
         },
         "devDependencies": {
                 "@auth/core": "0.34.3",
                 "@hono/auth-js": "1.1.1",
                 "@hono/mcp": "0.3.1",
+                "@material-symbols/svg-400": "^0.45.8",
                 "@modelcontextprotocol/sdk": "1.29.0",
+                "@types/markdown-it": "^14.2.0",
                 "@types/react": "^19.2.17",
+                "drizzle-orm": "^0.45.2",
                 "hono": "4.12.30",
+                "markdown-it": "^14.2.0",
                 "partyserver": "0.5.8",
                 "react": "^19.2.7",
                 "y-partyserver": "2.2.0",
@@ -89,8 +105,11 @@
                 "@auth/core": ">=0.34.0",
                 "@hono/auth-js": ">=1.0.0",
                 "@hono/mcp": ">=0.3.0",
+                "@material-symbols/svg-400": ">=0.45.0",
                 "@modelcontextprotocol/sdk": ">=1.0.0",
+                "drizzle-orm": ">=0.44.0",
                 "hono": ">=4.0.0",
+                "markdown-it": ">=14.0.0",
                 "partyserver": ">=0.5.0",
                 "react": ">=18.0.0",
                 "y-partyserver": ">=2.0.0",
@@ -104,6 +123,9 @@
                 "@hono/mcp": {
                         "optional": true
                 },
+                "@material-symbols/svg-400": {
+                        "optional": true
+                },
                 "@modelcontextprotocol/sdk": {
                         "optional": true
                 },
@@ -111,6 +133,12 @@
                         "optional": true
                 },
                 "react": {
+                        "optional": true
+                },
+                "markdown-it": {
+                        "optional": true
+                },
+                "drizzle-orm": {
                         "optional": true
                 }
         }

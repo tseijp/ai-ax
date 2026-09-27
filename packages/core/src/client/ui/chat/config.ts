@@ -1,0 +1,22 @@
+import { atom, setAtom, useAtomValue } from '../../react'
+import type { ChatConfig } from './types'
+const menuAtom = atom('')
+export const config: ChatConfig = {
+        send: async () => '',
+        stream: { parse: () => [], send: async () => [] },
+        icon: '',
+        path: '',
+        headers: {},
+        hello: () => ({ greet: '', title: '', desc: '', prompts: [] }),
+        commands: () => [],
+        hints: () => [],
+        menu: {
+                useOpen: () => useAtomValue(menuAtom),
+                flip: (id) => (e) => {
+                        e.stopPropagation()
+                        setAtom(menuAtom, menuAtom.value === id ? '' : id)
+                },
+                close: () => setAtom(menuAtom, ''),
+        },
+}
+export const configure = (next: Partial<ChatConfig>) => void Object.assign(config, next)

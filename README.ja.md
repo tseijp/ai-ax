@@ -121,7 +121,7 @@ export class PartyServer extends Server {
 
 ```tsx
 // client.tsx (browser)
-import { useClient } from 'ai-ax/react'
+import { useClient } from 'ai-ax/client/react'
 import ai from './actions'
 
 const App = () => {

@@ -5,10 +5,11 @@
                 "moduleResolution": "Bundler",
                 "allowImportingTsExtensions": true,
                 "noEmit": true,
-                "types": ["node"],
                 "strict": true,
                 "skipLibCheck": true,
                 "lib": ["ESNext", "DOM"],
-                "jsx": "react"
+                "types": ["vite/client"],
+                "jsx": "react-jsx",
+                "jsxImportSource": "react"
         }
 }
