@@ -1,4 +1,4 @@
-import { setAtom } from '../../react'
+import { setAtom } from '../../../react'
 import { voiceEnd, voiceWrite, stopVoice } from './utils/voice/speak'
 import { config } from './config'
 import { chatBusyAtom, chatMessagesAtom, chatModelAtom } from './atoms'

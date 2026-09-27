@@ -90,30 +90,31 @@
                 "@hono/mcp": "0.3.1",
                 "@material-symbols/svg-400": "^0.45.8",
                 "@modelcontextprotocol/sdk": "1.29.0",
+                "@types/markdown-it": "^14.2.0",
                 "@types/react": "^19.2.17",
+                "drizzle-orm": "^0.45.2",
                 "hono": "4.12.30",
+                "markdown-it": "^14.2.0",
                 "partyserver": "0.5.8",
                 "react": "^19.2.7",
                 "y-partyserver": "2.2.0",
                 "yjs": "13.6.31",
-                "zod": "4.4.3",
-                "markdown-it": "^14.2.0",
-                "drizzle-orm": "^0.45.2"
+                "zod": "4.4.3"
         },
         "peerDependencies": {
                 "@auth/core": ">=0.34.0",
                 "@hono/auth-js": ">=1.0.0",
                 "@hono/mcp": ">=0.3.0",
+                "@material-symbols/svg-400": ">=0.45.0",
                 "@modelcontextprotocol/sdk": ">=1.0.0",
+                "drizzle-orm": ">=0.44.0",
                 "hono": ">=4.0.0",
+                "markdown-it": ">=14.0.0",
                 "partyserver": ">=0.5.0",
                 "react": ">=18.0.0",
                 "y-partyserver": ">=2.0.0",
                 "yjs": ">=13.0.0",
-                "zod": ">=3.25.0",
-                "@material-symbols/svg-400": ">=0.45.0",
-                "markdown-it": ">=14.0.0",
-                "drizzle-orm": ">=0.44.0"
+                "zod": ">=3.25.0"
         },
         "peerDependenciesMeta": {
                 "@hono/auth-js": {

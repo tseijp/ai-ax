@@ -1,4 +1,4 @@
-import type { Atom } from '../../react'
+import type { Atom } from '../../../react'
 export interface ChatTool {
         icon?: string
         label: string

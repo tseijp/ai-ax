@@ -1,4 +1,4 @@
-import { atom, setAtom } from '../../react'
+import { atom, setAtom } from '../../../react'
 import type { ChatConfig } from './types'
 const menuAtom = atom('')
 export const config: ChatConfig = {

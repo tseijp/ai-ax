@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { validator } from 'hono/validator'
 import { createR2 } from './store'
 const str = (v: any) => (typeof v === 'string' ? v : '')
+type R2Bucket = any
 export interface RouteInput {
         bucket: (env: any) => R2Bucket
         sub: (c: any) => Promise<string> | string

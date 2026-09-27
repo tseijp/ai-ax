@@ -6,12 +6,14 @@ export interface Obj {
         kind?: string
         etag?: string
 }
+type R2Bucket = any
+type R2Object = any
 export const createR2 = (bucket: R2Bucket) => {
         const key = (sub: string, path: string) => `${sub}/${path}`
         const objOf = (sub: string, o: R2Object): Obj => ({ path: o.key.slice(sub.length + 1), size: o.size, date: o.uploaded.toISOString(), kind: o.customMetadata?.kind, etag: o.etag })
         const list = async (sub: string, prefix = '', cursor?: string): Promise<Obj[]> => {
                 const res = await bucket.list({ prefix: key(sub, prefix), include: ['customMetadata'], cursor })
-                const out = res.objects.map((o) => objOf(sub, o))
+                const out = res.objects.map((o: any) => objOf(sub, o))
                 if (!res.truncated) return out
                 return [...out, ...(await list(sub, prefix, res.cursor))]
         }

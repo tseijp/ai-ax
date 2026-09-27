@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { createChatLog } from './queries'
 import type { ChatTables } from './types'
+type D1Database = any
 export interface ChatRouteInput {
         db: (env: any) => D1Database
         sub: (c: any) => Promise<string> | string

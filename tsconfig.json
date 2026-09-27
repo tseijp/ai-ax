@@ -1,6 +1,5 @@
 {
         "compilerOptions": {
-                "ignoreDeprecations": "6.0",
                 "target": "ESNext",
                 "module": "ESNext",
                 "moduleResolution": "Bundler",
@@ -11,7 +10,6 @@
                 "lib": ["ESNext", "DOM"],
                 "types": ["vite/client"],
                 "jsx": "react-jsx",
-                "jsxImportSource": "react",
-                "baseUrl": "."
+                "jsxImportSource": "react"
         }
 }

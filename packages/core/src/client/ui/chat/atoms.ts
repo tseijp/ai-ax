@@ -1,4 +1,4 @@
-import { atom } from '../../react'
+import { atom } from '../../../react'
 import { models } from './const'
 import type { ChatMsg } from './types'
 export const chatOpenAtom = atom(false)

@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/d1'
 import { and, desc, eq, sql } from 'drizzle-orm'
 import type { ChatTables } from './types'
+type D1Database = any
 export const createChatLog = (t: ChatTables) => ({
         listChats: (DB: D1Database, userId: string) => drizzle(DB).select().from(t.chats).where(eq(t.chats.userId, userId)).orderBy(desc(t.chats.updatedAt)).limit(30),
         getChatLog: (DB: D1Database, userId: string, chatId: string) => {

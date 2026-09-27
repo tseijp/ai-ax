@@ -2,6 +2,7 @@ export const MAX_PATH = 512
 export const MAX_WRITE = 5242880
 const ctrl = (s: string) => Array.from(s).some((c) => c.charCodeAt(0) < 32)
 const bad = (seg: string) => seg === '..' || seg.startsWith('.') || ctrl(seg)
+type R2Bucket = any
 export const normalize = (path: string): string => {
         if (typeof path !== 'string' || path.length > MAX_PATH) return ''
         const segs = path.split('/').filter((s) => s !== '' && s !== '.')

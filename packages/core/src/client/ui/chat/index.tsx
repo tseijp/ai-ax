@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useAtomValue } from '../../react'
+import { useAtomValue } from '../../../react'
 import { Drop, Icon } from '../share'
 import { attachFileAdd, closeIcon, dragIndicator, graphicEq, keyboardArrowDown, micIcon, moreHoriz, searchIcon, sendIcon, stopCircle, supportAgent } from './icons'
 import { labels, models } from './const'
