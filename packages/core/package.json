@@ -1,7 +1,7 @@
 {
         "name": "ai-ax",
         "author": "tseijp",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "license": "MIT",
         "description": "AI Agent Experience (AI/AX) library for Hono + Cloudflare. One act surface for both human UI/UX and LLM MCP tools, with authentication, authorization, realtime sync and Claude API relay.",
         "keywords": [
@@ -34,6 +34,14 @@
                         "types": "./dist/client.d.ts",
                         "default": "./dist/client.js"
                 },
+                "./client/react": {
+                        "types": "./dist/client/react.d.ts",
+                        "default": "./dist/client/react.js"
+                },
+                "./client/ui": {
+                        "types": "./dist/client/ui.d.ts",
+                        "default": "./dist/client/ui.js"
+                },
                 "./const": {
                         "types": "./dist/const.d.ts",
                         "default": "./dist/const.js"
@@ -42,9 +50,13 @@
                         "types": "./dist/hono.d.ts",
                         "default": "./dist/hono.js"
                 },
-                "./client/react": {
-                        "types": "./dist/client/react.d.ts",
-                        "default": "./dist/client/react.js"
+                "./hono/r2": {
+                        "types": "./dist/hono/r2.d.ts",
+                        "default": "./dist/hono/r2.js"
+                },
+                "./hono/d1": {
+                        "types": "./dist/hono/d1.d.ts",
+                        "default": "./dist/hono/d1.js"
                 },
                 "./server": {
                         "types": "./dist/server.d.ts",
@@ -61,18 +73,6 @@
                 "./src/*": {
                         "types": "./src/*.ts",
                         "default": "./src/*.ts"
-                },
-                "./client/ui": {
-                        "types": "./dist/client/ui.d.ts",
-                        "default": "./dist/client/ui.js"
-                },
-                "./hono/r2": {
-                        "types": "./dist/hono/r2.d.ts",
-                        "default": "./dist/hono/r2.js"
-                },
-                "./hono/d1": {
-                        "types": "./dist/hono/d1.d.ts",
-                        "default": "./dist/hono/d1.js"
                 }
         },
         "files": [
