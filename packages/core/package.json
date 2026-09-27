@@ -42,9 +42,9 @@
                         "types": "./dist/hono.d.ts",
                         "default": "./dist/hono.js"
                 },
-                "./react": {
-                        "types": "./dist/react.d.ts",
-                        "default": "./dist/react.js"
+                "./client/react": {
+                        "types": "./dist/client/react.d.ts",
+                        "default": "./dist/client/react.js"
                 },
                 "./server": {
                         "types": "./dist/server.d.ts",
@@ -62,17 +62,17 @@
                         "types": "./src/*.ts",
                         "default": "./src/*.ts"
                 },
-                "./ui": {
-                        "types": "./dist/ui.d.ts",
-                        "default": "./dist/ui.js"
+                "./client/ui": {
+                        "types": "./dist/client/ui.d.ts",
+                        "default": "./dist/client/ui.js"
                 },
-                "./r2": {
-                        "types": "./dist/r2.d.ts",
-                        "default": "./dist/r2.js"
+                "./hono/r2": {
+                        "types": "./dist/hono/r2.d.ts",
+                        "default": "./dist/hono/r2.js"
                 },
-                "./d1": {
-                        "types": "./dist/d1.d.ts",
-                        "default": "./dist/d1.js"
+                "./hono/d1": {
+                        "types": "./dist/hono/d1.d.ts",
+                        "default": "./dist/hono/d1.js"
                 }
         },
         "files": [
