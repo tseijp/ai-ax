@@ -1,6 +1,6 @@
 import { Icon } from '../share/icon'
 import { side } from '../share/const'
-import { cloud, leftPanelClose, moreVert } from './icons'
+import { icons } from './icons'
 import { storageName, upgradeLabel } from './const'
 import type { ReactNode } from 'react'
 import type { Storage } from '../share/types'
@@ -33,11 +33,11 @@ export const Brand = ({ icon, color, label, click }: BrandProps) => (
 export const Storage_ = ({ storage, upgrade, menu, more }: Pick<SideProps, 'storage' | 'upgrade' | 'menu' | 'more'>) => (
         <div className="relative shrink-0 border-t border-line px-4 pb-4 pt-3">
                 <div className="flex h-6 items-center gap-2 text-mute">
-                        <Icon name={cloud} size={18} />
+                        <Icon name={icons.cloud} size={18} />
                         <span className="tracking-wider">{storageName}</span>
                         <span className="relative ml-auto flex">
                                 <button onClick={more} className="flex h-6 w-6 items-center justify-center rounded-full text-mute hover:bg-band">
-                                        <Icon name={moreVert} size={16} />
+                                        <Icon name={icons.moreVert} size={16} />
                                 </button>
                                 {menu}
                         </span>
@@ -56,10 +56,10 @@ export const Side = ({ brand, bar, drawer, fold, close, press, storage, upgrade,
                 <div className="flex h-15 shrink-0 items-center gap-1 pr-2 text-[14px]" style={{ paddingLeft: side.brand }}>
                         <Brand {...brand} />
                         <button onClick={fold} className={`${iconBtn} hidden md:flex`}>
-                                <Icon name={leftPanelClose} size={20} />
+                                <Icon name={icons.leftPanelClose} size={20} />
                         </button>
                         <button onClick={close} className={`${iconBtn} md:hidden`}>
-                                <Icon name={leftPanelClose} size={20} />
+                                <Icon name={icons.leftPanelClose} size={20} />
                         </button>
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">{children}</div>

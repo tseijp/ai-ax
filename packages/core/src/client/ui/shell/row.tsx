@@ -1,6 +1,6 @@
 import { Icon } from '../share/icon'
 import { side } from '../share/const'
-import { chevronRight } from './icons'
+import { icons } from './icons'
 import type { ReactNode } from 'react'
 export interface RowProps {
         depth?: number
@@ -24,7 +24,7 @@ export const Fold = ({ open, turn }: { open?: boolean; turn?: (e: any) => void }
         if (!turn) return <span className="shrink-0" style={{ width: side.slot }} />
         return (
                 <button onClick={turn} className="flex shrink-0 items-center justify-center" style={{ width: side.slot, height: side.slot }}>
-                        <Icon name={chevronRight} size={side.slot} className={open ? 'rotate-90' : ''} />
+                        <Icon name={icons.chevronRight} size={side.slot} className={open ? 'rotate-90' : ''} />
                 </button>
         )
 }

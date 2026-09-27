@@ -3,11 +3,11 @@ import { defineConfig } from 'tsdown/config'
 export default defineConfig({
         cwd: process.cwd(),
         entry: {
-                index: 'src/index.ts',
-                client: 'src/client.ts',
+                index: 'src/core/index.ts',
+                client: 'src/client/index.ts',
                 const: 'src/const.ts',
-                hono: 'src/hono.ts',
-                react: 'src/react.ts',
+                hono: 'src/hono/index.ts',
+                react: 'src/client/react.ts',
                 server: 'src/server.ts',
                 types: 'src/types.ts',
                 ui: 'src/client/ui/index.ts',
@@ -20,7 +20,7 @@ export default defineConfig({
         minify: true,
         clean: true,
         deps: {
-                skipNodeModulesBundle: true,
+                neverBundle: true,
                 onlyBundle: [],
         },
         outExtensions: () => ({

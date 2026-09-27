@@ -1,5 +1,5 @@
 import { Icon } from '../share/icon'
-import { arrowBack, leftPanelOpen, menuIcon, moreVert, unfoldMore } from './icons'
+import { icons } from './icons'
 import type { ReactNode } from 'react'
 export interface SpHeadProps {
         icon: string
@@ -28,7 +28,7 @@ export const SpHead = ({ icon, color, label, home, actions, drawer }: SpHeadProp
                 <div className="ml-auto flex shrink-0 items-center gap-1">
                         {actions}
                         <button onClick={drawer} className={iconBtn}>
-                                <Icon name={menuIcon} size={22} />
+                                <Icon name={icons.menuIcon} size={22} />
                         </button>
                 </div>
         </header>
@@ -37,13 +37,13 @@ export const MainHead = ({ bar, open, title, back, expand, actions }: MainHeadPr
         <div className="mt-2.5 flex h-8 shrink-0 items-center gap-2 px-4 md:pl-7 md:pr-9">
                 {!bar && (
                         <button onClick={open} className={`${headBtn} hidden md:flex`}>
-                                <Icon name={leftPanelOpen} size={20} />
+                                <Icon name={icons.leftPanelOpen} size={20} />
                         </button>
                 )}
                 {!back && <h1 className="min-w-0 truncate font-bold">{title}</h1>}
                 {back && (
                         <button onClick={back} className="flex min-w-0 cursor-pointer items-center gap-2 font-bold">
-                                <Icon name={arrowBack} size={20} className="text-mute" />
+                                <Icon name={icons.arrowBack} size={20} className="text-mute" />
                                 <span className="truncate">{title}</span>
                         </button>
                 )}
@@ -51,7 +51,7 @@ export const MainHead = ({ bar, open, title, back, expand, actions }: MainHeadPr
                         {expand && (
                                 <button onClick={expand.click} className={`flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2 hover:bg-band ${expand.on ? 'text-ink' : 'text-mute'}`}>
                                         <span className="hidden md:inline">{expand.label}</span>
-                                        <Icon name={expand.icon || unfoldMore} size={18} />
+                                        <Icon name={expand.icon || icons.unfoldMore} size={18} />
                                 </button>
                         )}
                         {actions}
@@ -74,4 +74,4 @@ export const SpBtn = ({ icon, size = 20, click, children }: { icon: string; size
                 {children}
         </span>
 )
-export const MoreIcon = moreVert
+export const MoreIcon = icons.moreVert

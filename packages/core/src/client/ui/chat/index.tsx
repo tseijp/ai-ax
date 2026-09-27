@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useAtomValue } from '../../../react'
+import { useAtomValue } from '../../react'
 import { Drop, Icon } from '../share'
 import { attachFileAdd, closeIcon, dragIndicator, graphicEq, keyboardArrowDown, micIcon, moreHoriz, searchIcon, sendIcon, stopCircle, supportAgent } from './icons'
 import { labels, models } from './const'
@@ -140,7 +140,7 @@ const Input = () => {
         const draft = useAtomValue(chatDraftAtom)
         const model = useAtomValue(chatModelAtom)
         const voice = useAtomValue(chatVoiceAtom)
-        const menu = useAtomValue(config.menu.atom)
+        const menu = config.menu.useOpen()
         const area = useRows(draft)
         const picked = models.find((m) => m.id === model) ?? models[0]
         return (

@@ -1,7 +1,7 @@
 import { dragEvent } from '../drag'
-import './grab.css'
 import type { Ghost } from './ghost'
 import type { Over } from '../over/over'
+const DROPPING = ['select-none', 'cursor-grabbing']
 const _swallow = (e: Event) => {
         e.preventDefault()
         e.stopPropagation()
@@ -10,7 +10,7 @@ export const createGrab = (id: string, zone: string, ghost: Ghost, over: Over, d
         const _grow = () => {
                 _gesture.memo.moved = true
                 navigator.vibrate?.(15)
-                document.body.classList.add('dropping')
+                document.body.classList.add(...DROPPING)
                 ghost.start(_gesture.target, _gesture.value[0], _gesture.value[1])
                 over.begin(zone, (el, drop) => _gesture.target.contains(el) || drop === id || drop.startsWith(`${id}/`))
         }
@@ -38,7 +38,7 @@ export const createGrab = (id: string, zone: string, ghost: Ghost, over: Over, d
                 const drop = _gesture.memo.moved ? over.read() : null
                 over.end()
                 ghost.end()
-                document.body.classList.remove('dropping')
+                document.body.classList.remove(...DROPPING)
                 if (_gesture.memo.moved) {
                         window.addEventListener('click', _swallow, { capture: true, once: true })
                         setTimeout(() => window.removeEventListener('click', _swallow, { capture: true }), 0)

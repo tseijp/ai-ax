@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { setAtom } from '../../../../react'
+import { setAtom } from '../../../react'
 import { dragEvent } from '../../gesture/drag'
 import { vec2 } from '../../gesture/utils'
 import { box } from '../const'

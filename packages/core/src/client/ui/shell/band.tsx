@@ -1,6 +1,6 @@
 import { Icon } from '../share/icon'
 import { grid } from '../share/const'
-import { add } from './icons'
+import { icons } from './icons'
 import type { ReactNode } from 'react'
 import type { Item } from '../share/types'
 export interface CardItem extends Item {
@@ -22,7 +22,7 @@ const CardPc = ({ c, click }: { c: CardItem; click: (e: any) => void }) => (
                 <span className="flex h-[30px] w-[30px] items-center justify-center rounded-md bg-band">
                         <Icon name={c.icon ?? ''} size={18} color={c.color} />
                 </span>
-                <Icon name={add} size={16} className="absolute right-3 top-3 text-mute" />
+                <Icon name={icons.add} size={16} className="absolute right-3 top-3 text-mute" />
                 <span className="mt-2 w-full truncate text-[14px] leading-[17px]">{c.label}</span>
         </button>
 )
@@ -30,7 +30,7 @@ const CardSp = ({ c, click }: { c: CardItem; click: (e: any) => void }) => (
         <button onClick={click} className="flex h-12 w-full cursor-pointer items-center gap-3 rounded-xl border border-edge bg-white px-4 text-left hover:bg-pale">
                 <Icon name={c.icon ?? ''} size={18} color={c.color} />
                 <span className="truncate">{c.label}</span>
-                <Icon name={add} size={16} className="ml-auto shrink-0 text-mute" />
+                <Icon name={icons.add} size={16} className="ml-auto shrink-0 text-mute" />
         </button>
 )
 export const Cards = ({ cards, click, popup, count = 4 }: BandProps) => (

@@ -1,4 +1,4 @@
-import { atom, setAtom } from '../../../react'
+import { atom, setAtom } from '../../react'
 import { config } from './config'
 import { chatDraftAtom } from './atoms'
 import type { ChatCommand } from './types'

@@ -1,4 +1,3 @@
-import type { Atom } from '../../../react'
 export interface ChatTool {
         icon?: string
         label: string
@@ -21,7 +20,7 @@ export interface ChatHello {
         prompts: ChatPrompt[]
 }
 export interface ChatMenu {
-        atom: Atom<string>
+        useOpen: () => string
         flip: (id: string) => (e: any) => void
         close: () => void
 }

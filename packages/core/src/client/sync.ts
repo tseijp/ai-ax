@@ -1,9 +1,6 @@
 import YProvider from 'y-partyserver/provider'
-import { ALIAS, BINDING } from './const'
-import type { Ai, Route } from './types'
-export { createStream } from './client/stream'
-export type { StreamItem, StreamSend, StreamTool, StreamUpdate } from './client/stream'
-export type { Route } from './types'
+import { ALIAS, BINDING } from '../const'
+import type { Ai, Route } from '../types'
 const opened = new WeakSet<object>()
 export const client = <T extends object>(ai: T, route: Route = {}): T => {
         if (opened.has(ai)) return ai

@@ -1,4 +1,4 @@
-import { atom, setAtom } from '../../../react'
+import { atom, setAtom, useAtomValue } from '../../react'
 import type { ChatConfig } from './types'
 const menuAtom = atom('')
 export const config: ChatConfig = {
@@ -11,7 +11,7 @@ export const config: ChatConfig = {
         commands: () => [],
         hints: () => [],
         menu: {
-                atom: menuAtom,
+                useOpen: () => useAtomValue(menuAtom),
                 flip: (id) => (e) => {
                         e.stopPropagation()
                         setAtom(menuAtom, menuAtom.value === id ? '' : id)
