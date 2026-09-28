@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { setAtom } from '../../../react'
-import { dragEvent } from '../../gesture/drag'
-import { vec2 } from '../../gesture/utils'
+import { dragEvent } from '../../gesture/utils/drag'
+import { vec2 } from '../../gesture/utils/utils'
 import { box } from '../const'
 import { chatPosAtom } from '../atoms'
-import type { DragState } from '../../gesture/drag'
+import type { DragState } from '../../gesture/utils/drag'
 let base = [0, 0, 28, 28]
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi))
 const measure = () => {

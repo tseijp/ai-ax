@@ -1,7 +1,7 @@
 import { Row } from './row'
-import { isFolder, treeOf } from '../drive/tree'
+import { isFolder, treeOf } from '../../drive/tree'
 import type { ReactNode } from 'react'
-import type { Entry } from '../drive/types'
+import type { Entry } from '../../drive/types'
 export interface TreeProps {
         files: Entry[]
         parent: string

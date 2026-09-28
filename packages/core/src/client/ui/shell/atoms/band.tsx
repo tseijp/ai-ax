@@ -1,8 +1,8 @@
-import { Icon } from '../share/icon'
-import { grid } from '../share/const'
-import { icons } from './icons'
+import { Icon } from '../../share/icon'
+import { grid } from '../../share/const'
+import { icons } from './../icons'
 import type { ReactNode } from 'react'
-import type { Item } from '../share/types'
+import type { Item } from '../../share/types'
 export interface CardItem extends Item {
         menu?: boolean
 }

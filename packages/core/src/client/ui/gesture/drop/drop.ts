@@ -1,4 +1,4 @@
-import { dropEvent } from '../drop'
+import { dropEvent } from '../utils/drop'
 import { createOver } from '../over/over'
 import { isFileDrag, walk } from './files'
 import type { Dropped } from './files'
