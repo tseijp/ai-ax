@@ -1,9 +1,9 @@
-import { Icon } from '../share/icon'
-import { side } from '../share/const'
-import { icons } from './icons'
-import { storageName, upgradeLabel } from './const'
+import { Icon } from '../../share/icon'
+import { side } from '../../share/const'
+import { icons } from '../icons'
+import { storageName, upgradeLabel } from '../const'
 import type { ReactNode } from 'react'
-import type { Storage } from '../share/types'
+import type { Storage } from '../../share/types'
 export interface BrandProps {
         icon: string
         color: string

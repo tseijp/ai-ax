@@ -1,5 +1,5 @@
-import { Icon } from '../share/icon'
-import { icons } from './icons'
+import { Icon } from '../../share/icon'
+import { icons } from '../icons'
 import type { ReactNode } from 'react'
 export interface SpHeadProps {
         icon: string

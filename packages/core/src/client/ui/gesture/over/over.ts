@@ -1,5 +1,5 @@
-import { hitOf, marksOf } from './hit'
-import type { Skip } from './hit'
+import { hitOf, marksOf } from './utils'
+import type { Skip } from './utils'
 const OVER = ['outline-2', '-outline-offset-2', 'rounded-lg', 'outline-ink']
 export const createOver = () => {
         let _zone = ''

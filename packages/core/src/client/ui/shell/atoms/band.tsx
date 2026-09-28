@@ -1,8 +1,8 @@
-import { Icon } from '../share/icon'
-import { grid } from '../share/const'
-import { icons } from './icons'
+import { Icon } from '../../share/icon'
+import { grid } from '../../share/const'
+import { icons } from './../icons'
 import type { ReactNode } from 'react'
-import type { Item } from '../share/types'
+import type { Item } from '../../share/types'
 export interface CardItem extends Item {
         menu?: boolean
 }
@@ -12,6 +12,7 @@ export interface BandProps {
         popup: (card: CardItem) => ReactNode
         count?: number
 }
+// @MEMO overflow-x-auto は overflow-y も auto に計算されるので、card の popup は absolute だと clip される。popup は Drop (fixed) で浮かせる
 export const Strip = ({ count, min, cls = '', children }: { count: number; min: number; cls?: string; children: ReactNode }) => (
         <div className={`grid gap-4 overflow-x-auto ${cls}`} style={{ gridTemplateColumns: `repeat(${count}, minmax(${min}px, 1fr))` }}>
                 {children}
