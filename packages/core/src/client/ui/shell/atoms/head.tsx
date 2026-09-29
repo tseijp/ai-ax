@@ -14,6 +14,8 @@ export interface MainHeadProps {
         open: () => void
         title: ReactNode
         back?: () => void
+        undo?: () => void
+        redo?: () => void
         expand?: { label: string; icon: string; on: boolean; click: () => void }
         actions: ReactNode
 }
@@ -33,7 +35,15 @@ export const SpHead = ({ icon, color, label, home, actions, drawer }: SpHeadProp
                 </div>
         </header>
 )
-export const MainHead = ({ bar, open, title, back, expand, actions }: MainHeadProps) => (
+export const HeadBtn = ({ icon, size = 20, click, children }: { icon: string; size?: number; click: (e: any) => void; children?: ReactNode }) => (
+        <span className="relative hidden md:flex">
+                <button onClick={click} className={headBtn}>
+                        <Icon name={icon} size={size} />
+                </button>
+                {children}
+        </span>
+)
+export const MainHead = ({ bar, open, title, back, undo, redo, expand, actions }: MainHeadProps) => (
         <div className="mt-2.5 flex h-8 shrink-0 items-center gap-2 px-4 md:pl-7 md:pr-9">
                 {!bar && (
                         <button onClick={open} className={`${headBtn} hidden md:flex`}>
@@ -48,6 +58,8 @@ export const MainHead = ({ bar, open, title, back, expand, actions }: MainHeadPr
                         </button>
                 )}
                 <div className="relative ml-auto flex shrink-0 items-center gap-1">
+                        {undo && <HeadBtn icon={icons.undoIcon} click={undo} />}
+                        {redo && <HeadBtn icon={icons.redoIcon} click={redo} />}
                         {expand && (
                                 <button onClick={expand.click} className={`flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2 hover:bg-band ${expand.on ? 'text-ink' : 'text-mute'}`}>
                                         <span className="hidden md:inline">{expand.label}</span>
@@ -57,14 +69,6 @@ export const MainHead = ({ bar, open, title, back, expand, actions }: MainHeadPr
                         {actions}
                 </div>
         </div>
-)
-export const HeadBtn = ({ icon, size = 20, click, children }: { icon: string; size?: number; click: (e: any) => void; children?: ReactNode }) => (
-        <span className="relative hidden md:flex">
-                <button onClick={click} className={headBtn}>
-                        <Icon name={icon} size={size} />
-                </button>
-                {children}
-        </span>
 )
 export const SpBtn = ({ icon, size = 20, click, children }: { icon: string; size?: number; click: (e: any) => void; children?: ReactNode }) => (
         <span className="relative flex">

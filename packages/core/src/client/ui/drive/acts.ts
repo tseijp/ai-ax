@@ -129,3 +129,13 @@ export const emptyTrash = async (_input: any, ai: any): Promise<string> => {
         return `emptied ${rest.length} items`
 }
 export const usedBytes = (ai: any) => usedOf(rows(ai))
+export const createFile = ({ kind, name, parent }: { kind: string; name?: string; parent?: string }, ai: any): Promise<Entry> => {
+        const dir = parent ?? (ai.mode === '' ? ai.folder : '')
+        return saveFile(ai, kind, name ?? '無題のファイル', dir, '', config.editors.includes(kind) ? crypto.randomUUID() : undefined)
+}
+export const togglePin = ({ id }: { id: string }, ai: any): string => {
+        const e = ai[`files/${id}`] as Entry | undefined
+        if (!e) return `not found: ${id}`
+        ai[`files/${id}`] = { ...e, pinned: !e.pinned }
+        return `${e.name} pinned: ${!e.pinned}`
+}
