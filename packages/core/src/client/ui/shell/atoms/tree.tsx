@@ -11,20 +11,21 @@ export interface TreeProps {
         kinds: Record<string, { icon: string; color: string }>
         fold: (id: string) => (e: any) => void
         enter: (id: string) => (e: any) => void
+        file?: (e: Entry) => (ev: any) => void
         open: (e: Entry) => (ev: any) => void
         menu: (e: Entry) => ReactNode
         rclick: (e: Entry) => (ev: any) => void
         drag: (id: string, zone?: string) => any
 }
 export const DriveTree = (props: TreeProps): any => {
-        const { files, parent, depth, expand, active, kinds, fold, enter, open, menu, rclick, drag } = props
+        const { files, parent, depth, expand, active, kinds, fold, enter, file, open, menu, rclick, drag } = props
         return (
                 <>
                         {treeOf(files, parent).map((f) => {
                                 const icon = (kinds[f.kind] ?? kinds.file).icon
                                 if (!isFolder(f))
                                         return (
-                                                <Row key={f.id} depth={depth} icon={icon} label={f.name} drop={f.parent} click={enter(f.parent)} dclick={open(f)} rclick={rclick(f)} dragRef={drag(f.id, 'tree')}>
+                                                <Row key={f.id} depth={depth} icon={icon} label={f.name} drop={f.parent} click={file ? file(f) : enter(f.parent)} dclick={open(f)} rclick={rclick(f)} dragRef={drag(f.id, 'tree')}>
                                                         {menu(f)}
                                                 </Row>
                                         )

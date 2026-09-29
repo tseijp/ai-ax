@@ -35,7 +35,7 @@ export const Pop = ({ cls = '', items = [], value, pick, style, check = '', chil
                 {children ??
                         items.map((m) => (
                                 <div key={m.id} className={m.top ? 'mt-2 border-t border-line pt-2' : ''}>
-                                        <button onClick={() => pick?.(m)} className={`flex w-full items-center gap-3 px-4 text-left hover:bg-pale ${m.desc ? 'py-2' : 'h-11'}`}>
+                                        <button disabled={m.disabled} onClick={() => pick?.(m)} className={`flex w-full items-center gap-3 px-4 text-left hover:bg-pale disabled:pointer-events-none disabled:opacity-40 ${m.desc ? 'py-2' : 'h-11'}`}>
                                                 {m.desc ? <Desc m={m} value={value} check={check} /> : <Line m={m} value={value} check={check} />}
                                         </button>
                                 </div>

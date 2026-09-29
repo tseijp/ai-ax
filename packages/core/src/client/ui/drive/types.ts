@@ -22,4 +22,5 @@ export interface DriveConfig {
         base: string
         trash: string
         editors: string[]
+        self: string
 }

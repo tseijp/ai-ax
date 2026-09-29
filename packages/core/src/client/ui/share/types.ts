@@ -5,6 +5,7 @@ export interface Item {
         color?: string
         desc?: string
         top?: boolean
+        disabled?: boolean
 }
 export interface Point {
         x: number

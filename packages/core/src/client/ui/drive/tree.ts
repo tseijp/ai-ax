@@ -20,4 +20,11 @@ export const crumbSegs = (path: string): { name: string; path: string }[] => {
         const segs = path.split('/').filter(Boolean)
         return segs.map((name, i) => ({ name: i === 0 && name === config.trash ? 'ゴミ箱' : name, path: segs.slice(0, i + 1).join('/') }))
 }
+export const modeRows = (files: Entry[], mode: string, folder: string, service: string): Entry[] => {
+        if (mode === 'trash') return trashRows(files)
+        if (mode === 'recent') return recentRows(files)
+        if (mode === 'storage') return storageRows(files)
+        if (mode === service) return kindRows(files, service)
+        return folderRows(files, folder)
+}
 export const usedOf = (files: Entry[]): number => files.filter((e) => !isFolder(e)).reduce((n, e) => n + e.bytes, 0)

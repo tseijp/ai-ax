@@ -19,6 +19,13 @@ export interface RowProps {
         dragRef?: any
         children?: ReactNode
 }
+export interface RowBtnProps {
+        icon: string
+        size?: number
+        cls?: string
+        click: (e: any) => void
+        children?: ReactNode
+}
 export const rowCls = (on: boolean) => `flex w-full cursor-pointer items-center rounded-lg text-left text-[14px] text-mute ${on ? 'bg-band' : 'hover:bg-band'}`
 export const Fold = ({ open, turn }: { open?: boolean; turn?: (e: any) => void }) => {
         if (!turn) return <span className="shrink-0" style={{ width: side.slot }} />
@@ -38,3 +45,13 @@ export const Row = ({ depth = 0, on = false, open, turn, icon, color, label, dro
                 {children}
         </div>
 )
+export const RowBtn = ({ icon, size = 16, cls = 'hidden md:flex', click, children }: RowBtnProps) => (
+        <span data-ghost-hide="" className={`relative shrink-0 ${cls}`}>
+                <button onClick={click} className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-line">
+                        <Icon name={icon} size={size} />
+                </button>
+                {children}
+        </span>
+)
+export const Caret = (props: Omit<RowBtnProps, 'icon'>) => <RowBtn icon={icons.arrowDropDown} size={18} {...props} />
+export const More = (props: Omit<RowBtnProps, 'icon'>) => <RowBtn icon={icons.moreVert} size={16} {...props} />
