@@ -5,7 +5,7 @@ import { config as drive } from '../drive/config'
 import { storeFiles } from '../drive/acts'
 import { gotoFile } from '../drive/intent'
 import { folderAsk, folderDefault, infoOf, renameAsk } from './const'
-import { atPoint, closeDrawer, noPoint } from './clicks'
+import { atPoint, closeDrawer, noPoint, openDrawer } from './clicks'
 import { isDrawerOpen } from './atoms'
 import type { Entry } from '../drive/types'
 import type { Item } from '../share/types'
@@ -14,9 +14,19 @@ export interface ShellNames {
         setMenu: string
         open: string
 }
+export interface Intent {
+        name: string
+        input?: object
+}
 export interface ShellInput {
         names?: Partial<ShellNames>
         onClose?: () => void
+        create?: string
+        createId?: string
+        intents?: Record<string, Intent>
+        insert?: (m: Item) => void
+        fallback?: (m: Item) => Intent | undefined
+        onPage?: (m: Item) => boolean
 }
 const NAMES: ShellNames = { menu: 'shellMenu', setMenu: 'set_shell_menu', open: 'open_entry' }
 const inControl = (ev: any) => !!ev.target?.closest?.('button, a, input, label')
@@ -114,6 +124,35 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
                 if (m.id === 'empty') return void ai.empty_trash({})
                 if (m.id === 'refresh') return void ai.sync_files({})
         }
+        const pickInsert = (m: Item) => {
+                closeShell()
+                if (!input.create) return input.insert?.(m)
+                if (m.id === input.createId) return void ai[input.create]({ parent: target() })
+                if (ai.mode === 'edit') return input.insert?.(m)
+                const then = input.intents?.[m.id] ?? input.fallback?.(m)
+                void ai[input.create]({ parent: target(), then: then?.name, input: then?.input })
+        }
+        const pickCard = (c: Item & { menu?: boolean }) => (e: any) => {
+                if (c.menu || c.id === 'new') return flip('create')(e)
+                pickInsert(c)
+        }
+        const pickPage = (m: Item) => {
+                closeShell()
+                if (input.onPage?.(m)) return
+                if (m.id === 'band') return void ai.toggle_band()
+                if (m.id === 'undo') return void ai.undo({})
+                if (m.id === 'redo') return void ai.redo({})
+                void ai.set_mode({ mode: m.id })
+        }
+        const flipSetting = (id: string) => (id === 'band' ? void ai.toggle_band() : void ai.toggle_bar())
+        const pickChip = (chip: string, value: string) => (m: Item) => {
+                closeShell()
+                void ai.set_chip({ chip, value: m.id === value ? '' : m.id })
+        }
+        const clearChip = (chip: string) => (e: any) => {
+                stop(e)
+                void ai.set_chip({ chip, value: '' })
+        }
         const grab = createFileDrag((id, dir) => {
                 if (id.startsWith(`${drive.trash}/`)) return
                 if (dir === drive.trash) return void ai.remove_file({ id })
@@ -128,6 +167,6 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
                 },
                 () => ai.mode !== 'trash',
         )
-        return { closeShell, press, flip, context, foldTree, treeClick, goMode, openFile, pickFile, askName, pickHome, pickRow, pickStorage, grab, drop, target, isFolderMode }
+        return { closeShell, press, flip, context, foldTree, treeClick, goMode, openFile, pickFile, askName, pickHome, pickRow, pickStorage, pickInsert, pickCard, pickPage, flipSetting, pickChip, clearChip, openDrawer, grab, drop, target, isFolderMode }
 }
 export type Shell = ReturnType<typeof createShell>

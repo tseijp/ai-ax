@@ -5,6 +5,8 @@ export { crumbSegs, folderRows, isFolder, kindRows, modeRows, recentRows, storag
 export { createFile, emptyTrash, mirrorFile, mkdirp, moveFile, removeFile, renameFile, restoreFile, saveFile, storeFiles, syncFiles, togglePin, usedBytes } from './acts'
 export { downloadFile, uploadFiles, uploadFolder } from './pick'
 export { gotoFile, runIntent } from './intent'
+export { bootShell } from './boot'
+export type { BootInput } from './boot'
 export { applyRoute, fileOf, readRoute, urlOf, watchUrl } from './route'
 export type { Route } from './route'
 export type { DriveConfig, Entry, Obj } from './types'
