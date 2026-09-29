@@ -1,4 +1,3 @@
-import { client } from '../../sync'
 import { runIntent } from './intent'
 import { applyRoute, fileOf, readRoute, watchUrl } from './route'
 export interface BootInput {
@@ -6,7 +5,13 @@ export interface BootInput {
         wire?: (file: string) => void
         synced?: () => Promise<any> | void
 }
-export const bootShell = (ai: any, { lobby, wire, synced }: BootInput): string => {
+export interface BootRoute {
+        file: string
+        room?: string
+        path?: string
+        synced: () => Promise<void>
+}
+export const bootShell = (ai: any, { lobby, wire, synced }: BootInput): BootRoute => {
         const route = readRoute()
         const file = fileOf(route)
         const done = async () => {
@@ -16,7 +21,7 @@ export const bootShell = (ai: any, { lobby, wire, synced }: BootInput): string =
                 void runIntent(ai)
         }
         wire?.(file)
-        client(ai, file === '' ? { room: lobby, synced: done } : { path: file, synced: done })
         watchUrl(ai, file)
-        return file
+        if (file === '') return { file, room: lobby, synced: done }
+        return { file, path: file, synced: done }
 }

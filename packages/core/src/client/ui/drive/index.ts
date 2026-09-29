@@ -6,7 +6,7 @@ export { createFile, emptyTrash, mirrorFile, mkdirp, moveFile, removeFile, renam
 export { downloadFile, uploadFiles, uploadFolder } from './pick'
 export { gotoFile, runIntent } from './intent'
 export { bootShell } from './boot'
-export type { BootInput } from './boot'
+export type { BootInput, BootRoute } from './boot'
 export { applyRoute, fileOf, readRoute, urlOf, watchUrl } from './route'
 export type { Route } from './route'
 export type { DriveConfig, Entry, Obj } from './types'
