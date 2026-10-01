@@ -61,12 +61,17 @@ export class Server extends YServer {
                 this.grant = grant
                 await this.remember(grant.sub, grant.path)
         }
+        async arm(ms: number) {
+                const at = await this.ctx.storage.getAlarm()
+                if (at !== null && at <= Date.now() + ms) return
+                await this.ctx.storage.setAlarm(Date.now() + ms)
+        }
         async onStart() {
                 this.wire()
                 await super.onStart()
                 if (!this.conf().save) return
                 this.document.on('update', () => {
-                        if (!this.isLobby()) void this.ctx.storage.setAlarm(Date.now() + ALARM_MS)
+                        if (!this.isLobby()) void this.arm(ALARM_MS)
                 })
         }
         async onConnect(conn: any, ctx: any) {
