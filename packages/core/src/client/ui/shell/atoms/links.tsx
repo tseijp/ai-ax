@@ -25,21 +25,15 @@ const NavCaret = ({ spec, id }: { spec: ShellSpec; id: string }) => {
         )
 }
 const FileRows = ({ spec }: { spec: ShellSpec }) => {
-        const { mode, expand } = useClient(spec.ai)
+        const { expand } = useClient(spec.ai)
         const rows = (spec.ai.scan('files/') as Entry[]).filter((e) => !e.trashed && e.kind === spec.service).sort(byName)
         const opened = expand.includes('.open')
         const isOpen = (f: Entry) => f.id === spec.file
         return (
                 <>
-                        {spec.file === '' && (
-                                <div>
-                                        <Row depth={1} on={mode === 'edit'} open={opened} turn={spec.shell.foldTree('.open')} icon={spec.kinds.folder.icon} label={spec.fallback()} click={spec.shell.goMode('edit')} />
-                                        {opened && spec.leaf()}
-                                </div>
-                        )}
                         {rows.map((f) => (
                                 <div key={f.id}>
-                                        <Row depth={1} on={mode === 'edit' && isOpen(f)} open={isOpen(f) && opened} turn={isOpen(f) ? spec.shell.foldTree('.open') : undefined} icon={spec.kinds.folder.icon} label={f.name} click={isOpen(f) ? spec.shell.goMode('edit') : () => gotoFile(f.id)} dclick={spec.shell.openFile(f)} rclick={spec.shell.context(`${spec.service}:${f.id}`)} dragRef={spec.shell.grab(f.id, 'tree')}>
+                                        <Row depth={1} on={isOpen(f)} open={isOpen(f) && opened} turn={isOpen(f) ? spec.shell.foldTree('.open') : undefined} icon={spec.kinds.folder.icon} label={f.name} click={isOpen(f) ? undefined : () => gotoFile(f.id)} dclick={spec.shell.openFile(f)} rclick={spec.shell.context(`${spec.service}:${f.id}`)} dragRef={spec.shell.grab(f.id, 'tree')}>
                                                 <TreeMore spec={spec} e={f} zone={spec.service} />
                                         </Row>
                                         {isOpen(f) && opened && spec.leaf()}
@@ -52,11 +46,12 @@ const Links = ({ spec }: { spec: ShellSpec }) => {
         const { mode, folder, expand } = useClient(spec.ai)
         const rows = spec.ai.scan('files/') as Entry[]
         const s = spec.shell
+        const isHome = spec.file === ''
         return (
                 <>
                         {spec.links.map((link) => (
                                 <div key={link.id}>
-                                        <Row on={link.id === '' ? mode === '' && folder === '' : mode === link.id} open={!!link.tree && expand.includes(link.tree)} turn={link.tree ? s.foldTree(link.tree) : undefined} icon={link.icon} label={link.label} drop={link.drop} mark={link.drop} from={link.from} click={link.id === '' ? s.treeClick('') : s.goMode(link.id)}>
+                                        <Row on={isHome && (link.id === '' ? mode === '' && folder === '' : mode === link.id)} open={!!link.tree && expand.includes(link.tree)} turn={link.tree ? s.foldTree(link.tree) : undefined} icon={link.icon} label={link.label} drop={link.drop} mark={link.drop} from={link.from} click={link.id === '' ? s.treeClick('') : s.goMode(link.id)}>
                                                 {link.menu && <NavCaret spec={spec} id={link.menu} />}
                                         </Row>
                                         {link.tree === '.home' && expand.includes(link.tree) && <DriveTree files={rows} parent="" depth={1} expand={expand} active={mode === '' ? folder : ''} kinds={spec.kinds} fold={s.foldTree} enter={s.treeClick} file={s.pickFile} open={s.openFile} rclick={(e: Entry) => s.context(`tree:${e.id}`)} menu={(e: Entry) => <TreeMore spec={spec} e={e} />} drag={s.grab} />}

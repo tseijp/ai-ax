@@ -1,27 +1,26 @@
 import { runIntent } from './intent'
-import { applyRoute, fileOf, readRoute, watchUrl } from './route'
+import { applyRoute, clearRoute, fileOf, readRoute, watchUrl } from './route'
 export interface BootInput {
-        lobby: string
         wire?: (file: string) => void
         synced?: () => Promise<any> | void
 }
 export interface BootRoute {
         file: string
-        room?: string
-        path?: string
+        path: string
         synced: () => Promise<void>
 }
-export const bootShell = (ai: any, { lobby, wire, synced }: BootInput): BootRoute => {
+export const bootShell = (ai: any, { wire, synced }: BootInput = {}): BootRoute => {
         const route = readRoute()
         const file = fileOf(route)
         const done = async () => {
                 await ai.sync_files({})
-                applyRoute(ai, route)
+                if (file === '') applyRoute(ai, route)
+                if (file !== '') clearRoute(ai)
+                watchUrl(ai, file)
                 await synced?.()
                 void runIntent(ai)
         }
         wire?.(file)
-        watchUrl(ai, file)
-        if (file === '') return { file, room: lobby, synced: done }
+        if (file === '') applyRoute(ai, route)
         return { file, path: file, synced: done }
 }
