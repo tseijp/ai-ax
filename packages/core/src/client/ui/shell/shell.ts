@@ -4,6 +4,7 @@ import { uploadAlert, uploadMax } from '../share/const'
 import { config as drive } from '../drive/config'
 import { storeFiles } from '../drive/acts'
 import { gotoFile } from '../drive/intent'
+import { fileOf, urlOf } from '../drive/route'
 import { folderAsk, folderDefault, infoOf, renameAsk } from './const'
 import { atPoint, closeDrawer, noPoint, openDrawer } from './clicks'
 import { isDrawerOpen } from './atoms'
@@ -34,7 +35,10 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
         const names = { ...NAMES, ...input.names }
         const menu = () => ai[names.menu] as string
         const setMenu = (id: string) => ai[names.setMenu]({ id })
-        const isFolderMode = () => ai.mode === '' && ai.folder !== ''
+        const isEdit = () => fileOf() !== ''
+        const isFolderMode = () => !isEdit() && ai.mode === '' && ai.folder !== ''
+        const toFolder = (path: string) => (isEdit() ? void (location.href = urlOf('', path)) : void ai.open_folder({ path }))
+        const toMode = (mode: string) => (isEdit() ? void (location.href = urlOf(mode, '')) : void ai.set_mode({ mode }))
         const target = () => (isFolderMode() ? (ai.folder as string) : '')
         const closeShell = () => {
                 if (menu() !== '') void setMenu('')
@@ -64,36 +68,36 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
         }
         const treeClick = (path: string) => () => {
                 closeShell()
-                void ai.open_folder({ path })
+                toFolder(path)
         }
         const goMode = (mode: string) => () => {
                 closeShell()
-                void ai.set_mode({ mode })
+                toMode(mode)
         }
         const openFile = (e: Entry) => (ev: any) => {
                 if (inControl(ev) || e.trashed) return
-                if (e.kind.startsWith('folder')) return void ai.open_folder({ path: e.id })
+                if (e.kind.startsWith('folder')) return toFolder(e.id)
                 void ai[names.open]({ id: e.id })
         }
         const pickFile = (e: Entry) => () => {
                 closeShell()
                 if (e.kind === drive.self) return gotoFile(e.id)
-                void ai.open_folder({ path: e.parent })
+                toFolder(e.parent)
         }
         const askName = (current: string) => window.prompt(renameAsk, current)
         const makeFolder = async (parent: string, enter: boolean) => {
                 const name = window.prompt(folderAsk, folderDefault)
                 if (!name) return
                 const e = await ai.create_file({ kind: 'folder', name, parent })
-                if (enter) void ai.open_folder({ path: e.id })
+                if (enter) toFolder(e.id)
         }
         const uploadInto = async (parent: string, enter: boolean) => {
                 await ai.upload_file({ parent })
-                if (enter && !isFolderMode()) void ai.open_folder({ path: '' })
+                if (enter && !isFolderMode()) toFolder('')
         }
         const uploadTree = async (parent: string, enter: boolean) => {
                 const out = await ai.upload_folder({ parent })
-                if (enter && typeof out === 'object') void ai.open_folder({ path: out.folder })
+                if (enter && typeof out === 'object') toFolder(out.folder)
         }
         const pickHome = (m: Item) => {
                 closeShell()
@@ -120,7 +124,7 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
         }
         const pickStorage = (m: Item) => {
                 closeShell()
-                if (m.id === 'manage') return void ai.set_mode({ mode: 'storage' })
+                if (m.id === 'manage') return toMode('storage')
                 if (m.id === 'empty') return void ai.empty_trash({})
                 if (m.id === 'refresh') return void ai.sync_files({})
         }
@@ -128,7 +132,7 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
                 closeShell()
                 if (!input.create) return input.insert?.(m)
                 if (m.id === input.createId) return void ai[input.create]({ parent: target() })
-                if (ai.mode === 'edit') return input.insert?.(m)
+                if (isEdit()) return input.insert?.(m)
                 const then = input.intents?.[m.id] ?? input.fallback?.(m)
                 void ai[input.create]({ parent: target(), then: then?.name, input: then?.input })
         }
@@ -142,7 +146,7 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
                 if (m.id === 'band') return void ai.toggle_band()
                 if (m.id === 'undo') return void ai.undo({})
                 if (m.id === 'redo') return void ai.redo({})
-                void ai.set_mode({ mode: m.id })
+                toMode(m.id)
         }
         const flipSetting = (id: string) => (id === 'band' ? void ai.toggle_band() : void ai.toggle_bar())
         const pickChip = (chip: string, value: string) => (m: Item) => {
@@ -167,6 +171,6 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
                 },
                 () => ai.mode !== 'trash',
         )
-        return { closeShell, press, flip, context, foldTree, treeClick, goMode, openFile, pickFile, askName, pickHome, pickRow, pickStorage, pickInsert, pickCard, pickPage, flipSetting, pickChip, clearChip, openDrawer, grab, drop, target, isFolderMode }
+        return { closeShell, press, flip, context, foldTree, treeClick, goMode, openFile, pickFile, askName, pickHome, pickRow, pickStorage, pickInsert, pickCard, pickPage, flipSetting, pickChip, clearChip, openDrawer, grab, drop, target, isFolderMode, isEdit }
 }
 export type Shell = ReturnType<typeof createShell>

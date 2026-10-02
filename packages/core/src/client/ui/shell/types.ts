@@ -28,7 +28,6 @@ export interface ShellSpec {
         links: NavLink[]
         service: string
         file: string
-        fallback: () => string
         bandCards: Item[]
         bandModes?: string[]
         bandLabel: string

@@ -29,7 +29,7 @@ const Actions = ({ spec }: { spec: ShellSpec }) => {
 }
 const Title = ({ spec }: { spec: ShellSpec }) => {
         const { mode, folder } = useClient(spec.ai)
-        if (mode === 'edit') return <>{spec.title()}</>
+        if (spec.file !== '') return <>{spec.title()}</>
         if (mode === '') return <>{titleOf(folder)}</>
         return <>{spec.titles[mode] ?? pageTitles[mode] ?? titleOf('')}</>
 }
@@ -57,7 +57,8 @@ const SpTop = ({ spec }: { spec: ShellSpec }) => {
 }
 const CreateBand = ({ spec }: { spec: ShellSpec }) => {
         const { band, mode, shellMenu } = useClient(spec.ai)
-        if (!band || !(spec.bandModes ?? ['edit', '', spec.service]).includes(mode)) return null
+        const isShown = spec.file !== '' || (spec.bandModes ?? ['', spec.service]).includes(mode)
+        if (!band || !isShown) return null
         return <Band cards={spec.bandCards} click={spec.shell.pickCard} popup={(c) => (c.id === 'new' && shellMenu === 'create' ? spec.popup() : null)} />
 }
 const Explore = ({ spec }: { spec: ShellSpec }) => {
@@ -70,14 +71,15 @@ const Body = ({ spec }: { spec: ShellSpec }) => {
         const { mode, folder, band, bar } = useClient(spec.ai)
         const cover = spec.cover?.()
         if (cover) return <Main>{cover}</Main>
-        const isPage = pageModes.includes(mode)
+        const isEdit = spec.file !== ''
+        const isPage = !isEdit && pageModes.includes(mode)
         return (
-                <Main drop={mode === '' ? folder : undefined} from="tree os">
+                <Main drop={!isEdit && mode === '' ? folder : undefined} from="tree os">
                         <Head spec={spec} />
                         {isPage && <Pages mode={mode} lines={spec.helpLines} value={{ band, bar }} flip={spec.shell.flipSetting} />}
                         {!isPage && <CreateBand spec={spec} />}
-                        {mode === 'edit' && spec.editor()}
-                        {!isPage && mode !== 'edit' && <Explore spec={spec} />}
+                        {isEdit && spec.editor()}
+                        {!isPage && !isEdit && <Explore spec={spec} />}
                 </Main>
         )
 }
