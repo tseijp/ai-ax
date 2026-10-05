@@ -15,12 +15,12 @@ export const urlOf = (mode: string, folder: string): string => {
         if (mode !== '') return `/?q=${encodeURIComponent(mode)}`
         return folder === '' ? '/' : `/${encode(folder)}/`
 }
-export const applyRoute = (ai: any, route: Route = readRoute()) => {
-        if (route.folder) return void ai.open_folder({ path: route.path })
-        void ai.set_mode({ mode: route.mode })
+export const applyRoute = async (ai: any, route: Route = readRoute()) => {
+        if (route.folder) return ai.open_folder({ path: route.path })
+        return ai.set_mode({ mode: route.mode })
 }
-export const clearRoute = (ai: any) => {
-        if (ai.mode !== '' || ai.folder !== '') void ai.set_mode({ mode: '' })
+export const clearRoute = async (ai: any) => {
+        if (ai.mode !== '' || ai.folder !== '') await ai.set_mode({ mode: '' })
 }
 export const watchUrl = (ai: any, file: string) => {
         const sync = () => {
@@ -30,9 +30,9 @@ export const watchUrl = (ai: any, file: string) => {
         const leave = () => {
                 if (ai.mode === '' && ai.folder === '') return
                 const to = urlOf(ai.mode, ai.folder)
-                clearRoute(ai)
+                void clearRoute(ai)
                 location.href = to
         }
         ai.data().observe(file === '' ? sync : leave)
-        if (file === '') window.addEventListener('popstate', () => applyRoute(ai))
+        if (file === '') window.addEventListener('popstate', () => void applyRoute(ai))
 }

@@ -13,14 +13,14 @@ export const bootShell = (ai: any, { wire, synced }: BootInput = {}): BootRoute 
         const route = readRoute()
         const file = fileOf(route)
         const done = async () => {
+                if (file === '') await applyRoute(ai, route)
+                if (file !== '') await clearRoute(ai)
                 await ai.sync_files({})
-                if (file === '') applyRoute(ai, route)
-                if (file !== '') clearRoute(ai)
                 watchUrl(ai, file)
                 await synced?.()
                 void runIntent(ai)
         }
         wire?.(file)
-        if (file === '') applyRoute(ai, route)
+        if (file === '') void applyRoute(ai, route)
         return { file, path: file, synced: done }
 }
