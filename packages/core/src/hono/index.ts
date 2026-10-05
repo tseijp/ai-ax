@@ -7,7 +7,7 @@ import { LLM_PATH, MCP_PATH } from '../const'
 import type { Ai, Config } from '../types'
 export const hono = (ai: Ai<any>, extra: Partial<Config> = {}) => {
         const config = Object.assign(ai.config, extra) as Config
-        const one = { auth: auth(config), party: party(config), mcp: mcp(ai, config), llm: llm(config) }
+        const one = { auth: auth(config), party: party(), mcp: mcp(ai, config), llm: llm(config) }
         return createMiddleware(async (c, next) => {
                 const dispatch = () => {
                         if (c.req.path.startsWith('/parties/')) return one.party(c, next)

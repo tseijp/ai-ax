@@ -1,8 +1,10 @@
 import { createState } from './state'
 import { createSync } from './sync'
+import { z } from 'zod'
 import { createTools } from './tools'
 import type { ActionDef, Ai, Config, Side } from '../types'
 export const side: Side = typeof window === 'undefined' ? 'server' : 'client'
+const FILE = 'path の file を開き、その中身を tree に載せて編集表示にする。空文字で file を保存して閉じ、mode / folder の一覧表示へ戻す'
 export function x<P extends object>(params: P, config?: Config): Ai<P>
 export function x<P extends object = {}>(params?: Partial<P>, config?: Config): Ai<P>
 export function x(params: any = {}, config: Config = {}): any {
@@ -44,8 +46,10 @@ export function x(params: any = {}, config: Config = {}): any {
                 tx: (fn: () => void, origin?: any) => sync.data().doc!.transact(fn, origin),
                 history: state.history,
                 snapshot: state.snapshot,
+                restore: state.restore,
         }
         actions.set('get_tree', { name: 'get_tree', description: config.tree ?? 'Dump every key/value of the shared tree to observe the current state before acting', side: 'both', run: tools.chain('get_tree', dump) })
+        if (config.save) actions.set('set_file', { name: 'set_file', description: FILE, side: 'server', input: { path: z.string().describe('file の full path。空文字で閉じる'), mode: z.string().optional().describe('閉じた後の表示 mode'), folder: z.string().optional().describe('閉じた後に表示する directory') }, run: tools.chain('set_file', tools.missing('set_file')) })
         const ai: any = new Proxy(target, {
                 get(t, k) {
                         if (typeof k !== 'string' || k in t) return t[k]

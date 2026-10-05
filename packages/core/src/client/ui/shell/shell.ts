@@ -3,8 +3,7 @@ import { stop } from '../share/icon'
 import { uploadAlert, uploadMax } from '../share/const'
 import { config as drive } from '../drive/config'
 import { storeFiles } from '../drive/acts'
-import { gotoFile } from '../drive/intent'
-import { fileOf, urlOf } from '../drive/route'
+import { go } from '../drive/boot'
 import { folderAsk, folderDefault, infoOf, renameAsk } from './const'
 import { atPoint, closeDrawer, noPoint, openDrawer } from './clicks'
 import { isDrawerOpen } from './atoms'
@@ -35,10 +34,10 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
         const names = { ...NAMES, ...input.names }
         const menu = () => ai[names.menu] as string
         const setMenu = (id: string) => ai[names.setMenu]({ id })
-        const isEdit = () => fileOf() !== ''
-        const isFolderMode = () => !isEdit() && ai.mode === '' && ai.folder !== ''
-        const toFolder = (path: string) => (isEdit() ? void (location.href = urlOf('', path)) : void ai.open_folder({ path }))
-        const toMode = (mode: string) => (isEdit() ? void (location.href = urlOf(mode, '')) : void ai.set_mode({ mode }))
+        const isEdit = () => !!ai.file
+        const isFolderMode = () => ai.mode === '' && ai.folder !== ''
+        const toFolder = (path: string) => void go(ai, { folder: path })
+        const toMode = (mode: string) => void go(ai, { mode })
         const target = () => (isFolderMode() ? (ai.folder as string) : '')
         const closeShell = () => {
                 if (menu() !== '') void setMenu('')
@@ -81,7 +80,7 @@ export const createShell = (ai: any, input: ShellInput = {}) => {
         }
         const pickFile = (e: Entry) => () => {
                 closeShell()
-                if (e.kind === drive.self) return gotoFile(e.id)
+                if (e.kind === drive.self) return void go(ai, { file: e.id })
                 toFolder(e.parent)
         }
         const askName = (current: string) => window.prompt(renameAsk, current)

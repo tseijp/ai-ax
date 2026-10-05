@@ -5,9 +5,9 @@ const opened = new WeakSet<object>()
 export const client = <T extends object>(ai: T, route: Route = {}): T => {
         if (opened.has(ai)) return ai
         opened.add(ai)
-        const { room = ALIAS, path = '', host = location.host, party = BINDING, synced } = route
+        const { room = ALIAS, host = location.host, party = BINDING, synced } = route
         const doc = (ai as unknown as Ai).open().data().doc!
-        const provider = room ? new YProvider(host, room, doc, { party, params: { path } }) : null
+        const provider = room ? new YProvider(host, room, doc, { party }) : null
         if (!synced) return ai
         if (!provider || provider.synced) synced()
         else provider.once('synced', () => synced())

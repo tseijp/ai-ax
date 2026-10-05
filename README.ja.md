@@ -29,11 +29,11 @@ sequenceDiagram
     participant Claude as Claude API
 
     Browser->>Worker: websocket /parties/v1/my-room (session cookie)
-    Worker->>Worker: own({ env, sub, path })
-    alt room denied
-        Worker-->>Browser: 401 / 403
-    else room granted
-        Worker->>DO: forward with x-user-sub / x-user-path, alias rewritten to the granted room
+    Worker->>Worker: read sub from the session
+    alt no session
+        Worker-->>Browser: 401
+    else signed in
+        Worker->>DO: forward, alias rewritten to the user's room
         DO->>DO: onLoad = config.load(snapshot)
         DO-->>Browser: yjs sync (tree = screen)
     end
@@ -43,8 +43,8 @@ sequenceDiagram
     Worker->>Claude: messages + mcp_servers { url: /api/mcp, authorization_token: grant }
     loop every tool call
         Claude->>Worker: POST /api/mcp (Bearer grant)
-        Worker->>Worker: verify signature, own() decides the room
-        Worker->>DO: act { name, input } with user headers
+        Worker->>Worker: verify signature, own() checks the path
+        Worker->>DO: act { name, input } to the user's room
         DO->>DO: run the same action the UI calls (client-side acts round-trip over the doc)
         DO-->>Browser: yjs sync (the agent's move appears on screen)
         DO-->>Claude: tool result
@@ -92,10 +92,9 @@ x(
         {},
         {
                 name: 'notes',
-                lobby: 'notes',
                 own: async ({ env, sub, path }) => (await env.my_bucket.head(`${sub}/${path}`))?.customMetadata?.site ?? '',
                 load: async ({ env, sub, path }) => (await env.my_bucket.get(`${sub}/${path}`))?.arrayBuffer(),
-                save: ({ env, sub, path, room }, buf) => env.my_bucket.put(`${sub}/${path}`, buf, { customMetadata: { site: room } }),
+                save: ({ env, sub, path, site }, buf) => env.my_bucket.put(`${sub}/${path}`, buf, { customMetadata: { site } }),
         },
 )
 ```
@@ -138,15 +137,15 @@ runtime にしか存在しない値 — Cloudflare の binding、認可された
 
 ### One resolver
 
-認可は単一の `own` 関数に集約される。`{ env, sub, path }` を与えると、このユーザーがどの room に入れるかを答え、空文字が拒否。credential は 2 種類しか存在せず、どちらも `AUTH_SECRET` で署名された jwt — 素のユーザー id が network を渡ることはない。
+sign in したユーザーは room を 1 つだけ持ち、他のユーザーは入れない。session の無い request は Durable Object に届かない。その room がどの file を載せるかは単一の `own` 関数が決める。`{ env, sub, path }` を与えると、このユーザーがその path に持つ file の id を答え、空文字が拒否。credential は 2 種類しか存在せず、どちらも `AUTH_SECRET` で署名された jwt — 素のユーザー id が network を渡ることはない。
 
 | 経路                    | credential                   | 発行者                            | 検証者                                |
 | ----------------------- | ---------------------------- | --------------------------------- | ------------------------------------- |
 | Browser → Worker        | session cookie (Auth.js jwt) | `/api/auth` (既定は Google OAuth) | Auth.js の session                    |
 | Claude → Worker MCP     | grant jwt `{ sub, path }`    | LLM relay が prompt ごとに発行    | 全 tool 実行前の署名検証              |
-| Worker → Durable Object | room 名 + user header        | worker が認可済みの値で上書き     | DO へは worker 経由でしか到達できない |
+| Worker → Durable Object | room 名 = user id            | worker が session の id で上書き  | DO へは worker 経由でしか到達できない |
 
-ブラウザは常に alias room `my-room` へ接続し、worker がそれを `own` の返した room へ書き換えるので、client が本物の room 名を選ぶことはない。grant jwt はユーザーが prompt を送ったときに発行され、Claude API がすべての MCP request に載せて返してくる。LLM は token の中身を選べず、書き換えれば署名が壊れるため、agent はどの瞬間も、たったいま認可された 1 つの room に、最長 `maxAge` 秒だけ封じ込められる。
+ブラウザは常に alias room `my-room` へ接続し、worker がそれをユーザー自身の room へ書き換えるので、client が本物の room 名を選ぶことはなく、user id が URL に出ることもない。組み込みの `set_file` tool が room の載せる file を入れ替える。開いている file を保存し、shell state 以外の全 key を `load` の返す snapshot で置き換え、path を `file` key に書く。grant jwt はユーザーが prompt を送ったときに発行され、Claude API がすべての MCP request に載せて返してくる。LLM は token の中身を選べず、書き換えれば署名が壊れるため、agent はどの瞬間も、たったいま認可された 1 つの room に、最長 `maxAge` 秒だけ封じ込められる。
 
 ## How
 
@@ -165,14 +164,12 @@ worker は export した `Server` class を指す `v1` という名前の Durabl
 | --------- | -------------------------- | ----------------------------------------- | --------------------------------------------------- |
 | name      | `string`                   | `'x'`                                     | service id。MCP server 名になる                     |
 | tree      | `string`                   | 汎用の説明文                              | built-in `get_tree` tool の説明文                   |
-| own       | `(at: Peer) => string`     | 全拒否                                    | 認可 resolver。`''` が拒否                          |
+| own       | `(at: Peer) => string`     | なし                                      | `path` に持つ file の id。`''` が拒否               |
 | adapter   | `(env) => Adapter`         | なし                                      | Auth.js adapter の factory。省略時は jwt のみ       |
-| lobby     | `string`                   | なし                                      | 永続化しない匿名 room を 1 つ                       |
 | load      | `(at: Saved) => buf`       | なし                                      | doc 初回 load 時の snapshot 復元                    |
 | save      | `(at: Saved, buf) => void` | なし                                      | debounce / alarm / 切断時の snapshot 保存           |
 | ui        | `string[]`                 | `[]`                                      | 揮発 key (末尾 `/` は prefix)。undo / save の対象外 |
 | history   | `object`                   | なし                                      | `Y.UndoManager` の追加 option (`captureTimeout` 等) |
-| alias     | `string`                   | `'my-room'`                               | 「自分の room」を意味する接続名。`own` が書き換える |
 | system    | `string`                   | `''`                                      | LLM の system prompt                                |
 | model     | `string`                   | `'claude-sonnet-5'`                       | Claude API の model id                              |
 | claude    | `string`                   | `'https://api.anthropic.com/v1/messages'` | Claude API の URL。AI Gateway に差し替え可能        |

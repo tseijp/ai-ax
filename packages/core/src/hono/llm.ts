@@ -12,12 +12,11 @@ export const llm = (config: Config) => {
         return createMiddleware(async (c) => {
                 const sub = await userSub(c)
                 const { path = '', prompt, model = '', messages: past = [] } = await c.req.json<{ path?: string; prompt: string; model?: string; messages?: any[] }>()
-                const open = !!config.lobby && !path
-                if (!open && !sub) return c.text('Unauthorized', 401)
-                if (!open && !(await (config.own ?? (() => ''))({ env: env(c), sub, path }))) return c.text('Forbidden', 403)
+                if (!sub) return c.text('Unauthorized', 401)
+                if (config.own && !(await config.own({ env: env(c), sub, path }))) return c.text('Forbidden', 403)
                 const host = config.host ?? c.req.header('x-original-host') ?? c.req.header('x-forwarded-host') ?? new URL(c.req.url).host
                 const ai = { key: config.apiKey?.(env(c)) ?? '', api: config.claude ?? CLAUDE_URL, name: config.name ?? 'aiax', url: `https://${host}${config.endpoint ?? MCP_PATH}`, model: model || config.model || CLAUDE_MODEL, system: config.system ?? '', maxTokens: config.maxTokens ?? MAX_TOKENS }
-                const mint = () => (open ? Promise.resolve('') : signGrant(c, sub, path, config))
+                const mint = () => signGrant(c, sub, path, config)
                 const messages = [...past, { role: 'user', content: prompt }]
                 const first = await callClaude(ai, await mint(), messages)
                 if (!first.ok) return c.text(await first.text(), 500)

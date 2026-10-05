@@ -10,7 +10,9 @@ import { SideBar } from './links'
 import { icons } from '../icons'
 import { moreItems, pageMenu, pageModes, pageTitles, spMenu, titleOf, upgradeUrl } from '../const'
 import { useDrawer, usePoint } from '../atoms'
+import { useBoot, useFile } from '../../drive/boot'
 import { modeRows } from '../../drive/tree'
+import { Fragment } from 'react'
 import type { ReactNode } from 'react'
 import type { ShellSpec } from '../types'
 const upgrade = () => window.open(upgradeUrl, '_blank')
@@ -29,7 +31,9 @@ const Actions = ({ spec }: { spec: ShellSpec }) => {
 }
 const Title = ({ spec }: { spec: ShellSpec }) => {
         const { mode, folder } = useClient(spec.ai)
-        if (spec.file !== '') return <>{spec.title()}</>
+        const file = useFile(spec.ai)
+        const booted = useBoot()
+        if (file !== '') return <>{booted && spec.title()}</>
         if (mode === '') return <>{titleOf(folder)}</>
         return <>{spec.titles[mode] ?? pageTitles[mode] ?? titleOf('')}</>
 }
@@ -57,7 +61,7 @@ const SpTop = ({ spec }: { spec: ShellSpec }) => {
 }
 const CreateBand = ({ spec }: { spec: ShellSpec }) => {
         const { band, mode, shellMenu } = useClient(spec.ai)
-        const isShown = spec.file !== '' || (spec.bandModes ?? ['', spec.service]).includes(mode)
+        const isShown = useFile(spec.ai) !== '' || (spec.bandModes ?? ['', spec.service]).includes(mode)
         if (!band || !isShown) return null
         return <Band cards={spec.bandCards} click={spec.shell.pickCard} popup={(c) => (c.id === 'new' && shellMenu === 'create' ? spec.popup() : null)} />
 }
@@ -69,16 +73,18 @@ const Explore = ({ spec }: { spec: ShellSpec }) => {
 }
 const Body = ({ spec }: { spec: ShellSpec }) => {
         const { mode, folder, band, bar } = useClient(spec.ai)
+        const file = useFile(spec.ai)
+        const booted = useBoot()
         const cover = spec.cover?.()
         if (cover) return <Main>{cover}</Main>
-        const isEdit = spec.file !== ''
+        const isEdit = file !== ''
         const isPage = !isEdit && pageModes.includes(mode)
         return (
                 <Main drop={!isEdit && mode === '' ? folder : undefined} from="tree os">
                         <Head spec={spec} />
                         {isPage && <Pages mode={mode} lines={spec.helpLines} value={{ band, bar }} flip={spec.shell.flipSetting} />}
                         {!isPage && <CreateBand spec={spec} />}
-                        {isEdit && spec.editor()}
+                        {isEdit && booted && <Fragment key={file}>{spec.editor()}</Fragment>}
                         {!isPage && !isEdit && <Explore spec={spec} />}
                 </Main>
         )
