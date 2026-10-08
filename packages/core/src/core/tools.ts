@@ -9,10 +9,10 @@ export const createTools = (actions: Map<string, ActionDef>, overrides: Map<stri
                 if (!over) return base(input)
                 return over(input, base, aiOf())
         }
-
+        const missing = (name: string) => () => Promise.reject(new Error(`not implemented: ${name}`))
         return {
                 chain,
-                missing: (name: string) => () => Promise.reject(new Error(`not implemented: ${name}`)),
+                missing,
                 describe(text: string, fn?: (a: any) => any) {
                         if (!fn) return aiOf()
                         _prefix = [..._prefix, text]
@@ -25,13 +25,14 @@ export const createTools = (actions: Map<string, ActionDef>, overrides: Map<stri
                                 const desc = rest.find((part) => typeof part === 'string') ?? ''
                                 const fn = rest.find((part) => typeof part === 'function')
                                 const schema = rest.find((part) => part && typeof part === 'object')
-                                const base = async (input: any) => {
+                                const run = async (input: any) => {
                                         const raw = unwrap(schema, input)
                                         const loaded = await fn(raw, aiOf())
                                         if (typeof loaded === 'function') return loaded(raw, aiOf())
                                         if (loaded && loaded.default) return loaded.default(raw, aiOf())
                                         return loaded
                                 }
+                                const base = fn ? run : missing(name)
                                 const description = [..._prefix, desc].filter(Boolean).join(' ')
                                 actions.set(name, { name, description, side: at, input: shaped(schema), run: chain(name, base) })
                                 return aiOf()

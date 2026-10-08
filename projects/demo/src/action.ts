@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { x } from 'ai-ax/src'
-import { createStream } from 'ai-ax/src/client'
+import { createStream } from 'ai-ax/src/client/chat'
 import { atom, setAtom } from 'ai-ax/src/client/react'
 const lines = [
         [0, 1, 2],
@@ -53,7 +53,7 @@ export const ai = x<State>({ turn: 'o', status: '' }, { name: 'demo', apiKey: (e
                                                 ? {
                                                           ...m,
                                                           text: u.items
-                                                                  .map((it) => it.text)
+                                                                  .map((it: { text: string }) => it.text)
                                                                   .filter(Boolean)
                                                                   .join('\n'),
                                                   }
