@@ -1,0 +1,8 @@
+export const ink = '#1f1f21'
+export const mute = '#8b8b8b'
+export const line = '#ececec'
+export const edge = '#d9d9d9'
+export const pale = '#fafafa'
+export const band = '#f1f1f1'
+export const fill = '#202020'
+export const blue = '#4185f4'

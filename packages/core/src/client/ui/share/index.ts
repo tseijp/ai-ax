@@ -1,8 +1,0 @@
-export { Icon, Slot, prev, stop } from './icon'
-export { Drop, Pop } from './client'
-export { place } from './place'
-export { ago, sizeOf, stamp, unique, usageOf } from './date'
-export * from './const'
-export type { IconProps } from './icon'
-export type { PopProps } from './client'
-export type { Item, PlaceInput, Placed, Point, Service, Storage } from './types'

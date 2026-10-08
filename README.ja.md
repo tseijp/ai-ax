@@ -85,7 +85,7 @@ export default x(
 
 共有されるすべての state は単一の yjs map に住む。第一引数で宣言した state は素の property として読み書きでき — 上の `ai.count = 3` は接続中のすべてのブラウザと、agent の次の `get_tree` に同期する — 宣言していない key も同じ proxy を通る。反復する行は `name/id` の key 規約で `ai['files/a.txt'] = entry`・`ai['files/a.txt']`・`delete ai['files/a.txt']` と読み書きする。`ai.rows(prefix)` は prefix 直下の子を `pos` 順に列挙し、`ai.scan(prefix)` は子孫すべてを列挙し、`ai.wipe(prefix)` はそれらを削除する。`ai.tx(fn, origin?)` は書き込みの 1 transaction 化、`ai.history(options?)` は同じ map の上の undo manager。`ai.data()` が下層の `Y.Map` を露出するのは、property では表現できない `observe` 購読と全 key の走査のためだけ。
 
-tree は永続化の単位でもある。`config.load` は doc が最初に起きたとき snapshot を復元し、`config.save` は update の debounce・durable な alarm・切断のたびに snapshot を保存する — これが Durable Object の hibernation を生き延びる仕組み — `ai.snapshot()` がそれを encode する。`config.ui` は揮発 key を宣言する (末尾 `/` は prefix 扱い)。揮発 key は同期され `get_tree` にも現れるが、snapshot と undo の capture からは除外されるので、保存された file には制作物だけが残り、開いていた menu は残らない。`config.history` は `captureTimeout` などの `Y.UndoManager` option を merge する。`lobby` room は永続化を完全に skip するので、匿名の top page は storage に触れずに遊べる。共有 tree に入れたくない state は、意図して道から降りる。`ai-ax/react` entry は IME の buffer や chat stream のような browser local な値のための小さな atom store (`atom`、`setAtom`、`useAtomValue`) を同梱する。
+tree は永続化の単位でもある。`config.load` は doc が最初に起きたとき snapshot を復元し、`config.save` は update の debounce・durable な alarm・切断のたびに snapshot を保存する — これが Durable Object の hibernation を生き延びる仕組み — `ai.snapshot()` がそれを encode する。`config.ui` は揮発 key を宣言する (末尾 `/` は prefix 扱い)。揮発 key は同期され `get_tree` にも現れるが、snapshot と undo の capture からは除外されるので、保存された file には制作物だけが残り、開いていた menu は残らない。`config.history` は `captureTimeout` などの `Y.UndoManager` option を merge する。`lobby` room は永続化を完全に skip するので、匿名の top page は storage に触れずに遊べる。共有 tree に入れたくない state は、意図して道から降りる。`ai-ax/client/react` entry は IME の buffer や chat stream のような browser local な値のための小さな atom store (`atom`、`setAtom`、`useAtomValue`) を同梱する。
 
 ```ts
 x(
@@ -133,7 +133,7 @@ const App = () => {
 
 runtime にしか存在しない値 — Cloudflare の binding、認可されたユーザー、room — も module の global 変数ではなく同じ道を通る。`.abstract(name)` は誰かが実装する前から action が呼べる関数を宣言し、`.override(name, (input, next, ai) => ...)` は onion 型で実装を供給または wrap する。`next(input)` は下にあったものを実行する。Durable Object は毎回の実行前に既知の abstract を 1 つだけ override する: `ai.peer()` は認可済みの `{ env, room, sub, path }` を返し、それ以外に app が必要とするもの (R2 client や sandbox runner) は app が actions で宣言し `PartyServer` で override する abstract になる。override は tool 自体にも割り込めるので、Claude API が送ってきた変数を action の実行前にブラウザ側で書き換えるのはこの仕組み。
 
-`ai-ax/client` の `createStream()` は relay の wire format のブラウザ側。relay への `POST` は plain text を stream し、`[tool]` 行が各 MCP call を、末尾の `[usage]` 行が turn の終わりを示す。`parse` / `send` / 過去 `messages` の replay が、app が format 自体に触れずに会話を描画・継続するために必要な部品になる。
+`ai-ax/client/chat` の `createStream()` は relay の wire format のブラウザ側。relay への `POST` は plain text を stream し、`[tool]` 行が各 MCP call を、末尾の `[usage]` 行が turn の終わりを示す。`parse` / `send` / 過去 `messages` の replay が、app が format 自体に触れずに会話を描画・継続するために必要な部品になる。
 
 ### One resolver
 
@@ -149,14 +149,18 @@ sign in したユーザーは room を 1 つだけ持ち、他のユーザーは
 
 ## How
 
-| entry          | 主な export                                              | 実行場所              |
-| -------------- | -------------------------------------------------------- | --------------------- |
-| `ai-ax`        | `x`                                                      | どこでも (isomorphic) |
-| `ai-ax/hono`   | `hono`                                                   | worker                |
-| `ai-ax/server` | `Server`                                                 | Durable Object        |
-| `ai-ax/client` | `client`, `hydrate`, `createStream`                      | browser               |
-| `ai-ax/react`  | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue` | browser (React)       |
-| `ai-ax/const`  | protocol 定数 (path、header 名)                          | 両方                  |
+| entry                   | 主な export                                                                | 実行場所              |
+| ----------------------- | -------------------------------------------------------------------------- | --------------------- |
+| `ai-ax`                 | `x`                                                                        | どこでも (isomorphic) |
+| `ai-ax/hono`            | `hono`                                                                     | worker                |
+| `ai-ax/server`          | `Server`                                                                   | Durable Object        |
+| `ai-ax/client`          | `client`, `hydrate`                                                        | browser               |
+| `ai-ax/client/react`    | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue`                   | browser (React)       |
+| `ai-ax/client/atoms`    | `Icon`, `Drop` (共有の部品)                                                | browser (React)       |
+| `ai-ax/client/chat`     | `configureChat`, `createStream`, `createCommands`, `createHistory`, `AiChat` | browser (React)     |
+| `ai-ax/client/drive`    | `drive` (state / ui key / action 宣言 / mirror)                            | どこでも (isomorphic) |
+| `ai-ax/client/drive/ui` | `shell` (handler と `Layout` / `Leaf` / `More` / `Chips`)                  | browser (React)       |
+| `ai-ax/const`           | protocol 定数 (path、header 名)                                            | 両方                  |
 
 worker は export した `Server` class を指す `v1` という名前の Durable Object binding を期待し、環境には `AUTH_SECRET`・OAuth の client credential・`ANTHROPIC_API_KEY` が必要。`x(params, config)` と `hono(ai, extra)` の config key は以下。 環境依存の値は全て `(env) => string` の config resolver で渡し、どの環境変数を読むかは app が決める — `domain: (env) => env.AUTH_DOMAIN` は慣例であって強制ではない。`domain` は service 名の後ろに続く host の残り (本番 `.glre.dev`、検証 `-dev.glre.dev`) を返し、その環境の全 service で session cookie を共有する。値の最初の `.` 以降が cookie の domain、`.` より前が環境ごとの cookie 名 suffix になるため、同じ apex の下でも本番と検証の session は混ざらない。`apiKey` も同様に Claude API key の取り出し方で、ai-ax 側に固定の変数名はない。`secret` だけは Auth.js 自身が `AUTH_SECRET` (と `AUTH_URL`) を読む慣例を持つため、省略時はそれに従う。
 

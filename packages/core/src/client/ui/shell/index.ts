@@ -1,8 +1,0 @@
-export * from './atoms/index'
-export type * from './atoms/index'
-export * from './atoms'
-export * from './clicks'
-export * from './shell'
-export type * from './types'
-export * from './const'
-export * from './icons'

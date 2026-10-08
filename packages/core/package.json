@@ -38,9 +38,21 @@
                         "types": "./dist/client/react.d.ts",
                         "default": "./dist/client/react.js"
                 },
-                "./client/ui": {
-                        "types": "./dist/client/ui.d.ts",
-                        "default": "./dist/client/ui.js"
+                "./client/atoms": {
+                        "types": "./dist/client/atoms.d.ts",
+                        "default": "./dist/client/atoms.js"
+                },
+                "./client/chat": {
+                        "types": "./dist/client/chat.d.ts",
+                        "default": "./dist/client/chat.js"
+                },
+                "./client/drive": {
+                        "types": "./dist/client/drive.d.ts",
+                        "default": "./dist/client/drive.js"
+                },
+                "./client/drive/ui": {
+                        "types": "./dist/client/drive/ui.d.ts",
+                        "default": "./dist/client/drive/ui.js"
                 },
                 "./const": {
                         "types": "./dist/const.d.ts",
