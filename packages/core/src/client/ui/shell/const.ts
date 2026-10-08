@@ -8,7 +8,7 @@ export const emptyTrashAsk = 'ゴミ箱を空にしますか？中のアイテ�
 export const folderAsk = '新しいフォルダ'
 export const folderDefault = '無題のフォルダ'
 export const renameAsk = '名前を変更'
-export const rootTitle = 'All files'
+export const rootTitle = 'すべてのファイル'
 export const unpinLabel = 'ピン留めを解除'
 export const storageMenu: Item[] = [
         { id: 'manage', icon: icons.cloud, label: '保存容量を管理' },
@@ -61,13 +61,7 @@ export interface LeafInput {
         copy?: boolean
         pin?: boolean
 }
-export const leafMenu = ({ extra = [], pinned = false, copy = true, pin = true }: LeafInput = {}): Item[] => [
-        { id: 'rename', icon: icons.edit, label: '名前を変更' },
-        ...(copy ? [{ id: 'copy', icon: icons.description, label: 'コピーを作成' }] : []),
-        ...extra,
-        ...(pin ? [{ id: 'pin', icon: pinned ? icons.keepFill : icons.keep, label: pinned ? unpinLabel : 'ピン留めする' }] : []),
-        { id: 'remove', icon: icons.deleteIcon, label: 'ゴミ箱に移動', top: true },
-]
+export const leafMenu = ({ extra = [], pinned = false, copy = true, pin = true }: LeafInput = {}): Item[] => [{ id: 'rename', icon: icons.edit, label: '名前を変更' }, ...(copy ? [{ id: 'copy', icon: icons.description, label: 'コピーを作成' }] : []), ...extra, ...(pin ? [{ id: 'pin', icon: pinned ? icons.keepFill : icons.keep, label: pinned ? unpinLabel : 'ピン留めする' }] : []), { id: 'remove', icon: icons.deleteIcon, label: 'ゴミ箱に移動', top: true }]
 export const settingRows: Item[] = [
         { id: 'band', label: 'テンプレートを表示' },
         { id: 'bar', label: 'left bar を表示' },
