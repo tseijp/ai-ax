@@ -27,7 +27,6 @@ export interface ShellSpec {
         kinds: Record<string, Kind>
         links: NavLink[]
         service: string
-        file: string
         bandCards: Item[]
         bandModes?: string[]
         bandLabel: string

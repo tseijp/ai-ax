@@ -60,10 +60,9 @@ x(
         {},
         {
                 name: 'notes',
-                lobby: 'notes',
                 own: async ({ env, sub, path }) => (await env.my_bucket.head(`${sub}/${path}`))?.customMetadata?.site ?? '',
                 load: async ({ env, sub, path }) => (await env.my_bucket.get(`${sub}/${path}`))?.arrayBuffer(),
-                save: ({ env, sub, path, room }, buf) => env.my_bucket.put(`${sub}/${path}`, buf, { customMetadata: { site: room } }),
+                save: ({ env, sub, path, site }, buf) => env.my_bucket.put(`${sub}/${path}`, buf, { customMetadata: { site } }),
         },
 )
 ```
@@ -106,15 +105,15 @@ Runtime-only values — Cloudflare bindings, the authorized user, the room — t
 
 ### One resolver
 
-Authorization concentrates into the single `own` function: given `{ env, sub, path }` it answers which room this user may enter, and an empty string denies. Only two kinds of credentials exist, both jwt signed with `AUTH_SECRET` — a plain user id never crosses the network.
+Every signed-in user has exactly one room, and nobody else can enter it; a request without a session never reaches a Durable Object. Which file that room holds is decided by the single `own` function: given `{ env, sub, path }` it answers the id of the file this user owns at that path, and an empty string denies. Only two kinds of credentials exist, both jwt signed with `AUTH_SECRET` — a plain user id never crosses the network.
 
 | path                    | credential                   | issued by                                    | verified by                                 |
 | ----------------------- | ---------------------------- | -------------------------------------------- | ------------------------------------------- |
 | Browser → Worker        | session cookie (Auth.js jwt) | `/api/auth` (Google OAuth by default)        | the Auth.js session                         |
 | Claude → Worker MCP     | grant jwt `{ sub, path }`    | the LLM relay, minted per prompt             | signature check before every tool execution |
-| Worker → Durable Object | room name + user headers     | the worker overwrites with authorized values | the DO is reachable only through the worker |
+| Worker → Durable Object | room name = the user id      | the worker overwrites with the session's id  | the DO is reachable only through the worker |
 
-Browsers always connect to the alias room `my-room`, and the worker rewrites it to the room `own` returned, so no client ever picks a real room name. The grant jwt is minted when the user sends a prompt and is carried by the Claude API back on every MCP request; the LLM cannot choose the token's contents, and rewriting it breaks the signature, so at any moment the agent is sealed inside the one room that was just authorized, for at most `maxAge` seconds.
+Browsers always connect to the alias room `my-room`, and the worker rewrites it to the user's own room, so no client ever picks a real room name and the user id never appears in a URL. The built-in `set_file` tool swaps the file the room holds: it saves the open file, replaces every key outside the shell state with the snapshot `load` returns, and writes the path to the `file` key. The grant jwt is minted when the user sends a prompt and is carried by the Claude API back on every MCP request; the LLM cannot choose the token's contents, and rewriting it breaks the signature, so at any moment the agent is sealed inside the one room that was just authorized, for at most `maxAge` seconds.
 
 ## How
 
@@ -133,14 +132,12 @@ The worker expects a Durable Object binding named `v1` pointing at the exported 
 | --------- | -------------------------- | ----------------------------------------- | ----------------------------------------------------- |
 | name      | `string`                   | `'x'`                                     | service id, becomes the MCP server name               |
 | tree      | `string`                   | generic text                              | description of the built-in `get_tree` tool           |
-| own       | `(at: Peer) => string`     | deny all                                  | authorization resolver, `''` denies                   |
+| own       | `(at: Peer) => string`     | none                                      | id of the file owned at `path`, `''` denies           |
 | adapter   | `(env) => Adapter`         | none                                      | Auth.js adapter factory, jwt-only when omitted        |
-| lobby     | `string`                   | none                                      | one anonymous room without persistence                |
-| load      | `(at: Saved) => buf`       | none                                      | snapshot restore on first doc load                    |
+| load      | `(at: Saved) => buf`       | none                                      | snapshot of the file to open                          |
 | save      | `(at: Saved, buf) => void` | none                                      | snapshot persist on debounce / alarm / disconnect     |
 | ui        | `string[]`                 | `[]`                                      | volatile keys (trailing `/` = prefix), no undo / save |
 | history   | `object`                   | none                                      | extra `Y.UndoManager` options (e.g. `captureTimeout`) |
-| alias     | `string`                   | `'my-room'`                               | connection name meaning "my room", rewritten by `own` |
 | system    | `string`                   | `''`                                      | system prompt for the LLM                             |
 | model     | `string`                   | `'claude-sonnet-5'`                       | Claude API model id                                   |
 | claude    | `string`                   | `'https://api.anthropic.com/v1/messages'` | Claude API URL, replaceable with an AI Gateway        |

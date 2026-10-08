@@ -6,7 +6,7 @@ import { DriveTree } from './tree'
 import { icons } from '../icons'
 import { homeMenu, storageMenu, treeMenuOf } from '../const'
 import { usePoint } from '../atoms'
-import { gotoFile } from '../../drive/intent'
+import { useFile } from '../../drive/boot'
 import type { Entry } from '../../drive/types'
 import type { ShellSpec } from '../types'
 const byName = (a: Entry, b: Entry) => a.name.localeCompare(b.name)
@@ -27,13 +27,14 @@ const NavCaret = ({ spec, id }: { spec: ShellSpec; id: string }) => {
 const FileRows = ({ spec }: { spec: ShellSpec }) => {
         const { expand } = useClient(spec.ai)
         const rows = (spec.ai.scan('files/') as Entry[]).filter((e) => !e.trashed && e.kind === spec.service).sort(byName)
+        const file = useFile(spec.ai)
         const opened = expand.includes('.open')
-        const isOpen = (f: Entry) => f.id === spec.file
+        const isOpen = (f: Entry) => f.id === file
         return (
                 <>
                         {rows.map((f) => (
                                 <div key={f.id}>
-                                        <Row depth={1} on={isOpen(f)} open={isOpen(f) && opened} turn={isOpen(f) ? spec.shell.foldTree('.open') : undefined} icon={spec.kinds.folder.icon} label={f.name} click={isOpen(f) ? undefined : () => gotoFile(f.id)} dclick={spec.shell.openFile(f)} rclick={spec.shell.context(`${spec.service}:${f.id}`)} dragRef={spec.shell.grab(f.id, 'tree')}>
+                                        <Row depth={1} on={isOpen(f)} open={isOpen(f) && opened} turn={isOpen(f) ? spec.shell.foldTree('.open') : undefined} icon={spec.kinds.folder.icon} label={f.name} click={isOpen(f) ? undefined : spec.shell.pickFile(f)} dclick={spec.shell.openFile(f)} rclick={spec.shell.context(`${spec.service}:${f.id}`)} dragRef={spec.shell.grab(f.id, 'tree')}>
                                                 <TreeMore spec={spec} e={f} zone={spec.service} />
                                         </Row>
                                         {isOpen(f) && opened && spec.leaf()}
@@ -46,7 +47,7 @@ const Links = ({ spec }: { spec: ShellSpec }) => {
         const { mode, folder, expand } = useClient(spec.ai)
         const rows = spec.ai.scan('files/') as Entry[]
         const s = spec.shell
-        const isHome = spec.file === ''
+        const isHome = useFile(spec.ai) === ''
         return (
                 <>
                         {spec.links.map((link) => (

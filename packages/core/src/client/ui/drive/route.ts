@@ -1,38 +1,19 @@
 import { openPath } from './client'
 export interface Route {
-        path: string
         mode: string
-        folder: boolean
+        folder: string
+        file: string
 }
 const encode = (path: string) => path.split('/').filter(Boolean).map(encodeURIComponent).join('/')
 export const readRoute = (): Route => {
-        const mode = new URLSearchParams(location.search).get('q') ?? ''
         const path = openPath()
-        return { path, mode: mode === 'home' ? '' : mode, folder: path !== '' && location.pathname.endsWith('/') }
+        const q = new URLSearchParams(location.search).get('q') ?? ''
+        if (path === '') return { mode: q === 'home' ? '' : q, folder: '', file: '' }
+        if (location.pathname.endsWith('/')) return { mode: '', folder: path, file: '' }
+        return { mode: '', folder: '', file: path }
 }
-export const fileOf = (route: Route = readRoute()): string => (route.folder ? '' : route.path)
-export const urlOf = (mode: string, folder: string): string => {
+export const urlOf = ({ mode, folder, file }: Route): string => {
+        if (file !== '') return `/${encode(file)}`
         if (mode !== '') return `/?q=${encodeURIComponent(mode)}`
         return folder === '' ? '/' : `/${encode(folder)}/`
-}
-export const applyRoute = (ai: any, route: Route = readRoute()) => {
-        if (route.folder) return void ai.open_folder({ path: route.path })
-        void ai.set_mode({ mode: route.mode })
-}
-export const clearRoute = (ai: any) => {
-        if (ai.mode !== '' || ai.folder !== '') void ai.set_mode({ mode: '' })
-}
-export const watchUrl = (ai: any, file: string) => {
-        const sync = () => {
-                const to = urlOf(ai.mode, ai.folder)
-                if (location.pathname + location.search !== to) history.pushState(null, '', to + location.hash)
-        }
-        const leave = () => {
-                if (ai.mode === '' && ai.folder === '') return
-                const to = urlOf(ai.mode, ai.folder)
-                clearRoute(ai)
-                location.href = to
-        }
-        ai.data().observe(file === '' ? sync : leave)
-        if (file === '') window.addEventListener('popstate', () => applyRoute(ai))
 }

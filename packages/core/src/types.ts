@@ -19,11 +19,11 @@ export interface Peer {
 }
 export interface Saved extends Peer {
         room: string
+        site: string
 }
 export type Own = (at: Peer) => Promise<string> | string
 export interface Route {
         room?: string
-        path?: string
         host?: string
         party?: string
         synced?: () => void
@@ -33,8 +33,6 @@ export interface Config {
         tree?: string
         own?: Own
         adapter?: (env: any) => any
-        lobby?: string
-        alias?: string
         system?: string
         model?: string
         claude?: string
@@ -89,4 +87,5 @@ export type Ai<T extends object = {}> = T & {
         tx(fn: () => void, origin?: any): void
         history(options?: object): Y.UndoManager
         snapshot(): Uint8Array
+        restore(buf?: Uint8Array | null, keep?: string[]): void
 }
