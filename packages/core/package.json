@@ -42,6 +42,10 @@
                         "types": "./dist/client/atoms.d.ts",
                         "default": "./dist/client/atoms.js"
                 },
+                "./client/event": {
+                        "types": "./dist/client/event.d.ts",
+                        "default": "./dist/client/event.js"
+                },
                 "./client/chat": {
                         "types": "./dist/client/chat.d.ts",
                         "default": "./dist/client/chat.js"
@@ -49,10 +53,6 @@
                 "./client/drive": {
                         "types": "./dist/client/drive.d.ts",
                         "default": "./dist/client/drive.js"
-                },
-                "./client/drive/ui": {
-                        "types": "./dist/client/drive/ui.d.ts",
-                        "default": "./dist/client/drive/ui.js"
                 },
                 "./const": {
                         "types": "./dist/const.d.ts",

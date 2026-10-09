@@ -1,15 +1,16 @@
-import { FILES, HOME, PAGES, TRASH } from '../../const'
+import * as drive from '../../model'
+import { isDrive } from './url'
 import { links, pageTitles, zones } from '../const'
 import type { NavLink } from '../types'
 export const linkOf = (l: NavLink): NavLink => ({ ...links[l.id], ...l })
 export const treeOf = (l: NavLink, self: string): string => {
-        if (l.id === '') return HOME
-        if (l.kids || l.id === self) return FILES
+        if (l.id === '') return drive.tree.home
+        if (l.kids || l.id === self) return drive.tree.files
         return ''
 }
 export const dropOf = (l: NavLink): { drop?: string; from?: string } => {
         if (l.id === '') return { drop: '' }
-        if (l.id === 'trash') return { drop: TRASH, from: zones }
+        if (l.id === 'trash') return { drop: drive.trash, from: zones }
         return {}
 }
 const found = (all: NavLink[], mode: string): NavLink | undefined => {
@@ -21,7 +22,7 @@ const found = (all: NavLink[], mode: string): NavLink | undefined => {
         return undefined
 }
 export const kindsOf = (all: NavLink[], mode: string): string[] => {
-        if (mode === '' || PAGES.includes(mode)) return []
+        if (mode === '' || !isDrive(mode)) return []
         const l = found(all, mode)
         if (!l) return []
         return l.kids ? l.kids.map((k) => k.id) : [l.id]

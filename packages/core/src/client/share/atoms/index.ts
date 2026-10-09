@@ -1,5 +1,0 @@
-export { Icon, stop } from './icon'
-export { Drop, Pop } from './drop'
-export type { IconProps } from './icon'
-export type { PopProps } from './drop'
-export type { Item, PlaceInput, Placed, Point, Service } from './types'

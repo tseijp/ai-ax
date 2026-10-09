@@ -1,11 +1,10 @@
-import { useClient } from '../../../share/react'
-import { Drop } from '../../../share/atoms/drop'
-import { Icon } from '../../../share/atoms/icon'
+import { Drop, Icon } from '../../../atoms'
+import { useClient } from '../../../react'
 import { icons } from '../icons'
 import { useShell } from '../context'
 import { marks } from '../utils/rows'
 import type { ReactNode } from 'react'
-import type { Seg } from '../../utils/tree'
+import type { Seg } from '../utils/entries'
 export interface CrumbsProps {
         segs?: Seg[]
         click?: (path: string) => void

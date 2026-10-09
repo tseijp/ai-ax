@@ -1,4 +1,4 @@
-import { Icon } from '../../../share/atoms/icon'
+import { Icon } from '../../../atoms'
 import { icons } from '../icons'
 import type { ReactNode } from 'react'
 import type { Expand } from '../types'

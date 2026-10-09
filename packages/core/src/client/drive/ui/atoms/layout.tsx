@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { useClient } from '../../../share/react'
+import { useClient } from '../../../react'
 import { cardCount, pageTitles } from '../const'
 import { ShellContext, useShell } from '../context'
 import { useDrawer } from '../atoms'
@@ -11,12 +11,12 @@ import { SideBar } from './links'
 import { Frame, Main } from './main'
 import { Pages } from './page'
 import { Head, SpTop } from './title'
-import { useBoot, useFile } from '../../boot'
-import { isDrive } from '../../utils/route'
+import { useBoot, useFile } from '../boot'
+import { isDrive } from '../utils/url'
 import type { ReactNode } from 'react'
-import type { Item } from '../../../share/atoms/types'
 import type { Shell } from '../shell'
 import type { ShellSpec } from '../types'
+import type { Item } from '../../../atoms'
 export interface LayoutProps {
         ui: Shell
         spec: ShellSpec

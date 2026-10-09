@@ -1,11 +1,6 @@
 import { putObject } from './utils'
-export interface Obj {
-        path: string
-        size: number
-        date: string
-        kind?: string
-        etag?: string
-}
+import type { Obj } from '../../types'
+export type { Obj }
 type R2Bucket = any
 type R2Object = any
 export const createR2 = (bucket: R2Bucket) => {

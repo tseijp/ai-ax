@@ -1,6 +1,6 @@
 import { icons } from './icons'
 import { unpinLabel } from './const'
-import type { Item } from '../../share/atoms/types'
+import type { Item } from '../../atoms'
 import type { Entry } from '../types'
 export const storageMenu: Item[] = [
         { id: 'manage', icon: icons.cloud, label: '保存容量を管理' },

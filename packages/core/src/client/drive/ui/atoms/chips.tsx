@@ -1,12 +1,11 @@
-import { useClient } from '../../../share/react'
-import { Drop } from '../../../share/atoms/drop'
-import { Icon } from '../../../share/atoms/icon'
+import { Drop, Icon } from '../../../atoms'
+import { useClient } from '../../../react'
 import { icons } from '../icons'
 import { searchLabel } from '../const'
 import { useShell } from '../context'
 import type { ReactNode } from 'react'
-import type { Item } from '../../../share/atoms/types'
 import type { ChipDef, SearchBox, ViewSwitch } from '../types'
+import type { Item } from '../../../atoms'
 export interface ChipsProps {
         chips: ChipDef[]
         values: Record<string, string>

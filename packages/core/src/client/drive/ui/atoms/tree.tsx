@@ -1,11 +1,11 @@
-import { useClient } from '../../../share/react'
+import * as drive from '../../model'
+import { treeOf } from '../utils/entries'
+import { useClient } from '../../../react'
 import { treeMenuOf } from '../menus'
 import { useShell } from '../context'
 import { iconOf } from '../utils/rows'
 import { More } from './leaf'
 import { Row } from './row'
-import { isFolder } from '../../utils/path'
-import { treeOf } from '../../utils/tree'
 import type { Entry } from '../../types'
 const Branch = ({ files, parent, depth }: { files: Entry[]; parent: string; depth: number }): any => {
         const { ui, spec } = useShell()
@@ -15,7 +15,7 @@ const Branch = ({ files, parent, depth }: { files: Entry[]; parent: string; dept
                 <>
                         {treeOf(files, parent).map((f) => {
                                 const id = `tree:${f.id}`
-                                if (!isFolder(f))
+                                if (!drive.path.isFolder(f))
                                         return (
                                                 <Row key={f.id} depth={depth} icon={iconOf(spec.kinds, f)} label={f.name} drop={f.parent} click={ui.pickFile(f)} dclick={ui.openFile(f)} rclick={ui.context(id)} dragRef={ui.grab(f.id, 'tree')}>
                                                         <More id={id} items={treeMenuOf(f)} pick={ui.pickRow(f)} />

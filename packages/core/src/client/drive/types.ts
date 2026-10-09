@@ -1,4 +1,4 @@
-import type { Obj } from '../../hono/r2/store'
+import type { Obj } from '../../types'
 export type { Obj }
 export interface Entry {
         id: string

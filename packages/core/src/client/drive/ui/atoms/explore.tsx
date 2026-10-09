@@ -1,4 +1,5 @@
-import { useClient } from '../../../share/react'
+import { chipRows, extsOf, modeRows, orderRows, suggestRows } from '../utils/entries'
+import { useClient } from '../../../react'
 import { grid } from '../const'
 import { chips, emptyLabel, updatedMenu, userMenu, views } from '../const'
 import { useShell } from '../context'
@@ -8,8 +9,6 @@ import { Strip } from './band'
 import { ItemCard } from './card'
 import { Chips } from './chips'
 import { ListView } from './list'
-import { chipRows, extsOf, suggestRows } from '../../utils/filter'
-import { modeRows, orderRows } from '../../utils/tree'
 import type { Entry } from '../../types'
 const Suggest = ({ files, folder }: { files: Entry[]; folder: string }) => {
         const items = suggestRows(files, folder)

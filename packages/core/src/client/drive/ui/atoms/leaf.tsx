@@ -1,12 +1,11 @@
-import { useClient } from '../../../share/react'
-import { Drop } from '../../../share/atoms/drop'
-import { Icon } from '../../../share/atoms/icon'
+import { Drop, Icon } from '../../../atoms'
+import { useClient } from '../../../react'
 import { icons } from '../icons'
 import { usePoint } from '../atoms'
 import { useShell } from '../context'
 import { Row } from './row'
-import type { Item } from '../../../share/atoms/types'
 import type { RowProps } from './row'
+import type { Item } from '../../../atoms'
 export interface MoreProps {
         id: string
         items: Item[]

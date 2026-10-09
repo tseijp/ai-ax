@@ -1,5 +1,5 @@
-import { useClient } from '../../../share/react'
-import { Icon } from '../../../share/atoms/icon'
+import { Icon } from '../../../atoms'
+import { useClient } from '../../../react'
 import { icons } from '../icons'
 import { heads } from '../const'
 import { rowMenuOf } from '../menus'

@@ -1,6 +1,6 @@
 import { icons } from './icons'
-import { mute } from '../../share/atoms/const'
-import type { Item } from '../../share/atoms/types'
+import { mute } from '../../atoms'
+import type { Item } from '../../atoms'
 import type { Entry } from '../types'
 import type { ChipDef, Kind, NavLink } from './types'
 export const upgradeLabel = 'アップグレード'
