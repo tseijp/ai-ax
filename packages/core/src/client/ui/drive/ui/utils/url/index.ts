@@ -1,4 +1,4 @@
-import type { Route } from '../../types'
+import type { Route } from '../../../types'
 export const BASE = '/api/v1/storage'
 const PAGES = ['recent', 'trash', 'storage', 'settings', 'help', 'shortcuts']
 export const encode = (path: string) => path.split('/').filter(Boolean).map(encodeURIComponent).join('/')

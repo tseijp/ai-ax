@@ -1,5 +1,5 @@
 // this file is used only by llm.ts
-import { MAX_TURNS } from '../const'
+import { MAX_TURNS } from '../../const'
 interface Claude {
         key: string
         api: string

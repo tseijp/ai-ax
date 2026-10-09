@@ -2,9 +2,9 @@ import { Drop, Icon } from '../../../atoms'
 import { useClient } from '../../../react'
 import { icons } from '../icons'
 import { useShell } from '../context'
-import { marks } from '../utils/rows'
+import { marks } from '../utils/row'
 import type { ReactNode } from 'react'
-import type { Seg } from '../utils/entries'
+import type { Seg } from '../utils/entry'
 export interface CrumbsProps {
         segs?: Seg[]
         click?: (path: string) => void

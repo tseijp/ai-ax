@@ -1,7 +1,7 @@
-import * as drive from '../../model'
-import { isDrive } from './url'
-import { links, pageTitles, zones } from '../const'
-import type { NavLink } from '../types'
+import * as drive from '../../../model'
+import { isDrive } from '../url'
+import { links, pageTitles, zones } from '../../const'
+import type { NavLink } from '../../types'
 export const linkOf = (l: NavLink): NavLink => ({ ...links[l.id], ...l })
 export const treeOf = (l: NavLink, self: string): string => {
         if (l.id === '') return drive.tree.home

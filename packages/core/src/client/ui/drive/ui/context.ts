@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { Shell } from './shell'
 import type { ShellSpec } from './types'
+// @TODO REMOVE context
 export interface ShellContextValue {
         ui: Shell
         spec: ShellSpec
