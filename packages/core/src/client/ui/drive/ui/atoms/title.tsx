@@ -32,7 +32,9 @@ const Actions = () => {
         return (
                 <>
                         {spec.extra?.()}
-                        <HeadBtn icon={icons.moreVert} click={ui.flip('more')}>{shellMenu === 'more' && <Drop cls="w-80" items={moreItems(band, bandLabel)} pick={ui.pickPage} />}</HeadBtn>
+                        <HeadBtn icon={icons.moreVert} click={ui.flip('more')}>
+                                {shellMenu === 'more' && <Drop cls="w-80" items={moreItems(band, bandLabel)} pick={ui.pickPage} />}
+                        </HeadBtn>
                         <span className="hidden md:flex">{spec.agent}</span>
                         <span className="hidden md:flex">{spec.user}</span>
                 </>
@@ -54,7 +56,9 @@ export const SpTop = () => {
                         actions={
                                 <>
                                         {spec.agent}
-                                        <SpBtn icon={icons.moreVert} click={ui.flip('sp-more')}>{shellMenu === 'sp-more' && <Drop items={moreItems(band, bandLabel)} pick={ui.pickPage} />}</SpBtn>
+                                        <SpBtn icon={icons.moreVert} click={ui.flip('sp-more')}>
+                                                {shellMenu === 'sp-more' && <Drop items={moreItems(band, bandLabel)} pick={ui.pickPage} />}
+                                        </SpBtn>
                                         {spec.user}
                                 </>
                         }

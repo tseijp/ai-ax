@@ -5,11 +5,7 @@ export default defineConfig({
         entry: {
                 index: 'src/index.ts',
                 client: 'src/client/index.tsx',
-                'client/react': 'src/client/react.tsx',
-                'client/atoms': 'src/client/atoms.ts',
-                'client/event': 'src/client/event.ts',
-                'client/chat': 'src/client/chat/index.ts',
-                'client/drive': 'src/client/drive/index.tsx',
+                'client/ui': 'src/client/ui/index.ts',
                 const: 'src/const.ts',
                 hono: 'src/hono/index.ts',
                 'hono/r2': 'src/hono/r2/index.ts',

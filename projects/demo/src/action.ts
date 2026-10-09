@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { x } from 'ai-ax/src'
-import { createStream } from 'ai-ax/src/client/chat'
-import { atom, setAtom } from 'ai-ax/src/client/react'
+import { createStream } from 'ai-ax/src/client/ui'
+import { atom, setAtom } from 'ai-ax/src/client/ui'
 const lines = [
         [0, 1, 2],
         [3, 4, 5],

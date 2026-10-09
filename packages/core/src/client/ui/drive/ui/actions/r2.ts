@@ -1,5 +1,5 @@
 import { BASE, url } from '../utils/url'
-import type { Obj } from '../../../../types'
+import type { Obj } from '../../../../../types'
 const safely = <T>(run: Promise<Response>, fallback: T): Promise<T> => run.then((r) => (r.ok ? (r.json() as Promise<T>) : fallback)).catch(() => fallback)
 export const r2 = {
         list(prefix = ''): Promise<Obj[]> {

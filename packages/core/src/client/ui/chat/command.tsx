@@ -30,9 +30,9 @@ export const keyCommand = (e: any): boolean => {
         const cands = candsOf(chatDraftAtom.value, chatListAtom.value)
         if (cands.length === 0) return false
         const pick = chatPickAtom.value % cands.length
-        if (e.key === 'ArrowDown') return e.preventDefault(), setAtom(chatPickAtom, (pick + 1) % cands.length), true
-        if (e.key === 'ArrowUp') return e.preventDefault(), setAtom(chatPickAtom, (pick - 1 + cands.length) % cands.length), true
-        if (e.key === 'Escape') return e.preventDefault(), setAtom(chatDraftAtom, ''), closeCommand(), true
-        if (e.key === 'Enter') return e.preventDefault(), void runCommand(cands[pick]), true
+        if (e.key === 'ArrowDown') return (e.preventDefault(), setAtom(chatPickAtom, (pick + 1) % cands.length), true)
+        if (e.key === 'ArrowUp') return (e.preventDefault(), setAtom(chatPickAtom, (pick - 1 + cands.length) % cands.length), true)
+        if (e.key === 'Escape') return (e.preventDefault(), setAtom(chatDraftAtom, ''), closeCommand(), true)
+        if (e.key === 'Enter') return (e.preventDefault(), void runCommand(cands[pick]), true)
         return false
 }

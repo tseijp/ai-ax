@@ -1,4 +1,4 @@
-import type { Obj } from '../../types'
+import type { Obj } from '../../../types'
 import type { Entry, Storage } from './types'
 const TRASH = '.trash'
 const OWNER = '自分'
