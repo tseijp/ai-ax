@@ -2,7 +2,7 @@ import './style.css'
 import { signIn } from '@hono/auth-js/react'
 import { createRoot } from 'react-dom/client'
 import useSWRImmutable from 'swr/immutable'
-import { useAtomValue, useClient } from 'ai-ax/src/client/react'
+import { useAtomValue, useClient } from 'ai-ax/src/client/ui'
 import { ai, board, busyAtom, chatAtom, play } from './action'
 const captionOf = (turn: string, status: string): string => {
         if (status === 'draw') return '引き分け'

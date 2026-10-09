@@ -1,5 +1,5 @@
 export { createR2 } from './store'
 export { storage } from './routes'
 export { MAX_PATH, MAX_WRITE, binary, mime, normalize, putObject } from './utils'
-export type { Obj, Store } from './store'
+export type { Store } from './store'
 export type { RouteInput } from './routes'

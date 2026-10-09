@@ -158,8 +158,7 @@ sign in したユーザーは room を 1 つだけ持ち、他のユーザーは
 | `ai-ax/client/react`    | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue`                   | browser (React)       |
 | `ai-ax/client/atoms`    | `Icon`, `Drop` (共有の部品)                                                | browser (React)       |
 | `ai-ax/client/chat`     | `configureChat`, `createStream`, `createCommands`, `createHistory`, `AiChat` | browser (React)     |
-| `ai-ax/client/drive`    | `drive` (state / ui key / action 宣言 / mirror)                            | どこでも (isomorphic) |
-| `ai-ax/client/drive/ui` | `shell` (handler と `Layout` / `Leaf` / `More` / `Chips`)                  | browser (React)       |
+| `ai-ax/client/drive`    | `drive` (state / ui key / action 宣言 / entry model / `shell`)             | どこでも (isomorphic) |
 | `ai-ax/const`           | protocol 定数 (path、header 名)                                            | 両方                  |
 
 worker は export した `Server` class を指す `v1` という名前の Durable Object binding を期待し、環境には `AUTH_SECRET`・OAuth の client credential・`ANTHROPIC_API_KEY` が必要。`x(params, config)` と `hono(ai, extra)` の config key は以下。 環境依存の値は全て `(env) => string` の config resolver で渡し、どの環境変数を読むかは app が決める — `domain: (env) => env.AUTH_DOMAIN` は慣例であって強制ではない。`domain` は service 名の後ろに続く host の残り (本番 `.glre.dev`、検証 `-dev.glre.dev`) を返し、その環境の全 service で session cookie を共有する。値の最初の `.` 以降が cookie の domain、`.` より前が環境ごとの cookie 名 suffix になるため、同じ apex の下でも本番と検証の session は混ざらない。`apiKey` も同様に Claude API key の取り出し方で、ai-ax 側に固定の変数名はない。`secret` だけは Auth.js 自身が `AUTH_SECRET` (と `AUTH_URL`) を読む慣例を持つため、省略時はそれに従う。

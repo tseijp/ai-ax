@@ -1,6 +1,13 @@
 import type { ZodRawShape, ZodType } from 'zod'
 import type * as Y from 'yjs'
 export type Side = 'server' | 'client' | 'both'
+export interface Obj {
+        path: string
+        size: number
+        date: string
+        kind?: string
+        etag?: string
+}
 export interface ActionDef {
         name: string
         description: string
