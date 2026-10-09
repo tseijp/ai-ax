@@ -1,6 +1,6 @@
 import { YServer } from 'y-partyserver'
 import { SHELL } from './const'
-import type { Ai, Config, Saved } from './types'
+import type { Ai, Config, Saved } from 'ai-ax'
 const ALARM_MS = 70000
 interface FileInput {
         path?: string

@@ -11,7 +11,6 @@ export default defineConfig({
                 'hono/r2': 'src/hono/r2/index.ts',
                 'hono/d1': 'src/hono/d1/index.ts',
                 server: 'src/server.ts',
-                types: 'src/types.ts',
         },
         outDir: 'dist',
         format: ['esm'],

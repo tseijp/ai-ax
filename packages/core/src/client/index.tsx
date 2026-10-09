@@ -1,6 +1,6 @@
 import YProvider from 'y-partyserver/provider'
 import { ALIAS, BINDING } from '../const'
-import type { Ai, Route } from '../types'
+import type { Ai, Route } from 'ai-ax'
 const opened = new WeakSet<object>()
 export const client = <T extends object>(ai: T, route: Route = {}): T => {
         if (opened.has(ai)) return ai

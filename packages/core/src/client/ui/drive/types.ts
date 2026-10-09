@@ -1,5 +1,3 @@
-import type { Obj } from '../../../types'
-export type { Obj }
 export interface Entry {
         id: string
         name: string

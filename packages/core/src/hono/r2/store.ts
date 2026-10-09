@@ -1,6 +1,5 @@
 import { putObject } from './utils'
-import type { Obj } from '../../types'
-export type { Obj }
+import type { Obj } from 'ai-ax'
 type R2Bucket = any
 type R2Object = any
 export const createR2 = (bucket: R2Bucket) => {
