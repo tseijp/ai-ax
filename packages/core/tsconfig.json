@@ -3,7 +3,10 @@
         "compilerOptions": {
                 "noEmit": false,
                 "declaration": true,
-                "emitDeclarationOnly": true
+                "emitDeclarationOnly": true,
+                "lib": ["ESNext", "DOM"],
+                "jsx": "react-jsx",
+                "jsxImportSource": "react"
         },
         "include": ["src"]
 }

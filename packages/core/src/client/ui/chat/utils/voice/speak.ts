@@ -5,7 +5,8 @@ let spoken = 0
 let voices: SpeechSynthesisVoice[] = []
 const FEMALE = ['Kyoko', 'O-Ren', 'Nanami', 'Ayumi', 'Haruka', 'Sayaka', 'Samantha', 'Zira', 'Aria', 'Jenny', 'Ava', 'Sonia', 'Google 日本語', 'Google US English']
 const MALE = ['Otoya', 'Ichiro', 'Keita', 'David', 'Mark', 'Guy', 'Alex', 'Daniel', 'Fred', 'Andrew', 'Brian']
-const loadVoices = () => (voices = speechSynthesis.getVoices())
+const speechAPI = () => (typeof speechSynthesis === 'undefined' ? null : speechSynthesis)
+const loadVoices = () => (voices = speechAPI()?.getVoices() ?? [])
 const voiceOf = (lang: string) => {
         if (voices.length === 0) loadVoices()
         const match = voices.filter((v) => v.lang.replace('_', '-').startsWith(lang.slice(0, 2)))
@@ -18,10 +19,10 @@ const speak = (line: string) => {
                 const utter = new SpeechSynthesisUtterance(part)
                 utter.lang = /^[A-Za-z]/.test(part) ? 'en-US' : 'ja-JP'
                 utter.voice = voiceOf(utter.lang)
-                speechSynthesis.speak(utter)
+                speechAPI()?.speak(utter)
         })
 }
-speechSynthesis.addEventListener('voiceschanged', loadVoices)
+speechAPI()?.addEventListener('voiceschanged', loadVoices)
 export const voiceWrite = (text: string) => {
         if (!chatVoiceAtom.value) return
         const done = text.split('\n').slice(0, -1).join('\n')
@@ -35,5 +36,5 @@ export const voiceEnd = (text: string) => {
 }
 export const stopVoice = () => {
         spoken = 0
-        speechSynthesis.cancel()
+        speechAPI()?.cancel()
 }
