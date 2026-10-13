@@ -19,7 +19,7 @@ export const Meta = ({ e, cls = '' }: { e: Entry; cls?: string }) => {
         )
 }
 export const Tile = ({ k, sm }: { k: Kind; sm?: boolean }) => (
-        <span className={`flex shrink-0 items-center justify-center bg-band ${sm ? 'mt-1 h-7 w-7 rounded-md' : 'h-9 w-9 rounded-lg'}`}>
+        <span className={`flex shrink-0 items-center justify-center bg-band ${sm ? 'h-7 w-7 rounded-md' : 'h-9 w-9 rounded-lg'}`}>
                 <Icon name={k.icon} size={sm ? 16 : 20} color={k.color} />
         </span>
 )
@@ -38,7 +38,7 @@ export const ItemCard = ({ e, sm, zone }: { e: Entry; sm?: boolean; zone: string
         const id = `${zone}:${e.id}`
         const btn = sm ? 'h-[18px] w-[18px]' : 'h-6 w-6'
         return (
-                <div ref={(e.trashed ? undefined : ui.grab(e.id, zone)) as any} {...marks(targetOf(e))} onClick={ui.selectRow(e)} onDoubleClick={ui.openFile(e)} onContextMenu={ui.context(id)} className={`relative flex cursor-pointer items-start gap-3 rounded-xl border border-edge bg-white pb-3 pl-3 pr-2 pt-3 hover:bg-pale ${picked === e.id ? 'bg-band' : ''}`}>
+                <div ref={(e.trashed ? undefined : ui.grab(e.id, zone)) as any} {...marks(targetOf(e))} onClick={ui.selectRow(e)} onDoubleClick={ui.openFile(e)} onContextMenu={ui.context(id)} className={`relative flex cursor-pointer items-start gap-3 rounded-xl border border-edge bg-white pt-3 pr-2 pb-3 pl-3 hover:bg-pale ${picked === e.id ? 'bg-band' : ''}`}>
                         <Tile k={kindOf(spec.kinds, e)} sm={sm} />
                         <Label e={e} cls="flex-1" />
                         {!e.trashed && (

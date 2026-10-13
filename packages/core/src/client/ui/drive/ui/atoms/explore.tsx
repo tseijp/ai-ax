@@ -14,7 +14,7 @@ const Suggest = ({ files, folder }: { files: Entry[]; folder: string }) => {
         const items = suggestRows(files, folder)
         if (items.length === 0) return null
         return (
-                <Strip count={items.length} min={grid.suggest} cls="shrink-0 pt-3">
+                <Strip count={items.length} min={grid.suggest} cls="shrink-0 pt-7 -mb-2">
                         {items.map((e) => (
                                 <ItemCard key={e.id} e={e} sm zone="suggest" />
                         ))}

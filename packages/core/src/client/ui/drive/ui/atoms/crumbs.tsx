@@ -39,7 +39,7 @@ const Seg_ = ({ s, click, drop }: { s: Seg; click?: (path: string) => void; drop
         )
 }
 export const Crumbs = ({ segs = [], click, drop = false, tail, tailDrop, caret = false }: CrumbsProps) => (
-        <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-3 self-stretch">
                 <div className="flex min-w-0 items-center gap-1">
                         {segs.map((s, i) => (
                                 <span key={`${s.path}:${i}`} className="flex min-w-0 items-center gap-1">

@@ -26,7 +26,7 @@ const Line = ({ e }: { e: Entry }) => {
         const checked = useChecked()
         const id = `row:${e.id}`
         return (
-                <div ref={(e.trashed ? undefined : ui.grab(e.id, 'list')) as any} {...marks(targetOf(e))} onClick={ui.selectRow(e)} onDoubleClick={ui.openFile(e)} onContextMenu={ui.context(id)} className={`relative flex cursor-pointer items-center border-b border-line py-3 pl-2.5 pr-1 hover:bg-pale ${picked === e.id ? 'bg-band' : ''}`}>
+                <div ref={(e.trashed ? undefined : ui.grab(e.id, 'list')) as any} {...marks(targetOf(e))} onClick={ui.selectRow(e)} onDoubleClick={ui.openFile(e)} onContextMenu={ui.context(id)} className={`relative flex cursor-pointer items-center border-b border-line py-3 px-2.5 hover:bg-pale ${picked === e.id ? 'bg-band' : ''}`}>
                         <Check on={checked.includes(e.id)} click={tick(e.id)} />
                         <Cell i={0}>
                                 <Tile k={kindOf(spec.kinds, e)} />

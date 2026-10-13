@@ -175,7 +175,7 @@ const Input = () => {
 }
 export const AiChatButton = () => (
         <button onClick={toggleChat} className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-mute hover:bg-band hover:text-ink">
-                <Icon name={supportAgent} size={22} />
+                <Icon name={supportAgent} size={26} />
         </button>
 )
 const Modal = () => {

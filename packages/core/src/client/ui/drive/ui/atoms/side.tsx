@@ -22,7 +22,7 @@ export interface SideProps {
         more: (e: any) => void
         children: ReactNode
 }
-const iconBtn = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-mute hover:bg-band hover:text-ink'
+const iconBtn = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-mute hover:bg-band hover:text-ink'
 const Brand = ({ icon, color, label, click }: BrandProps) => (
         <button onClick={click} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
                 <Icon name={icon} size={24} color={color} />
@@ -31,7 +31,7 @@ const Brand = ({ icon, color, label, click }: BrandProps) => (
 )
 const Usage = ({ storage, upgrade, menu, more }: Pick<SideProps, 'storage' | 'upgrade' | 'menu' | 'more'>) => (
         <div className="relative shrink-0 border-t border-line px-4 pb-4 pt-3">
-                <div className="flex h-6 items-center gap-2 text-mute">
+                <div className="flex h-8 items-center gap-2 text-mute">
                         <Icon name={icons.cloud} size={18} />
                         <span className="tracking-wider">{storageName}</span>
                         <span className="relative ml-auto flex">
@@ -52,7 +52,7 @@ const Usage = ({ storage, upgrade, menu, more }: Pick<SideProps, 'storage' | 'up
 )
 export const Side = ({ brand, bar, drawer, fold, close, press, storage, upgrade, menu, more, children }: SideProps) => (
         <nav data-drop-scope="" onClick={press} className={`fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-line bg-pale transition-transform md:static md:translate-x-0 ${drawer ? 'translate-x-0' : '-translate-x-full'} ${bar ? '' : 'md:hidden'}`} style={{ width: side.width }}>
-                <div className="flex h-15 shrink-0 items-center gap-1 pr-2 text-[14px]" style={{ paddingLeft: side.brand }}>
+                <div className="flex h-8 mt-3 mb-2.5 shrink-0 items-center gap-1 pr-2 text-[14px]" style={{ paddingLeft: side.brand }}>
                         <Brand {...brand} />
                         <button onClick={fold} className={`${iconBtn} hidden md:flex`}>
                                 <Icon name={icons.leftPanelClose} size={20} />

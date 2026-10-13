@@ -16,13 +16,13 @@ export interface ChipsProps {
         search?: SearchBox
 }
 const Search = ({ cls, search }: { cls: string; search: SearchBox }) => (
-        <label className={`h-8 items-center gap-2 rounded-lg border border-edge px-2 ${cls}`}>
+        <label className={`h-8 items-center gap-2 rounded-lg border border-edge px-2 text-xs ${cls}`}>
                 <Icon name={icons.searchIcon} size={18} className="text-mute" />
                 <input value={search.value} onChange={(e) => search.set(e.target.value)} placeholder={search.placeholder ?? searchLabel} className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-xs placeholder:text-mute" />
         </label>
 )
 const Views = ({ view }: { view: ViewSwitch }) => (
-        <div className="flex h-8 shrink-0 overflow-hidden rounded-full border border-edge">
+        <div className="-my-0.5 flex h-9 shrink-0 overflow-hidden rounded-full border border-edge">
                 {view.items.map((v, i) => (
                         <button key={v.id} onClick={() => view.pick(v.id)} className={`flex w-14 cursor-pointer items-center justify-center gap-1 ${i > 0 ? 'border-l border-edge' : ''} ${view.value === v.id ? 'bg-band text-ink' : 'text-mute hover:bg-pale'}`}>
                                 {view.value === v.id && <Icon name={icons.check} size={14} />}
@@ -47,7 +47,7 @@ const Chip = ({ chip, value, items, set }: { chip: ChipDef; value: string; items
         }
         return (
                 <div className="relative flex items-center">
-                        <button onClick={ui.flip(id)} className={`flex h-8 cursor-pointer items-center gap-1 rounded-lg px-3 text-[12px] ${idle ? 'border border-edge text-mute hover:bg-pale' : 'bg-band text-ink'}`}>
+                        <button onClick={ui.flip(id)} className={`flex h-8 cursor-pointer items-center gap-1 rounded-lg pl-3 pr-1.5 text-[12px] ${idle ? 'border border-edge text-mute hover:bg-pale' : 'bg-band text-ink'}`}>
                                 {label}
                                 <Icon name={icons.arrowDropDown} size={18} />
                         </button>
@@ -61,7 +61,7 @@ const Chip = ({ chip, value, items, set }: { chip: ChipDef; value: string; items
         )
 }
 export const Chips = ({ chips, values, menus, set, lead, view, search }: ChipsProps) => (
-        <div className="shrink-0 pt-3">
+        <div className="shrink-0 pt-7">
                 {search && <Search cls="flex md:hidden" search={search} />}
                 <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-0">
                         {lead}

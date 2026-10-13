@@ -1,6 +1,6 @@
 export { Icon, stop } from './icon'
 export { Drop, Pop } from './drop'
-export { band, blue, edge, fill, ink, line, mute, pale } from './const'
+export * from './const'
 export type { IconProps } from './icon'
 export type { PopProps } from './drop'
 export type { Item, PlaceInput, Placed, Point, Service } from './types'
