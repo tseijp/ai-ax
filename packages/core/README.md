@@ -1,5 +1,7 @@
 # ai-ax
 
+<!--20261014-->
+
 AI Agent Experience (AI/AX) library for Hono + Cloudflare.
 
 ai-ax builds the human experience (UI/UX) and the AI agent experience (AI/AX) of a web app as one surface. An operation is declared exactly once, and that one declaration is a click handler for the person watching the screen and an MCP tool for the LLM at the same time, backed by one realtime state that both of them read and write.
