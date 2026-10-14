@@ -1,6 +1,5 @@
 import { Drop } from '../../../atoms'
 import { useClient } from '../../../react'
-import { upgradeUrl } from '../const'
 import { homeMenu, storageMenu, treeMenuOf } from '../const'
 import { useDrawer } from '../atoms'
 import { useShell } from '../context'
@@ -15,7 +14,6 @@ import { useFile } from '../boot'
 import * as drive from '../../model'
 import { kindRows } from '../utils/entry'
 import type { NavLink } from '../types'
-const upgrade = () => window.open(upgradeUrl, '_blank')
 const NavCaret = ({ id, home }: { id: string; home: boolean }) => {
         const { ui } = useShell()
         const { shellMenu } = useClient(ui.ai)
@@ -82,7 +80,7 @@ export const SideBar = () => {
         const { bar, storage, shellMenu } = useClient(ui.ai)
         const drawer = useDrawer()
         return (
-                <Side brand={{ ...spec.brand, click: ui.treeClick('') }} bar={bar} drawer={drawer} fold={() => void ui.ai.toggle_bar()} close={ui.closeShell} press={ui.press} storage={storage} upgrade={upgrade} more={ui.flip('storage')} menu={shellMenu === 'storage' ? <Drop items={storageMenu} pick={ui.pickStorage} /> : null}>
+                <Side brand={{ ...spec.brand, click: ui.treeClick('') }} bar={bar} drawer={drawer} fold={() => void ui.ai.toggle_bar()} close={ui.closeShell} press={ui.press} storage={storage} foot={spec.foot} more={ui.flip('storage')} menu={shellMenu === 'storage' ? <Drop items={storageMenu} pick={ui.pickStorage} /> : null}>
                         <Links />
                 </Side>
         )

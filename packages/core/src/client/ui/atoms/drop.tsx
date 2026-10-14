@@ -51,7 +51,7 @@ export const Drop = ({ items, value, pick, align = 'right', cls = 'w-72', point,
         return (
                 <>
                         <span ref={ref} className="absolute h-0 w-0" />
-                        <div ref={box} className="fixed z-50" style={at ? { left: at.x, top: at.y } : { left: 0, top: 0, visibility: 'hidden' }}>
+                        <div ref={box} className="fixed z-50" style={at ? { left: at.x, top: at.y } : { left: 0, top: 0, opacity: 0 }}>
                                 <Pop cls={`left-0 top-0 overflow-y-auto ${cls}`} style={{ maxHeight: at?.h ?? window.innerHeight - 16 }} items={items} value={value} pick={pick} check={check}>
                                         {children}
                                 </Pop>

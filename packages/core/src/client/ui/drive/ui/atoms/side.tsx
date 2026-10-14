@@ -1,6 +1,6 @@
 import { Icon } from '../../../atoms'
 import { icons } from '../icons'
-import { side, storageName, upgradeLabel } from '../const'
+import { side, storageName } from '../const'
 import type { ReactNode } from 'react'
 import type { Storage } from '../../types'
 export interface BrandProps {
@@ -17,7 +17,7 @@ export interface SideProps {
         close: () => void
         press: (e: any) => void
         storage: Storage
-        upgrade: () => void
+        foot?: ReactNode
         menu?: ReactNode
         more: (e: any) => void
         children: ReactNode
@@ -29,7 +29,7 @@ const Brand = ({ icon, color, label, click }: BrandProps) => (
                 <span className="truncate text-sm font-bold">{label}</span>
         </button>
 )
-const Usage = ({ storage, upgrade, menu, more }: Pick<SideProps, 'storage' | 'upgrade' | 'menu' | 'more'>) => (
+const Usage = ({ storage, foot, menu, more }: Pick<SideProps, 'storage' | 'foot' | 'menu' | 'more'>) => (
         <div className="relative shrink-0 border-t border-line px-4 pb-4 pt-3">
                 <div className="flex h-8 items-center gap-2 text-mute">
                         <Icon name={icons.cloud} size={18} />
@@ -45,12 +45,10 @@ const Usage = ({ storage, upgrade, menu, more }: Pick<SideProps, 'storage' | 'up
                         <div className="h-full rounded-full bg-fill" style={{ width: `${Math.min(100, (storage.used / storage.total) * 100)}%` }} />
                 </div>
                 <p className="mt-1.5">{storage.text}</p>
-                <button onClick={upgrade} className="mt-2.5 h-9 w-full cursor-pointer rounded-full border border-ink font-bold hover:bg-band">
-                        {upgradeLabel}
-                </button>
+                {foot}
         </div>
 )
-export const Side = ({ brand, bar, drawer, fold, close, press, storage, upgrade, menu, more, children }: SideProps) => (
+export const Side = ({ brand, bar, drawer, fold, close, press, storage, foot, menu, more, children }: SideProps) => (
         <nav data-drop-scope="" onClick={press} className={`fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-line bg-pale transition-transform md:static md:translate-x-0 ${drawer ? 'translate-x-0' : '-translate-x-full'} ${bar ? '' : 'md:hidden'}`} style={{ width: side.width }}>
                 <div className="flex h-8 mt-3 mb-2.5 shrink-0 items-center gap-1 pr-2 text-[14px]" style={{ paddingLeft: side.brand }}>
                         <Brand {...brand} />
@@ -62,6 +60,6 @@ export const Side = ({ brand, bar, drawer, fold, close, press, storage, upgrade,
                         </button>
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">{children}</div>
-                <Usage storage={storage} upgrade={upgrade} menu={menu} more={more} />
+                <Usage storage={storage} foot={foot} menu={menu} more={more} />
         </nav>
 )

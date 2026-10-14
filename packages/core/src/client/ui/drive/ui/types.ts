@@ -53,6 +53,7 @@ export interface ShellSpec {
         cover?: () => ReactNode
         expand?: () => Expand
         extra?: () => ReactNode
+        foot?: ReactNode
 }
 export interface ChipDef {
         id: string
