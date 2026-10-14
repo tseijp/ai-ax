@@ -17,9 +17,10 @@ export interface MainHeadProps {
         undo: () => void
         redo: () => void
         expand?: Expand
+        extra?: ReactNode
         actions: ReactNode
 }
-const iconBtn = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-mute hover:bg-band hover:text-ink'
+const iconBtn = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-mute hover:bg-band hover:text-ink'
 const headBtn = 'flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-mute hover:bg-band hover:text-ink'
 export const SpHead = ({ icon, color, label, home, actions, drawer }: SpHeadProps) => (
         <header className="fixed inset-x-0 top-0 z-20 flex h-14 items-center gap-1 bg-white pl-4 pr-3 md:hidden">
@@ -51,21 +52,25 @@ export const SpBtn = ({ icon, size = 20, click, children }: { icon: string; size
                 {children}
         </span>
 )
-export const MainHead = ({ bar, open, lead, undo, redo, expand, actions }: MainHeadProps) => (
-        <div className="mt-2.5 flex h-8 shrink-0 items-center gap-2 px-4 md:pl-7 md:pr-9">
+export const MainHead = ({ bar, open, lead, undo, redo, expand, extra, actions }: MainHeadProps) => (
+        <div className="mt-3 flex h-8 shrink-0 items-center gap-2 px-4 md:pl-7 md:pr-9">
                 {!bar && (
                         <button onClick={open} className={`${headBtn} hidden md:flex`}>
                                 <Icon name={icons.leftPanelOpen} size={20} />
                         </button>
                 )}
                 {lead}
-                <div className="relative ml-auto flex shrink-0 items-center gap-1">
-                        <HeadBtn icon={icons.undoIcon} click={undo} />
-                        <HeadBtn icon={icons.redoIcon} click={redo} />
+                <div className="relative ml-auto flex shrink-0 items-center gap-3">
+                        {extra ?? (
+                                <div className="flex gap-2">
+                                        <HeadBtn icon={icons.undoIcon} click={undo} />
+                                        <HeadBtn icon={icons.redoIcon} click={redo} />
+                                </div>
+                        )}
                         {expand && (
-                                <button onClick={expand.click} className={`flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2 hover:bg-band ${expand.on ? 'text-ink' : 'text-mute'}`}>
+                                <button onClick={expand.click} className={`flex h-8 cursor-pointer items-center gap-2.5 p-0.5 rounded-lg hover:bg-band ${expand.on ? 'text-ink' : 'text-mute'}`}>
                                         <span className="hidden md:inline">{expand.label}</span>
-                                        <Icon name={expand.icon || icons.unfoldMore} size={18} />
+                                        <Icon name={expand.icon || icons.unfoldMore} size={20} />
                                 </button>
                         )}
                         {actions}

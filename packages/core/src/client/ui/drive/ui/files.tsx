@@ -1,5 +1,4 @@
-import { folderAsk, folderDefault, infoOf, renameAsk } from './const'
-import { homeMenu } from './menus'
+import { folderAsk, folderDefault, homeMenu, infoOf, renameAsk } from './const'
 import type { Entry } from '../types'
 import type { Item } from '../../atoms'
 import type { ShellInput } from './types'

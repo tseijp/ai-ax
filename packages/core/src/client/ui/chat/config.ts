@@ -1,6 +1,7 @@
 import { atom, setAtom, useAtomValue } from '../react'
 import type { ChatConfig } from './types'
 const menuAtom = atom('')
+// @TODO REMOVE config and configure function
 export const config: ChatConfig = {
         send: async () => '',
         stream: { parse: () => [], send: async () => [] },

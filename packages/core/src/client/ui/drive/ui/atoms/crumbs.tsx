@@ -2,9 +2,9 @@ import { Drop, Icon } from '../../../atoms'
 import { useClient } from '../../../react'
 import { icons } from '../icons'
 import { useShell } from '../context'
-import { marks } from '../utils/rows'
+import { marks } from '../utils/row'
 import type { ReactNode } from 'react'
-import type { Seg } from '../utils/entries'
+import type { Seg } from '../utils/entry'
 export interface CrumbsProps {
         segs?: Seg[]
         click?: (path: string) => void
@@ -39,7 +39,7 @@ const Seg_ = ({ s, click, drop }: { s: Seg; click?: (path: string) => void; drop
         )
 }
 export const Crumbs = ({ segs = [], click, drop = false, tail, tailDrop, caret = false }: CrumbsProps) => (
-        <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-3 self-stretch">
                 <div className="flex min-w-0 items-center gap-1">
                         {segs.map((s, i) => (
                                 <span key={`${s.path}:${i}`} className="flex min-w-0 items-center gap-1">

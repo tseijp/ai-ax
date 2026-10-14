@@ -1,5 +1,5 @@
-import * as drive from '../../model'
-import type { Entry } from '../../types'
+import * as drive from '../../../model'
+import type { Entry } from '../../../types'
 export interface Seg {
         name: string
         path: string
@@ -27,7 +27,11 @@ export const treeOf = (files: Entry[], parent: string): Entry[] => {
 export const kindRows = (files: Entry[], kinds: string[]): Entry[] => files.filter((e) => !e.trashed && kinds.includes(e.kind)).sort(byName)
 export const modeRows = (files: Entry[], mode: string, folder: string, kinds: string[]): Entry[] => {
         if (mode === 'trash') return files.filter((e) => e.trashed)
-        if (mode === 'recent') return files.filter((e) => !e.trashed && !isFolder(e)).sort(byDate).slice(0, RECENT)
+        if (mode === 'recent')
+                return files
+                        .filter((e) => !e.trashed && !isFolder(e))
+                        .sort(byDate)
+                        .slice(0, RECENT)
         if (mode === 'storage') return files.filter((e) => !e.trashed && !isFolder(e)).sort((a, b) => b.bytes - a.bytes)
         if (kinds.length > 0) return kindRows(files, kinds)
         return files.filter((e) => !e.trashed && e.parent === folder)

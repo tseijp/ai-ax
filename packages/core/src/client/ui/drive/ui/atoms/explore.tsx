@@ -1,10 +1,10 @@
-import { chipRows, extsOf, modeRows, orderRows, suggestRows } from '../utils/entries'
+import { chipRows, extsOf, modeRows, orderRows, suggestRows } from '../utils/entry'
 import { useClient } from '../../../react'
 import { grid } from '../const'
 import { chips, emptyLabel, updatedMenu, userMenu, views } from '../const'
 import { useShell } from '../context'
 import { kindsOf } from '../utils/nav'
-import { kindMenu } from '../utils/rows'
+import { kindMenu } from '../utils/row'
 import { Strip } from './band'
 import { ItemCard } from './card'
 import { Chips } from './chips'
@@ -14,7 +14,7 @@ const Suggest = ({ files, folder }: { files: Entry[]; folder: string }) => {
         const items = suggestRows(files, folder)
         if (items.length === 0) return null
         return (
-                <Strip count={items.length} min={grid.suggest} cls="shrink-0 pt-3">
+                <Strip count={items.length} min={grid.suggest} cls="shrink-0 pt-7 -mb-2">
                         {items.map((e) => (
                                 <ItemCard key={e.id} e={e} sm zone="suggest" />
                         ))}

@@ -1,10 +1,10 @@
 import { Drop } from '../../../atoms'
 import * as drive from '../../model'
-import { crumbSegs } from '../utils/entries'
+import { crumbSegs } from '../utils/entry'
 import { useClient } from '../../../react'
 import { icons } from '../icons'
 import { bandLabel, rootCrumb, trashCrumb } from '../const'
-import { moreItems } from '../menus'
+import { moreItems } from '../const'
 import { useShell } from '../context'
 import { titleOf } from '../utils/nav'
 import { Back, Crumbs } from './crumbs'
@@ -31,7 +31,6 @@ const Actions = () => {
         const { shellMenu, band } = useClient(ui.ai)
         return (
                 <>
-                        {spec.extra?.()}
                         <HeadBtn icon={icons.moreVert} click={ui.flip('more')}>
                                 {shellMenu === 'more' && <Drop cls="w-80" items={moreItems(band, bandLabel)} pick={ui.pickPage} />}
                         </HeadBtn>
@@ -43,7 +42,7 @@ const Actions = () => {
 export const Head = () => {
         const { ui, spec } = useShell()
         const { bar } = useClient(ui.ai)
-        return <MainHead bar={bar} open={() => void ui.ai.toggle_bar()} lead={<Title />} undo={() => void ui.ai.undo({})} redo={() => void ui.ai.redo({})} expand={spec.expand?.()} actions={<Actions />} />
+        return <MainHead bar={bar} open={() => void ui.ai.toggle_bar()} lead={<Title />} undo={() => void ui.ai.undo({})} redo={() => void ui.ai.redo({})} expand={spec.expand?.()} extra={spec.extra?.()} actions={<Actions />} />
 }
 export const SpTop = () => {
         const { ui, spec } = useShell()
