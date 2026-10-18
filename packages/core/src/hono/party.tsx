@@ -3,7 +3,7 @@ import { createMiddleware } from 'hono/factory'
 import { routePartykitRequest } from 'partyserver'
 import { userSub } from './auth'
 import { BINDING } from '../const'
-import type { Config } from '../types'
+import type { Config } from 'ai-ax'
 export const party = (config: Config) => {
         return createMiddleware(async (c) => {
                 const sub = await userSub(c, config)

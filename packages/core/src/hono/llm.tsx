@@ -4,7 +4,7 @@ import { streamText } from 'hono/streaming'
 import { callClaude, converse } from './ai/claude'
 import { signGrant, userSub } from './auth'
 import { MAX_TURNS, MCP_PATH } from '../const'
-import type { Config } from '../types'
+import type { Config } from 'ai-ax'
 const CLAUDE_MODEL = 'claude-sonnet-5'
 const CLAUDE_URL = 'https://api.anthropic.com/v1/messages'
 const MAX_TOKENS = 32000

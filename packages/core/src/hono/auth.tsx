@@ -2,7 +2,7 @@ import Google from '@auth/core/providers/google'
 import { decode, encode } from '@auth/core/jwt'
 import { getAuthUser, initAuthConfig } from '@hono/auth-js'
 import { env } from 'hono/adapter'
-import type { Config, Grant } from '../types'
+import type { Config, Grant } from 'ai-ax'
 const SALT = 'authjs.mcp-token'
 const MAX_AGE =
         12 * // hour

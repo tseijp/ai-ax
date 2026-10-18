@@ -5,7 +5,7 @@ import { createMiddleware } from 'hono/factory'
 import { getServerByName } from 'partyserver'
 import { readGrant } from './auth'
 import { BINDING } from '../const'
-import type { ActionDef, Ai, Config } from '../types'
+import type { ActionDef, Ai, Config } from 'ai-ax'
 const MCP_VERSION = '1.0.0'
 const callRoom = async (binding: any, room: string, name: string, input: any) => {
         const stub = await getServerByName(binding, room)
