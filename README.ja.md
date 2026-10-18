@@ -29,9 +29,9 @@ sequenceDiagram
     participant Claude as Claude API
 
     Browser->>Worker: websocket /parties/v1/my-room (session cookie)
-    Worker->>Worker: read sub from the session
-    alt no session
-        Worker-->>Browser: 401
+    Worker->>Worker: read sub from the session, then the adapter's getUser
+    alt no session or no stored user
+        Worker-->>Browser: 401 (a page request is redirected to login)
     else signed in
         Worker->>DO: forward, alias rewritten to the user's room
         DO->>DO: onLoad = restore the doc from DO storage
@@ -43,7 +43,7 @@ sequenceDiagram
     Worker->>Claude: messages + mcp_servers { url: /api/mcp, authorization_token: grant }
     loop every tool call
         Claude->>Worker: POST /api/mcp (Bearer grant)
-        Worker->>Worker: verify signature, own() checks the path
+        Worker->>Worker: verify signature, getUser checks the user, own() checks the path
         Worker->>DO: act { name, input } to the user's room
         DO->>DO: run the same action the UI calls (client-side acts round-trip over the doc)
         DO-->>Browser: yjs sync (the agent's move appears on screen)
@@ -129,7 +129,7 @@ const App = () => {
 }
 ```
 
-`hono(ai, extra?)` は `/parties/*` を websocket 同期へ、MCP endpoint・LLM relay・Auth.js session をそれぞれの処理へ routing し、それ以外はすべて app 自身の route に fall through させる。`extra` には system prompt や Auth.js の `adapter` のような server 専用 config を merge でき、これらはブラウザの bundle に入らない。`Server` は Durable Object で、app の subclass が唯一の `ai` を代入し (`class PartyServer extends Server { ai = ai }`)、doc と開いている file を自身の storage に保持して hibernation をまたぎ、action の実行を直列化し、`load` / `save` hook を駆動する。`useClient(ai)` は 1 回だけ接続して tree の変化ごとに再描画し (`Client` が component 形、`client(ai)` が React なしの形。`route.synced` は最初の同期後に呼ばれ、`route.room: ''` は接続せず local doc を開く)、`hydrate(ai, entries)` はその local doc を公開済みの JSON snapshot から満たし、Durable Object を一切起こさない。
+`hono(ai, extra?)` は `/parties/*` を websocket 同期へ、MCP endpoint・LLM relay・Auth.js session をそれぞれの処理へ routing し、それ以外は session が保存済みのユーザーに解決できたときだけ app 自身の route に fall through させる — 匿名の page request は `login` (既定は Auth.js の sign-in page) へ redirect され、それ以外の匿名 request は拒否され、公開 path を通す述語は `open(c)` の 1 つだけ。`extra` には system prompt や Auth.js の `adapter` のような server 専用 config を merge でき、これらはブラウザの bundle に入らない。`Server` は Durable Object で、app の subclass が唯一の `ai` を代入し (`class PartyServer extends Server { ai = ai }`)、doc と開いている file を自身の storage に保持して hibernation をまたぎ、action の実行を直列化し、`load` / `save` hook を駆動する。`useClient(ai)` は 1 回だけ接続して tree の変化ごとに再描画し (`Client` が component 形、`client(ai)` が React なしの形。`route.synced` は最初の同期後に呼ばれ、`route.room: ''` は接続せず local doc を開く)、`hydrate(ai, entries)` はその local doc を公開済みの JSON snapshot から満たし、Durable Object を一切起こさない。
 
 runtime にしか存在しない値 — Cloudflare の binding、認可されたユーザー、room — も module の global 変数ではなく同じ道を通る。`.abstract(name)` は誰かが実装する前から action が呼べる関数を宣言し、`.override(name, (input, next, ai) => ...)` は onion 型で実装を供給または wrap する。`next(input)` は下にあったものを実行する。Durable Object は毎回の実行前に既知の abstract を 1 つだけ override する: `ai.peer()` は認可済みの `{ env, room, sub, path, site }` を返し、それ以外に app が必要とするもの (R2 client や sandbox runner) は app が actions で宣言し `PartyServer` で override する abstract になる。override は tool 自体にも割り込めるので、Claude API が送ってきた変数を action の実行前にブラウザ側で書き換えるのはこの仕組み。
 
@@ -137,12 +137,12 @@ runtime にしか存在しない値 — Cloudflare の binding、認可された
 
 ### One resolver
 
-sign in したユーザーは room を 1 つだけ持ち、他のユーザーは入れない。session の無い request は Durable Object に届かない。その room がどの file を載せるかは単一の `own` 関数が決める。`{ env, sub, path }` を与えると、このユーザーがその path に持つ file の id を答え、空文字が拒否。credential は 2 種類しか存在せず、どちらも `AUTH_SECRET` で署名された jwt — 素のユーザー id が network を渡ることはない。
+sign in したユーザーは room を 1 つだけ持ち、他のユーザーは入れない。session の無い request と、session の示すユーザーを adapter がもう見つけられない request は Durable Object に届かないため、user 行の削除がユーザーを締め出す唯一の手段になる。その room がどの file を載せるかは単一の `own` 関数が決める。`{ env, sub, path }` を与えると、このユーザーがその path に持つ file の id を答え、空文字が拒否。credential は 2 種類しか存在せず、どちらも `AUTH_SECRET` で署名された jwt — 素のユーザー id が network を渡ることはない。
 
 | 経路                    | credential                   | 発行者                            | 検証者                                |
 | ----------------------- | ---------------------------- | --------------------------------- | ------------------------------------- |
-| Browser → Worker        | session cookie (Auth.js jwt) | `/api/auth` (既定は Google OAuth) | Auth.js の session                    |
-| Claude → Worker MCP     | grant jwt `{ sub, path }`    | LLM relay が prompt ごとに発行    | 全 tool 実行前の署名検証              |
+| Browser → Worker        | session cookie (Auth.js jwt) | `/api/auth` (既定は Google OAuth) | Auth.js の session、次に adapter の `getUser` |
+| Claude → Worker MCP     | grant jwt `{ sub, path }`    | LLM relay が prompt ごとに発行    | 全 tool 実行前の署名検証と `getUser`  |
 | Worker → Durable Object | room 名 = user id            | worker が session の id で上書き  | DO へは worker 経由でしか到達できない |
 
 ブラウザは常に alias room `my-room` へ接続し、worker がそれをユーザー自身の room へ書き換えるので、client が本物の room 名を選ぶことはなく、user id が URL に出ることもない。組み込みの `set_file` tool が room の載せる file を入れ替える。開いている file を保存し、shell state 以外の全 key を `load` の返す snapshot で置き換え、path を `file` key に書く。grant jwt はユーザーが prompt を送ったときに発行され、Claude API がすべての MCP request に載せて返してくる。LLM は token の中身を選べず、書き換えれば署名が壊れるため、agent はどの瞬間も、たったいま認可された 1 つの room に、最長 `maxAge` 秒だけ封じ込められる。
@@ -168,7 +168,7 @@ worker は export した `Server` class を指す `v1` という名前の Durabl
 | name      | `string`                   | `'x'`                                     | service id。MCP server 名になる                     |
 | tree      | `string`                   | 汎用の説明文                              | built-in `get_tree` tool の説明文                   |
 | own       | `(at: Peer) => string`     | なし                                      | `path` に持つ file の id。`''` が拒否               |
-| adapter   | `(env) => Adapter`         | なし                                      | Auth.js adapter の factory。省略時は jwt のみ       |
+| adapter   | `(env) => Adapter`         | なし                                      | Auth.js adapter の factory。`getUser` が request を関所する |
 | load      | `(at: Saved) => buf`       | なし                                      | `set_file` で file を開くときの snapshot 復元       |
 | save      | `(at: Saved, buf) => void` | なし                                      | update の debounce 時の snapshot 保存               |
 | ui        | `string[]`                 | `[]`                                      | 揮発 key (末尾 `/` は prefix)。undo / save の対象外 |
@@ -183,11 +183,11 @@ worker は export した `Server` class を指す `v1` という名前の Durabl
 | endpoint  | `string`                   | `'/api/mcp'`                              | MCP endpoint の path                                |
 | relay     | `string`                   | `'/api/llm'`                              | LLM relay の path                                   |
 | version   | `string`                   | `'1.0.0'`                                 | MCP server の version 文字列                        |
-| salt      | `string`                   | `'authjs.mcp-token'`                      | grant jwt の salt。service を分離する               |
+| salt      | `string`                   | `'authjs.mcp-token.' + name`              | grant jwt の salt。service を分離する               |
 | maxAge    | `number`                   | `43200` (12h)                             | grant jwt の寿命 (秒)                               |
 | providers | `any[]`                    | Google                                    | Auth.js の provider                                 |
 | domain    | `(env) => string`          | なし                                      | service 名の後ろに続く host の残り。cookie を共有   |
 | apiKey    | `(env) => string`          | なし                                      | Claude API key の取り出し方                         |
 | secret    | `(env) => string`          | `env.AUTH_SECRET`                         | Auth.js / grant jwt secret の取り出し方             |
 
-`x-user-sub` / `x-user-path` の header 名と anthropic-version は内部 protocol 定数であり、意図的に設定不可。protocol の両端は必ず同時に変わる必要があるため。
+alias room 名、`act-req` / `act-res` の map 名、anthropic-version は内部 protocol 定数であり、意図的に設定不可。protocol の両端は必ず同時に変わる必要があるため。

@@ -101,7 +101,7 @@ const App = () => {
 }
 ```
 
-`hono(ai, extra?)` routes `/parties/*` to websocket sync, the MCP endpoint, the LLM relay and the Auth.js session, and lets everything else fall through to the app's own routes; `extra` merges server-only config such as the system prompt or an Auth.js `adapter`, so they never enter the browser bundle. `Server` is the Durable Object: the app subclass assigns it the one `ai` (`class PartyServer extends Server { ai = ai }`), and it keeps the doc and the open file in its storage across hibernation, serializes action execution, and drives the `load` / `save` hooks. `useClient(ai)` connects once and re-renders on every tree change (`Client` is the component form, `client(ai)` the non-React form; `route.synced` fires after the first sync, and `route.room: ''` opens the local doc without any connection), and `hydrate(ai, entries)` fills that local doc from a published JSON snapshot without waking a Durable Object at all.
+`hono(ai, extra?)` routes `/parties/*` to websocket sync, the MCP endpoint, the LLM relay and the Auth.js session, and lets everything else fall through to the app's own routes only once the session resolves to a stored user — an anonymous page request is redirected to `login` (the Auth.js sign-in page by default), any other anonymous request is rejected, and `open(c)` is the one predicate that admits a public path; `extra` merges server-only config such as the system prompt or an Auth.js `adapter`, so they never enter the browser bundle. `Server` is the Durable Object: the app subclass assigns it the one `ai` (`class PartyServer extends Server { ai = ai }`), and it keeps the doc and the open file in its storage across hibernation, serializes action execution, and drives the `load` / `save` hooks. `useClient(ai)` connects once and re-renders on every tree change (`Client` is the component form, `client(ai)` the non-React form; `route.synced` fires after the first sync, and `route.room: ''` opens the local doc without any connection), and `hydrate(ai, entries)` fills that local doc from a published JSON snapshot without waking a Durable Object at all.
 
 Runtime-only values — Cloudflare bindings, the authorized user, the room — travel the same road instead of module globals. `.abstract(name)` declares a function that actions may call before anyone has implemented it, and `.override(name, (input, next, ai) => ...)` supplies or wraps implementations onion-style, where `next(input)` runs whatever was underneath. The Durable Object overrides one well-known abstract before every execution: `ai.peer()` returns the authorized `{ env, room, sub, path, site }`, and everything else an app needs (an R2 client, a sandbox runner) is an abstract the app declares in its actions and overrides in its `PartyServer`. Overrides intercept tools too, which is how a browser rewrites the variables the Claude API sends before an action runs.
 
@@ -109,12 +109,12 @@ Runtime-only values — Cloudflare bindings, the authorized user, the room — t
 
 ### One resolver
 
-Every signed-in user has exactly one room, and nobody else can enter it; a request without a session never reaches a Durable Object. Which file that room holds is decided by the single `own` function: given `{ env, sub, path }` it answers the id of the file this user owns at that path, and an empty string denies. Only two kinds of credentials exist, both jwt signed with `AUTH_SECRET` — a plain user id never crosses the network.
+Every signed-in user has exactly one room, and nobody else can enter it; a request without a session, or whose session names a user the adapter no longer finds, never reaches a Durable Object, so deleting the user row is the one way to lock a user out. Which file that room holds is decided by the single `own` function: given `{ env, sub, path }` it answers the id of the file this user owns at that path, and an empty string denies. Only two kinds of credentials exist, both jwt signed with `AUTH_SECRET` — a plain user id never crosses the network.
 
 | path                    | credential                   | issued by                                    | verified by                                 |
 | ----------------------- | ---------------------------- | -------------------------------------------- | ------------------------------------------- |
-| Browser → Worker        | session cookie (Auth.js jwt) | `/api/auth` (Google OAuth by default)        | the Auth.js session                         |
-| Claude → Worker MCP     | grant jwt `{ sub, path }`    | the LLM relay, minted per prompt             | signature check before every tool execution |
+| Browser → Worker        | session cookie (Auth.js jwt) | `/api/auth` (Google OAuth by default)        | the Auth.js session, then the adapter's `getUser` |
+| Claude → Worker MCP     | grant jwt `{ sub, path }`    | the LLM relay, minted per prompt             | signature check and `getUser` before every tool execution |
 | Worker → Durable Object | room name = the user id      | the worker overwrites with the session's id  | the DO is reachable only through the worker |
 
 Browsers always connect to the alias room `my-room`, and the worker rewrites it to the user's own room, so no client ever picks a real room name and the user id never appears in a URL. The built-in `set_file` tool swaps the file the room holds: it saves the open file, replaces every key outside the shell state with the snapshot `load` returns, and writes the path to the `file` key. The grant jwt is minted when the user sends a prompt and is carried by the Claude API back on every MCP request; the LLM cannot choose the token's contents, and rewriting it breaks the signature, so at any moment the agent is sealed inside the one room that was just authorized, for at most `maxAge` seconds.
@@ -140,7 +140,7 @@ The worker expects a Durable Object binding named `v1` pointing at the exported 
 | name      | `string`                   | `'x'`                                     | service id, becomes the MCP server name               |
 | tree      | `string`                   | generic text                              | description of the built-in `get_tree` tool           |
 | own       | `(at: Peer) => string`     | none                                      | id of the file owned at `path`, `''` denies           |
-| adapter   | `(env) => Adapter`         | none                                      | Auth.js adapter factory, jwt-only when omitted        |
+| adapter   | `(env) => Adapter`         | none                                      | Auth.js adapter factory, its `getUser` gates requests |
 | load      | `(at: Saved) => buf`       | none                                      | snapshot of the file to open                          |
 | save      | `(at: Saved, buf) => void` | none                                      | snapshot persist on the update debounce               |
 | ui        | `string[]`                 | `[]`                                      | volatile keys (trailing `/` = prefix), no undo / save |
@@ -155,11 +155,11 @@ The worker expects a Durable Object binding named `v1` pointing at the exported 
 | endpoint  | `string`                   | `'/api/mcp'`                              | MCP endpoint path                                     |
 | relay     | `string`                   | `'/api/llm'`                              | LLM relay path                                        |
 | version   | `string`                   | `'1.0.0'`                                 | MCP server version string                             |
-| salt      | `string`                   | `'authjs.mcp-token'`                      | grant jwt salt, separates services                    |
+| salt      | `string`                   | `'authjs.mcp-token.' + name`              | grant jwt salt, separates services                    |
 | maxAge    | `number`                   | `43200` (12h)                             | grant jwt lifetime in seconds                         |
 | providers | `any[]`                    | Google                                    | Auth.js providers                                     |
 | domain    | `(env) => string`          | none                                      | host tail after the service name, shares the cookie   |
 | apiKey    | `(env) => string`          | none                                      | Claude API key resolver                               |
 | secret    | `(env) => string`          | `env.AUTH_SECRET`                         | Auth.js / grant jwt secret resolver                   |
 
-The `x-user-sub` / `x-user-path` header names and the anthropic-version are internal protocol constants and intentionally not configurable, because both ends of each protocol must change together.
+The alias room name, the `act-req` / `act-res` map names and the anthropic-version are internal protocol constants and intentionally not configurable, because both ends of each protocol must change together.
