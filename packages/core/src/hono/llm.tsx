@@ -10,7 +10,7 @@ const CLAUDE_URL = 'https://api.anthropic.com/v1/messages'
 const MAX_TOKENS = 32000
 export const llm = (config: Config) => {
         return createMiddleware(async (c) => {
-                const sub = await userSub(c)
+                const sub = await userSub(c, config)
                 const { path = '', prompt, model = '', messages: past = [] } = await c.req.json<{ path?: string; prompt: string; model?: string; messages?: any[] }>()
                 if (!sub) return c.text('Unauthorized', 401)
                 if (config.own && !(await config.own({ env: env(c), sub, path }))) return c.text('Forbidden', 403)
