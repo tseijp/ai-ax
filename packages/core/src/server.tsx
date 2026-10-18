@@ -1,7 +1,7 @@
+import * as Y from 'yjs'
 import { YServer } from 'y-partyserver'
 import { SHELL } from './const'
 import type { Ai, Config, Saved } from 'ai-ax'
-const ALARM_MS = 70000
 interface FileInput {
         path?: string
         mode?: string
@@ -9,7 +9,6 @@ interface FileInput {
 }
 export class Server extends YServer {
         static options = { hibernate: true }
-        static callbackOptions = { debounceWait: 60000, debounceMaxWait: 60000 }
         declare env: any
         declare ctx: any
         ai: Ai = null as any
@@ -35,13 +34,13 @@ export class Server extends YServer {
                 return this.ai?.config ?? {}
         }
         async seat(want: string, state: Record<string, string> = {}) {
-                const { own, load } = this.conf()
+                const { own, load, save } = this.conf()
                 const site = want ? ((await own?.({ env: this.env, sub: this.name, path: want })) ?? '') : ''
                 const path = site ? want : ''
                 const isSame = path === this.path
                 const buf = isSame || !path ? null : await load?.({ ...this.peer(), path, site })
-                const saving = isSame ? null : this.onSave()
                 this.wire()
+                const flush = !isSame && save && this.path ? save(this.peer(), this.ai.snapshot()) : null
                 this.document.transact(() => {
                         if (!isSame) this.ai.restore(buf, SHELL)
                         Object.entries({ ...state, file: path }).forEach(([k, v]) => this.document.getMap<any>('tree').set(k, v))
@@ -49,37 +48,26 @@ export class Server extends YServer {
                 if (!isSame) this.ai.history().clear()
                 this.path = path
                 this.site = site
-                await this.ctx.storage.put('path', path)
-                await saving
+                await flush
                 return path === '' ? 'file closed' : `opened ${path}`
         }
-        async arm(ms: number) {
-                const at = await this.ctx.storage.getAlarm()
-                if (at !== null && at <= Date.now() + ms) return
-                await this.ctx.storage.setAlarm(Date.now() + ms)
-        }
         async onStart() {
-                this.wire()
                 await super.onStart()
-                if (!this.conf().save) return
-                this.document.on('update', () => void this.arm(ALARM_MS))
+                this.wire()
         }
         async onLoad() {
-                this.wire()
-                await this.seat(((await this.ctx.storage.get('path')) as string) ?? '')
+                const got = await this.ctx.storage.get(['doc', 'path', 'site'])
+                this.path = got.get('path') ?? ''
+                this.site = got.get('site') ?? ''
+                if (got.get('doc')) Y.applyUpdate(this.document, got.get('doc'))
         }
         async onSave() {
-                const save = this.conf().save
-                if (!save || !this.path) return
+                const { save } = this.conf()
                 this.wire()
-                await save(this.peer(), this.ai.snapshot())
-        }
-        async onAlarm() {
-                await this.onSave()
-        }
-        async onClose(conn: any, code: number, reason: string, wasClean: boolean) {
-                await super.onClose(conn, code, reason, wasClean)
-                await this.onSave()
+                const at = this.peer()
+                const buf = save && this.path ? this.ai.snapshot() : null
+                await this.ctx.storage.put({ doc: Y.encodeStateAsUpdate(this.document), path: this.path, site: this.site })
+                if (buf) await save!(at, buf)
         }
         async onRequest(request: Request): Promise<Response> {
                 this.wire()

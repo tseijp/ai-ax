@@ -25,6 +25,8 @@ const actions = <T extends object>(a: Ai<T>): Ai<T & DriveActions> =>
                 .client('upload_file', 'ユーザーのブラウザでファイルピッカーを開き、選択したファイルを parent ディレクトリへ追加する', { parent })
                 .client('upload_folder', 'ユーザーのブラウザでフォルダピッカーを開き、選択したフォルダ全体を構造ごと parent ディレクトリへ追加する。結果に作成された folder の path が返る', { parent })
                 .client('download_file', 'ユーザーのブラウザでファイルをダウンロードする。フォルダ id は配下のファイルを順に、空文字はドライブ全体をダウンロードする', { id: z.string().describe('ファイルまたはフォルダ id。空文字でドライブ全体') })
+                .client('open_url', 'ユーザーのブラウザで url を新しいタブに開く', { url: z.string().describe('開く URL') })
+                .client('send_chat', 'AI (Claude) へ prompt を送信して画面を操作させる。返答は AI chat UI へ streaming される', { prompt: z.string().describe('AI への指示文') })
                 .action('toggle_pin', togglePin, 'ファイルのピン留めをトグルする。ピン留めした file は表示中ディレクトリの suggest カードに優先表示される', { id })
                 .action('set_mode', setMode, 'left bar で選ぶ main の表示 mode を切り替える。空文字 = ホーム (root)、service id = その service の file 一覧、他に recent / trash / storage / settings / help / shortcuts。URL は /?q={mode} に同期する', { mode: z.string().describe('表示 mode') })
                 .action('open_folder', openFolder, '指定 path のディレクトリ表示 mode にする (URL /A/B/C/ と同期)。空文字で root へ戻る', { path: z.string().describe('ディレクトリの full path。空文字で root') })
