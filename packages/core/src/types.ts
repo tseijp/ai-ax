@@ -58,6 +58,8 @@ export interface Config {
         secret?: (env: any) => string
         ui?: string[]
         history?: object
+        login?: (c: any) => string
+        open?: (c: any) => boolean | Promise<boolean>
         load?: (at: Saved) => Promise<any>
         save?: (at: Saved, buf: Uint8Array) => Promise<any>
 }
