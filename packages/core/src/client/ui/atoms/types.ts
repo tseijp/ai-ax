@@ -6,6 +6,7 @@ export interface Item {
         desc?: string
         top?: boolean
         disabled?: boolean
+        menu?: boolean
 }
 export interface Point {
         x: number

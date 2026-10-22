@@ -26,7 +26,7 @@ export interface LayoutProps {
 const CreateBand = ({ cards, band }: { cards: Item[]; band?: boolean }) => {
         const { ui } = useShell()
         const { shellMenu } = useClient(ui.ai)
-        const popup = (c: Item) => (c.id === 'new' && shellMenu === 'create' ? <Popup /> : null)
+        const popup = (c: Item) => ((c.id === 'new' && shellMenu === 'create') || (c.menu && shellMenu === c.id) ? <Popup /> : null)
         if (band) return <Band cards={cards} click={ui.pickCard} popup={popup} count={cardCount} />
         return (
                 <section className="flex-1 px-4 pb-10 pt-3 md:pl-7 md:pr-9">

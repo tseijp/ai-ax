@@ -82,7 +82,7 @@ export const shell = (ai: any, input: ShellInput = {}) => {
                 void ai.select_file({ id: e.id })
         }
         const files = createFiles(ai, input, { closeShell, toFolder, toMode, isFolderMode, isEdit })
-        const pickCard = (c: Item) => (e: any) => (c.id === 'new' ? flip('create')(e) : files.pickInsert(c))
+        const pickCard = (c: Item) => (e: any) => (c.id === 'new' ? flip('create')(e) : c.menu ? flip(c.id)(e) : files.pickInsert(c))
         const pickPage = (m: Item) => {
                 closeShell()
                 if (input.onPage?.(m)) return
