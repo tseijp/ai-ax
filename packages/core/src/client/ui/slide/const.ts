@@ -96,6 +96,7 @@ export const orderMenu = [
         { id: 'reverse', label: '逆順' },
 ]
 export const pickLabel = '行'
+export const orderLabel = '並べ替え'
 export const pickAll = 'すべてのページ'
 export const pageWidth = 1280
 export const maxShown = 4

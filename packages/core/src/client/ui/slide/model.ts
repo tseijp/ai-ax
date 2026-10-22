@@ -16,6 +16,8 @@ export const createModel = (ai: any) => {
         const elements = (sid: string, pid = ai.page): ElementEntry[] => ai.rows(`${sectionPath(sid, pid)}/grid/`)
         const itemPath = (sid: string, gid: string, eid: string, pid = ai.page) => `${elemPath(sid, gid, pid)}/items/${eid}`
         const groupItems = (sid: string, gid: string, pid = ai.page): ElementEntry[] => ai.rows(`${elemPath(sid, gid, pid)}/items/`)
+        const items = (pid = ai.page): ElementEntry[] => sections(pid).flatMap((s) => elements(s.id, pid).flatMap((el) => (el.kind === 'group' ? [el, ...groupItems(s.id, el.id, pid).map((kid) => ({ ...kid, key: `${s.id}:${el.id}:${kid.id}` }))] : [{ ...el, key: `${s.id}:${el.id}` }])))
+        const keyOf = (pid: string, eid: string): string | undefined => items(pid).find((el) => el.id === eid)?.key
         const keyPath = (key: string, pid = ai.page): string => {
                 const [sid, a, b] = key.split(':')
                 if (b) return itemPath(sid, a, b, pid)
@@ -86,6 +88,6 @@ export const createModel = (ai: any) => {
                 const p = page(pid)
                 if (p) ai[pagePath(pid)] = { ...p, at: Date.now() }
         }
-        return { ai, uid, pagePath, page, pages, sectionPath, section, sections, elemPath, element, elements, itemPath, groupItems, keyPath, richPath, rich, richEnsure, richInit, grabRich, putRich, copyRich, dup, dropSubtree, focus, target, taken, miss, settle, squeeze, touch }
+        return { ai, uid, pagePath, page, pages, sectionPath, section, sections, elemPath, element, elements, itemPath, groupItems, items, keyOf, keyPath, richPath, rich, richEnsure, richInit, grabRich, putRich, copyRich, dup, dropSubtree, focus, target, taken, miss, settle, squeeze, touch }
 }
 export type Model = ReturnType<typeof createModel>

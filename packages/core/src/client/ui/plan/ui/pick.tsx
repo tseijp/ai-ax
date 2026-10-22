@@ -1,36 +1,32 @@
 import { useClient } from '../../react'
-import { Drop, Icon } from '../../atoms'
+import { Drop, Icon, check } from '../../atoms'
 import { DOW, addDays, dayOf, iso, todayIso } from '../date'
-import { todayLabel, viewMenu } from '../const'
-import { arrowBack, arrowForward, check, chevronLeft, chevronRight } from '../icons'
+import { todayItem, viewMenu } from '../const'
+import { arrowBack, arrowForward, chevronLeft, chevronRight } from '../icons'
 import { ctx } from '../context'
-export const Period = () => {
+import type { Item } from '../../atoms'
+export const Period = ({ flip, menu, close }: { flip: (id: string) => (e: any) => void; menu: string; close: () => void }) => {
         const ai = ctx.ai
+        const view = useClient(ai).view
+        const cur = viewMenu.find((v) => v.id === view) ?? viewMenu[1]
+        const items: Item[] = [todayItem, ...viewMenu.map((v, i) => (i === 0 ? { ...v, top: true } : v))]
+        const pick = (m: Item) => {
+                close()
+                if (m.id === 'today') return void ai.set_date({ date: '' })
+                void ai.set_view({ view: m.id })
+        }
         return (
-                <div className="flex h-8 items-center overflow-hidden rounded-lg border border-edge">
+                <div className="relative flex h-8 items-center overflow-visible rounded-lg border border-edge">
                         <button onClick={() => void ai.shift_date({ dir: 'prev' })} className="flex h-full w-7 items-center justify-center text-mute hover:bg-pale">
                                 <Icon name={arrowBack} size={18} />
                         </button>
-                        <button onClick={() => void ai.set_date({ date: '' })} className="h-full border-x border-edge px-2 text-[12px] hover:bg-pale">
-                                {todayLabel}
+                        <button onClick={flip('plan:view')} className="h-full border-x border-edge px-2 text-[12px] hover:bg-pale">
+                                {cur.label}
                         </button>
                         <button onClick={() => void ai.shift_date({ dir: 'next' })} className="flex h-full w-7 items-center justify-center text-mute hover:bg-pale">
                                 <Icon name={arrowForward} size={18} />
                         </button>
-                </div>
-        )
-}
-export const ViewPick = ({ flip, menu, close }: { flip: (id: string) => (e: any) => void; menu: string; close: () => void }) => {
-        const ai = ctx.ai
-        const view = useClient(ai).view
-        const cur = viewMenu.find((v) => v.id === view) ?? viewMenu[1]
-        return (
-                <div className="relative flex items-center">
-                        <button onClick={flip('plan:view')} className="flex h-8 cursor-pointer items-center gap-1 rounded-lg bg-band pl-3 pr-1.5 text-[12px] text-ink">
-                                <Icon name={check} size={14} />
-                                {cur.label}
-                        </button>
-                        {menu === 'plan:view' && <Drop align="left" cls="w-40" items={viewMenu} value={view} pick={(m) => (close(), void ai.set_view({ view: m.id }))} check={check} />}
+                        {menu === 'plan:view' && <Drop align="left" cls="w-40" items={items} value={view} pick={pick} check={check} />}
                 </div>
         )
 }

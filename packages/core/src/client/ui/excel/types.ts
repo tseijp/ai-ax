@@ -1,13 +1,5 @@
-export type ColKind = 'text' | 'number' | 'select' | 'multi' | 'radio' | 'date' | 'datetime' | 'time' | 'check' | 'link' | 'percent' | 'yen' | 'lookup' | 'created' | 'updated' | 'label' | 'space' | 'hr' | 'table'
-export interface ColDef {
-        id: string
-        name: string
-        kind: ColKind
-        options?: string[]
-        width?: number
-        unit?: string
-        locked?: boolean
-}
+import type { Bar, ColDef, Free, Sheet } from '../kind/types'
+export type { Bar, Free, Sheet }
 export interface Sel {
         col: number
         row: number
@@ -19,22 +11,6 @@ export interface Editing {
         row: number
         value: string
 }
-export interface Bar {
-        id: string
-        row: number
-        from: number
-        to: number
-        label: string
-        color?: string
-}
-export interface Query {
-        filterCol: string
-        filterVal: string
-        shown: string[]
-        sortCol: string
-        sortDir: 'asc' | 'desc'
-        group: string
-}
 export interface ExcelState {
         sel: Sel
         editing: Editing | null
@@ -44,21 +20,7 @@ export interface ExcelState {
         sortCol: string
         sortDir: 'asc' | 'desc'
         group: string
-}
-export interface Sheet {
-        cols: () => ColDef[]
-        rows: () => number
-        get: (col: number, row: number) => string
-        set: (col: number, row: number, value: string) => void
-        head?: () => number
-        bars?: () => Bar[]
-        setBar?: (bar: Bar) => void
-        addRow?: () => void
-        removeRow?: (row: number) => void
-        setCol?: (id: string, patch: Partial<ColDef>) => void
-        addCol?: (after: number) => void
-        removeCol?: (col: number) => void
-        free?: boolean
+        groupVal: string
 }
 export interface ExcelActions {
         set_cell(input: { col: string; row: number; value: string }): Promise<string>
@@ -74,7 +36,7 @@ export interface ExcelActions {
         set_filter(input: { col: string; value: string }): Promise<string>
         set_shown(input: { cols: string[] }): Promise<string>
         set_sort(input: { col: string; dir?: 'asc' | 'desc' }): Promise<string>
-        set_group(input: { col: string }): Promise<string>
+        set_group(input: { col: string; value?: string }): Promise<string>
         set_bar(input: { row: number; from: string; to: string }): Promise<string>
         import_csv(input?: object): Promise<string>
         export_csv(input?: object): Promise<string>

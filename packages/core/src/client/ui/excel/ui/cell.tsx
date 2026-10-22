@@ -1,8 +1,7 @@
-import { Icon } from '../../atoms'
-import { hueOf } from '../const'
-import { alignOf, fmt } from '../utils'
-import { arrowDropDown, check, openInNew } from '../icons'
-import type { ColDef } from '../types'
+import { Icon, arrowDropDown, check } from '../../atoms'
+import { alignOf, choosy, fmt, hueOf, parts } from '../../kind'
+import { openInNew } from '../icons'
+import type { ColDef } from '../../kind'
 export interface TdProps {
         col: ColDef | undefined
         value: string
@@ -18,10 +17,10 @@ export interface TdProps {
         onToggle: () => void
 }
 const Chip = ({ value, options, multi, onChip }: { value: string; options: string[]; multi: boolean; onChip: (e: any) => void }) => {
-        const parts = multi ? value.split(',').map((x) => x.trim()).filter(Boolean) : value ? [value] : []
+        const list = multi ? parts(value) : value ? [value] : []
         return (
                 <button className="flex h-[22px] w-full min-w-0 items-center gap-1 overflow-hidden" onClick={onChip}>
-                        {parts.map((v) => (
+                        {list.map((v) => (
                                 <span key={v} className="flex h-full items-center gap-1 truncate rounded-full px-2 text-[12px]" style={{ background: hueOf(v, options).bg, color: hueOf(v, options).ink }}>
                                         {v}
                                 </span>
@@ -32,7 +31,7 @@ const Chip = ({ value, options, multi, onChip }: { value: string; options: strin
 }
 export const Td = ({ col, value, anchor, ranged, head, width, onDown, onEnter, onDouble, onMenu, onChip, onToggle }: TdProps) => {
         const kind = head ? 'text' : (col?.kind ?? 'text')
-        const chip = !head && (kind === 'select' || kind === 'multi' || kind === 'radio')
+        const chip = !head && choosy(kind)
         const al = head ? 'left' : alignOf(kind)
         const cls = `relative flex shrink-0 items-center overflow-hidden border-b border-r border-line px-1.5 text-[13px] ${ranged ? 'bg-[#e8f0fe]' : head ? 'bg-band font-bold text-mute' : 'bg-white'} ${anchor ? 'outline-2 -outline-offset-2 outline-ink z-10' : ''} ${al === 'right' ? 'justify-end' : al === 'center' ? 'justify-center' : ''}`
         return (

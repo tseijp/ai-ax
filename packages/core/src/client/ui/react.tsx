@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { watchWidth } from './event'
 import type { ReactNode } from 'react'
 import type { Ai, Route } from 'ai-ax'
 export const atom = <T,>(initial: T) => ({ value: initial, listeners: new Set<(v: T) => void>() })
@@ -39,4 +40,10 @@ export const useClient = <T extends object>(ai: T, route?: Route): T => {
 }
 export const Client = <T extends object>({ ai, route, children }: { ai: T; route?: Route; children: (ai: T) => ReactNode }): ReactNode => {
         return children(useClient(ai, route))
+}
+export const useWidth = <T extends HTMLElement = HTMLDivElement>() => {
+        const ref = useRef<T>(null)
+        const [w, setW] = useState(0)
+        useLayoutEffect(() => watchWidth(ref.current, setW), [])
+        return { ref, w }
 }

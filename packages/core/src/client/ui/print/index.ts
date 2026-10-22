@@ -45,3 +45,5 @@ export const printPage = (opts: { paper: string; orient: string; margin?: number
                 requestAnimationFrame(() => requestAnimationFrame(() => window.print()))
         })
 export const fitScale = (paperWidth: number, available: number): number => Math.min(1, available / paperWidth)
+export { PaperPick, PrintView } from './ui'
+export type { PaperProps, PrintProps } from './ui'

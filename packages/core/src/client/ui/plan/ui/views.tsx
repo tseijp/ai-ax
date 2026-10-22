@@ -1,11 +1,13 @@
 import { useRef } from 'react'
 import { useClient } from '../../react'
 import { DOW, EN, addDays, dayOf, fmtHour, fromIso, md, monday, monthDays, occurs, sameMonth, todayIso } from '../date'
-import { HOUR, hueOf, moreLabel } from '../const'
+import { hueOf } from '../../kind'
+import { HOUR, moreLabel } from '../const'
 import { ampm } from '../date'
 import { ctx } from '../context'
 import type { Event } from '../types'
 const hours = Array.from({ length: 24 }, (_, i) => i)
+const tone = (e: Event) => e.color ?? hueOf(e.name).ink
 const dayRows = (day: string): Event[] => ctx.input.events().filter((e) => occurs(e, day)).sort((a, b) => a.start - b.start)
 const Chip = ({ e, top, height, wide }: { e: Event; top: number; height: number; wide?: boolean }) => {
         const drag = useRef<{ y: number } | null>(null)
@@ -22,8 +24,8 @@ const Chip = ({ e, top, height, wide }: { e: Event; top: number; height: number;
                 ctx.input.onMove?.(e, e.date, Math.max(0, Math.min(23, e.start + Math.round(dy / HOUR))))
         }
         return (
-                <button onMouseDown={down} onMouseUp={up} onClick={(ev) => (ev.stopPropagation(), !ctx.input.onMove && ctx.input.onEvent?.(e))} style={{ top, height, background: `${hueOf(e)}1f`, borderColor: hueOf(e) }} className={`absolute flex flex-col overflow-hidden rounded-md border px-2 py-1 text-left text-[12px] leading-4 ${wide ? 'left-0 right-3' : 'left-0 right-1'}`}>
-                        <span className="truncate font-bold" style={{ color: hueOf(e) }}>
+                <button onMouseDown={down} onMouseUp={up} onClick={(ev) => (ev.stopPropagation(), !ctx.input.onMove && ctx.input.onEvent?.(e))} style={{ top, height, background: `${tone(e)}1f`, borderColor: tone(e) }} className={`absolute flex flex-col overflow-hidden rounded-md border px-2 py-1 text-left text-[12px] leading-4 ${wide ? 'left-0 right-3' : 'left-0 right-1'}`}>
+                        <span className="truncate font-bold" style={{ color: tone(e) }}>
                                 {e.name}
                         </span>
                         <span className="truncate text-mute">{fmtHour(e.start)}</span>
@@ -67,7 +69,7 @@ const AllDay = ({ days }: { days: string[] }) => {
                         {days.map((d, i) => (
                                 <div key={d} className="flex min-w-0 flex-1 flex-col gap-0.5 border-l border-line p-0.5">
                                         {rows[i].map((e) => (
-                                                <button key={e.id} onClick={() => ctx.input.onEvent?.(e)} className="flex h-[20px] items-center overflow-hidden rounded-md px-2 text-[11px]" style={{ background: `${hueOf(e)}1f`, color: hueOf(e) }}>
+                                                <button key={e.id} onClick={() => ctx.input.onEvent?.(e)} className="flex h-[20px] items-center overflow-hidden rounded-md px-2 text-[11px]" style={{ background: `${tone(e)}1f`, color: tone(e) }}>
                                                         <span className="truncate">{e.name}</span>
                                                 </button>
                                         ))}
@@ -133,7 +135,7 @@ export const MonthView = () => {
                                                         </button>
                                                         {dayRows(d).slice(0, 3).map((e) => (
                                                                 <button key={e.id} onClick={(ev) => (ev.stopPropagation(), ctx.input.onEvent?.(e))} className="flex items-center gap-1.5 rounded px-2 py-0.5 text-left text-[12px] hover:bg-band">
-                                                                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: hueOf(e) }} />
+                                                                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: tone(e) }} />
                                                                         {!e.allday && <span className="shrink-0 text-mute">{fmtHour(e.start)}</span>}
                                                                         <span className="truncate">{e.name}</span>
                                                                 </button>

@@ -7,7 +7,7 @@ export const bodySize = 13
 export const titleSize = 28
 export const leadSize = 13.5
 export const ticks = 7
-export const kindMenu = [
+export const chartKinds = [
         { id: 'column', label: '縦棒' },
         { id: 'bar', label: '横棒' },
         { id: 'line', label: '折れ線' },

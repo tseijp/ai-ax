@@ -8,7 +8,7 @@ import { editAtom } from '../atoms'
 import { add, height as heightIcon, openInFull, openWith } from '../icons'
 import { Float, Rich, RichEdit } from './rich'
 import { FormatToolbar } from './format'
-import { ButtonToolbar, CarouselToolbar, GroupToolbar, ImageToolbar, SmallToolbar } from './bars'
+import { ButtonToolbar, CarouselToolbar, GroupToolbar, ImageToolbar, SmallToolbar, TableToolbar } from './bars'
 import { ButtonView, Carousel, TableView } from './views'
 import { GroupView } from './group'
 import { ctx, stop, usePid } from './context'
@@ -55,6 +55,7 @@ const barOf = (el: ElementEntry, itemKey: string) => {
         if (el.kind === 'group') return <GroupToolbar v={el} />
         if (el.kind === 'image') return <ImageToolbar v={el} />
         if (el.kind === 'carousel') return <CarouselToolbar />
+        if (el.kind === 'table') return <TableToolbar v={el} />
         if (el.kind === 'button' || el.kind === 'social') return <ButtonToolbar v={el} />
         return <SmallToolbar />
 }
@@ -121,7 +122,7 @@ export const Cell = ({ s, el, parent, locked, place, gspan, first }: { s: Sectio
                         {isSelected && <Float anchor={box}>{barOf(el, key)}</Float>}
                         {isSelected && <Frame vertical={kindVertical(el.kind)} horizontal={!locked} resizer={resizer} />}
                         {el.kind !== 'group' && <Grip drag={mover.grip} shown={gripShown} />}
-                        {Custom && <Custom s={s} el={el} itemKey={key} live selected={isSelected} pick={pick} height={height} />}
+                        {Custom && <Custom s={s} el={el} itemKey={key} pid={pid} live selected={isSelected} pick={pick} height={height} />}
                         {!Custom && el.kind === 'image' && el.src && <img src={el.src} alt={el.alt ?? el.caption} data-body draggable={false} className="w-full cursor-move object-cover" style={{ height: height ?? 247 }} onClick={pick} />}
                         {!Custom && el.kind === 'image' && !el.src && (
                                 <div data-body className="flex w-full cursor-move items-center justify-center border border-dashed border-[#dadada] bg-[#f8f9fa]" style={{ height: height ?? 247 }} onClick={pick}>

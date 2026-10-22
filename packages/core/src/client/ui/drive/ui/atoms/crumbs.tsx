@@ -15,8 +15,9 @@ export interface CrumbsProps {
 }
 export const Popup = () => {
         const { ui, spec } = useShell()
-        if (typeof spec.popup === 'function') return <>{spec.popup()}</>
-        return <Drop align="left" items={spec.popup} pick={ui.pickInsert} />
+        const out = typeof spec.popup === 'function' ? spec.popup() : spec.popup
+        if (Array.isArray(out)) return <Drop align="left" cls="w-[300px]" items={out} pick={ui.pickInsert} />
+        return <>{out}</>
 }
 export const Caret = () => {
         const { ui } = useShell()

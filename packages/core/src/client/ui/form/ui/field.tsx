@@ -1,12 +1,10 @@
 import { createContext, useContext } from 'react'
 import { useClient } from '../../react'
-import { Icon } from '../../atoms'
-import { hueOf } from '../../excel/const'
-import { fmt } from '../../excel/utils'
+import { Icon, check } from '../../atoms'
+import { blankLabel, choosy, fmt, hueOf, parts } from '../../kind'
 import { fieldLabel } from '../const'
-import { check } from '../../excel/icons'
 import { ctx } from '../context'
-import type { ItemView } from '../../slide/ui/context'
+import type { FieldProps } from '../types'
 export const RowContext = createContext('')
 const Label = ({ el }: { el: any }) => (
         <span className="mb-1 flex items-center gap-1 text-[12px] text-mute">
@@ -15,13 +13,13 @@ const Label = ({ el }: { el: any }) => (
         </span>
 )
 const Choice = ({ el, value, set, live }: { el: any; value: string; set: (v: string) => void; live: boolean }) => {
-        const parts = value.split(',').map((x) => x.trim()).filter(Boolean)
+        const list = parts(value)
         const options: string[] = el.options ?? []
-        const toggle = (o: string) => (el.field === 'multi' ? set(parts.includes(o) ? parts.filter((x) => x !== o).join(', ') : [...parts, o].join(', ')) : set(value === o ? '' : o))
+        const toggle = (o: string) => (el.field === 'multi' ? set(list.includes(o) ? list.filter((x) => x !== o).join(', ') : [...list, o].join(', ')) : set(value === o ? '' : o))
         if (el.field === 'select' && live)
                 return (
                         <select value={value} onChange={(e) => set(e.target.value)} className="h-9 w-full rounded-lg border border-edge bg-white px-2 text-[14px] outline-none">
-                                <option value="">（空白）</option>
+                                <option value="">{blankLabel}</option>
                                 {options.map((o) => (
                                         <option key={o} value={o}>{o}</option>
                                 ))}
@@ -30,7 +28,7 @@ const Choice = ({ el, value, set, live }: { el: any; value: string; set: (v: str
         return (
                 <div className="flex flex-wrap gap-1.5">
                         {options.map((o) => {
-                                const on = parts.includes(o)
+                                const on = list.includes(o)
                                 const hue = hueOf(o, options)
                                 return (
                                         <button key={o} disabled={!live} onClick={() => toggle(o)} className={`flex h-7 items-center gap-1 rounded-full border px-2.5 text-[12px] ${on ? '' : 'border-edge bg-white text-mute'}`} style={on ? { background: hue.bg, color: hue.ink, borderColor: hue.ink } : undefined}>
@@ -62,14 +60,14 @@ const Input = ({ el, value, set, live }: { el: any; value: string; set: (v: stri
         if (k === 'table') return <textarea disabled={!live} rows={el.rows ?? 4} value={value} placeholder="1 行 1 件、カンマ区切り" onChange={(e) => set(e.target.value)} className={`${cls} resize-y py-2 font-mono text-[12px]`} />
         return <input disabled={!live} value={value} onChange={(e) => set(e.target.value)} className={`${cls} h-9`} />
 }
-export const FieldView = ({ el, live, pick }: ItemView) => {
+export const FieldView = ({ el, pid, live, pick }: FieldProps) => {
         const ai = ctx.ai
         const rid = useContext(RowContext)
-        const { page } = useClient(ai)
-        const r = rid ? ctx.f.row(rid, page) : undefined
+        useClient(ai)
+        const r = rid ? ctx.f.row(rid, pid) : undefined
         const filling = !!r
-        const value = r ? ctx.f.valueOf(r, { id: el.id, name: el.title, kind: el.field }) : ''
-        const set = (v: string) => rid && void ai.set_value({ row: rid, field: el.id, value: v, page })
+        const value = r ? ctx.f.valueOf(r, { id: el.id, kind: el.field }) : ''
+        const set = (v: string) => rid && void ai.set_value({ row: rid, field: el.id, value: v, page: pid })
         const k = el.field
         if (k === 'hr') return <div data-body className="my-3 w-full border-t border-edge" onClick={pick} />
         if (k === 'space') return <div data-body className="w-full" style={{ height: el.height ?? 24 }} onClick={pick} />
@@ -89,7 +87,7 @@ export const FieldView = ({ el, live, pick }: ItemView) => {
         return (
                 <div data-body className="flex w-full flex-col py-1" onClick={live ? pick : undefined}>
                         {k !== 'check' && <Label el={el} />}
-                        {k === 'select' || k === 'multi' || k === 'radio' ? <Choice el={el} value={value} set={set} live={filling} /> : <Input el={el} value={value} set={set} live={filling} />}
+                        {choosy(k) ? <Choice el={el} value={value} set={set} live={filling} /> : <Input el={el} value={value} set={set} live={filling} />}
                         {el.unit && <span className="mt-1 text-[12px] text-mute">{el.unit}</span>}
                         {el.hint && <span className="mt-1 text-[12px] text-mute">{el.hint}</span>}
                         {!filling && live && <span className="mt-1 text-[11px] text-mute">{fieldLabel[k]}</span>}

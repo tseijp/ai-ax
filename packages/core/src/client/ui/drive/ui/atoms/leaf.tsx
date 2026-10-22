@@ -1,6 +1,5 @@
-import { Drop, Icon } from '../../../atoms'
+import { More as MoreAtom } from '../../../atoms'
 import { useClient } from '../../../react'
-import { icons } from '../icons'
 import { usePoint } from '../atoms'
 import { useShell } from '../context'
 import { Row } from './row'
@@ -19,18 +18,11 @@ export interface LeafProps extends Omit<RowProps, 'rclick' | 'children'> {
         items: Item[]
         pick: (m: Item) => void
 }
-export const More = ({ id, items, pick, cls = 'hidden md:flex', btn = 'h-8 w-8 hover:bg-line', size = 16 }: MoreProps) => {
+export const More = ({ id, items, pick, cls, btn, size }: MoreProps) => {
         const { ui } = useShell()
         const { shellMenu } = useClient(ui.ai)
         const point = usePoint()
-        return (
-                <span data-ghost-hide="" className={`relative shrink-0 ${cls}`}>
-                        <button onClick={ui.flip(id)} className={`flex cursor-pointer items-center justify-center rounded-full text-mute ${btn}`}>
-                                <Icon name={icons.moreVert} size={size} />
-                        </button>
-                        {shellMenu === id && <Drop point={point} items={items} pick={pick} />}
-                </span>
-        )
+        return <MoreAtom items={items} pick={pick} open={shellMenu === id} flip={ui.flip(id)} point={point} cls={cls} btn={btn} size={size} />
 }
 export const Leaf = ({ id, items, pick, ...row }: LeafProps) => {
         const { ui } = useShell()

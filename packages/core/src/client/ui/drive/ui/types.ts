@@ -45,7 +45,7 @@ export interface ShellSpec {
         help: string[]
         user?: ReactNode
         agent?: ReactNode
-        popup: Item[] | (() => ReactNode)
+        popup: Item[] | (() => Item[] | ReactNode)
         leaf: () => ReactNode
         editor: () => ReactNode
         title?: () => ReactNode

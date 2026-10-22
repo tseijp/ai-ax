@@ -1,9 +1,8 @@
 import { useRef } from 'react'
 import { useClient } from '../../react'
-import { Icon } from '../../atoms'
-import { HBar, MenuRow, Popup, ToolButton, VBar } from './atoms'
+import { HBar, Icon, MenuRow, Popup, ToolButton, VBar } from '../../atoms'
 import { aligns, btnStyles, socialScales, socialShapes, socialTones } from '../const'
-import { arrowDropDown, check, contentCopy, deleteIcon, editIcon, formatAlignLeft, link as linkIcon, moreHoriz, remove } from '../icons'
+import { add, arrowDropDown, check, contentCopy, deleteIcon, editIcon, formatAlignLeft, link as linkIcon, moreHoriz, remove } from '../icons'
 import { ctx, prev, stop } from './context'
 const Drop = ({ id, label, width = '' }: any) => {
         const open = useClient(ctx.ai).formatMenu === id
@@ -123,6 +122,23 @@ export const ButtonToolbar = ({ v }: any) => {
                         {rows('tone', socialTones, v.tone ?? 'brand', (o) => void ai.set_social({ tone: o.id }), 'left-[262px] top-full mt-1 w-[130px]')}
                         {rows('align', aligns.slice(0, 3), v.align ?? 'left', (a) => void ai.set_format({ prop: 'align', value: a.id }), 'right-16 top-full mt-1 w-[130px]')}
                         {fm === 'link' && <LinkRow v={v} className="right-0 top-full mt-1" />}
+                </HBar>
+        )
+}
+export const TableToolbar = ({ v }: any) => {
+        const ai = ctx.ai
+        const rows = v.rows?.length ?? 0
+        const cols = v.rows?.[0]?.length ?? 0
+        return (
+                <HBar>
+                        <ToolButton icon={remove} title="行を減らす" onClick={() => void ai.table_rows({ delta: -1 })} />
+                        <span className="text-[12px] text-[#3c4043]">{rows} 行</span>
+                        <ToolButton icon={add} title="行を増やす" onClick={() => void ai.table_rows({ delta: 1 })} />
+                        <ToolButton icon={remove} title="列を減らす" onClick={() => void ai.table_cols({ delta: -1 })} />
+                        <span className="text-[12px] text-[#3c4043]">{cols} 列</span>
+                        <ToolButton icon={add} title="列を増やす" onClick={() => void ai.table_cols({ delta: 1 })} />
+                        <ToolButton icon={contentCopy} title="複製" onClick={() => void ai.copy_element({})} />
+                        <ToolButton icon={deleteIcon} title="削除" onClick={() => void ai.remove_element({})} />
                 </HBar>
         )
 }

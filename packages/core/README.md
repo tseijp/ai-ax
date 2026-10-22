@@ -130,6 +130,13 @@ Browsers always connect to the alias room `my-room`, and the worker rewrites it 
 | `ai-ax/client/ui`        | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue`, `Icon`, `Drop`  | browser (React)         |
 | `ai-ax/client/ui`        | `configureChat`, `createStream`, `createCommands`, `createHistory`, `AiChat` | browser (React)      |
 | `ai-ax/client/ui`        | `drive` (state / ui keys / action declarations / entry model / `shell`)   | everywhere (isomorphic) |
+| `ai-ax/client/ui`        | share layer: atoms (`Icon`, `Drop`, `Popup`, `Chip`, `Tabs`, `Stepper`, `More`, `ask`), `kind` (column kinds, `fmt`, `applyQuery`, `Sheet` contract), `event` (`watchWidth`, `pickFiles`), `useWidth` | browser (React) |
+| `ai-ax/client/ui/slide`  | `slide` (12 grid pages / sections / items, rich editor, board, `itemsOf`)  | everywhere (isomorphic) |
+| `ai-ax/client/ui/excel`  | `excel` (方眼紙 grid over a `Sheet`, query chips, csv)                     | everywhere (isomorphic) |
+| `ai-ax/client/ui/form`   | `form` (field kinds, rows, cards / kanban, row modal, sheet adapter)       | everywhere (isomorphic) |
+| `ai-ax/client/ui/plan`   | `plan` (calendar day / week / month, period picker, date helpers)          | everywhere (isomorphic) |
+| `ai-ax/client/ui/chart`  | `ChartSvg`, `TableSheet`, `tableOf`, `dataOf` (monochrome svg)             | everywhere (isomorphic) |
+| `ai-ax/client/ui/print`  | `printPage`, `papers`, `paperPx`, `PrintView`                              | browser                 |
 | `ai-ax/hono/r2`, `/d1`   | `createR2`, `storage` / `chatLog`, `createChatLog`                        | worker                  |
 | `ai-ax/const`            | protocol constants (paths, header names)                                  | both                    |
 

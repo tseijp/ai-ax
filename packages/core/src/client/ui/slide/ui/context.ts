@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import { prev, stop } from '../../atoms'
 import type { ComponentType } from 'react'
 import type { Model } from '../model'
 import type { ElementEntry, SectionEntry } from '../types'
@@ -6,6 +7,7 @@ export interface ItemView {
         s: SectionEntry
         el: ElementEntry
         itemKey: string
+        pid: string
         live: boolean
         selected: boolean
         pick: (e: any) => void
@@ -22,5 +24,4 @@ export interface SlideInput {
 export const PageContext = createContext('')
 export const usePid = () => useContext(PageContext) || (ctx.ai.page as string)
 export const ctx: { ai: any; m: Model; input: SlideInput } = { ai: null as any, m: null as any, input: {} }
-export const stop = (e: any) => e.stopPropagation()
-export const prev = (e: any) => e.preventDefault()
+export { prev, stop }

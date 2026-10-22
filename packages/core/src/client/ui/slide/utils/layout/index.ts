@@ -3,7 +3,6 @@ import { colWidth } from './panel'
 export { compress, flow, spanOf, TRACKS } from './grid'
 export { fit } from './fit'
 export { colWidth, snapCols, startPanelDrag } from './panel'
-export { clampRight, watchCapacity, watchMedia, watchTrim, watchWidth } from './watch'
 export type { Placement } from './grid'
 export const SP_BREAK = 640
 export const TABLET_BREAK = 1024

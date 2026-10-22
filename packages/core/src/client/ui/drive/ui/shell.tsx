@@ -1,5 +1,5 @@
 import { createElement } from 'react'
-import { stop } from '../../atoms'
+import { notice, stop } from '../../atoms'
 import { configure } from './config'
 import { back, bootShell, go } from './boot'
 import { install, storeFiles } from './actions'
@@ -10,7 +10,7 @@ import { createFileDrag } from './utils/drag'
 import { createFileDrop } from './utils/drop'
 import { uploadAlert, uploadMax } from './const'
 import { createFiles } from './files'
-import { atPoint, closeDrawer, isDrawerOpen, noPoint, openDrawer } from './atoms'
+import { atPoint, closeDrawer, isDrawerOpen, noPoint, openDrawer, pointAtom } from './atoms'
 import { Chips } from './atoms/chips'
 import { Leaf, More } from './atoms/leaf'
 import { Layout } from './atoms/layout'
@@ -109,14 +109,15 @@ export const shell = (ai: any, input: ShellInput = {}) => {
                 over,
                 'os',
                 async (items, dir) => {
-                        if (items.some((x) => (x.file?.size ?? 0) > uploadMax)) return void window.alert(uploadAlert)
+                        if (items.some((x) => (x.file?.size ?? 0) > uploadMax)) return notice(uploadAlert)
                         await storeFiles(ai, items, dir)
                         void ai.sync_files({})
                 },
                 () => ai.mode !== 'trash',
         )
         const boot = (hooks: Parameters<typeof bootShell>[1] = {}) => bootShell(ai, hooks)
-        const ui = { ai, ...files, closeShell, press, flip, context, foldTree, treeClick, goMode, goBack, openFile, pickFile, selectRow, pickCard, pickPage, flipSetting, filter, search, display, pin, grab, drop, openDrawer, isEdit, boot, Leaf, More, Chips, Layout: (props: Omit<LayoutProps, 'ui'>) => createElement(Layout, { ui, ...props }) }
+        const point = () => pointAtom.value
+        const ui = { ai, ...files, closeShell, press, flip, context, point, foldTree, treeClick, goMode, goBack, openFile, pickFile, selectRow, pickCard, pickPage, flipSetting, filter, search, display, pin, grab, drop, openDrawer, isEdit, boot, Leaf, More, Chips, Layout: (props: Omit<LayoutProps, 'ui'>) => createElement(Layout, { ui, ...props }) }
         return ui
 }
 export type Shell = ReturnType<typeof shell>

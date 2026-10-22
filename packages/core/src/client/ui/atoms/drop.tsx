@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import checkIcon from '@material-symbols/svg-400/outlined/check.svg?raw'
+import { check as checkIcon } from './icons'
 import { Icon, stop } from './icon'
 import { place } from './place'
 import type { ReactNode } from 'react'

@@ -1,3 +1,4 @@
+import { ask, notice } from '../../atoms'
 import { folderAsk, folderDefault, homeMenu, infoOf, renameAsk } from './const'
 import type { Entry } from '../types'
 import type { Item } from '../../atoms'
@@ -12,9 +13,9 @@ export interface Nav {
 const HOME = homeMenu.map((m) => m.id)
 export const createFiles = (ai: any, input: ShellInput, nav: Nav) => {
         const target = () => (nav.isFolderMode() ? (ai.folder as string) : '')
-        const askName = (current: string) => window.prompt(renameAsk, current)
+        const askName = (current: string) => ask(renameAsk, current)
         const makeFolder = async (parent: string, enter: boolean) => {
-                const name = window.prompt(folderAsk, folderDefault)
+                const name = ask(folderAsk, folderDefault)
                 if (!name) return
                 const e = await ai.create_file({ kind: 'folder', name, parent })
                 if (enter) nav.toFolder(e.id)
@@ -45,7 +46,7 @@ export const createFiles = (ai: any, input: ShellInput, nav: Nav) => {
                 if (m.id === 'upload') return void uploadInto(e.id, false)
                 if (m.id === 'upload-folder') return void uploadTree(e.id, false)
                 if (m.id === 'download') return void ai.download_file({ id: e.id })
-                if (m.id === 'info') return void window.alert(infoOf(e))
+                if (m.id === 'info') return notice(infoOf(e))
                 if (m.id === 'pin') return void ai.toggle_pin({ id: e.id })
                 if (m.id === 'remove' || m.id === 'purge') return void ai.remove_file({ id: e.id })
                 if (m.id === 'restore') return void ai.restore_file({ id: e.id })

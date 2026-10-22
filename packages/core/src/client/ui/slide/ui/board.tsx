@@ -1,11 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { setAtom, useClient } from '../../react'
+import { useEffect, useRef } from 'react'
+import { setAtom, useClient, useWidth } from '../../react'
+import { Icon } from '../../atoms'
 import { watchDeselect } from '../utils/gesture/deselect'
 import { setRotated } from '../utils/gesture/guide'
-import { fitCount, watchWidth } from '../utils/layout'
+import { fitCount } from '../utils/layout'
 import { maxShown, pageFont, pageWidth } from '../const'
 import { editAtom } from '../atoms'
-import { Icon } from '../../atoms'
 import { closeIcon } from '../icons'
 import { ReadSection, SectionView } from './section'
 import { PageContext, ctx } from './context'
@@ -27,11 +27,16 @@ export const Deselect = () => {
         useEffect(() => watchDeselect(() => !!ctx.ai.selected, () => (setAtom(editAtom, ''), void ctx.ai.set_select({ id: '' }))), [])
         return null
 }
-export const useBoardWidth = () => {
-        const ref = useRef<HTMLDivElement>(null)
-        const [w, setW] = useState(0)
-        useLayoutEffect(() => watchWidth(ref.current, setW), [])
-        return { ref, w }
+export const ReadPage = ({ pid, cols = 12, head }: { pid: string; cols?: number; head?: ReactNode }) => {
+        const secs = (useClient(ctx.ai), ctx.m.sections(pid))
+        return (
+                <PageContext.Provider value={pid}>
+                        {head}
+                        {secs.map((s) => (
+                                <ReadSection key={s.id} s={s} cols={cols} />
+                        ))}
+                </PageContext.Provider>
+        )
 }
 export const PageCard = ({ p, width, zoom, head, live, cols }: { p: PageEntry; width: number; zoom: number; head?: (p: PageEntry) => ReactNode; live: boolean; cols: number }) => {
         const ai = ctx.ai
@@ -55,20 +60,19 @@ export const PageCard = ({ p, width, zoom, head, live, cols }: { p: PageEntry; w
                 </PageContext.Provider>
         )
 }
-export const Board = ({ head, live = true }: { head?: (p: PageEntry) => ReactNode; live?: boolean }) => {
+export const Board = ({ head, live = true, only, filter }: { head?: (p: PageEntry) => ReactNode; live?: boolean; only?: string; filter?: (p: PageEntry) => boolean }) => {
         const ai = ctx.ai
         const { pick, order, cols } = useClient(ai)
-        const all = ctx.m.pages()
-        const list = shownPages(all, pick, order)
-        const { ref, w } = useBoardWidth()
-        const n = pick ? 1 : Math.max(1, Math.min(fitCount(w, maxShown), list.length))
+        const list = shownPages(ctx.m.pages(), only || pick, order).filter(filter ?? (() => true))
+        const { ref, w } = useWidth()
+        const n = only || pick ? 1 : Math.max(1, Math.min(fitCount(w, maxShown), list.length))
         const gap = 16
         const colW = w > 0 ? (w - gap * (n - 1)) / n : pageWidth
         const zoom = Math.min(1, colW / pageWidth)
         return (
                 <div ref={ref} className="mt-3 flex gap-4 overflow-x-auto pb-24 md:mt-5" style={{ gap }}>
                         {list.map((p) => (
-                                <PageCard key={p.id} p={p} width={colW} zoom={zoom} head={head} live={live} cols={cols || 12} />
+                                <PageCard key={p.id} p={p} width={colW} zoom={zoom} head={head} live={live} cols={only ? 12 : cols || 12} />
                         ))}
                 </div>
         )

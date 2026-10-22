@@ -1,32 +1,36 @@
 import { z } from 'zod'
-import { createModel, uid } from '../slide/model'
-import { createForm } from './model'
+import { createForm, uid } from './model'
 import { defaultOptions, defaultTitle } from './const'
+import { choosy } from '../kind/const'
 import type { Ai } from '../../../types'
-import type { FormActions, RowEntry } from './types'
+import type { FormActions, FormInput, RowEntry } from './types'
 const rid = z.string().describe('行 (記入 1 件) の id')
 const page = z.string().optional().describe('ページ id。省略時は表示中のページ')
-export const keyOf = (m: ReturnType<typeof createModel>, pid: string, fid: string): string | undefined => {
-        for (const s of m.sections(pid)) {
-                for (const el of m.elements(s.id, pid)) {
-                        if (el.id === fid) return `${s.id}:${el.id}`
-                        if (el.kind === 'group') for (const kid of m.groupItems(s.id, el.id, pid)) if (kid.id === fid) return `${s.id}:${el.id}:${kid.id}`
-                }
-        }
-        return undefined
-}
-export const actions = <T extends object>(a: Ai<T>): Ai<T & FormActions> => {
-        const m = createModel(a)
-        const f = createForm(m)
+export const actions = <T extends object>(a: Ai<T>, input: FormInput): Ai<T & FormActions> => {
+        const f = createForm(a, input)
         return (a as any)
-                .action('add_field', ({ field, title, options, id }: { field: string; title?: string; options?: string[]; id?: string }, ai: any) => {
-                        const choosy = field === 'select' || field === 'multi' || field === 'radio'
-                        return ai.add_item({ item: { kind: 'field', field, title: title ?? defaultTitle[field] ?? field, ...(choosy ? { options: options ?? defaultOptions } : {}) }, id })
-                }, '記入欄 (field) をアクティブなセクションの下に追加する。field は kintone と同じ種類 (label / text / number / radio / select / multi / check / date / datetime / time / link / lookup / table / space / hr / created / updated)。結果にアイテムの key が返り、set_item で title / options / required を変更する', { field: z.string().describe('記入欄の種類'), title: z.string().optional().describe('記入欄の名前 (table の列名になる)'), options: z.array(z.string()).optional().describe('選択肢'), id: z.string().optional().describe('section id') })
+                .action('add_field', ({ field, title, options, id }: { field: string; title?: string; options?: string[]; id?: string }, ai: any) => input.add(ai, { kind: 'field', field, title: title ?? defaultTitle[field] ?? field, ...(choosy(field) ? { options: options ?? defaultOptions } : {}) }, id), '記入欄 (field) をアクティブなセクションの下に追加する。field は kintone と同じ種類 (label / text / number / radio / select / multi / check / date / datetime / time / link / lookup / table / space / hr / created / updated)。結果にアイテムの key が返り、set_item で title / options / required を変更する', { field: z.string().describe('記入欄の種類'), title: z.string().optional().describe('記入欄の名前 (table の列名になる)'), options: z.array(z.string()).optional().describe('選択肢'), id: z.string().optional().describe('section id') })
+                .action('remove_field', ({ field, page: pid }: { field: string; page?: string }, ai: any) => {
+                        const p = pid ?? ai.page
+                        const key = f.keyOf(p, field)
+                        if (!key) return `not found: ${field}`
+                        ai.tx(() => {
+                                f.rows(p).forEach((r) => {
+                                        if (!(field in (r.values ?? {}))) return
+                                        const values = { ...r.values }
+                                        delete values[field]
+                                        f.put({ ...r, values }, p)
+                                })
+                                ai.page = p
+                                input.remove(ai, key)
+                        })
+                        return `removed field ${field} and its values`
+                }, '記入欄を削除し、全行からその記入欄の値を取り除く (migration なしの cleanup)', { field: z.string().describe('記入欄 (field) の id'), page })
+                .action('open_field_menu', ({ id }: { id: string }, ai: any) => ((ai.fieldMenu = id), id === '' ? 'field menu closed' : `field menu: ${id}`), '選択中の記入欄 toolbar の dropdown (kind) を開閉する。空文字で閉じる', { id: z.string().describe('dropdown 名。空文字で閉じる') })
                 .action('add_row', ({ values, page: pid }: { values?: Record<string, string>; page?: string } = {}, ai: any) => {
                         const p = pid ?? ai.page
                         const r: RowEntry = { id: uid('r'), at: Date.now(), values: values ?? {} }
-                        ai.tx(() => (f.put(r, p), (ai.row = r.id)))
+                        ai.tx(() => (f.put(r, p), (ai.page = p), (ai.row = r.id)))
                         return r
                 }, '記入欄テンプレートをもとに行 (記入 1 件 = table の 1 行 = 1 item card) を追加して開く', { values: z.record(z.string(), z.string()).optional().describe('field id → 値'), page })
                 .action('set_value', ({ row: id, field, value, page: pid }: { row: string; field: string; value: string; page?: string }, ai: any) => {
@@ -65,20 +69,4 @@ export const actions = <T extends object>(a: Ai<T>): Ai<T & FormActions> => {
                         return `opened ${id}`
                 }, '行を記入欄の入力画面で開く', { row: rid, page })
                 .action('close_row', (_: any, ai: any) => ((ai.row = ''), 'closed'), '入力画面を閉じる (入力はすでに保存されている)')
-                .action('remove_field', ({ field, page: pid }: { field: string; page?: string }, ai: any) => {
-                        const p = pid ?? ai.page
-                        const key = keyOf(m, p, field)
-                        if (!key) return `not found: ${field}`
-                        ai.tx(() => {
-                                f.rows(p).forEach((r) => {
-                                        if (!(field in (r.values ?? {}))) return
-                                        const values = { ...r.values }
-                                        delete values[field]
-                                        f.put({ ...r, values }, p)
-                                })
-                                ai.page = p
-                                void ai.remove_element({ id: key })
-                        })
-                        return `removed field ${field} and its values`
-                }, '記入欄を削除し、全行からその記入欄の値を取り除く (migration なしの cleanup)', { field: z.string().describe('記入欄 (field) の id'), page })
 }

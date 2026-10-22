@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useClient } from '../../react'
-import { Drop, Icon } from '../../atoms'
-import { CELL, COLS, GUTTER, HEAD, ROWS, addChartLabel, addRowLabel, colMenu, insertColLabel, kindMenu, letters, removeColAsk, removeColLabel, rowMenu, spanOf } from '../const'
-import { inSel, laneAt, lanesOf, norm } from '../utils'
+import { Drop, Icon, add, ask, check, closeIcon, confirm } from '../../atoms'
+import { kindMenu } from '../../kind'
+import { CELL, COLS, GUTTER, HEAD, ROWS, addChartLabel, addRowLabel, colMenu, insertColLabel, letters, nameAsk, optionsAsk, removeColAsk, removeColLabel, rowMenu } from '../const'
+import { inSel, laneAt, lanesOf, norm, readCell } from '../utils'
 import { Editor, Td } from './cell'
 import { Bars } from './bars'
-import { add, barChart, check, closeIcon } from '../icons'
+import { barChart } from '../icons'
 import { ctx } from '../context'
-import type { Bar, ColDef, Sheet } from '../types'
+import type { Bar, Sheet } from '../types'
+import type { ColDef } from '../../kind'
 import type { Item } from '../../atoms'
 const optionItems = (col: ColDef | undefined, value: string): Item[] => [{ id: '', label: '（空白）' }, ...(col?.options ?? []).map((o) => ({ id: o, label: o }))].map((m) => ({ ...m, icon: value.split(',').map((x) => x.trim()).includes(m.id) ? check : undefined }))
 const Resize = ({ onSpan }: { onSpan: (delta: number) => void }) => (
@@ -33,9 +35,8 @@ export const Grid = ({ sheet, chart, onChart }: { sheet: Sheet; chart?: boolean;
         const ref = useRef<HTMLDivElement>(null)
         const drag = useRef(false)
         const cols = sheet.cols()
-        const lanes = lanesOf(cols, spanOf)
-        const head = sheet.head?.() ?? 1
-        const rows = Math.max(ROWS, sheet.rows() + head + 5)
+        const lanes = lanesOf(cols)
+        const rows = Math.max(ROWS, sheet.rows() + 6)
         const squares = Array.from({ length: COLS }, (_, i) => i)
         const laneOf = (c: number) => laneAt(lanes, c)
         const colOf = (c: number) => {
@@ -44,6 +45,8 @@ export const Grid = ({ sheet, chart, onChart }: { sheet: Sheet; chart?: boolean;
         }
         const startOf = (c: number) => laneOf(c)?.start ?? c
         const widthOf = (c: number) => (laneOf(c)?.span ?? 1) * CELL
+        const value = (c: number, r: number) => readCell(sheet, lanes, c, r)
+        const dated = (c: number, r: number) => !!sheet.setBar && !laneOf(c) && r > 1
         const pick = (c: number, r: number) => (e: any) => {
                 if (e.button === 2) return void ai.set_selection({ col: letters[c], row: r })
                 drag.current = true
@@ -57,8 +60,9 @@ export const Grid = ({ sheet, chart, onChart }: { sheet: Sheet; chart?: boolean;
                 window.addEventListener('mouseup', up)
                 return () => window.removeEventListener('mouseup', up)
         }, [])
+        const open = (c: number, r: number) => (dated(c, r) ? void ai.set_bar({ row: r, from: letters[c], to: letters[c] }) : void ai.edit_cell({ col: letters[c], row: r }))
         const commit = (c: number, r: number) => (v: string, move: number) => {
-                if (v !== sheet.get(c, r)) void ai.set_cell({ col: letters[c], row: r, value: v })
+                if (v !== value(c, r)) void ai.set_cell({ col: letters[c], row: r, value: v })
                 void ai.edit_cell({})
                 if (move) void ai.set_selection({ col: letters[c], row: Math.min(rows, r + move) })
         }
@@ -82,9 +86,9 @@ export const Grid = ({ sheet, chart, onChart }: { sheet: Sheet; chart?: boolean;
                         if (e.shiftKey && e.key !== 'Tab') return void ai.set_selection({ col: letters[sel.col], row: sel.row, endCol: letters[nc], endRow: nr })
                         return void ai.set_selection({ col: letters[nc], row: nr })
                 }
-                if (e.key === 'Enter' || e.key === 'F2') return (e.preventDefault(), void ai.edit_cell({ col: letters[sel.col], row: sel.row }))
+                if (e.key === 'Enter' || e.key === 'F2') return (e.preventDefault(), open(sel.col, sel.row))
                 if (e.key === 'Delete' || e.key === 'Backspace') return (e.preventDefault(), void ai.clear_cells({}))
-                if (e.key === ' ' && colOf(sel.col)?.kind === 'check') return (e.preventDefault(), void ai.set_cell({ col: letters[sel.col], row: sel.row, value: sheet.get(sel.col, sel.row) === 'true' ? 'false' : 'true' }))
+                if (e.key === ' ' && colOf(sel.col)?.kind === 'check') return (e.preventDefault(), void ai.set_cell({ col: letters[sel.col], row: sel.row, value: value(sel.col, sel.row) === 'true' ? 'false' : 'true' }))
                 if (e.key.length === 1 && !meta) return (e.preventDefault(), void ai.edit_cell({ col: letters[sel.col], row: sel.row, value: e.key }))
         }
         const menuAt = (id: string, c: number, r: number) => (e: any) => {
@@ -96,28 +100,28 @@ export const Grid = ({ sheet, chart, onChart }: { sheet: Sheet; chart?: boolean;
         const closePop = () => (setPop(null), void ai.set_shell_menu({ id: '' }))
         const pickOption = (c: number, r: number) => (m: Item) => {
                 const col = colOf(c)
-                const cur = sheet.get(c, r)
+                const cur = value(c, r)
                 if (col?.kind !== 'multi') return (closePop(), void ai.set_cell({ col: letters[c], row: r, value: m.id }))
                 const parts = cur.split(',').map((x) => x.trim()).filter(Boolean)
                 const next = m.id === '' ? [] : parts.includes(m.id) ? parts.filter((x) => x !== m.id) : [...parts, m.id]
                 void ai.set_cell({ col: letters[c], row: r, value: next.join(', ') })
         }
-        const removeCol = (c: number) => window.confirm(removeColAsk) && void ai.remove_col({ col: letters[c] })
+        const removeCol = (c: number) => confirm(removeColAsk) && void ai.remove_col({ col: letters[c] })
         const pickColMenu = (c: number) => (m: Item) => {
                 const col = colOf(c)
                 closePop()
                 if (m.id === 'sort-asc') return void ai.set_sort({ col: col?.id ?? letters[c], dir: 'asc' })
                 if (m.id === 'sort-desc') return void ai.set_sort({ col: col?.id ?? letters[c], dir: 'desc' })
                 if (m.id === 'group') return void ai.set_group({ col: col?.id ?? '' })
-                if (m.id === 'filter') return void ai.set_filter({ col: col?.id ?? '', value: sheet.get(c, sel.row) })
+                if (m.id === 'filter') return void ai.set_filter({ col: col?.id ?? '', value: value(c, sel.row) })
                 if (m.id === 'kind') return (setPop({ id: 'kind', col: c, row: 0 }), void ai.set_shell_menu({ id: `excel:kind:${c}:0` }))
                 if (m.id === 'options') {
-                        const text = window.prompt('選択肢 (カンマ区切り)', (col?.options ?? []).join(', '))
+                        const text = ask(optionsAsk, (col?.options ?? []).join(', '))
                         if (text !== null) void ai.set_col({ col: letters[c], options: text.split(/[,、]/).map((x) => x.trim()).filter(Boolean) })
                         return
                 }
                 if (m.id === 'rename') {
-                        const name = window.prompt('列名', col?.name ?? '')
+                        const name = ask(nameAsk, col?.name ?? '')
                         if (name) void ai.set_col({ col: letters[c], name })
                         return
                 }
@@ -130,9 +134,9 @@ export const Grid = ({ sheet, chart, onChart }: { sheet: Sheet; chart?: boolean;
                 if (m.id === 'remove') return void ai.remove_row({ row: r })
                 if (m.id === 'clear') return (void ai.set_selection({ col: 'A', row: r, endCol: letters[COLS - 1], endRow: r }), void ai.clear_cells({}))
         }
-        const bars: Bar[] = sheet.bars?.() ?? []
+        const bars: Bar[] = (sheet.bars?.() ?? []).map((b) => ({ ...b, row: b.row + 2 }))
         const n = norm(sel)
-        const open = (id: string, c: number, r: number) => pop?.id === id && pop.col === c && pop.row === r && shellMenu === `excel:${id}:${c}:${r}`
+        const isOpen = (id: string, c: number, r: number) => pop?.id === id && pop.col === c && pop.row === r && shellMenu === `excel:${id}:${c}:${r}`
         const selLane = laneOf(sel.col)
         const hintLeft = GUTTER + (selLane ? (selLane.start + selLane.span) * CELL : (sel.col + 1) * CELL)
         return (
@@ -143,8 +147,8 @@ export const Grid = ({ sheet, chart, onChart }: { sheet: Sheet; chart?: boolean;
                                         {squares.map((c) => (
                                                 <div key={c} className={`relative flex shrink-0 cursor-pointer items-center justify-center border-b border-r border-line text-[11px] ${c >= n.col && c <= n.endCol ? 'bg-[#dbe3f5] text-ink' : 'bg-band text-mute'}`} style={{ width: CELL }} onClick={() => void ai.set_selection({ col: letters[c], row: 1, endCol: letters[c], endRow: rows })} onContextMenu={menuAt('col', c, 0)}>
                                                         {letters[c]}
-                                                        {open('col', c, 0) && <Drop align="left" cls="w-56" items={colMenu(!!colOf(c) && !!sheet.setCol)} pick={pickColMenu(startOf(c))} />}
-                                                        {open('kind', c, 0) && <Drop align="left" cls="w-48" items={kindMenu} value={colOf(c)?.kind} pick={(m) => (closePop(), void ai.set_col({ col: letters[startOf(c)], kind: m.id }))} />}
+                                                        {isOpen('col', c, 0) && <Drop align="left" cls="w-56" items={colMenu(!!colOf(c) && !!sheet.setCol)} pick={pickColMenu(startOf(c))} />}
+                                                        {isOpen('kind', c, 0) && <Drop align="left" cls="w-48" items={kindMenu} value={colOf(c)?.kind} pick={(m) => (closePop(), void ai.set_col({ col: letters[startOf(c)], kind: m.id }))} />}
                                                 </div>
                                         ))}
                                         {sheet.setCol && selLane && (
@@ -163,20 +167,20 @@ export const Grid = ({ sheet, chart, onChart }: { sheet: Sheet; chart?: boolean;
                                                 <div key={r} className="flex" style={{ height: CELL }}>
                                                         <div className={`sticky left-0 z-20 flex shrink-0 cursor-pointer items-center justify-center border-b border-r border-line text-[11px] ${r >= n.row && r <= n.endRow ? 'bg-[#dbe3f5] text-ink' : 'bg-band text-mute'}`} style={{ width: GUTTER }} onClick={() => void ai.set_selection({ col: 'A', row: r, endCol: letters[COLS - 1], endRow: r })} onContextMenu={menuAt('row', 0, r)}>
                                                                 {r}
-                                                                {open('row', 0, r) && <Drop align="left" cls="w-48" items={rowMenu} pick={pickRowMenu(r)} />}
+                                                                {isOpen('row', 0, r) && <Drop align="left" cls="w-48" items={rowMenu} pick={pickRowMenu(r)} />}
                                                         </div>
                                                         {squares.map((c) => {
                                                                 const l = laneOf(c)
                                                                 if (l && l.start !== c) return null
-                                                                const isHead = r <= head && !!l
+                                                                const isHead = r === 1 && !!l
                                                                 return (
                                                                         <div key={c} className="relative shrink-0" style={{ width: widthOf(c) }}>
-                                                                                <Td col={colOf(c)} value={sheet.get(c, r)} anchor={sel.col === c && sel.row === r} ranged={inSel(sel, c, r) && !(sel.col === c && sel.row === r && n.col === n.endCol && n.row === n.endRow)} head={isHead} width={widthOf(c)} onDown={pick(c, r)} onEnter={over(c, r)} onDouble={() => void ai.edit_cell({ col: letters[c], row: r })} onMenu={menuAt(isHead ? 'col' : 'cell', c, r)} onChip={menuAt('chip', c, r)} onToggle={() => void ai.set_cell({ col: letters[c], row: r, value: sheet.get(c, r) === 'true' ? 'false' : 'true' })} />
+                                                                                <Td col={colOf(c)} value={value(c, r)} anchor={sel.col === c && sel.row === r} ranged={inSel(sel, c, r) && !(sel.col === c && sel.row === r && n.col === n.endCol && n.row === n.endRow)} head={isHead || (r === 1 && !l)} width={widthOf(c)} onDown={pick(c, r)} onEnter={over(c, r)} onDouble={() => open(c, r)} onMenu={menuAt(isHead ? 'col' : 'cell', c, r)} onChip={menuAt('chip', c, r)} onToggle={() => void ai.set_cell({ col: letters[c], row: r, value: value(c, r) === 'true' ? 'false' : 'true' })} />
                                                                                 {isHead && sheet.setCol && <Resize onSpan={(d) => void ai.set_col({ col: letters[c], width: (l?.span ?? 1) + d })} />}
                                                                                 {editing && editing.col === c && editing.row === r && <Editor value={editing.value} kind={isHead ? 'text' : (colOf(c)?.kind ?? 'text')} width={widthOf(c)} onCommit={commit(c, r)} onCancel={() => void ai.edit_cell({})} />}
-                                                                                {open('chip', c, r) && <Drop align="left" cls="w-48" items={optionItems(colOf(c), sheet.get(c, r))} pick={pickOption(c, r)} />}
-                                                                                {open('col', c, r) && r > 0 && <Drop align="left" cls="w-56" items={colMenu(!!colOf(c) && !!sheet.setCol)} pick={pickColMenu(c)} />}
-                                                                                {open('cell', c, r) && <Drop align="left" cls="w-48" items={rowMenu} pick={pickRowMenu(r)} />}
+                                                                                {isOpen('chip', c, r) && <Drop align="left" cls="w-48" items={optionItems(colOf(c), value(c, r))} pick={pickOption(c, r)} />}
+                                                                                {isOpen('col', c, r) && r > 0 && <Drop align="left" cls="w-56" items={colMenu(!!colOf(c) && !!sheet.setCol)} pick={pickColMenu(c)} />}
+                                                                                {isOpen('cell', c, r) && <Drop align="left" cls="w-48" items={rowMenu} pick={pickRowMenu(r)} />}
                                                                         </div>
                                                                 )
                                                         })}

@@ -1,11 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useAtomValue, useClient } from '../../react'
-import { Icon } from '../../atoms'
+import { Divider, FitPopup, Icon, MenuRow, Modal, Popup, ToolButton } from '../../atoms'
+import { watchTrim } from '../../event'
 import { Palette } from './palette'
-import { FitPopup, MenuRow, Modal, Popup, ToolButton, Divider } from './atoms'
 import { aligns, descriptions, emojis, fontFamilies, fontSizes, formatBtns, headings, headingSizes, spacings } from '../const'
 import { arrowDropDown, contentCopy, deleteIcon, formatAlignLeft, formatClear, formatIndentDecrease, formatIndentIncrease, formatLineSpacing, formatListBulleted, formatListNumbered, formatStrikethrough, helpIcon, inkHighlighter, moreHoriz } from '../icons'
-import { watchTrim } from '../utils/layout'
 import { richAtom } from '../atoms'
 import { ctx, prev, stop } from './context'
 const Drop = ({ id, label, width = '' }: any) => {

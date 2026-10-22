@@ -19,14 +19,23 @@ export const fieldKinds: Item[] = [
         { id: 'updated', label: '更新日時' },
 ]
 export const fieldLabel: Record<string, string> = Object.fromEntries(fieldKinds.map((m) => [m.id, m.label]))
-export const inputKinds = ['text', 'number', 'radio', 'select', 'multi', 'check', 'date', 'datetime', 'time', 'link', 'lookup', 'table']
-export const metaKinds = ['created', 'updated']
+export const decor = (kind: string) => kind === 'label' || kind === 'space' || kind === 'hr'
+export const stamped = (kind: string) => kind === 'created' || kind === 'updated'
+export const defaultTitle: Record<string, string> = { label: 'ラベル', text: '文字列', number: '数値', radio: 'ラジオボタン', select: 'ドロップダウン', multi: '複数選択', check: 'チェックボックス', date: '日付', datetime: '日時', time: '時刻', link: 'リンク', lookup: 'ルックアップ', table: 'テーブル', space: '', hr: '', created: '作成日時', updated: '更新日時' }
+export const defaultOptions = ['A', 'B', 'C']
 export const pinnedLabel = '固定済み'
 export const trashLabel = 'ゴミ箱'
 export const emptyLabel = '行を追加すると、ここに表示されます'
 export const noteLabel = '無題'
-export const defaultTitle: Record<string, string> = { label: 'ラベル', text: '文字列', number: '数値', radio: 'ラジオボタン', select: 'ドロップダウン', multi: '複数選択', check: 'チェックボックス', date: '日付', datetime: '日時', time: '時刻', link: 'リンク', lookup: 'ルックアップ', table: 'テーブル', space: '', hr: '', created: '作成日時', updated: '更新日時' }
-export const defaultOptions = ['A', 'B', 'C']
+export const noFieldLabel = '記入欄がありません。ページを追加して記入欄を作成してください'
+export const closeLabel = '閉じる'
+export const titleAsk = '記入欄の名前'
+export const optionsAsk = '選択肢 (カンマ区切り)'
+export const requiredLabel = '必須'
+export const optionsLabel = '選択肢'
+export const nameLabel = '名前'
+export const cardWidth = 264
+export const laneMax = 4
 export const rowMenu = (r: { pinned?: boolean; trashed?: boolean }): Item[] =>
         r.trashed
                 ? [
@@ -39,5 +48,3 @@ export const rowMenu = (r: { pinned?: boolean; trashed?: boolean }): Item[] =>
                           { id: 'pin', label: r.pinned ? 'ピン留めを解除' : 'ピン留めする' },
                           { id: 'remove', label: 'ゴミ箱に移動', top: true },
                   ]
-export const closeLabel = '閉じる'
-export const cardWidth = 264
