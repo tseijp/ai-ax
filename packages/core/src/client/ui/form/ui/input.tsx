@@ -1,7 +1,7 @@
-import { useClient } from '../../react'
+import { useClient } from '../../utils/react'
 import { closeLabel, noFieldLabel } from '../const'
 import { RowContext } from './field'
-import { ctx } from '../context'
+import { ctx } from '../utils/context'
 export const RowInput = ({ pid, rid }: { pid: string; rid: string }) => {
         useClient(ctx.ai)
         return (

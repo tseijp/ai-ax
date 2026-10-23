@@ -1,9 +1,10 @@
 import { useRef } from 'react'
-import { useClient } from '../../react'
-import { HBar, Icon, MenuRow, Popup, ToolButton, VBar } from '../../atoms'
+import { useClient } from '../../utils/react'
+import { HBar, Icon, MenuRow, Popup, ToolButton, VBar } from '../../utils/atoms'
 import { aligns, btnStyles, socialScales, socialShapes, socialTones } from '../const'
 import { add, arrowDropDown, check, contentCopy, deleteIcon, editIcon, formatAlignLeft, link as linkIcon, moreHoriz, remove } from '../icons'
-import { ctx, prev, stop } from './context'
+import { ctx } from '../utils/context'
+import { prev, stop } from '../../utils/atoms'
 const Drop = ({ id, label, width = '' }: any) => {
         const open = useClient(ctx.ai).formatMenu === id
         return (

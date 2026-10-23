@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { useClient } from '../../react'
-import { Drop, Icon, add, ask, check, closeIcon, confirm } from '../../atoms'
+import { useClient } from '../../utils/react'
+import { Drop, Icon, add, ask, check, closeIcon, confirm } from '../../utils/atoms'
 import { CELL, COLS, GUTTER, HEAD, ROWS, addChartLabel, addRowLabel, colMenu, insertColLabel, kindMenu, letters, nameAsk, optionsAsk, removeColAsk, removeColLabel, rowMenu } from '../const'
-import { inSel, laneAt, lanesOf, norm, readCell } from '../utils'
+import { inSel, laneAt, lanesOf, norm, readCell } from '../utils/lanes'
 import { Editor, Td } from './cell'
 import { Bars } from './bars'
 import { barChart } from '../icons'
-import { ctx } from '../context'
+import { ctx } from '../utils/context'
 import type { Bar, Sheet } from '../types'
 import type { ColDef } from '../types'
-import type { Item } from '../../atoms'
+import type { Item } from '../../utils/atoms'
 const optionItems = (col: ColDef | undefined, value: string): Item[] => [{ id: '', label: '（空白）' }, ...(col?.options ?? []).map((o) => ({ id: o, label: o }))].map((m) => ({ ...m, icon: value.split(',').map((x) => x.trim()).includes(m.id) ? check : undefined }))
 const Resize = ({ onSpan }: { onSpan: (delta: number) => void }) => (
         <span

@@ -1,9 +1,9 @@
-import { useClient } from '../../react'
-import { Chip, check } from '../../atoms'
+import { useClient } from '../../utils/react'
+import { Chip, check } from '../../utils/atoms'
 import { blankLabel, colLabel, groupLabel, noColsLabel, noValuesLabel, rowLabel, sortLabel } from '../const'
 import { arrowDownward, arrowUpward } from '../icons'
-import { ctx } from '../context'
-import type { Item } from '../../atoms'
+import { ctx } from '../utils/context'
+import type { Item } from '../../utils/atoms'
 import type { ColDef, QueryProps } from '../types'
 const empty = (label: string): Item[] => [{ id: '', label, disabled: true }]
 const colItems = (cols: ColDef[]): Item[] => (cols.length ? cols.map((c) => ({ id: c.id, label: c.name || c.id })) : empty(noColsLabel))

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { setAtom } from '../../react'
+import { setAtom } from '../../utils/react'
 import { TextEditor, TextView } from '../utils/rich/text'
 import { richAtom } from '../atoms'
-import { ctx, prev, stop } from './context'
+import { ctx } from '../utils/context'
+import { prev, stop } from '../../utils/atoms'
 export const useFrag = (path: string) => {
         const [, bump] = useState(0)
         useEffect(() => {

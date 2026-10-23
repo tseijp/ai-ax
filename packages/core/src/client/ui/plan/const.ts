@@ -1,4 +1,4 @@
-import type { Item } from '../atoms'
+import type { Item } from '../utils/atoms'
 export const HOUR = 48
 export const viewMenu: Item[] = [
         { id: 'day', label: '一日' },

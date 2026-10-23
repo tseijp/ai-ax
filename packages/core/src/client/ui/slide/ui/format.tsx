@@ -1,12 +1,13 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { useAtomValue, useClient } from '../../react'
-import { Divider, FitPopup, Icon, MenuRow, Modal, Popup, ToolButton } from '../../atoms'
-import { watchTrim } from '../../event'
+import { useAtomValue, useClient } from '../../utils/react'
+import { Divider, FitPopup, Icon, MenuRow, Modal, Popup, ToolButton } from '../../utils/atoms'
+import { watchTrim } from '../../utils/event'
 import { Palette } from './palette'
 import { aligns, descriptions, emojis, fontFamilies, fontSizes, formatBtns, headings, headingSizes, spacings } from '../const'
 import { arrowDropDown, contentCopy, deleteIcon, formatAlignLeft, formatClear, formatIndentDecrease, formatIndentIncrease, formatLineSpacing, formatListBulleted, formatListNumbered, formatStrikethrough, helpIcon, inkHighlighter, moreHoriz } from '../icons'
 import { richAtom } from '../atoms'
-import { ctx, prev, stop } from './context'
+import { ctx } from '../utils/context'
+import { prev, stop } from '../../utils/atoms'
 const Drop = ({ id, label, width = '' }: any) => {
         const open = useClient(ctx.ai).formatMenu === id
         return (

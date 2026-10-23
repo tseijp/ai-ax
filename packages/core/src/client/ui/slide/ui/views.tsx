@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { useClient } from '../../react'
-import { Icon } from '../../atoms'
+import { useClient } from '../../utils/react'
+import { Icon } from '../../utils/atoms'
 import { linkProps } from '../utils/rich/utils/link'
 import { snapshot } from '../utils/rich/frag'
 import { buttonLook } from '../const'
 import { chevronLeft, chevronRight } from '../icons'
-import { ctx, stop, usePid } from './context'
+import { usePid } from './context'
+import { ctx } from '../utils/context'
+import { stop } from '../../utils/atoms'
 const glyphOf = (href?: string) => {
         const m = /https?:\/\/(?:www\.)?([^/]+)/.exec(href ?? '')
         const host = m?.[1] ?? ''

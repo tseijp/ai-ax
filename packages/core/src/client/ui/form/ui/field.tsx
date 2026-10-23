@@ -1,9 +1,9 @@
 import { createContext, useContext } from 'react'
-import { useClient } from '../../react'
-import { Icon, check } from '../../atoms'
+import { useClient } from '../../utils/react'
+import { Icon, check } from '../../utils/atoms'
 import { blankLabel, choosy, fmt, hueOf, parts } from '../../excel'
 import { fieldLabel } from '../const'
-import { ctx } from '../context'
+import { ctx } from '../utils/context'
 import type { FieldProps } from '../types'
 export const RowContext = createContext('')
 const Label = ({ el }: { el: any }) => (

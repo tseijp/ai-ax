@@ -1,6 +1,6 @@
-import { Icon, arrowDropDown, check } from '../../atoms'
+import { Icon, arrowDropDown, check } from '../../utils/atoms'
 import { choosy, hueOf } from '../const'
-import { alignOf, fmt, parts } from '../fmt'
+import { alignOf, fmt, parts } from '../utils/fmt'
 import { openInNew } from '../icons'
 import type { ColDef } from '../types'
 export interface TdProps {

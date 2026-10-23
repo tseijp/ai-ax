@@ -1,8 +1,8 @@
-import { useClient } from '../../react'
-import { Chip, Stepper, Tabs } from '../../atoms'
+import { useClient } from '../../utils/react'
+import { Chip, Stepper, Tabs } from '../../utils/atoms'
 import { orderLabel, orderMenu, pickAll } from '../const'
-import { ctx } from './context'
-import type { Item } from '../../atoms'
+import { ctx } from '../utils/context'
+import type { Item } from '../../utils/atoms'
 import type { PageEntry } from '../types'
 export interface PickProps {
         flip: (id: string) => (e: any) => void

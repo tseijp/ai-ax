@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { ColDef, ColKind } from '../excel/types'
-import type { Point } from '../atoms/types'
+import type { Point } from '../utils/atoms/types'
 export interface FieldEntry {
         id: string
         key?: string

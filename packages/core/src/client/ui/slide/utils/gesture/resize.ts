@@ -1,7 +1,7 @@
-import { dragEvent } from '../../../event'
+import { dragEvent } from '../../../utils/event'
 import { endAt, hideGuide, lineAt, metricsOf, ptOf, rectOf, showGuide, showHint, spanOfWidth, startOfRect, xOf } from './guide'
 import { TRACKS } from '../layout'
-import type { DragState } from '../../../event'
+import type { DragState } from '../../../utils/event'
 import type { Box, Hint, Metrics } from './guide'
 export interface Adjust {
         id: string

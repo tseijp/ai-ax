@@ -1,8 +1,8 @@
-import { Icon } from '../../../atoms'
+import { Icon } from '../../utils/atoms'
 import { grid } from '../const'
 import { icons } from '../icons'
 import type { ReactNode } from 'react'
-import type { Item } from '../../../atoms'
+import type { Item } from '../../utils/atoms'
 export interface BandProps {
         cards: Item[]
         click: (card: Item) => (e: any) => void

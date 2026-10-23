@@ -1,9 +1,9 @@
-import { useClient } from '../../react'
-import { HBar, Icon, MenuRow, Popup, ToolButton, arrowDropDown, asking, check } from '../../atoms'
+import { useClient } from '../../utils/react'
+import { HBar, Icon, MenuRow, Popup, ToolButton, arrowDropDown, asking, check } from '../../utils/atoms'
 import { choosy } from '../../excel'
 import { fieldKinds, fieldLabel, nameLabel, optionsAsk, optionsLabel, requiredLabel, titleAsk } from '../const'
 import { contentCopy, deleteIcon } from '../icons'
-import { ctx } from '../context'
+import { ctx } from '../utils/context'
 const Btn = ({ label, on, onClick, cls = '' }: any) => (
         <button className={`flex h-8 items-center gap-1 rounded px-2 text-[#3c4043] hover:bg-[#f1f3f4] ${on ? 'bg-[#e8eaed]' : ''} ${cls}`} onPointerDown={(e) => (e.preventDefault(), e.stopPropagation(), onClick())}>
                 {on && <Icon name={check} size={14} />}

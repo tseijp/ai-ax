@@ -1,4 +1,4 @@
-import * as drive from '../../model'
+import * as drive from '../model'
 import { r2 } from './r2'
 import { mkdirp, relocate } from './files'
 import type { Entry } from '../../types'

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Item } from '../../atoms'
+import type { Item } from '../utils/atoms'
 export interface NavLink {
         id: string
         icon?: string

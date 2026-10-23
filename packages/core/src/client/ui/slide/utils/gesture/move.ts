@@ -1,9 +1,9 @@
-import { dragEvent } from '../../../event'
+import { dragEvent } from '../../../utils/event'
 import { colAt, edgeLine, eidOf, hideGuide, kidsOf, listSpot, metricsOf, nextSection, ptOf, rectOf, showGuide, showHint, showLine, spanOfWidth, startOfRect } from './guide'
 import { mobileCtx } from './mobile/utils'
 import { mobileSpot } from './mobile/rule'
 import { compress, TRACKS } from '../layout'
-import type { DragState } from '../../../event'
+import type { DragState } from '../../../utils/event'
 import type { Hint, ItemSpot, Mark, Metrics, Probe } from './guide'
 export type { Adjust, ItemSpot } from './guide'
 export interface MoveOpts {

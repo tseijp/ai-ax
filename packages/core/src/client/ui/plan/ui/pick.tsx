@@ -1,10 +1,10 @@
-import { useClient } from '../../react'
-import { Drop, Icon, check } from '../../atoms'
-import { DOW, addDays, dayOf, iso, todayIso } from '../date'
+import { useClient } from '../../utils/react'
+import { Drop, Icon, check } from '../../utils/atoms'
+import { DOW, addDays, dayOf, iso, todayIso } from '../utils/date'
 import { todayItem, viewMenu } from '../const'
 import { arrowBack, arrowForward, chevronLeft, chevronRight } from '../icons'
-import { ctx } from '../context'
-import type { Item } from '../../atoms'
+import { ctx } from '../utils/context'
+import type { Item } from '../../utils/atoms'
 export const Period = ({ flip, menu, close }: { flip: (id: string) => (e: any) => void; menu: string; close: () => void }) => {
         const ai = ctx.ai
         const view = useClient(ai).view

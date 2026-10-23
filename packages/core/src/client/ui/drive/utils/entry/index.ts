@@ -1,5 +1,5 @@
-import * as drive from '../../../model'
-import type { Entry } from '../../../types'
+import * as drive from '../model'
+import type { Entry } from '../../types'
 export interface Seg {
         name: string
         path: string

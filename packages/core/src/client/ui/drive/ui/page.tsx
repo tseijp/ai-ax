@@ -1,4 +1,4 @@
-import { Icon } from '../../../atoms'
+import { Icon } from '../../utils/atoms'
 import { icons } from '../icons'
 import { pageTitles, settingRows, shortcutRows } from '../const'
 import type { ReactNode } from 'react'

@@ -1,5 +1,5 @@
 import { bodySize, headSize, rowPitch, theme } from './const'
-import { textWidth } from './scale'
+import { textWidth } from './utils/scale'
 import type { TableSpec } from './types'
 export const tableHeight = (t: TableSpec): number => rowPitch * (t.rows.length + 1) + (t.note ? 24 : 8)
 const colWidths = (t: TableSpec, width: number): number[] => {

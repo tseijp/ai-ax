@@ -1,5 +1,5 @@
-import { atom, setAtom, useAtomValue } from '../../react'
-import type { Point } from '../../atoms'
+import { atom, setAtom, useAtomValue } from '../utils/react'
+import type { Point } from '../utils/atoms'
 export const drawerAtom = atom(false)
 export const pointAtom = atom<Point | null>(null)
 export const checkedAtom = atom<string[]>([])

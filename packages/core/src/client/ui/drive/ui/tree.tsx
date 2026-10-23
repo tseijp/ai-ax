@@ -1,12 +1,12 @@
-import * as drive from '../../model'
+import * as drive from '../utils/model'
 import { treeOf } from '../utils/entry'
-import { useClient } from '../../../react'
+import { useClient } from '../../utils/react'
 import { treeMenuOf } from '../const'
 import { useShell } from '../context'
 import { iconOf } from '../utils/row'
 import { More } from './leaf'
 import { Row } from './row'
-import type { Entry } from '../../types'
+import type { Entry } from '../types'
 const Branch = ({ files, parent, depth }: { files: Entry[]; parent: string; depth: number }): any => {
         const { ui, spec } = useShell()
         const { mode, folder, expand } = useClient(ui.ai)

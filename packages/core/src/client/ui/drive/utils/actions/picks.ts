@@ -1,8 +1,8 @@
-import * as drive from '../../model'
+import * as drive from '../model'
 import { config } from '../config'
 import { gotoFile } from '../boot'
-import { editorUrl, url } from '../utils/url'
-import { delay, pick, save } from '../utils/pick'
+import { editorUrl, url } from '../url'
+import { delay, pick, save } from '../pick'
 import { makeFile, storeFiles } from './files'
 import type { Entry } from '../../types'
 const { isEditor, pathname } = drive.path

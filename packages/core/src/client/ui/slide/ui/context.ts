@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react'
-import { prev, stop } from '../../atoms'
 import type { ComponentType } from 'react'
-import type { Model } from '../model'
+import { ctx } from '../utils/context'
 import type { ElementEntry, SectionEntry } from '../types'
 export interface ItemView {
         s: SectionEntry
@@ -23,5 +22,3 @@ export interface SlideInput {
 }
 export const PageContext = createContext('')
 export const usePid = () => useContext(PageContext) || (ctx.ai.page as string)
-export const ctx: { ai: any; m: Model; input: SlideInput } = { ai: null as any, m: null as any, input: {} }
-export { prev, stop }

@@ -1,9 +1,9 @@
 import { useRef } from 'react'
-import { useClient } from '../../react'
-import { DOW, EN, addDays, dayOf, fmtHour, fromIso, md, monday, monthDays, occurs, sameMonth, todayIso } from '../date'
+import { useClient } from '../../utils/react'
+import { DOW, EN, addDays, dayOf, fmtHour, fromIso, md, monday, monthDays, occurs, sameMonth, todayIso } from '../utils/date'
 import { HOUR, moreLabel, toneOf } from '../const'
-import { ampm } from '../date'
-import { ctx } from '../context'
+import { ampm } from '../utils/date'
+import { ctx } from '../utils/context'
 import type { PlanEvent } from '../types'
 const hours = Array.from({ length: 24 }, (_, i) => i)
 const tone = (e: PlanEvent) => e.color ?? toneOf(e.name)

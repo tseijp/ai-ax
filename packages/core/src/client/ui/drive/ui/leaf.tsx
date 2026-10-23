@@ -1,10 +1,10 @@
-import { More as MoreAtom } from '../../../atoms'
-import { useClient } from '../../../react'
+import { More as MoreAtom } from '../../utils/atoms'
+import { useClient } from '../../utils/react'
 import { usePoint } from '../atoms'
 import { useShell } from '../context'
 import { Row } from './row'
 import type { RowProps } from './row'
-import type { Item } from '../../../atoms'
+import type { Item } from '../../utils/atoms'
 export interface MoreProps {
         id: string
         items: Item[]

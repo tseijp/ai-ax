@@ -1,4 +1,4 @@
-import { BASE, url } from '../utils/url'
+import { BASE, url } from '../url'
 import type { Obj } from 'ai-ax'
 const safely = <T>(run: Promise<Response>, fallback: T): Promise<T> => run.then((r) => (r.ok ? (r.json() as Promise<T>) : fallback)).catch(() => fallback)
 export const r2 = {

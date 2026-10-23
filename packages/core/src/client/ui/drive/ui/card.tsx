@@ -1,13 +1,13 @@
-import { Icon } from '../../../atoms'
-import { useClient } from '../../../react'
+import { Icon } from '../../utils/atoms'
+import { useClient } from '../../utils/react'
 import { icons } from '../icons'
 import { useShell } from '../context'
-import { kindOf, marks, targetOf } from '../utils/row/index'
+import { kindOf, marks, targetOf } from '../utils/row'
 import { rowMenuOf } from '../const'
 import { More } from './leaf'
 import { typeOf } from '../utils/entry'
-import type { Entry } from '../../types'
-import type { Kind } from '../types'
+import type { Entry } from '../types'
+import type { Kind } from '../spec'
 export const Meta = ({ e, cls = '' }: { e: Entry; cls?: string }) => {
         if (e.size === '—') return null
         return (

@@ -1,5 +1,5 @@
-import { Icon } from '../../../atoms'
-import { useClient } from '../../../react'
+import { Icon } from '../../utils/atoms'
+import { useClient } from '../../utils/react'
 import { icons } from '../icons'
 import { heads } from '../const'
 import { rowMenuOf } from '../const'
@@ -9,7 +9,7 @@ import { kindOf, marks, targetOf } from '../utils/row'
 import { Label, Tile } from './card'
 import { More } from './leaf'
 import type { ReactNode } from 'react'
-import type { Entry } from '../../types'
+import type { Entry } from '../types'
 const Check = ({ on, click }: { on?: boolean; click?: (e: any) => void }) => (
         <button data-ghost-hide="" onClick={click} className={`mr-2.5 hidden h-[18px] w-[18px] shrink-0 cursor-pointer items-center justify-center rounded-md border md:flex ${on ? 'border-ink bg-ink text-white' : 'border-line bg-white'}`}>
                 {on && <Icon name={icons.check} size={14} />}

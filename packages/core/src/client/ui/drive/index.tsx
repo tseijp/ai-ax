@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { SHELL } from '../../../const'
-import { mirror, owner, path, trash, tree, usage } from './model'
-import { filterFiles, openFolder, redo, searchFiles, selectFile, setDisplay, setMode, setShellMenu, toggleBand, toggleBar, togglePin, toggleTree, undo } from './state'
-import { shell } from './ui/shell'
+import { mirror, owner, path, trash, tree, usage } from './utils/model'
+import { filterFiles, openFolder, redo, searchFiles, selectFile, setDisplay, setMode, setShellMenu, toggleBand, toggleBar, togglePin, toggleTree, undo } from './utils/state'
+import { shell } from './utils/shell'
 import type { Ai } from 'ai-ax'
 import type { DriveActions, DriveState } from './types'
 export type { DriveActions, DriveState, Entry, Storage } from './types'
-export type { Shell } from './ui/shell'
-export type { ChipDef, Expand, Intent, Kind, NavLink, SearchBox, ShellInput, ShellSpec, ViewSwitch } from './ui/types'
+export type { Shell } from './utils/shell'
+export type { ChipDef, Expand, Intent, Kind, NavLink, SearchBox, ShellInput, ShellSpec, ViewSwitch } from './spec'
 const id = z.string().describe('ファイル id (R2 の full path)')
 const parent = z.string().optional().describe('ディレクトリの full path。省略時はホームの表示中ディレクトリ、それ以外の mode では root')
 const state: DriveState = { mode: '', folder: '', file: '', bar: true, band: true, expand: Object.values(tree), shellMenu: '', storage: usage(0), display: 'list', filters: {}, query: '', picked: '' }

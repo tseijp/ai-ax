@@ -1,5 +1,5 @@
 import { theme, ticks } from './const'
-import { arc, band, fmtTick, maxOf, niceMax, textWidth, tickList } from './scale'
+import { arc, band, fmtTick, maxOf, niceMax, textWidth, tickList } from './utils/scale'
 import { Defs, Swatch, dashOf, fillOf, strokeOf } from './defs'
 import type { ChartData, ChartSpec } from './types'
 export interface PlotProps {

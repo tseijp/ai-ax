@@ -1,8 +1,8 @@
-import { Icon } from '../../../atoms'
+import { Icon } from '../../utils/atoms'
 import { icons } from '../icons'
 import { side, storageName } from '../const'
 import type { ReactNode } from 'react'
-import type { Storage } from '../../types'
+import type { Storage } from '../types'
 export interface BrandProps {
         icon: string
         color: string

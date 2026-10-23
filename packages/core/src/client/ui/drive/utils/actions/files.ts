@@ -1,4 +1,4 @@
-import * as drive from '../../model'
+import * as drive from '../model'
 import { config } from '../config'
 import { r2 } from './r2'
 import type { Entry } from '../../types'

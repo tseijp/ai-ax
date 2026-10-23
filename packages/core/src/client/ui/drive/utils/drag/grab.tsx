@@ -1,4 +1,4 @@
-import { dragEvent } from '../../../../event'
+import { dragEvent } from '../../../utils/event'
 import type { Ghost } from './ghost'
 export interface Target {
         begin(zone: string, skip: (el: Element, drop: string) => boolean): void

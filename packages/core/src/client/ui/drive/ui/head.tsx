@@ -1,7 +1,7 @@
-import { Icon } from '../../../atoms'
+import { Icon } from '../../utils/atoms'
 import { icons } from '../icons'
 import type { ReactNode } from 'react'
-import type { Expand } from '../types'
+import type { Expand } from '../spec'
 export interface SpHeadProps {
         icon: string
         color: string

@@ -1,4 +1,4 @@
-import type { Item } from '../atoms'
+import type { Item } from '../utils/atoms'
 export const COLS = 35
 export const ROWS = 50
 export const CELL = 27

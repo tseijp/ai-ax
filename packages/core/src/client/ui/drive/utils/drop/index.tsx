@@ -1,4 +1,4 @@
-import { dropEvent } from '../../../../event'
+import { dropEvent } from '../../../utils/event'
 import { isFileDrag, walk } from './files'
 import type { Dropped } from './files'
 export interface Target {

@@ -1,7 +1,7 @@
 import { Plot } from './plot'
 import { TableSvg, tableHeight } from './table'
 import { chartKinds, legendMenu, theme } from './const'
-import { dataOf } from './scale'
+import { dataOf } from './utils/scale'
 import type { ChartData, ChartSpec, TableSpec } from './types'
 export type { ChartData, ChartKind, ChartSpec, Series, TableSpec, Theme } from './types'
 const ChartSvg = ({ spec, data, width = 584, height = 440, className = '' }: { spec: ChartSpec; data: ChartData; width?: number; height?: number; className?: string }) => (

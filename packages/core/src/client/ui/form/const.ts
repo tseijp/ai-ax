@@ -1,4 +1,4 @@
-import type { Item } from '../atoms'
+import type { Item } from '../utils/atoms'
 export const fieldKinds: Item[] = [
         { id: 'label', label: 'ラベル' },
         { id: 'text', label: '文字列' },

@@ -1,9 +1,9 @@
-import { useWidth } from '../react'
-import { Drop, Icon, check, closeIcon } from '../atoms'
+import { useWidth } from '../utils/react'
+import { Drop, Icon, check, closeIcon } from '../utils/atoms'
 import { orients, paperPx, papers } from './const'
 import { arrowBack, pictureAsPdf } from './icons'
 import type { ReactNode } from 'react'
-import type { Item } from '../atoms'
+import type { Item } from '../utils/atoms'
 export interface PaperProps {
         paper: string
         orient: string
