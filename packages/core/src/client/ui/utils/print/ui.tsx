@@ -46,7 +46,7 @@ export const PrintView = ({ pages, title = '印刷表示 モード', close, extr
         const { ref, w } = useWidth()
         const scale = Math.min(1, (w - 32) / sheet.width)
         return (
-                <div data-print-root className="flex h-dvh flex-col overflow-hidden bg-white text-ink">
+                <div data-print-root className="flex h-dvh flex-1 flex-col overflow-hidden bg-white text-ink">
                         <header data-print-hide className="flex h-14 flex-none items-center gap-5 px-5">
                                 <button className="h-[22px] text-mute" onClick={close}>
                                         <Icon name={arrowBack} size={22} />

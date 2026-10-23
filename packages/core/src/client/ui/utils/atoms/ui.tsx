@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { clampRight } from './fit'
 import { Icon, prev, stop } from './icon'
-import { check, keyboardArrowUp } from './icons'
+import { arrowDropDown, check, keyboardArrowUp } from './icons'
 export const Divider = ({ className = '' }: any) => <div className={'border-t border-[#dbdce0] ' + className} />
 export const Popup = ({ className = '', children }: any) => (
         <div className={'absolute z-30 rounded-[4px] bg-white py-2 shadow-[0_2px_10px_rgba(0,0,0,0.25)] ' + className} onClick={stop}>
@@ -46,6 +46,18 @@ export const Modal = ({ onClose, className = '', children }: any) => (
 export const ToolButton = ({ icon, size = 20, on, onClick, title }: any) => (
         <button title={title} className={'flex size-8 flex-none items-center justify-center rounded-full text-[#3c4043] hover:bg-[#f1f3f4] ' + (on ? 'bg-[#e8eaed]' : '')} onPointerDown={(e) => (prev(e), stop(e), onClick?.(e))} onClick={stop}>
                 <Icon name={icon} size={size} />
+        </button>
+)
+export const DropButton = ({ label, open, onFlip, width = '' }: any) => (
+        <button className={'flex h-8 items-center justify-between gap-1 rounded px-2 text-[#3c4043] hover:bg-[#f1f3f4] ' + width} onPointerDown={(e) => (prev(e), stop(e), onFlip(!open))} onClick={stop}>
+                <span className="truncate">{label}</span>
+                <Icon name={arrowDropDown} size={18} className="text-[#5e5e5e]" />
+        </button>
+)
+export const BarButton = ({ label, on, onClick, cls = '' }: any) => (
+        <button className={`flex h-8 items-center gap-1 rounded px-2 text-[#3c4043] hover:bg-[#f1f3f4] ${on ? 'bg-[#e8eaed]' : ''} ${cls}`} onPointerDown={(e) => (prev(e), stop(e), onClick(e))} onClick={stop}>
+                {on && <Icon name={check} size={14} />}
+                {label}
         </button>
 )
 export const VBar = ({ children }: any) => (

@@ -10,15 +10,7 @@ import { prev, stop } from '../../utils/atoms'
 import type { Scope } from './context'
 export const createFormat = (scope: Scope, parts: any) => {
         const { ai, input } = scope
-        const Drop = ({ id, label, width = '' }: any) => {
-                const open = useClient(ai).formatMenu === id
-                return (
-                        <button className={'flex h-8 items-center justify-between gap-1 rounded px-2 text-[#3c4043] hover:bg-[#f1f3f4] ' + width} onPointerDown={(e) => (prev(e), stop(e), void ai.open_format_menu({ id: open ? '' : id }))} onClick={stop}>
-                                <span className="truncate">{label}</span>
-                                <Icon name={arrowDropDown} size={18} className="text-[#5e5e5e]" />
-                        </button>
-                )
-        }
+        const { FormatDrop: Drop } = parts
         const LinkEdit = ({ v }: any) => {
                 const all = input.pageLinks?.() ?? []
                 const [url, setUrl] = useState(v.href ?? '')

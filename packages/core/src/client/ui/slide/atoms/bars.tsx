@@ -1,20 +1,15 @@
 import { useRef } from 'react'
 import { useClient } from '../../utils/react'
-import { HBar, Icon, MenuRow, Popup, ToolButton, VBar } from '../../utils/atoms'
+import { DropButton, HBar, Icon, MenuRow, Popup, ToolButton, VBar } from '../../utils/atoms'
 import { aligns, btnStyles, socialScales, socialShapes, socialTones } from '../const'
 import { add, arrowDropDown, check, contentCopy, deleteIcon, editIcon, formatAlignLeft, link as linkIcon, moreHoriz, remove } from '../icons'
 import { prev, stop } from '../../utils/atoms'
 import type { Scope } from './context'
 export const createBars = (scope: Scope, parts: any) => {
         const { ai } = scope
-        const Drop = ({ id, label, width = '' }: any) => {
+        const Drop = ({ id, label, width }: any) => {
                 const open = useClient(ai).formatMenu === id
-                return (
-                        <button className={'flex h-8 items-center justify-between gap-1 rounded px-2 text-[#3c4043] hover:bg-[#f1f3f4] ' + width} onPointerDown={(e) => (prev(e), stop(e), void ai.open_format_menu({ id: open ? '' : id }))} onClick={stop}>
-                                <span className="truncate">{label}</span>
-                                <Icon name={arrowDropDown} size={18} className="text-[#5e5e5e]" />
-                        </button>
-                )
+                return <DropButton label={label} width={width} open={open} onFlip={() => void ai.open_format_menu({ id: open ? '' : id })} />
         }
         const LinkRow = ({ v, className = '' }: any) => {
                 const input = useRef<HTMLInputElement>(null)
@@ -162,5 +157,5 @@ export const createBars = (scope: Scope, parts: any) => {
                         </HBar>
                 )
         }
-        return { LinkRow, GroupToolbar, ImageToolbar, CarouselToolbar, ButtonToolbar, TableToolbar, SmallToolbar, WidgetToolbar }
+        return { FormatDrop: Drop, LinkRow, GroupToolbar, ImageToolbar, CarouselToolbar, ButtonToolbar, TableToolbar, SmallToolbar, WidgetToolbar }
 }

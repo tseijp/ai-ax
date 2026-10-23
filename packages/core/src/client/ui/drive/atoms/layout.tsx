@@ -39,8 +39,6 @@ const Body = () => {
         const { mode, band, bar, folder } = useClient(ui.ai)
         const file = useFile(ui.ai)
         const booted = useBoot()
-        const cover = spec.cover?.()
-        if (cover) return <Main>{cover}</Main>
         const expand = spec.expand?.()
         const isEdit = file !== ''
         const isPage = !isEdit && mode in pageTitles
@@ -61,13 +59,15 @@ const Body = () => {
 }
 export const Layout = ({ ui, spec, close, children }: LayoutProps) => {
         const drawer = useDrawer()
+        const cover = (useClient(ui.ai), spec.cover?.())
         return (
                 <ShellContext.Provider value={{ ui, spec }}>
-                        <Frame drawer={drawer} close={close ?? ui.closeShell} dropRef={ui.drop}>
-                                <SpTop />
-                                <SideBar />
-                                <Body />
-                                {children}
+                        <Frame drawer={!cover && drawer} close={close ?? ui.closeShell} dropRef={ui.drop}>
+                                {cover}
+                                {!cover && <SpTop />}
+                                {!cover && <SideBar />}
+                                {!cover && <Body />}
+                                {!cover && children}
                         </Frame>
                 </ShellContext.Provider>
         )

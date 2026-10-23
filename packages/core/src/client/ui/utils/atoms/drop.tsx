@@ -32,7 +32,7 @@ const Line = ({ m, value, check }: { m: Item; value?: string; check: string }) =
         </>
 )
 export const Pop = ({ cls = '', items = [], value, pick, style, check = checkIcon, children }: PopProps & { style?: any }) => (
-        <div className={`absolute z-50 rounded-xl border border-line bg-white py-2 shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${cls}`} style={style} onClick={stop}>
+        <div className={`absolute z-50 rounded-xl border border-line bg-white py-2 text-ink shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${cls}`} style={style} onClick={stop}>
                 {children ??
                         items.map((m) => (
                                 <div key={m.id} className={m.top ? 'mt-2 border-t border-line pt-2' : ''}>

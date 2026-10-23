@@ -1,6 +1,6 @@
 export { Icon, prev, stop } from './icon'
 export { Drop, Pop } from './drop'
-export { Divider, FitPopup, HBar, Head, MenuRow, Modal, Popup, Toggle, ToolButton, VBar } from './ui'
+export { BarButton, Divider, DropButton, FitPopup, HBar, Head, MenuRow, Modal, Popup, Toggle, ToolButton, VBar } from './ui'
 export { Chip, Clear, Stepper, Tabs, chipOff, chipOn, windowOf } from './chips'
 export { More } from './more'
 export { ask, asking, confirm, notice } from './ask'
