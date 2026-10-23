@@ -79,8 +79,8 @@ export const actions = <T extends object>(a: Ai<T>, sheet: (ai: any) => Sheet): 
                         '列の種類 / 選択肢 / 列名 / 幅 (方眼紙のマス数) を設定する',
                         { col, kind: z.string().optional().describe('text / number / select / multi / radio / check / date / datetime / time / link / percent / yen'), options: z.array(z.string()).optional().describe('ドロップダウンの選択肢'), name: z.string().optional().describe('列名'), width: z.number().optional().describe('幅 (マス数 1〜12)') },
                 )
-                .action('insert_row', ({ row: r }: { row?: number } = {}, ai: any) => (sheet(ai).addRow?.(), `row added${r ? ` after ${r}` : ''}`), '末尾に行を追加する (記入欄 1 件 = 1 行)', { row: row.optional() })
-                .action('remove_row', ({ row: r }: { row: number }, ai: any) => (sheet(ai).removeRow?.(r - 2), `row ${r} removed`), '行を削除する', { row })
+                .action('add_table_row', ({ row: r }: { row?: number } = {}, ai: any) => (sheet(ai).addRow?.(), `row added${r ? ` after ${r}` : ''}`), '末尾に行を追加する (記入欄 1 件 = 1 行)', { row: row.optional() })
+                .action('remove_table_row', ({ row: r }: { row: number }, ai: any) => (sheet(ai).removeRow?.(r - 2), `row ${r} removed`), '行を削除する', { row })
                 .action(
                         'insert_col',
                         ({ col: c }: { col: string }, ai: any) => {

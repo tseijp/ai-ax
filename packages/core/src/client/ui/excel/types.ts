@@ -85,8 +85,8 @@ export interface ExcelActions extends QueryActions {
         set_selection(input: { col: string; row: number; endCol?: string; endRow?: number }): Promise<string>
         edit_cell(input?: { col?: string; row?: number; value?: string }): Promise<string>
         set_col(input: { col: string; kind?: string; options?: string[]; name?: string; width?: number }): Promise<string>
-        insert_row(input?: { row?: number }): Promise<string>
-        remove_row(input: { row: number }): Promise<string>
+        add_table_row(input?: { row?: number }): Promise<string>
+        remove_table_row(input: { row: number }): Promise<string>
         insert_col(input: { col: string }): Promise<string>
         remove_col(input: { col: string }): Promise<string>
         set_bar(input: { row: number; from: string; to: string }): Promise<string>

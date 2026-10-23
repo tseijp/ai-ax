@@ -103,7 +103,7 @@ export const createViews = (scope: Scope, parts: any) => {
                 const rows: string[][] = el.rows ?? []
                 const commit = (r: number, c: number) => (e: any) => {
                         const next = e.currentTarget.innerText
-                        if (next !== (rows[r]?.[c] ?? '')) void ai.set_cell({ id: itemKey, row: r, col: c, value: next })
+                        if (next !== (rows[r]?.[c] ?? '')) void ai.set_table_cell({ id: itemKey, row: r, col: c, value: next })
                 }
                 return (
                         <table data-body className="w-full border-collapse text-[14px]" onClick={pick}>

@@ -130,8 +130,8 @@ export const createGrid = (scope: Scope, parts: any) => {
                 }
                 const pickRowMenu = (r: number) => (m: Item) => {
                         closePop()
-                        if (m.id === 'insert') return void ai.insert_row({ row: r })
-                        if (m.id === 'remove') return void ai.remove_row({ row: r })
+                        if (m.id === 'insert') return void ai.add_table_row({ row: r })
+                        if (m.id === 'remove') return void ai.remove_table_row({ row: r })
                         if (m.id === 'clear') return (void ai.set_selection({ col: 'A', row: r, endCol: letters[COLS - 1], endRow: r }), void ai.clear_cells({}))
                 }
                 const bars: Bar[] = (sheet.bars?.() ?? []).map((b) => ({ ...b, row: b.row + 2 }))
@@ -191,7 +191,7 @@ export const createGrid = (scope: Scope, parts: any) => {
                                 </div>
                                 <div className="mt-2 flex shrink-0 items-center gap-2">
                                         {sheet.addRow && (
-                                                <button onClick={() => void ai.insert_row({})} className="flex h-8 items-center gap-1 rounded-lg border border-edge px-3 text-[12px] text-mute hover:bg-pale">
+                                                <button onClick={() => void ai.add_table_row({})} className="flex h-8 items-center gap-1 rounded-lg border border-edge px-3 text-[12px] text-mute hover:bg-pale">
                                                         <Icon name={add} size={16} />
                                                         {addRowLabel}
                                                 </button>
