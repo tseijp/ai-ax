@@ -8,7 +8,7 @@ import { createText } from './text'
 import { createBlocks } from './blocks'
 import { createItems } from './items'
 import { TRACKS } from '../utils/layout'
-import type { Ai } from '../../../../types'
+import type { Ai } from 'ai-ax'
 import type { SlideActions } from '../types'
 const sid = z.string().optional().describe('セクション id。省略時はアクティブなセクション')
 const eid = z.string().optional().describe('アイテム key (形式 "セクションid:アイテムid"、縦並びグループの子は "セクションid:グループid:アイテムid")。省略時は選択中。指定すると選択もその対象へ移る')
@@ -26,7 +26,17 @@ export const actions = <T extends object>(a: Ai<T>): Ai<T & SlideActions> => {
         const i = createItems(m, s, b)
         return (a as any)
                 .action('create_page', (input: any) => p.createPage(input ?? {}), '新しい空のページを作成して開く。parent 指定でサブページになる', { name: z.string().optional().describe('ページ名。省略時は ページN'), parent: z.string().optional().describe('親ページ id') })
-                .action('rename_page', ({ id, name }: { id: string; name: string }) => p.patchPage(id, () => ({ name }), () => `page renamed to ${name}`), 'ページの名前を変更する', { id: pid, name: z.string().describe('新しい名前') })
+                .action(
+                        'rename_page',
+                        ({ id, name }: { id: string; name: string }) =>
+                                p.patchPage(
+                                        id,
+                                        () => ({ name }),
+                                        () => `page renamed to ${name}`,
+                                ),
+                        'ページの名前を変更する',
+                        { id: pid, name: z.string().describe('新しい名前') },
+                )
                 .action('remove_page', p.removePage, 'ページをゴミ箱 (trashed) へ移す。trashed のページへ再実行すると key ごと完全削除する 2 段階削除。ホームページは削除できない', { id: pid })
                 .action('copy_page', p.copyPage, 'ページを sections ごと複製し「名前」のコピー としてすぐ下に作成する', { id: pid })
                 .action('move_page', p.movePage, 'ページ tree を編集する。parent で入れ子に、before で兄弟内の位置を指定する (drag 相当)', { id: pid, parent: z.string().optional().describe('新しい親ページ id。省略で root'), before: z.string().optional().describe('この id の前に挿入。省略で末尾') })
@@ -39,24 +49,64 @@ export const actions = <T extends object>(a: Ai<T>): Ai<T & SlideActions> => {
                 .action('set_select', ({ id }: { id: string }, ai: any) => (ai.tx(() => Object.assign(ai, { selected: id, formatMenu: '', range: null, ...(id ? { active: id.split(':')[0] } : {}) })), id === '' ? 'selection cleared' : `selected: ${id}`), 'セクションまたはアイテムを選択する (選択枠とツールバーが出る)。"s1" でセクション、"s1:e2" でアイテム、空文字で解除', { id: z.string().describe('"セクションid" か "セクションid:アイテムid"。空文字で解除') })
                 .action('open_menu', ({ id }: { id: string }, ai: any) => pick('menu', id, ai, 'section menu'), 'セクション左の「セクションの色」popup を開閉する。空文字で閉じる', { id: z.string().describe('セクション id。空文字で閉じる') })
                 .action('open_format_menu', ({ id }: { id: string }, ai: any) => pick('formatMenu', id, ai, 'format menu'), 'アイテム toolbar の dropdown を開閉する。空文字で閉じる', { id: z.string().describe('dropdown 名 (heading / font / size / color / link / emoji / more / align / spacing / highlight / gap / help / btnstyle / scale / shape / tone / imgmenu / alt / carmenu / table / chart / field)。空文字で閉じる') })
-                .action('set_style', ({ id, style }: { id?: string; style: string }) => s.patchSection(id, () => ({ style }), (q) => `${q.id}: ${style}`), 'セクションの色スタイルを設定する', { id: sid, style: z.enum(['スタイル 1', 'スタイル 2', 'スタイル 3']).describe('スタイル名') })
-                .action('set_section_image', ({ id, src }: { id?: string; src: string }) => s.patchSection(id, () => ({ bg: src }), (q) => (src === '' ? `${q.id}: background removed` : `${q.id}: background set`)), 'セクションの背景画像 (URL / dataURL) を設定する。空文字で解除', { id: sid, src: z.string().describe('画像 URL。空文字で解除') })
+                .action(
+                        'set_style',
+                        ({ id, style }: { id?: string; style: string }) =>
+                                s.patchSection(
+                                        id,
+                                        () => ({ style }),
+                                        (q) => `${q.id}: ${style}`,
+                                ),
+                        'セクションの色スタイルを設定する',
+                        { id: sid, style: z.enum(['スタイル 1', 'スタイル 2', 'スタイル 3']).describe('スタイル名') },
+                )
+                .action(
+                        'set_section_image',
+                        ({ id, src }: { id?: string; src: string }) =>
+                                s.patchSection(
+                                        id,
+                                        () => ({ bg: src }),
+                                        (q) => (src === '' ? `${q.id}: background removed` : `${q.id}: background set`),
+                                ),
+                        'セクションの背景画像 (URL / dataURL) を設定する。空文字で解除',
+                        { id: sid, src: z.string().describe('画像 URL。空文字で解除') },
+                )
                 .client('upload_section_image', 'ユーザーのブラウザでファイル選択を開き、セクションの背景画像をアップロードする', { id: sid })
                 .action('copy_section', (input: any) => s.copySection(input ?? {}), 'セクションをアイテムごと複製し、すぐ下に挿入する', { id: sid })
                 .action('remove_section', (input: any) => s.removeSection(input ?? {}), 'セクションをアイテムごと削除する', { id: sid })
                 .action('move_section', s.moveSection, 'セクションの上下の並び順を変更する (section の ::: drag 相当)', { id: z.string().describe('セクション id'), before: z.string().optional().describe('このセクション id の前に移動。省略で末尾') })
-                .action('toggle_collapsible', ({ id }: { id?: string } = {}, ai: any) => {
-                        const tg = m.target(id)
-                        if (!tg) return m.miss(id)
-                        ai[tg.path] = { ...tg.value, collapsible: !tg.value.collapsible }
-                        return tg.value.collapsible ? 'collapsible: off' : 'collapsible: on'
-                }, 'セクション/アイテムの「折りたたみ可能」をトグルする', { id: eid })
+                .action(
+                        'toggle_collapsible',
+                        ({ id }: { id?: string } = {}, ai: any) => {
+                                const tg = m.target(id)
+                                if (!tg) return m.miss(id)
+                                ai[tg.path] = { ...tg.value, collapsible: !tg.value.collapsible }
+                                return tg.value.collapsible ? 'collapsible: off' : 'collapsible: on'
+                        },
+                        'セクション/アイテムの「折りたたみ可能」をトグルする',
+                        { id: eid },
+                )
                 .action('copy_element', (input: any) => e.copyElement(input ?? {}), 'アイテムを複製する。縦並びグループの中のアイテムはグループ内のすぐ下へ、セクション直下のアイテムは新しいセクションを下に作ってそこへ複製される。結果に複製の key が返る', { id: eid })
                 .action('remove_element', (input: any) => e.removeElement(input ?? {}), 'アイテムを削除する。空になった縦並びグループとセクションは自動で削除される', { id: eid })
                 .action('move_element', e.moveElement, 'アイテムを移動する (::: drag 相当)。container で移動先 ("セクションid" または "セクションid:グループid") を指定でき、省略時は同じ容器内の並べ替え', { id: eid, container: z.string().optional().describe('移動先 container'), before: z.string().optional().describe('このアイテム id の前に移動。省略で末尾') })
                 .action('wrap_element', l.wrapElement, 'アイテムを別のアイテムの上下に縦に並べる。対象アイテムの位置に縦並びグループを 1 層挿入し、その中に両方を入れる', { id: eid, target: z.string().describe('対象アイテム key ("セクションid:アイテムid")'), side: z.enum(['top', 'bottom']).describe('対象の上に積むか下に積むか') })
                 .action('eject_element', (input: any) => l.ejectElement(input ?? {}), 'アイテムを section と section の境界へ移動する。新しい section をそこに作成してアイテムを入れる', { id: eid, before: z.string().optional().describe('このセクション id の前に新 section を作る。省略で末尾') })
-                .action('place_element', l.placeElement, 'アイテムを 12 分割グリッド上へ配置する。start で開始列 (0〜11)、span で列数 (1〜12) を指定する。others で同じセクションの他アイテムの列を同時に変更でき、合計が 12 列を超えた場合は全アイテムの列数が比率で圧縮される', { id: eid, container: z.string().optional().describe('移動先セクション id。省略で現在のセクション'), before: z.string().optional().describe('このアイテム id の前へ並べ替え (左詰め再フロー)'), start: z.number().optional().describe('開始列 0〜11'), span: z.number().optional().describe('列数 1〜12'), height: z.number().optional().describe('高さ px'), others: z.array(z.object({ id: z.string(), start: z.number(), span: z.number().optional() })).optional().describe('同時に配置し直す同セクションのアイテム'), items: z.array(z.object({ id: z.string(), span: z.number() })).optional().describe('id が縦並びグループのとき、その子アイテムの列数を同時に固定する') })
+                .action('place_element', l.placeElement, 'アイテムを 12 分割グリッド上へ配置する。start で開始列 (0〜11)、span で列数 (1〜12) を指定する。others で同じセクションの他アイテムの列を同時に変更でき、合計が 12 列を超えた場合は全アイテムの列数が比率で圧縮される', {
+                        id: eid,
+                        container: z.string().optional().describe('移動先セクション id。省略で現在のセクション'),
+                        before: z.string().optional().describe('このアイテム id の前へ並べ替え (左詰め再フロー)'),
+                        start: z.number().optional().describe('開始列 0〜11'),
+                        span: z.number().optional().describe('列数 1〜12'),
+                        height: z.number().optional().describe('高さ px'),
+                        others: z
+                                .array(z.object({ id: z.string(), start: z.number(), span: z.number().optional() }))
+                                .optional()
+                                .describe('同時に配置し直す同セクションのアイテム'),
+                        items: z
+                                .array(z.object({ id: z.string(), span: z.number() }))
+                                .optional()
+                                .describe('id が縦並びグループのとき、その子アイテムの列数を同時に固定する'),
+                })
                 .action('set_size', t.setSize, 'セクション/アイテムの大きさを設定する (リサイズハンドル相当)。幅は 12 分割グリッドの列数で指定する', { id: eid, width: z.number().optional().describe('幅 (12 分割グリッドの列数 1〜12)'), height: z.number().optional().describe('高さ px') })
                 .action('set_text', t.setText, 'テキスト セクション/アイテムへ本文を書き込む。id 省略時は選択中の対象', { id: eid, text: z.string().describe('本文') })
                 .action('set_format', t.setFormat, '選択中のテキストの書式を設定する。bold/italic/underline/strike/code はトグル、heading は段落レベル、font はフォント名、size は数値 px、color/highlight は hex (value 省略で解除)、align は left/center/right/justify、spacing は行間、before/after は段落前後 pt、list は number/bullet のトグル、indent は増減、clear で装飾解除', { id: eid, prop: z.enum(['heading', 'font', 'size', 'bold', 'italic', 'underline', 'strike', 'code', 'color', 'highlight', 'align', 'spacing', 'before', 'after', 'list', 'indent', 'clear']).describe('書式の種類'), value: z.union([z.string(), z.number()]).optional().describe('設定値') })
@@ -73,46 +123,81 @@ export const actions = <T extends object>(a: Ai<T>): Ai<T & SlideActions> => {
                 .action('add_toc', ({ id }: { id?: string } = {}) => (m.taken(id) ? `exists: ${id}` : s.addSection({ kind: 'toc', ...(id ? { id } : {}) })), '目次セクションを挿入する', { id: nid })
                 .action('add_carousel', ({ srcs, id }: { srcs: string[]; id?: string }) => (m.taken(id) ? `exists: ${id}` : s.addItemSection({ kind: 'carousel', images: srcs ?? [], shown: 0, height: 360 }, id ? { id } : {})), '画像カルーセルを挿入する。結果にアイテムの key が返る', { srcs: z.array(z.string()).describe('画像 URL / dataURL の配列'), id: nid })
                 .client('upload_carousel', 'ユーザーのブラウザでファイル選択 (複数可) を開き、画像カルーセルとして挿入する')
-                .action('set_carousel', ({ id, shown }: { id?: string; shown: number }, ai: any) => b.retarget(id, 'carousel', (tg) => {
-                        const next = Math.max(0, Math.min((tg.value.images?.length ?? 1) - 1, shown))
-                        ai[tg.path] = { ...tg.value, shown: next }
-                        return `shown: ${next}`
-                }), 'カルーセルの表示画像を切り替える', { id: eid, shown: z.number().describe('表示する画像の index (0 始まり)') })
-                .action('move_carousel_image', ({ id, dir }: { id?: string; dir: 'left' | 'right' }) => b.carousel(id, (v) => {
-                        const at = v.shown ?? 0
-                        const to = dir === 'left' ? at - 1 : at + 1
-                        if (to < 0 || to >= (v.images?.length ?? 0)) return 'out of range'
-                        const images = v.images.slice()
-                        ;[images[at], images[to]] = [images[to], images[at]]
-                        return { patch: { images, shown: to }, out: `moved ${dir}: ${at} -> ${to}` }
-                }), 'カルーセルで表示している画像の表示順を左右に 1 つ移動する', { id: eid, dir: z.enum(['left', 'right']).describe('移動方向') })
+                .action(
+                        'set_carousel',
+                        ({ id, shown }: { id?: string; shown: number }, ai: any) =>
+                                b.retarget(id, 'carousel', (tg) => {
+                                        const next = Math.max(0, Math.min((tg.value.images?.length ?? 1) - 1, shown))
+                                        ai[tg.path] = { ...tg.value, shown: next }
+                                        return `shown: ${next}`
+                                }),
+                        'カルーセルの表示画像を切り替える',
+                        { id: eid, shown: z.number().describe('表示する画像の index (0 始まり)') },
+                )
+                .action(
+                        'move_carousel_image',
+                        ({ id, dir }: { id?: string; dir: 'left' | 'right' }) =>
+                                b.carousel(id, (v) => {
+                                        const at = v.shown ?? 0
+                                        const to = dir === 'left' ? at - 1 : at + 1
+                                        if (to < 0 || to >= (v.images?.length ?? 0)) return 'out of range'
+                                        const images = v.images.slice()
+                                        ;[images[at], images[to]] = [images[to], images[at]]
+                                        return { patch: { images, shown: to }, out: `moved ${dir}: ${at} -> ${to}` }
+                                }),
+                        'カルーセルで表示している画像の表示順を左右に 1 つ移動する',
+                        { id: eid, dir: z.enum(['left', 'right']).describe('移動方向') },
+                )
                 .action('set_carousel_image', ({ id, src }: { id?: string; src: string }) => b.carousel(id, (v) => ({ patch: { images: (v.images ?? []).map((x: string, k: number) => (k === (v.shown ?? 0) ? src : x)) }, out: 'image replaced' })), 'カルーセルで表示している画像を差し替える', { id: eid, src: z.string().describe('画像 URL / dataURL') })
                 .client('replace_carousel_image', 'ユーザーのブラウザでファイル選択を開き、カルーセルの表示中画像を置換する')
-                .action('add_carousel_image', ({ id, src }: { id?: string; src: string }) => b.carousel(id, (v) => {
-                        const at = (v.shown ?? 0) + 1
-                        const images = [...v.images.slice(0, at), src, ...v.images.slice(at)]
-                        return { patch: { images, shown: at }, out: `image added (${images.length} total)` }
-                }), 'カルーセルの表示中画像の次に画像を 1 枚追加する', { id: eid, src: z.string().describe('画像 URL / dataURL') })
+                .action(
+                        'add_carousel_image',
+                        ({ id, src }: { id?: string; src: string }) =>
+                                b.carousel(id, (v) => {
+                                        const at = (v.shown ?? 0) + 1
+                                        const images = [...v.images.slice(0, at), src, ...v.images.slice(at)]
+                                        return { patch: { images, shown: at }, out: `image added (${images.length} total)` }
+                                }),
+                        'カルーセルの表示中画像の次に画像を 1 枚追加する',
+                        { id: eid, src: z.string().describe('画像 URL / dataURL') },
+                )
                 .client('upload_carousel_image', 'ユーザーのブラウザでファイル選択を開き、カルーセルへ画像を 1 枚追加する')
-                .action('remove_carousel_image', ({ id }: { id?: string } = {}) => b.carousel(id, (v) => {
-                        const images = (v.images ?? []).filter((_: string, k: number) => k !== (v.shown ?? 0))
-                        if (images.length === 0) return e.removeElement({ id })
-                        return { patch: { images, shown: Math.min(v.shown ?? 0, images.length - 1) }, out: `image removed (${images.length} left)` }
-                }), 'カルーセルから表示している画像を削除する。最後の 1 枚ならカルーセルごと削除される', { id: eid })
+                .action(
+                        'remove_carousel_image',
+                        ({ id }: { id?: string } = {}) =>
+                                b.carousel(id, (v) => {
+                                        const images = (v.images ?? []).filter((_: string, k: number) => k !== (v.shown ?? 0))
+                                        if (images.length === 0) return e.removeElement({ id })
+                                        return { patch: { images, shown: Math.min(v.shown ?? 0, images.length - 1) }, out: `image removed (${images.length} left)` }
+                                }),
+                        'カルーセルから表示している画像を削除する。最後の 1 枚ならカルーセルごと削除される',
+                        { id: eid },
+                )
                 .action('add_button', ({ text, id }: { text?: string; id?: string } = {}) => (m.taken(id) ? `exists: ${id}` : s.addItemSection({ kind: 'button', text: text ?? 'ボタン', btn: 'fill' }, id ? { id } : {})), 'ボタンを挿入する。本文は set_text、insert_link でリンク先、set_button で様式を変更する', { text: z.string().optional().describe('ボタンのラベル'), id: nid })
-                .action('set_button', ({ id, btn }: { id?: string; btn: 'fill' | 'outline' | 'text' }, ai: any) => {
-                        const tg = m.target(id)
-                        const kind = tg?.value?.kind
-                        if (!tg || (kind !== 'button' && kind !== 'social')) return 'no button selected'
-                        ai.tx(() => ((ai[tg.path] = { ...tg.value, btn }), (ai.formatMenu = '')))
-                        return `btn: ${btn}`
-                }, 'ボタン/ソーシャル リンクの様式を切り替える (塗りつぶし=fill / アウトライン=outline / テキスト=text)', { id: eid, btn: z.enum(['fill', 'outline', 'text']).describe('様式') })
+                .action(
+                        'set_button',
+                        ({ id, btn }: { id?: string; btn: 'fill' | 'outline' | 'text' }, ai: any) => {
+                                const tg = m.target(id)
+                                const kind = tg?.value?.kind
+                                if (!tg || (kind !== 'button' && kind !== 'social')) return 'no button selected'
+                                ai.tx(() => ((ai[tg.path] = { ...tg.value, btn }), (ai.formatMenu = '')))
+                                return `btn: ${btn}`
+                        },
+                        'ボタン/ソーシャル リンクの様式を切り替える (塗りつぶし=fill / アウトライン=outline / テキスト=text)',
+                        { id: eid, btn: z.enum(['fill', 'outline', 'text']).describe('様式') },
+                )
                 .action('add_social', ({ url, id }: { url?: string; id?: string } = {}) => (m.taken(id) ? `exists: ${id}` : s.addItemSection({ kind: 'social', text: '', href: url ?? '', btn: 'fill', scale: '中', shape: 'circle', tone: 'brand' }, id ? { id } : {})), 'ソーシャル リンク ボタンを挿入する', { url: z.string().optional().describe('SNS の URL'), id: nid })
-                .action('set_social', ({ id, ...input }: { id?: string; scale?: string; shape?: string; tone?: string }, ai: any) => b.retarget(id, 'social', (tg) => {
-                        const next = { ...tg.value, ...Object.fromEntries(Object.entries(input).filter(([, v]) => v !== undefined)) }
-                        ai.tx(() => ((ai[tg.path] = next), (ai.formatMenu = '')))
-                        return `social: ${next.scale} / ${next.shape} / ${next.tone}`
-                }), 'ソーシャル リンクの 大きさ/形状/色 を設定する', { id: eid, scale: z.enum(['大', '中', '小']).optional().describe('大きさ'), shape: z.enum(['none', 'circle', 'square']).optional().describe('形状'), tone: z.enum(['brand', 'black', 'white', 'gray']).optional().describe('色') })
+                .action(
+                        'set_social',
+                        ({ id, ...input }: { id?: string; scale?: string; shape?: string; tone?: string }, ai: any) =>
+                                b.retarget(id, 'social', (tg) => {
+                                        const next = { ...tg.value, ...Object.fromEntries(Object.entries(input).filter(([, v]) => v !== undefined)) }
+                                        ai.tx(() => ((ai[tg.path] = next), (ai.formatMenu = '')))
+                                        return `social: ${next.scale} / ${next.shape} / ${next.tone}`
+                                }),
+                        'ソーシャル リンクの 大きさ/形状/色 を設定する',
+                        { id: eid, scale: z.enum(['大', '中', '小']).optional().describe('大きさ'), shape: z.enum(['none', 'circle', 'square']).optional().describe('形状'), tone: z.enum(['brand', 'black', 'white', 'gray']).optional().describe('色') },
+                )
                 .action('add_divider', ({ id }: { id?: string } = {}) => (m.taken(id) ? `exists: ${id}` : s.addSection({ kind: 'divider', ...(id ? { id } : {}) })), '分割線セクションをアクティブなセクションの下に挿入する', { id: nid })
                 .action('add_spacer', ({ id }: { id?: string } = {}) => (m.taken(id) ? `exists: ${id}` : s.addItemSection({ kind: 'spacer', height: 60 }, id ? { id } : {})), 'スペーサーを挿入する。set_size で大きさを変更できる', { id: nid })
                 .action('add_embed', ({ url, code, id }: { url?: string; code?: string; id?: string }) => (m.taken(id) ? `exists: ${id}` : !url && !code ? 'nothing to insert' : s.addSection({ kind: 'embed', url: url ?? '', code: code ?? '', ...(id ? { id } : {}) })), 'URL または埋め込みコードで埋め込みセクションを挿入する', { url: z.string().optional().describe('URL'), code: z.string().optional().describe('iframe などの埋め込みコード'), id: nid })

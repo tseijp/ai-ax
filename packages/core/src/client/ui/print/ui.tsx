@@ -1,6 +1,6 @@
 import { useWidth } from '../react'
 import { Drop, Icon, check, closeIcon } from '../atoms'
-import { orients, paperPx, papers } from './index'
+import { orients, paperPx, papers } from './const'
 import { arrowBack, pictureAsPdf } from './icons'
 import type { ReactNode } from 'react'
 import type { Item } from '../atoms'

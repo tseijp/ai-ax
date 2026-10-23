@@ -5,11 +5,11 @@ import { hueOf } from '../../kind'
 import { HOUR, moreLabel } from '../const'
 import { ampm } from '../date'
 import { ctx } from '../context'
-import type { Event } from '../types'
+import type { PlanEvent } from '../types'
 const hours = Array.from({ length: 24 }, (_, i) => i)
-const tone = (e: Event) => e.color ?? hueOf(e.name).ink
-const dayRows = (day: string): Event[] => ctx.input.events().filter((e) => occurs(e, day)).sort((a, b) => a.start - b.start)
-const Chip = ({ e, top, height, wide }: { e: Event; top: number; height: number; wide?: boolean }) => {
+const tone = (e: PlanEvent) => e.color ?? hueOf(e.name).ink
+const dayRows = (day: string): PlanEvent[] => ctx.input.events().filter((e) => occurs(e, day)).sort((a, b) => a.start - b.start)
+const Chip = ({ e, top, height, wide }: { e: PlanEvent; top: number; height: number; wide?: boolean }) => {
         const drag = useRef<{ y: number } | null>(null)
         const down = (ev: any) => {
                 if (!ctx.input.onMove) return

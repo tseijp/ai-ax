@@ -58,30 +58,6 @@
                         "types": "./dist/server.d.ts",
                         "default": "./dist/server.js"
                 },
-                "./client/ui/slide": {
-                        "types": "./dist/client/ui/slide.d.ts",
-                        "default": "./dist/client/ui/slide.js"
-                },
-                "./client/ui/excel": {
-                        "types": "./dist/client/ui/excel.d.ts",
-                        "default": "./dist/client/ui/excel.js"
-                },
-                "./client/ui/chart": {
-                        "types": "./dist/client/ui/chart.d.ts",
-                        "default": "./dist/client/ui/chart.js"
-                },
-                "./client/ui/form": {
-                        "types": "./dist/client/ui/form.d.ts",
-                        "default": "./dist/client/ui/form.js"
-                },
-                "./client/ui/plan": {
-                        "types": "./dist/client/ui/plan.d.ts",
-                        "default": "./dist/client/ui/plan.js"
-                },
-                "./client/ui/print": {
-                        "types": "./dist/client/ui/print.d.ts",
-                        "default": "./dist/client/ui/print.js"
-                },
                 "./src": {
                         "types": "./src/index.ts",
                         "default": "./src/index.ts"

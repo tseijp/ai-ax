@@ -1,4 +1,4 @@
-export interface Event {
+export interface PlanEvent {
         id: string
         name: string
         date: string
@@ -12,11 +12,11 @@ export interface Event {
         page?: string
 }
 export interface PlanInput {
-        events: () => Event[]
+        events: () => PlanEvent[]
         onCell?: (day: string, hour: number) => void
         onDay?: (day: string) => void
-        onEvent?: (e: Event) => void
-        onMove?: (e: Event, day: string, start: number) => void
+        onEvent?: (e: PlanEvent) => void
+        onMove?: (e: PlanEvent, day: string, start: number) => void
 }
 export interface PlanState {
         view: string
