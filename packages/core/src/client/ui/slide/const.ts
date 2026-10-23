@@ -1,5 +1,6 @@
 import { formatAlignCenter, formatAlignJustify, formatAlignLeft, formatAlignRight, formatBold, formatColorText, formatItalic, formatUnderlined, link, mood, article, buttonsAlt, calendarMonth, expand, formsAddOn, horizontalRule, mapIcon, monitoring, slideshow, smartDisplay, spaceBar, share, tableChart, toc, viewCarousel, textFields, image, code, tableIcon, barChart } from './icons'
 export { headings, headingSizes } from './utils/rich/schema'
+export const TRACKS = 12
 export const handles = ['left-0 top-1/2 -translate-x-1/2 -translate-y-1/2', 'right-0 top-1/2 translate-x-1/2 -translate-y-1/2', 'bottom-0 left-0 -translate-x-1/2 translate-y-1/2', 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2', 'bottom-0 right-0 translate-x-1/2 translate-y-1/2']
 export const styles: { label: string; swatch: string; ink: string; border?: boolean }[] = [
         { label: 'スタイル 1', swatch: '#ffffff', ink: '#202124', border: true },

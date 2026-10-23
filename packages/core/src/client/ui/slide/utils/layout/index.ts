@@ -2,6 +2,7 @@ import { TRACKS } from './grid'
 import { colWidth } from './panel'
 export { compress, flow, spanOf, TRACKS } from './grid'
 export { fit } from './fit'
+export { watchCapacity, watchMedia, watchTrim } from './watch'
 export { colWidth, snapCols, startPanelDrag } from './panel'
 export type { Placement } from './grid'
 export const SP_BREAK = 640

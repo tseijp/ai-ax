@@ -1,4 +1,4 @@
-import { TRACKS } from '../layout'
+import { TRACKS } from '../../const'
 export interface Metrics {
         left: number
         top: number

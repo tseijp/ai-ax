@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { createForm } from './utils/model'
+import { createForm } from './model'
 import { uid } from '../utils/atoms'
 import { defaultOptions, defaultTitle } from './const'
 import { choosy } from '../excel/const'

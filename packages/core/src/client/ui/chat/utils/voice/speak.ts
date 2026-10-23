@@ -1,6 +1,7 @@
 import { createSpeechText } from './text'
 import { chatVoiceAtom } from '../../atoms'
-const speech = createSpeechText()
+let speech = createSpeechText((text) => text)
+export const configureVoice = (render: (text: string) => string) => (speech = createSpeechText(render))
 let spoken = 0
 let voices: SpeechSynthesisVoice[] = []
 const FEMALE = ['Kyoko', 'O-Ren', 'Nanami', 'Ayumi', 'Haruka', 'Sayaka', 'Samantha', 'Zira', 'Aria', 'Jenny', 'Ava', 'Sonia', 'Google 日本語', 'Google US English']

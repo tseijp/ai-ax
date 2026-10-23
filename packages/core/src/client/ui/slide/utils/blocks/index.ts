@@ -1,5 +1,4 @@
-import { uid } from '../model'
-import type { Model } from '../model'
+import type { Model } from '../../model'
 import type { Sections } from '../sections'
 import type { ElementEntry, SectionEntry } from '../../types'
 const img = (height: number) => ({ kind: 'image', src: '', height })
@@ -14,7 +13,7 @@ export const layouts: Record<string, any[]> = {
         row4: [0, 1, 2, 3].map(() => grp([img(195), txt('標準テキスト', { align: 'center' })])),
 }
 export const createBlocks = (m: Model, s: Sections) => {
-        const { ai, target, taken, element, elemPath, groupItems, itemPath, richInit, touch } = m
+        const { ai, target, taken, element, elemPath, groupItems, itemPath, richInit, touch, uid } = m
         const retarget = (id: string | undefined, kind: string, fn: (t: { path: string; value: any }) => string): string => {
                 const t = target(id)
                 if (!t || t.value.kind !== kind) return `no ${kind} selected`

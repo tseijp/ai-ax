@@ -2,7 +2,8 @@ import { dragEvent } from '../../../utils/event'
 import { colAt, edgeLine, eidOf, hideGuide, kidsOf, listSpot, metricsOf, nextSection, ptOf, rectOf, showGuide, showHint, showLine, spanOfWidth, startOfRect } from './guide'
 import { mobileCtx } from './mobile/utils'
 import { mobileSpot } from './mobile/rule'
-import { compress, TRACKS } from '../layout'
+import { TRACKS } from '../../const'
+let compress: (spans: number[]) => number[] = (spans) => spans
 import type { DragState } from '../../../utils/event'
 import type { Hint, ItemSpot, Mark, Metrics, Probe } from './guide'
 export type { Adjust, ItemSpot } from './guide'
@@ -19,6 +20,7 @@ export interface SectionMoveOpts {
         onEnd: (before: string | undefined, moved: boolean) => unknown
 }
 export interface CellDragOpts {
+        squeeze?: (spans: number[]) => number[]
         box: () => HTMLElement | null
         key: string
         parentKey?: string
@@ -236,7 +238,8 @@ export const createItemDrag = (opts: MoveOpts): DragState => {
         return d
 }
 const bodyDraggable = (k: string) => k === 'image' || k === 'carousel' || k === 'spacer'
-export const createCellDrag = ({ box, key, parentKey, kind, locked, grabbed, onStart, onEnd, onPick }: CellDragOpts): { grip: DragState; body: DragState } => {
+export const createCellDrag = ({ box, key, parentKey, kind, locked, grabbed, onStart, onEnd, onPick, squeeze }: CellDragOpts): { grip: DragState; body: DragState } => {
+        if (squeeze) compress = squeeze
         let asGroup = false // @MEMO 縦並びごと掴むかは drag 開始時に確定して固定する (onStart の選択変更で drag 中に掴む対象が揺れないように)
         const start = () => {
                 asGroup = !!parentKey && !!grabbed?.()

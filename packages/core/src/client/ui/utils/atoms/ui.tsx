@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { clampRight } from '../event'
+import { clampRight } from './fit'
 import { Icon, prev, stop } from './icon'
 import { check, keyboardArrowUp } from './icons'
 export const Divider = ({ className = '' }: any) => <div className={'border-t border-[#dbdce0] ' + className} />

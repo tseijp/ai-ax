@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { createModel } from './utils/model'
+import { createModel } from './model'
 import { createPages } from './utils/pages'
 import { createSections } from './utils/sections'
 import { createElements } from './utils/elements'
@@ -7,7 +7,10 @@ import { createPlace } from './utils/place'
 import { createText } from './utils/text'
 import { createBlocks } from './utils/blocks'
 import { createItems } from './utils/items'
-import { TRACKS } from './utils/layout'
+import * as rich from './utils/rich'
+import { flow } from './utils/layout'
+import { visibleSlot } from './utils/slot'
+import { TRACKS } from './const'
 import type { Ai } from 'ai-ax'
 import type { SlideActions } from './types'
 const sid = z.string().optional().describe('セクション id。省略時はアクティブなセクション')
@@ -18,10 +21,10 @@ const pick = (key: string, id: string, ai: any, label: string) => ((ai[key] = id
 export const actions = <T extends object>(a: Ai<T>): Ai<T & SlideActions> => {
         const m = createModel(a)
         const p = createPages(m)
-        const s = createSections(m)
-        const e = createElements(m, s)
-        const l = createPlace(m, s)
-        const t = createText(m)
+        const s = createSections(m, { visibleSlot })
+        const e = createElements(m, s, { flow })
+        const l = createPlace(m, s, { flow })
+        const t = createText(m, rich)
         const b = createBlocks(m, s)
         const i = createItems(m, s, b)
         return (a as any)

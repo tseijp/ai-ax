@@ -1,8 +1,7 @@
-import { uid } from '../model'
-import type { Model } from '../model'
+import type { Model } from '../../model'
 import type { PageEntry } from '../../types'
 export const createPages = (m: Model) => {
-        const { ai, page, pages, pagePath, dropSubtree, dup } = m
+        const { ai, page, pages, pagePath, dropSubtree, dup, uid } = m
         const createPage = ({ name, parent }: { name?: string; parent?: string } = {}): PageEntry => {
                 const siblings = pages().filter((p) => (p.parent ?? '') === (parent ?? ''))
                 const e: PageEntry = { id: uid('p'), name: name ?? `ページ ${pages().length + 1}`, pos: siblings.length, at: Date.now(), ...(parent ? { parent } : {}) }

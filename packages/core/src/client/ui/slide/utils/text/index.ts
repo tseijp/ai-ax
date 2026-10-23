@@ -1,10 +1,10 @@
-import { live } from '../rich/live'
-import { append, clearMarks, fill, formatText, hasMark, indentPara, plain, setPara, togglePara } from '../rich/frag'
-import type { Model } from '../model'
+import type * as Rich from '../rich'
+import type { Model } from '../../model'
 const toggles = ['bold', 'italic', 'underline', 'strike', 'code']
 const valued = ['color', 'font', 'size', 'highlight']
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(v)))
-export const createText = (m: Model) => {
+export const createText = (m: Model, rich: typeof Rich) => {
+        const { live, append, clearMarks, fill, formatText, hasMark, indentPara, plain, setPara, togglePara } = rich
         const { ai, target, miss, richEnsure, touch } = m
         const setFormat = ({ id, prop, value }: { id?: string; prop: string; value?: string | number }): string => {
                 const t = target(id)

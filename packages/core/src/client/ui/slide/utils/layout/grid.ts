@@ -1,4 +1,5 @@
-export const TRACKS = 12
+import { TRACKS } from '../../const'
+export { TRACKS }
 export interface Placement {
         id: string
         start: number

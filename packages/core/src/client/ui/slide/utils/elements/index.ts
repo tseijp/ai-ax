@@ -1,9 +1,9 @@
-import { uid } from '../model'
-import { flow } from '../layout'
-import type { Model } from '../model'
+import type { Model } from '../../model'
 import type { Sections } from '../sections'
-export const createElements = (m: Model, s: Sections) => {
-        const { ai, section, elements, elemPath, groupItems, itemPath, copyRich, grabRich, putRich, dropSubtree, settle, touch } = m
+import type { Placement } from '../layout'
+export const createElements = (m: Model, s: Sections, deps: { flow: (els: any[]) => Placement[] }) => {
+        const { flow } = deps
+        const { ai, section, elements, elemPath, groupItems, itemPath, copyRich, grabRich, putRich, dropSubtree, settle, touch, uid } = m
         const copyElement = ({ id }: { id?: string } = {}): object | string => {
                 const [sid, a, b] = (id ?? ai.selected).split(':')
                 if (!a) return s.copySection({ id: sid })

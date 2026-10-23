@@ -1,7 +1,7 @@
-import { uid } from '../model'
-import { TRACKS, flow } from '../layout'
-import type { Model } from '../model'
+import { TRACKS } from '../../const'
+import type { Model } from '../../model'
 import type { Sections } from '../sections'
+import type { Placement } from '../layout'
 export interface Place {
         id?: string
         container?: string
@@ -13,8 +13,9 @@ export interface Place {
         items?: { id: string; span: number }[]
 }
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(v)))
-export const createPlace = (m: Model, s: Sections) => {
-        const { ai, section, sections, sectionPath, element, elements, elemPath, groupItems, itemPath, grabRich, putRich, dropSubtree, settle, squeeze, touch } = m
+export const createPlace = (m: Model, s: Sections, deps: { flow: (els: any[]) => Placement[] }) => {
+        const { flow } = deps
+        const { ai, section, sections, sectionPath, element, elements, elemPath, groupItems, itemPath, grabRich, putRich, dropSubtree, settle, squeeze, touch, uid } = m
         const wrapElement = ({ id, target: to, side }: { id?: string; target: string; side: 'top' | 'bottom' }): string => {
                 const key = id ?? ai.selected
                 const [sid, a, b] = key.split(':')

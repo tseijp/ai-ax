@@ -1,4 +1,4 @@
-import type { Model } from '../model'
+import type { Model } from '../../model'
 import type { Sections } from '../sections'
 import type { createBlocks } from '../blocks'
 export const emptyRows = (rows: number, cols: number): string[][] => Array.from({ length: rows }, () => Array.from({ length: cols }, () => ''))

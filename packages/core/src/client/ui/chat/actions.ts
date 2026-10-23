@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { Ai } from '../../../types'
+import type { Ai } from 'ai-ax'
 export interface ChatActions {
         send_chat(input: { prompt: string }): Promise<string>
 }

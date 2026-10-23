@@ -1,8 +1,6 @@
 export { dragEvent } from './drag'
 export { dropEvent } from './drop'
 export { addV, cpV, subV, vec2 } from './utils'
-export { clampRight, watchCapacity, watchMedia, watchTrim, watchWidth } from './watch'
-export { download, pickFiles, readDataUrl } from './pick'
 export type { DragState } from './drag'
 export type { DropState } from './drop'
 export type { Vec2 } from './utils'

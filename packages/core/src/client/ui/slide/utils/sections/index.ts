@@ -1,9 +1,8 @@
-import { uid } from '../model'
-import { visibleSlot } from '../slot'
-import type { Model } from '../model'
+import type { Model } from '../../model'
 import type { ElementEntry, SectionEntry } from '../../types'
-export const createSections = (m: Model) => {
-        const { ai, section, sections, sectionPath, elements, elemPath, element, groupItems, itemPath, copyRich, grabRich, putRich, richInit, dropSubtree, touch } = m
+export const createSections = (m: Model, deps: { visibleSlot: (ids: string[]) => number }) => {
+        const { visibleSlot } = deps
+        const { ai, section, sections, sectionPath, elements, elemPath, element, groupItems, itemPath, copyRich, grabRich, putRich, richInit, dropSubtree, touch, uid } = m
         const addSection = (partial: object): SectionEntry => {
                 const list = sections()
                 const at = list.findIndex((s) => s.id === ai.active)
