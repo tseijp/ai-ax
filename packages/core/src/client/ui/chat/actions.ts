@@ -1,0 +1,6 @@
+import { z } from 'zod'
+import type { Ai } from 'ai-ax'
+export interface ChatActions {
+        send_chat(input: { prompt: string }): Promise<string>
+}
+export const actions = <T extends object>(a: Ai<T>): Ai<T & ChatActions> => (a as any).client('send_chat', 'AI (Claude) へ prompt を送信して画面を操作させる。返答は AI chat UI へ streaming される', { prompt: z.string().describe('AI への指示文') })

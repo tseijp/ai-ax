@@ -130,6 +130,8 @@ Browsers always connect to the alias room `my-room`, and the worker rewrites it 
 | `ai-ax/client/ui`        | `useClient`, `Client`, `atom`, `setAtom`, `useAtomValue`, `Icon`, `Drop`  | browser (React)         |
 | `ai-ax/client/ui`        | `configureChat`, `createStream`, `createCommands`, `createHistory`, `AiChat` | browser (React)      |
 | `ai-ax/client/ui`        | `drive` (state / ui keys / action declarations / entry model / `shell`)   | everywhere (isomorphic) |
+| `ai-ax/client/ui`        | share layer: atoms (`Icon`, `Drop`, `Popup`, `Chip`, `Tabs`, `Stepper`, `More`, `ask`, `uid`), `event` (`watchWidth`, `pickFiles`), react (`useClient`, `useWidth`, atoms) | browser (React) |
+| `ai-ax/client/ui`        | one object per module: `slide` (12 grid pages / rich editor / board), `excel` (方眼紙 grid, column kinds / `fmt` / query over a `Sheet`), `form` (fields / rows / kanban), `plan` (calendar), `chart` (svg), `print` (paper / `PrintView`) | everywhere (isomorphic) |
 | `ai-ax/hono/r2`, `/d1`   | `createR2`, `storage` / `chatLog`, `createChatLog`                        | worker                  |
 | `ai-ax/const`            | protocol constants (paths, header names)                                  | both                    |
 

@@ -1,4 +1,4 @@
-import { atom, setAtom, useAtomValue } from '../react'
+import { atom, setAtom, useAtomValue } from '../utils/react'
 import type { ChatConfig } from './types'
 const menuAtom = atom('')
 // @TODO REMOVE config and configure function

@@ -49,7 +49,6 @@ export interface DriveActions {
         upload_folder(input?: { parent?: string }): Promise<{ folder: string; count: number } | string>
         download_file(input: { id: string }): Promise<string>
         open_url(input: { url: string }): Promise<string>
-        send_chat(input: { prompt: string }): Promise<string>
         toggle_pin(input: { id: string }): Promise<string>
         set_mode(input: { mode: string }): Promise<string>
         open_folder(input: { path: string }): Promise<string>

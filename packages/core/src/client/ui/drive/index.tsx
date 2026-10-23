@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { SHELL } from '../../../const'
-import { mirror, owner, path, trash, tree, usage } from './model'
-import { filterFiles, openFolder, redo, searchFiles, selectFile, setDisplay, setMode, setShellMenu, toggleBand, toggleBar, togglePin, toggleTree, undo } from './state'
-import { shell } from './ui/shell'
+import { mirror, owner, path, trash, tree, usage } from './utils/model'
+import { filterFiles, openFolder, redo, searchFiles, selectFile, setDisplay, setMode, setShellMenu, toggleBand, toggleBar, togglePin, toggleTree, undo } from './utils/state'
+import { shell } from './shell'
 import type { Ai } from 'ai-ax'
 import type { DriveActions, DriveState } from './types'
 export type { DriveActions, DriveState, Entry, Storage } from './types'
-export type { Shell } from './ui/shell'
-export type { ChipDef, Expand, Intent, Kind, NavLink, SearchBox, ShellInput, ShellSpec, ViewSwitch } from './ui/types'
+export type { Shell } from './shell'
+export type { ChipDef, Expand, Intent, Kind, NavLink, SearchBox, ShellInput, ShellSpec, ViewSwitch } from './spec'
 const id = z.string().describe('ファイル id (R2 の full path)')
 const parent = z.string().optional().describe('ディレクトリの full path。省略時はホームの表示中ディレクトリ、それ以外の mode では root')
 const state: DriveState = { mode: '', folder: '', file: '', bar: true, band: true, expand: Object.values(tree), shellMenu: '', storage: usage(0), display: 'list', filters: {}, query: '', picked: '' }
@@ -26,7 +26,6 @@ const actions = <T extends object>(a: Ai<T>): Ai<T & DriveActions> =>
                 .client('upload_folder', 'ユーザーのブラウザでフォルダピッカーを開き、選択したフォルダ全体を構造ごと parent ディレクトリへ追加する。結果に作成された folder の path が返る', { parent })
                 .client('download_file', 'ユーザーのブラウザでファイルをダウンロードする。フォルダ id は配下のファイルを順に、空文字はドライブ全体をダウンロードする', { id: z.string().describe('ファイルまたはフォルダ id。空文字でドライブ全体') })
                 .client('open_url', 'ユーザーのブラウザで url を新しいタブに開く', { url: z.string().describe('開く URL') })
-                .client('send_chat', 'AI (Claude) へ prompt を送信して画面を操作させる。返答は AI chat UI へ streaming される', { prompt: z.string().describe('AI への指示文') })
                 .action('toggle_pin', togglePin, 'ファイルのピン留めをトグルする。ピン留めした file は表示中ディレクトリの suggest カードに優先表示される', { id })
                 .action('set_mode', setMode, 'left bar で選ぶ main の表示 mode を切り替える。空文字 = ホーム (root)、service id = その service の file 一覧、他に recent / trash / storage / settings / help / shortcuts。URL は /?q={mode} に同期する', { mode: z.string().describe('表示 mode') })
                 .action('open_folder', openFolder, '指定 path のディレクトリ表示 mode にする (URL /A/B/C/ と同期)。空文字で root へ戻る', { path: z.string().describe('ディレクトリの full path。空文字で root') })

@@ -1,5 +1,6 @@
-import { setAtom } from '../react'
-import { voiceEnd, voiceWrite, stopVoice } from './utils/voice/speak'
+import { setAtom } from '../utils/react'
+import { configureVoice, voiceEnd, voiceWrite, stopVoice } from './utils/voice/speak'
+import { markdown } from './utils/markdown'
 import { config } from './config'
 import { chatBusyAtom, chatMessagesAtom, chatModelAtom } from './atoms'
 import type { ChatMsg, ChatStreamItem } from './types'
@@ -9,6 +10,7 @@ export const restoreChat = (talks: { prompt: string; reply: string; tools: strin
                 chatMessagesAtom,
                 talks.flatMap((t) => [{ role: 'user', text: t.prompt } as ChatMsg, toMsg({ text: t.reply, tools: t.tools.map((name) => ({ server: '', name })) })]),
         )
+configureVoice((text) => markdown.render(text))
 const textOf = (items: ChatStreamItem[]): string => items.map((it) => (it.tools.length ? `${it.text}\n` : it.text)).join('\n')
 export const runChat = async (prompt: string): Promise<string> => {
         if (chatBusyAtom.value) return 'busy: previous chat is still running'
