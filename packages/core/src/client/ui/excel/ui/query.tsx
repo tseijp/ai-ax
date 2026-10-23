@@ -1,18 +1,10 @@
 import { useClient } from '../../react'
-import { Chip, Clear, Drop, Icon, arrowDropDown, check, chipOff, chipOn } from '../../atoms'
-import { blankLabel } from '../../kind'
-import { colLabel, groupLabel, noColsLabel, noValuesLabel, rowLabel, sortLabel } from '../const'
+import { Chip, check } from '../../atoms'
+import { blankLabel, colLabel, groupLabel, noColsLabel, noValuesLabel, rowLabel, sortLabel } from '../const'
 import { arrowDownward, arrowUpward } from '../icons'
 import { ctx } from '../context'
 import type { Item } from '../../atoms'
-import type { ColDef } from '../../kind'
-export interface QueryProps {
-        cols: ColDef[]
-        values: (col: string) => string[]
-        flip: (id: string) => (e: any) => void
-        menu: string
-        close: () => void
-}
+import type { ColDef, QueryProps } from '../types'
 const empty = (label: string): Item[] => [{ id: '', label, disabled: true }]
 const colItems = (cols: ColDef[]): Item[] => (cols.length ? cols.map((c) => ({ id: c.id, label: c.name || c.id })) : empty(noColsLabel))
 const valueItems = (vals: string[]): Item[] => (vals.length ? [{ id: '', label: blankLabel }, ...vals.map((v) => ({ id: v, label: v }))] : empty(noValuesLabel))
@@ -47,15 +39,6 @@ export const SortPick = ({ cols, flip, menu, close }: QueryProps) => {
         const ai = ctx.ai
         const { sortCol, sortDir } = useClient(ai)
         const col = cols.find((c) => c.id === sortCol)
-        return (
-                <div className="relative flex items-center">
-                        <button onClick={sortCol ? () => void ai.set_sort({ col: sortCol }) : flip('excel:sort')} className={sortCol ? chipOn : chipOff}>
-                                {sortCol && <Icon name={check} size={14} />}
-                                {sortCol ? (col?.name ?? sortCol) : sortLabel}
-                                <Icon name={sortCol ? (sortDir === 'desc' ? arrowDownward : arrowUpward) : arrowDropDown} size={sortCol ? 16 : 18} />
-                        </button>
-                        {sortCol && <Clear run={() => void ai.set_sort({ col: '', dir: 'asc' })} />}
-                        {menu === 'excel:sort' && <Drop align="left" cls="w-56" items={colItems(cols)} value={sortCol} pick={(m) => (close(), void ai.set_sort({ col: m.id }))} check={check} />}
-                </div>
-        )
+        if (sortCol) return <Chip label={col?.name ?? sortCol} on open={false} flip={() => void ai.set_sort({ col: sortCol })} items={[]} pick={() => {}} clear={() => void ai.set_sort({ col: '', dir: 'asc' })} tail={sortDir === 'desc' ? arrowDownward : arrowUpward} />
+        return <Chip label={sortLabel} on={false} open={menu === 'excel:sort'} flip={flip('excel:sort')} items={colItems(cols)} value={sortCol} pick={(m) => (close(), void ai.set_sort({ col: m.id }))} />
 }

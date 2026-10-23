@@ -1,9 +1,10 @@
 import * as Y from 'yjs'
+import { uid } from '../atoms'
 import { build } from './utils/rich/frag'
 import { compress, flow } from './utils/layout'
 import type { Placement } from './utils/layout'
 import type { ElementEntry, PageEntry, SectionEntry } from './types'
-export const uid = (head: string) => head + crypto.randomUUID().slice(0, 6)
+export { uid }
 export const createModel = (ai: any) => {
         const pagePath = (id: string) => `pages/${id}`
         const page = (id: string): PageEntry | undefined => ai[pagePath(id)]

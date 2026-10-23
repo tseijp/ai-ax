@@ -22,6 +22,6 @@ export const shell = (ai: any, sheet: (a: any) => Sheet, name: () => string = ()
                 download(`${name()}.csv`, toCsv(trimmed))
                 return `exported ${s.rows()} rows`
         })
-        return { ai, Grid, RowPick, ColPick, SortPick, GroupPick, letters, COLS }
+        return { ai, Grid, RowPick, ColPick, SortPick, GroupPick }
 }
 export type ExcelShell = ReturnType<typeof shell>

@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 import { useClient } from '../../react'
 import { Icon, check } from '../../atoms'
-import { blankLabel, choosy, fmt, hueOf, parts } from '../../kind'
+import { blankLabel, choosy, fmt, hueOf, parts } from '../../excel'
 import { fieldLabel } from '../const'
 import { ctx } from '../context'
 import type { FieldProps } from '../types'

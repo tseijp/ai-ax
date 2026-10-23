@@ -1,13 +1,12 @@
 import { useRef } from 'react'
 import { useClient } from '../../react'
 import { DOW, EN, addDays, dayOf, fmtHour, fromIso, md, monday, monthDays, occurs, sameMonth, todayIso } from '../date'
-import { hueOf } from '../../kind'
-import { HOUR, moreLabel } from '../const'
+import { HOUR, moreLabel, toneOf } from '../const'
 import { ampm } from '../date'
 import { ctx } from '../context'
 import type { PlanEvent } from '../types'
 const hours = Array.from({ length: 24 }, (_, i) => i)
-const tone = (e: PlanEvent) => e.color ?? hueOf(e.name).ink
+const tone = (e: PlanEvent) => e.color ?? toneOf(e.name)
 const dayRows = (day: string): PlanEvent[] => ctx.input.events().filter((e) => occurs(e, day)).sort((a, b) => a.start - b.start)
 const Chip = ({ e, top, height, wide }: { e: PlanEvent; top: number; height: number; wide?: boolean }) => {
         const drag = useRef<{ y: number } | null>(null)

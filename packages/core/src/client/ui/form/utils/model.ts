@@ -1,7 +1,6 @@
 import { decor, stamped } from './const'
-import type { ColDef } from '../kind/types'
+import type { ColDef } from '../excel/types'
 import type { FieldEntry, FormInput, RowEntry } from './types'
-export const uid = (head: string) => head + crypto.randomUUID().slice(0, 6)
 export const createForm = (ai: any, input: FormInput) => {
         const rowPath = (rid: string, pid = ai.page) => `pages/${pid}/rows/${rid}`
         const row = (rid: string, pid = ai.page): RowEntry | undefined => ai[rowPath(rid, pid)]

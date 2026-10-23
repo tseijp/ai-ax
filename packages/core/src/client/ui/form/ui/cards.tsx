@@ -1,11 +1,11 @@
 import { useRef } from 'react'
 import { useWidth } from '../../react'
 import { Icon, More, windowOf } from '../../atoms'
-import { blankLabel, choosy, dated, fmt, groupsOf, hueOf, numeric, parts, valuesOf } from '../../kind'
+import { blankLabel, choosy, dated, fmt, groupsOf, hueOf, numeric, parts, valuesOf } from '../../excel'
 import { cardWidth, emptyLabel, laneMax, noteLabel, pinnedLabel, rowMenu, trashLabel } from '../const'
 import { keep, keepFill } from '../icons'
 import { ctx } from '../context'
-import type { ColDef } from '../../kind'
+import type { ColDef } from '../../excel'
 import type { RowEntry } from '../types'
 import type { Item } from '../../atoms'
 export interface CardProps {

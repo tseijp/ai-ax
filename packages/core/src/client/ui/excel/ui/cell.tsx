@@ -1,7 +1,8 @@
 import { Icon, arrowDropDown, check } from '../../atoms'
-import { alignOf, choosy, fmt, hueOf, parts } from '../../kind'
+import { choosy, hueOf } from '../const'
+import { alignOf, fmt, parts } from '../fmt'
 import { openInNew } from '../icons'
-import type { ColDef } from '../../kind'
+import type { ColDef } from '../types'
 export interface TdProps {
         col: ColDef | undefined
         value: string

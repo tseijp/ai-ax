@@ -20,3 +20,8 @@ export const groupsOf = (col: ColDef | undefined, values: string[]): string[] =>
         return values
 }
 export const queryOf = (ai: any): Query => ({ filterCol: ai.filterCol ?? '', filterVal: ai.filterVal ?? '', shown: ai.shown ?? [], sortCol: ai.sortCol ?? '', sortDir: ai.sortDir ?? 'asc', group: ai.group ?? '' })
+export const search = <T>(rows: Rowed<T>[], text: string): Rowed<T>[] => {
+        const q = text.toLowerCase()
+        if (q === '') return rows
+        return rows.filter((r) => Object.values(r.values).some((v) => v.toLowerCase().includes(q)))
+}

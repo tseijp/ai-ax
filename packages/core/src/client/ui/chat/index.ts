@@ -1,4 +1,6 @@
 export { AiChat, AiChatButton } from './client'
+export { actions as chatActions, wire as wireChatActions } from './actions'
+export type { ChatActions } from './actions'
 export { closeChat, openChat, toggleChat } from './clicks'
 export { config as chatConfig, configure as configureChat } from './config'
 export { restoreChat, runChat, toMsg } from './stream'

@@ -1,5 +1,5 @@
 import { indexOf, letterOf, spanOf } from './const'
-import type { ColDef } from '../kind/types'
+import type { ColDef } from './types'
 import type { Sel, Sheet } from './types'
 export const addr = (col: number, row: number) => `${letterOf(col)}${row}`
 export const parseAddr = (a: string): [number, number] => {

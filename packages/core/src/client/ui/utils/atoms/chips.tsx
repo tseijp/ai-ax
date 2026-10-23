@@ -25,14 +25,16 @@ export interface ChipProps {
         pick: (m: Item) => void
         clear?: () => void
         caret?: boolean
+        tail?: string
         cls?: string
 }
-export const Chip = ({ label, on, open, flip, items, value, pick, clear, caret = true, cls = 'w-56' }: ChipProps) => (
+export const Chip = ({ label, on, open, flip, items, value, pick, clear, caret = true, tail, cls = 'w-56' }: ChipProps) => (
         <div className="relative flex items-center">
                 <button onClick={flip} className={on ? chipOn : chipOff}>
                         {on && <Icon name={check} size={14} />}
                         {label}
-                        {caret && <Icon name={arrowDropDown} size={18} />}
+                        {tail && <Icon name={tail} size={16} />}
+                        {!tail && caret && <Icon name={arrowDropDown} size={18} />}
                 </button>
                 {on && clear && <Clear run={clear} />}
                 {open && <Drop align="left" cls={cls} items={items} value={value} pick={pick} check={check} />}

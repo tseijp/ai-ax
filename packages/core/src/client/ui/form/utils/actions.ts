@@ -1,7 +1,8 @@
 import { z } from 'zod'
-import { createForm, uid } from './model'
+import { createForm } from './model'
+import { uid } from '../atoms'
 import { defaultOptions, defaultTitle } from './const'
-import { choosy } from '../kind/const'
+import { choosy } from '../excel/const'
 import type { Ai } from 'ai-ax'
 import type { FormActions, FormInput, RowEntry } from './types'
 const rid = z.string().describe('行 (記入 1 件) の id')

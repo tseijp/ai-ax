@@ -1,4 +1,4 @@
-import { Drop, Icon } from '../../../atoms'
+import { Chip, Icon } from '../../../atoms'
 import { useClient } from '../../../react'
 import { icons } from '../icons'
 import { searchLabel } from '../const'
@@ -31,7 +31,7 @@ const Views = ({ view }: { view: ViewSwitch }) => (
                 ))}
         </div>
 )
-const Chip = ({ chip, value, items, set }: { chip: ChipDef; value: string; items: Item[]; set: ChipsProps['set'] }) => {
+const Chip_ = ({ chip, value, items, set }: { chip: ChipDef; value: string; items: Item[]; set: ChipsProps['set'] }) => {
         const { ui } = useShell()
         const { shellMenu } = useClient(ui.ai)
         const id = `chip:${chip.id}`
@@ -41,24 +41,7 @@ const Chip = ({ chip, value, items, set }: { chip: ChipDef; value: string; items
                 ui.closeShell()
                 set(chip.id, m.id === value && !chip.fixed ? '' : m.id)
         }
-        const clear = (e: any) => {
-                e.stopPropagation()
-                set(chip.id, '')
-        }
-        return (
-                <div className="relative flex items-center">
-                        <button onClick={ui.flip(id)} className={`flex h-8 cursor-pointer items-center gap-1 rounded-lg pl-3 pr-1.5 text-[12px] ${idle ? 'border border-edge text-mute hover:bg-pale' : 'bg-band text-ink'}`}>
-                                {label}
-                                <Icon name={icons.arrowDropDown} size={18} />
-                        </button>
-                        {!idle && (
-                                <button onClick={clear} className="ml-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-mute hover:bg-band">
-                                        <Icon name={icons.closeIcon} size={16} />
-                                </button>
-                        )}
-                        {shellMenu === id && items.length > 0 && <Drop align="left" cls="w-56" items={items} value={value} pick={pick} />}
-                </div>
-        )
+        return <Chip label={label} on={!idle} open={shellMenu === id && items.length > 0} flip={ui.flip(id)} items={items} value={value} pick={pick} clear={() => set(chip.id, '')} />
 }
 export const Chips = ({ chips, values, menus, set, lead, view, search }: ChipsProps) => (
         <div className="shrink-0 pt-7">
@@ -66,7 +49,7 @@ export const Chips = ({ chips, values, menus, set, lead, view, search }: ChipsPr
                 <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-0">
                         {lead}
                         {chips.map((chip) => (
-                                <Chip key={chip.id} chip={chip} value={values[chip.id] ?? ''} items={menus[chip.id] ?? []} set={set} />
+                                <Chip_ key={chip.id} chip={chip} value={values[chip.id] ?? ''} items={menus[chip.id] ?? []} set={set} />
                         ))}
                         {(view || search) && (
                                 <div className="ml-auto flex shrink-0 items-center gap-4">

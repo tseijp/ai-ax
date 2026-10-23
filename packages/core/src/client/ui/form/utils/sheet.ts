@@ -1,5 +1,5 @@
-import { applyQuery, queryOf, shownCols } from '../kind/query'
-import type { ColDef, Rowed, Sheet } from '../kind/types'
+import { applyQuery, queryOf, shownCols } from '../excel/query'
+import type { ColDef, Rowed, Sheet } from '../excel/types'
 import type { Form } from './model'
 import type { RowEntry } from './types'
 export const createQuery = (f: Form) => {

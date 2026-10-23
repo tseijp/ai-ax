@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { CELL, GUTTER } from '../const'
-import { hueOf } from '../../kind'
+import { hueOf } from '../const'
 import type { Bar } from '../types'
 export interface BarsProps {
         bars: Bar[]
