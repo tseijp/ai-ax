@@ -51,7 +51,7 @@ export const createViews = (scope: Scope) => {
                 return (
                         <div className="relative flex-1 border-l border-line">
                                 {hours.map((h) => (
-                                        <div key={h} onClick={() => input.onCell?.(day, h)} className="border-b border-line" style={{ height: HOUR }} />
+                                        <div key={h} onClick={() => input.onCell?.(day, h)} className="cursor-pointer border-b border-line hover:bg-pale hover:shadow-[inset_0_0_0_1px_#d9d9d9]" style={{ height: HOUR }} />
                                 ))}
                                 {rows
                                         .filter((e) => !e.allday)
@@ -137,7 +137,7 @@ export const createViews = (scope: Scope) => {
                                 {rows.map((row, w) => (
                                         <div key={w} className="flex min-h-0 flex-1 border-b border-line last:border-b-0">
                                                 {row.map((d, i) => (
-                                                        <div key={d} className={`flex min-w-0 flex-1 flex-col gap-0.5 px-1 pt-1 ${i > 0 ? 'border-l border-line' : ''}`} onClick={() => input.onCell?.(d, -1)}>
+                                                        <div key={d} className={`flex min-w-0 flex-1 cursor-pointer flex-col gap-0.5 px-1 pt-1 hover:bg-pale ${i > 0 ? 'border-l border-line' : ''}`} onClick={() => input.onCell?.(d, -1)}>
                                                                 <button onClick={(e) => (e.stopPropagation(), input.onDay?.(d))} className="flex flex-col items-center gap-0.5">
                                                                         {w === 0 && <span className="pt-1 text-[11px] text-mute">{DOW[fromIso(d).getDay()]}</span>}
                                                                         <span className={`flex h-6 min-w-6 items-center justify-center whitespace-nowrap rounded-full px-1 text-[12px] ${d === todayIso() ? 'bg-ink text-white' : sameMonth(d, date) ? '' : 'text-mute'}`}>{dayOf(d) === 1 ? md(d) : dayOf(d)}</span>

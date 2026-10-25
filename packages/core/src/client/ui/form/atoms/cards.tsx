@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useWidth } from '../../utils/width'
 import { Icon, More, windowOf } from '../../utils/atoms'
 import { blankLabel, choosy, dated, fmt, groupsOf, hueOf, numeric, parts as partsOf, valuesOf } from '../../excel'
@@ -99,24 +99,26 @@ export const createCards = (scope: Scope, parts: any) => {
                 const lanes = [...(blank ? [''] : []), ...values].map((v) => ({ id: v }))
                 const shown = Math.max(1, Math.min(laneMax, Math.floor((w + 16) / (cardWidth + 16))))
                 const dragging = useRef<{ id: string; page: string }>({ id: '', page: '' })
+                const [over, setOver] = useState('')
                 const drag = (r: RowEntry) => (e: any) => {
                         dragging.current = { id: r.id, page: r.page ?? pid }
                         e.dataTransfer?.setData('text/plain', r.id)
                 }
                 const drop = (v: string) => (e: any) => {
                         e.preventDefault()
+                        setOver('')
                         const d = dragging.current
                         dragging.current = { id: '', page: '' }
                         if (d.id) void ai.set_value({ row: d.id, field: group, value: v, page: d.page })
                 }
                 const width = `calc((100% - ${16 * (shown - 1)}px) / ${shown})`
                 return (
-                        <div ref={ref} className="flex gap-4 overflow-x-auto pt-5">
+                        <div ref={ref} className="flex min-h-0 flex-1 gap-4 overflow-x-auto pt-5">
                                 {windowOf(lanes, active, shown).map(({ id: v }) => {
                                         const hue = v ? hueOf(v, col?.options ?? []) : { bg: '#f1f1f1', ink: '#8b8b8b' }
                                         const mine = rows.filter((r) => !r.trashed && (v === '' ? of(r) === '' : partsOf(of(r)).includes(v)))
                                         return (
-                                                <div key={v} className="flex shrink-0 flex-col gap-3" style={{ width }} onDragOver={(e) => e.preventDefault()} onDrop={drop(v)}>
+                                                <div key={v} className={`flex min-h-[240px] shrink-0 flex-col gap-3 rounded-xl p-1 ${over === v ? 'bg-band ring-2 ring-ink/30' : ''}`} style={{ width }} onDragOver={(e) => (e.preventDefault(), over !== v && setOver(v))} onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget) && setOver('')} onDrop={drop(v)}>
                                                         <span className={`flex h-7 w-fit items-center gap-1 rounded-md px-2 text-[12px] ${v === active ? 'ring-1 ring-ink/40' : ''}`} style={{ background: hue.bg, color: hue.ink }}>
                                                                 {v || blankLabel}
                                                                 <span className="opacity-60">{mine.length}</span>

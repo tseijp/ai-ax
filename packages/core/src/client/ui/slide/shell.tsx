@@ -1,5 +1,5 @@
 import { createModel } from './model'
-import { PageContext, pidHook } from './atoms/context'
+import { PageContext, RowContext, pidHook, rowHook } from './atoms/context'
 import { createBoard, shownPages, sortPages } from './atoms/board'
 import { createMenu } from './atoms/menu'
 import { createSection } from './atoms/section'
@@ -40,10 +40,10 @@ export const shell = (ai: any, input: SlideInput = {}) => {
                         const srcs = (await input.pickImages?.(true)) ?? []
                         return srcs.length === 0 ? 'canceled' : a.add_carousel({ srcs })
                 })
-        const scope = { ai, m, input, usePid: pidHook(ai) }
+        const scope = { ai, m, input, usePid: pidHook(ai), useRow: rowHook() }
         const parts: any = {}
         const builders = [createRich, createBars, createViews, createFormat, createMenu, createGroup, createCell, createSection, createBoard]
         builders.forEach((build) => Object.assign(parts, build(scope, parts)))
-        return { ai, PageContext, Shape, Palette, sectionBg, shownPages, sortPages, ...parts }
+        return { ai, m, PageContext, RowContext, Shape, Palette, sectionBg, shownPages, sortPages, ...parts }
 }
 export type SlideShell = ReturnType<typeof shell>

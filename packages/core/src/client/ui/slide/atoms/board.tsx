@@ -5,12 +5,17 @@ import { Icon } from '../../utils/atoms'
 import { watchDeselect } from '../utils/gesture/deselect'
 import { setRotated } from '../utils/gesture/guide'
 import { fitCount } from '../utils/layout'
-import { maxShown, pageFont, pageWidth } from '../const'
+import { emptyPageLabel, maxShown, pageFont, pageWidth } from '../const'
 import { editAtom } from '../atoms'
 import { closeIcon } from '../icons'
-import { PageContext } from './context'
+import { PageContext, RowContext } from './context'
 import type { ReactNode } from 'react'
 import type { PageEntry } from '../types'
+import type { Scope } from './context'
+export interface Card {
+        p: PageEntry
+        row: string
+}
 export const sortPages = (list: PageEntry[], order: string): PageEntry[] => {
         const tree = [...list].sort((a, b) => (a.parent ?? '').localeCompare(b.parent ?? '') || a.pos - b.pos)
         if (order === 'updated') return [...list].sort((a, b) => (b.at ?? 0) - (a.at ?? 0))
@@ -23,9 +28,18 @@ export const shownPages = (all: PageEntry[], pick: string, order: string): PageE
         if (pick) return alive.filter((p) => p.id === pick)
         return sortPages(alive, order)
 }
-import type { Scope } from './context'
 export const createBoard = (scope: Scope, parts: any) => {
-        const { ai, m } = scope
+        const { ai, m, input } = scope
+        const rowsOf = (pid: string) => input.rows?.(pid) ?? []
+        const cardsOf = (pages: PageEntry[], pick: string, row: string): Card[] => {
+                if (!pick) return pages.map((p) => ({ p, row: rowsOf(p.id)[0]?.id ?? '' }))
+                const p = pages.find((x) => x.id === pick)
+                if (!p) return []
+                const rows = rowsOf(p.id)
+                if (row && rows.some((r) => r.id === row)) return [{ p, row }]
+                if (rows.length === 0) return [{ p, row: '' }]
+                return rows.map((r) => ({ p, row: r.id }))
+        }
         const Deselect = () => {
                 useEffect(
                         () =>
@@ -37,50 +51,56 @@ export const createBoard = (scope: Scope, parts: any) => {
                 )
                 return null
         }
-        const ReadPage = ({ pid, cols = 12, head }: { pid: string; cols?: number; head?: ReactNode }) => {
+        const ReadPage = ({ pid, row = '', cols = 12, head }: { pid: string; row?: string; cols?: number; head?: ReactNode }) => {
                 const secs = (useClient(ai), m.sections(pid))
                 return (
                         <PageContext.Provider value={pid}>
-                                {head}
-                                {secs.map((s) => (
-                                        <parts.ReadSection key={s.id} s={s} cols={cols} />
-                                ))}
+                                <RowContext.Provider value={row}>
+                                        {head}
+                                        {secs.map((s) => (
+                                                <parts.ReadSection key={s.id} s={s} cols={cols} />
+                                        ))}
+                                </RowContext.Provider>
                         </PageContext.Provider>
                 )
         }
-        const PageCard = ({ p, width, zoom, head, live, cols }: { p: PageEntry; width: number; zoom: number; head?: (p: PageEntry) => ReactNode; live: boolean; cols: number }) => {
+        const PageCard = ({ p, row = '', width, zoom, head, live, cols, narrow }: { p: PageEntry; row?: string; width: number; zoom: number; head?: (p: PageEntry) => ReactNode; live: boolean; cols: number; narrow?: boolean }) => {
                 const { page, theme, font } = useClient(ai)
                 const secs = m.sections(p.id)
                 const sp = cols < 12
                 const activate = (e: any) => {
-                        if (page === p.id) return
                         if (e.target?.closest?.('button, a, input, [contenteditable]')) return
-                        void ai.set_page({ id: p.id })
+                        if (narrow) return input.onRow?.(p.id, row)
+                        if (page !== p.id) void ai.set_page({ id: p.id })
                 }
                 return (
                         <PageContext.Provider value={p.id}>
-                                <div data-page={p.id} className="shrink-0" style={{ width }} onClickCapture={live ? activate : undefined}>
-                                        <div className={'flex flex-col bg-white md:rounded-[12px] md:border ' + (page === p.id && live ? 'md:border-[#4185f4]' : 'md:border-[#D9D9D9]')} style={{ zoom, width: pageWidth, ...pageFont(theme, font) }}>
-                                                {head?.(p)}
-                                                {secs.map((s) => (live ? <parts.SectionView key={s.id} s={s} cols={cols} sp={sp} bar={sp} /> : <parts.ReadSection key={s.id} s={s} cols={cols} />))}
-                                                {secs.length === 0 && <div className="flex h-40 items-center justify-center text-[14px] text-mute">行を追加して内容を作成します</div>}
+                                <RowContext.Provider value={row}>
+                                        <div data-page={p.id} data-row={row} className="shrink-0" style={{ width }} onClickCapture={live ? activate : undefined}>
+                                                <div className={'flex flex-col bg-white md:rounded-[12px] md:border ' + (page === p.id && live && !narrow ? 'md:border-[#4185f4]' : 'md:border-[#D9D9D9]')} style={{ zoom, width: pageWidth, ...pageFont(theme, font) }}>
+                                                        {head?.(p)}
+                                                        {secs.map((s) => (live ? <parts.SectionView key={s.id} s={s} cols={cols} sp={sp} bar={sp} /> : <parts.ReadSection key={s.id} s={s} cols={cols} />))}
+                                                        {secs.length === 0 && <div className="flex h-40 items-center justify-center text-[14px] text-mute">{emptyPageLabel}</div>}
+                                                </div>
                                         </div>
-                                </div>
+                                </RowContext.Provider>
                         </PageContext.Provider>
                 )
         }
-        const Board = ({ head, live = true, only, filter }: { head?: (p: PageEntry) => ReactNode; live?: boolean; only?: string; filter?: (p: PageEntry) => boolean }) => {
-                const { pick, order, cols } = useClient(ai)
-                const list = shownPages(m.pages(), only || pick, order).filter(filter ?? (() => true))
+        const Board = ({ head, live = true, filter }: { head?: (p: PageEntry) => ReactNode; live?: boolean; filter?: (p: PageEntry) => boolean }) => {
+                const { pick, order, cols, row } = useClient(ai)
+                const pages = shownPages(m.pages(), pick, order).filter(filter ?? (() => true))
+                const cards = cardsOf(pages, pick, row ?? '')
                 const { ref, w } = useWidth()
-                const n = only || pick ? 1 : Math.max(1, Math.min(fitCount(w, maxShown), list.length))
+                const n = cards.length <= 1 ? 1 : Math.max(1, Math.min(fitCount(w, maxShown), cards.length))
                 const gap = 16
                 const colW = w > 0 ? (w - gap * (n - 1)) / n : pageWidth
                 const zoom = Math.min(1, colW / pageWidth)
+                const narrow = !!pick && cards.length > 1
                 return (
                         <div ref={ref} className="mt-3 flex gap-4 overflow-x-auto pb-24 md:mt-5" style={{ gap }}>
-                                {list.map((p) => (
-                                        <PageCard key={p.id} p={p} width={colW} zoom={zoom} head={head} live={live} cols={only ? 12 : cols || 12} />
+                                {cards.map((c) => (
+                                        <PageCard key={`${c.p.id}:${c.row}`} p={c.p} row={c.row} width={colW} zoom={zoom} head={head} live={live} cols={pick && !narrow ? 12 : cols || 12} narrow={narrow} />
                                 ))}
                         </div>
                 )
@@ -121,5 +141,5 @@ export const createBoard = (scope: Scope, parts: any) => {
                         </div>
                 )
         }
-        return { Deselect, ReadPage, PageCard, Board, ZoomView }
+        return { Deselect, ReadPage, PageCard, Board, ZoomView, rowsOf, cardsOf }
 }
