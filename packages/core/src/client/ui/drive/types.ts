@@ -40,6 +40,10 @@ export interface ShellInput {
         fallback?: (m: Item) => Intent | undefined
         onPage?: (m: Item) => boolean
 }
+export interface Deps {
+        blank: string
+        gotoFile: (path: string, name?: string, input?: object) => Promise<void>
+}
 export interface ShellSpec {
         brand: Brand
         kinds?: Record<string, Kind>

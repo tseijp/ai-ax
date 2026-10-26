@@ -1,13 +1,20 @@
 import { Icon } from '../../utils/atoms'
-import { useClient } from '../../utils/client'
 import { icons } from '../icons'
-import { useShell } from '../context'
-import { kindOf, marks, targetOf } from '../utils/row'
-import { rowMenuOf } from '../const'
-import { More } from './leaf'
 import { typeOf } from '../entry'
-import type { Entry } from '../types'
-import type { Kind } from '../types'
+import type { ReactNode } from 'react'
+import type { Entry, Kind } from '../types'
+export interface EntryProps {
+        e: Entry
+        k: Kind
+        on: boolean
+        dragRef?: any
+        marks: object
+        click: (ev: any) => void
+        dclick: (ev: any) => void
+        rclick: (ev: any) => void
+        children: ReactNode
+}
+export const btnOf = (sm?: boolean) => (sm ? 'h-[18px] w-[18px]' : 'h-6 w-6')
 export const Meta = ({ e, cls = '' }: { e: Entry; cls?: string }) => {
         if (e.size === '—') return null
         return (
@@ -32,21 +39,15 @@ export const Label = ({ e, cls = '' }: { e: Entry; cls?: string }) => (
                 <Meta e={e} cls="mt-1 text-[12px] leading-[15px]" />
         </div>
 )
-export const ItemCard = ({ e, sm, zone }: { e: Entry; sm?: boolean; zone: string }) => {
-        const { ui, spec } = useShell()
-        const { picked } = useClient(ui.ai)
-        const id = `${zone}:${e.id}`
-        const btn = sm ? 'h-[18px] w-[18px]' : 'h-6 w-6'
-        return (
-                <div ref={(e.trashed ? undefined : ui.grab(e.id, zone)) as any} {...marks(targetOf(e))} onClick={ui.selectRow(e)} onDoubleClick={ui.openFile(e)} onContextMenu={ui.context(id)} className={`relative flex cursor-pointer items-start gap-3 rounded-xl border border-edge bg-white pt-3 pr-2 pb-3 pl-3 hover:bg-pale ${picked === e.id ? 'bg-band' : ''}`}>
-                        <Tile k={kindOf(spec.kinds, e)} sm={sm} />
-                        <Label e={e} cls="flex-1" />
-                        {!e.trashed && (
-                                <button data-ghost-hide="" onClick={ui.pin(e)} className={`flex shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-band ${btn} ${e.pinned ? 'text-ink' : 'text-mute'}`}>
-                                        <Icon name={e.pinned ? icons.keepFill : icons.keep} size={sm ? 18 : 20} />
-                                </button>
-                        )}
-                        <More id={id} items={rowMenuOf(e)} pick={ui.pickRow(e)} cls="flex" btn={`${btn} hover:bg-band`} size={sm ? 18 : 24} />
-                </div>
-        )
-}
+export const ItemCard = ({ e, k, on, sm, dragRef, marks, click, dclick, rclick, pin, children }: EntryProps & { sm?: boolean; pin: (ev: any) => void }) => (
+        <div ref={dragRef} {...marks} onClick={click} onDoubleClick={dclick} onContextMenu={rclick} className={`relative flex cursor-pointer items-start gap-3 rounded-xl border border-edge bg-white pt-3 pr-2 pb-3 pl-3 hover:bg-pale ${on ? 'bg-band' : ''}`}>
+                <Tile k={k} sm={sm} />
+                <Label e={e} cls="flex-1" />
+                {!e.trashed && (
+                        <button data-ghost-hide="" onClick={pin} className={`flex shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-band ${btnOf(sm)} ${e.pinned ? 'text-ink' : 'text-mute'}`}>
+                                <Icon name={e.pinned ? icons.keepFill : icons.keep} size={sm ? 18 : 20} />
+                        </button>
+                )}
+                {children}
+        </div>
+)

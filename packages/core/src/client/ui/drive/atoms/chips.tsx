@@ -1,8 +1,6 @@
 import { Chip, Icon } from '../../utils/atoms'
-import { useClient } from '../../utils/client'
 import { icons } from '../icons'
 import { searchLabel } from '../const'
-import { useShell } from '../context'
 import type { ReactNode } from 'react'
 import type { ChipDef, SearchBox, ViewSwitch } from '../types'
 import type { Item } from '../../utils/atoms'
@@ -14,6 +12,9 @@ export interface ChipsProps {
         lead?: ReactNode
         view?: ViewSwitch
         search?: SearchBox
+        open: string
+        flip: (id: string) => (e: any) => void
+        close: () => void
 }
 const Search = ({ cls, search }: { cls: string; search: SearchBox }) => (
         <label className={`h-8 items-center gap-2 rounded-lg border border-edge px-2 text-xs ${cls}`}>
@@ -31,25 +32,23 @@ const Views = ({ view }: { view: ViewSwitch }) => (
                 ))}
         </div>
 )
-const Chip_ = ({ chip, value, items, set }: { chip: ChipDef; value: string; items: Item[]; set: ChipsProps['set'] }) => {
-        const { ui } = useShell()
-        const { shellMenu } = useClient(ui.ai)
+const Chip_ = ({ chip, value, items, set, open, flip, close }: { chip: ChipDef; value: string; items: Item[] } & Pick<ChipsProps, 'set' | 'open' | 'flip' | 'close'>) => {
         const id = `chip:${chip.id}`
         const label = value === '' ? chip.label : (items.find((m) => m.id === value)?.label ?? value)
         const idle = value === '' || chip.fixed
         const pick = (m: Item) => {
-                ui.closeShell()
+                close()
                 set(chip.id, m.id === value && !chip.fixed ? '' : m.id)
         }
-        return <Chip label={label} on={!idle} open={shellMenu === id && items.length > 0} flip={ui.flip(id)} items={items} value={value} pick={pick} clear={() => set(chip.id, '')} />
+        return <Chip label={label} on={!idle} open={open === id && items.length > 0} flip={flip(id)} items={items} value={value} pick={pick} clear={() => set(chip.id, '')} />
 }
-export const Chips = ({ chips, values, menus, set, lead, view, search }: ChipsProps) => (
+export const Chips = ({ chips, values, menus, set, lead, view, search, open, flip, close }: ChipsProps) => (
         <div className="shrink-0 pt-7">
                 {search && <Search cls="flex md:hidden" search={search} />}
                 <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-0">
                         {lead}
                         {chips.map((chip) => (
-                                <Chip_ key={chip.id} chip={chip} value={values[chip.id] ?? ''} items={menus[chip.id] ?? []} set={set} />
+                                <Chip_ key={chip.id} chip={chip} value={values[chip.id] ?? ''} items={menus[chip.id] ?? []} set={set} open={open} flip={flip} close={close} />
                         ))}
                         {(view || search) && (
                                 <div className="ml-auto flex shrink-0 items-center gap-4">

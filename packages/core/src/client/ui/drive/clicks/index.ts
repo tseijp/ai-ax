@@ -1,6 +1,7 @@
 import { emptyTrash, moveFile, removeFile, renameFile, restoreFile, syncFiles } from './edits'
 import { createFile, downloadFile, newFile, openEntry, uploadFile, uploadFolder } from './picks'
-const acts: Record<string, (input: any, ai: any) => any> = {
+import type { Deps } from '../types'
+const acts: Record<string, (input: any, ai: any, deps: Deps) => any> = {
         sync_files: syncFiles,
         move_file: moveFile,
         remove_file: removeFile,
@@ -15,5 +16,5 @@ const acts: Record<string, (input: any, ai: any) => any> = {
         download_file: downloadFile,
         open_url: ({ url }) => (window.open(url, '_blank'), `opened ${url}`),
 }
-export const install = (ai: any) => Object.entries(acts).forEach(([name, fn]) => ai.override(name, (input: any, _next: any, a: any) => fn(input, a)))
+export const install = (ai: any, deps: Deps) => Object.entries(acts).forEach(([name, fn]) => ai.override(name, (input: any, _next: any, a: any) => fn(input, a, deps)))
 export { storeFiles } from './files'

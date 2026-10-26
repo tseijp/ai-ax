@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
+import { client } from '../../../index'
 import type { ReactNode } from 'react'
 import type { Ai, Route } from 'ai-ax'
 
 export const useClient = <T extends object>(ai: T, route?: Route): T => {
         const [, bump] = useState(0)
         useEffect(() => {
-                void import('../../../index').then(({ client }) => client(ai, route))
+                client(ai, route)
                 const map = (ai as Ai).data()
                 const fn = () => bump((x: number) => x + 1)
                 map.observe(fn)

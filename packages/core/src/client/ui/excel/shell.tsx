@@ -1,10 +1,11 @@
-import { createGrid } from './atoms/grid'
-import { createQuery } from './atoms/query'
+import { useClient } from '../utils/client'
+import { Grid as GridView } from './atoms/grid'
+import { ColPick as ColPickView, GroupPick as GroupPickView, RowPick as RowPickView, SortPick as SortPickView } from './atoms/query'
 import { COLS, csvAccept, letters } from './const'
 import { laneEnd, lanesOf, readCell } from './utils/lanes'
 import { fromCsv, toCsv } from './utils/csv'
 import { download, pickFiles } from '../utils/atoms'
-import type { Sheet } from './types'
+import type { QueryProps, Sheet } from './types'
 export const shell = (ai: any, sheet: (a: any) => Sheet, name: () => string = () => 'table') => {
         ai.override('import_csv', async (_i: any, _n: any, a: any) => {
                 const [file] = await pickFiles(csvAccept)
@@ -29,9 +30,24 @@ export const shell = (ai: any, sheet: (a: any) => Sheet, name: () => string = ()
                 download(`${name()}.csv`, toCsv(trimmed))
                 return `exported ${s.rows()} rows`
         })
-        const scope = { ai }
-        const parts: any = {}
-        ;[createGrid, createQuery].forEach((build) => Object.assign(parts, build(scope, parts)))
-        return { ai, ...parts }
+        const act = (action: string, input: any = {}) => void ai[action](input)
+        const Grid = ({ sheet: s, chart, onChart }: { sheet: Sheet; chart?: boolean; onChart?: () => void }) => {
+                const { sel, editing, shellMenu } = useClient(ai)
+                return <GridView sheet={s} sel={sel} editing={editing} menu={shellMenu} act={act} chart={chart} onChart={onChart} />
+        }
+        const RowPick = (props: QueryProps) => {
+                const { filterCol, filterVal } = useClient(ai)
+                return <RowPickView {...props} col={filterCol} val={filterVal} act={act} />
+        }
+        const GroupPick = (props: QueryProps) => {
+                const { group, groupVal } = useClient(ai)
+                return <GroupPickView {...props} col={group} val={groupVal} act={act} />
+        }
+        const ColPick = (props: QueryProps) => <ColPickView {...props} picked={useClient(ai).shown ?? []} act={act} />
+        const SortPick = (props: QueryProps) => {
+                const { sortCol, sortDir } = useClient(ai)
+                return <SortPickView {...props} col={sortCol} dir={sortDir} act={act} />
+        }
+        return { ai, Grid, RowPick, GroupPick, ColPick, SortPick }
 }
 export type ExcelShell = ReturnType<typeof shell>
