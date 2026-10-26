@@ -1,6 +1,6 @@
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { Chip, Stepper, Tabs } from '../../utils/atoms'
-import { orderLabel, orderMenu, pickAll } from '../const'
+import { noPageLabel, noRowLabel, orderLabel, orderMenu, pickAll, rowLabel } from '../const'
 import type { Item } from '../../utils/atoms'
 import type { PageEntry } from '../types'
 export interface PickProps {
@@ -11,18 +11,26 @@ export interface PickProps {
 }
 import type { Scope } from './context'
 export const createMenu = (scope: Scope, parts: any) => {
-        const { ai, m } = scope
+        const { ai, m, input } = scope
         const colItems: Item[] = Array.from({ length: 12 }, (_, i) => ({ id: String(i + 1), label: `${i + 1} 列` }))
         const PagePick = ({ flip, menu, close, all = pickAll }: PickProps) => {
                 const { pick, page } = useClient(ai)
                 const pages: PageEntry[] = m.pages().filter((p) => !p.trashed)
-                const items: Item[] = pages.length ? pages.map((p) => ({ id: p.id, label: p.name })) : [{ id: '', label: 'ページがありません', disabled: true }]
+                const items: Item[] = pages.length ? pages.map((p) => ({ id: p.id, label: p.name })) : [{ id: '', label: noPageLabel, disabled: true }]
                 if (pick) return <Tabs pages={pages} current={page} pick={(id) => void ai.pick_page({ id })} clear={() => void ai.pick_page({ id: '' })} />
                 return (
                         <div className="hidden md:flex">
                                 <Chip label={all} on={false} open={menu === 'slide:pick'} flip={flip('slide:pick')} items={items} value={page} pick={(m) => (close(), void ai.pick_page({ id: m.id }))} />
                         </div>
                 )
+        }
+        const RowsPick = ({ flip, menu, close }: PickProps) => {
+                const { pick, row } = useClient(ai)
+                if (!pick) return null
+                const rows = input.rows?.(pick) ?? []
+                const cur = rows.find((r) => r.id === row)
+                const items: Item[] = rows.length ? rows.map((r) => ({ id: r.id, label: r.name })) : [{ id: '', label: noRowLabel, disabled: true }]
+                return <Chip label={cur ? cur.name : rowLabel} on={!!cur} open={menu === 'slide:row'} flip={flip('slide:row')} items={items} value={row} pick={(m) => (close(), input.onRow?.(pick, m.id))} clear={() => input.onRow?.(pick, '')} />
         }
         const ColsPick = ({ flip, menu, close }: PickProps) => {
                 const cols = useClient(ai).cols || 12
@@ -45,5 +53,5 @@ export const createMenu = (scope: Scope, parts: any) => {
                         </div>
                 )
         }
-        return { PagePick, ColsPick, OrderPick }
+        return { PagePick, RowsPick, ColsPick, OrderPick }
 }

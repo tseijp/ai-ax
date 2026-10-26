@@ -55,3 +55,8 @@ export const Band = (props: BandProps) => (
                 <Cards {...props} />
         </section>
 )
+export const Gallery = (props: BandProps) => (
+        <section className="flex-1 px-4 pb-10 pt-3 md:pl-7 md:pr-9">
+                <Cards {...props} />
+        </section>
+)

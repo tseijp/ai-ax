@@ -1,6 +1,6 @@
 import { aboveIs, aboveIsGroup, aboveIsOwn, anyCase, asRow, belowIs, belowIsGroup, belowIsOwn, dragsGroup, intoAboveTail, intoBelowHead, intoOver, intoSection, overEdge, overGroup, wrapAbove, wrapBelow } from './utils'
 import type { MobileCtx } from './utils'
-import type { Probe } from '../guide'
+import type { Probe } from '../guide/types'
 export interface MobileRule {
         when: (c: MobileCtx) => boolean
         then: (c: MobileCtx) => Probe

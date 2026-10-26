@@ -1,6 +1,6 @@
 import { applyQuery, queryOf, shownCols } from '../../../excel'
 import type { ColDef, Rowed, Sheet } from '../../../excel/types'
-import type { Form } from '../../model'
+import type { Form } from '../../form'
 import type { RowEntry } from '../../types'
 export const createQuery = (f: Form) => {
         const { ai } = f

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { Icon } from '../../utils/atoms'
 import { linkProps } from '../utils/rich/utils/link'
 import { snapshot } from '../utils/rich/frag'
@@ -7,7 +7,7 @@ import { buttonLook } from '../const'
 import { chevronLeft, chevronRight } from '../icons'
 import { stop } from '../../utils/atoms'
 import type { Scope } from './context'
-export const createViews = (scope: Scope, parts: any) => {
+export const createViews = (scope: Scope, _parts: any) => {
         const { ai, m, usePid } = scope
         const glyphOf = (href?: string) => {
                 const m = /https?:\/\/(?:www\.)?([^/]+)/.exec(href ?? '')
@@ -64,7 +64,13 @@ export const createViews = (scope: Scope, parts: any) => {
                 )
                 return (
                         <div className={'flex w-full ' + align} onClick={pick}>
-                                {live ? inner : <a className="w-full" {...linkProps(el.href)}>{inner}</a>}
+                                {live ? (
+                                        inner
+                                ) : (
+                                        <a className="w-full" {...linkProps(el.href)}>
+                                                {inner}
+                                        </a>
+                                )}
                         </div>
                 )
         }

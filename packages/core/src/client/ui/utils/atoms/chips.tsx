@@ -1,12 +1,15 @@
 import { Drop } from './drop'
 import { Icon, stop } from './icon'
-import { add, arrowDropDown, check, closeIcon, remove } from './icons'
+import { add, arrowDropDown, check, closeIcon, remove } from './utils/icons'
 import type { Item } from './types'
 export const chipOn = 'flex h-8 cursor-pointer items-center gap-1 rounded-lg bg-band pl-3 pr-1.5 text-[12px] text-ink'
 export const chipOff = 'flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-edge pl-3 pr-1.5 text-[12px] text-mute hover:bg-pale'
 export const windowOf = <T extends { id: string }>(list: T[], cur: string, size = 3): T[] => {
         if (list.length <= size) return list
-        const at = Math.max(0, list.findIndex((p) => p.id === cur))
+        const at = Math.max(
+                0,
+                list.findIndex((p) => p.id === cur),
+        )
         const start = Math.max(0, Math.min(at - 1, list.length - size))
         return list.slice(start, start + size)
 }

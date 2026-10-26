@@ -1,4 +1,4 @@
-import { setAtom } from '../utils/react'
+import { setAtom } from '../utils/atom'
 import { stopVoice } from './utils/voice/speak'
 import { resetChat } from './utils/place'
 import { config } from './config'

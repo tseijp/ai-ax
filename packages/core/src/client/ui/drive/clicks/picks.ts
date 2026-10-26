@@ -1,10 +1,8 @@
 import * as drive from '../utils/model'
-import { config } from '../config'
-import { gotoFile } from '../boot'
 import { editorUrl, url } from '../utils/url'
 import { delay, pick, save } from '../utils/pick'
 import { makeFile, storeFiles } from './files'
-import type { Entry } from '../types'
+import type { Deps, Entry } from '../types'
 const { isEditor, pathname } = drive.path
 export interface Uploaded {
         folder: string
@@ -24,27 +22,28 @@ export const openEntry = ({ id }: { id: string }, ai: any): string => {
         window.open(isEditor(e.kind) ? editorUrl(ai.config.name, e.kind, id) : url(id), '_blank')
         return `opened ${e.name} in new tab`
 }
-export const createFile = ({ kind, name, parent }: { kind: string; name?: string; parent?: string }, ai: any): Promise<Entry> => makeFile(ai, kind, name ?? config.blank, target(ai, parent))
-export const newFile = async ({ name, parent, then, input }: NewFile, ai: any): Promise<string> => {
-        const e = await makeFile(ai, ai.config.name, name ?? config.blank, target(ai, parent))
-        await gotoFile(ai, e.id, then, input)
+export const createFile = ({ kind, name, parent }: { kind: string; name?: string; parent?: string }, ai: any, deps: Deps): Promise<Entry> => makeFile(ai, deps.blank, kind, name ?? deps.blank, target(ai, parent))
+export const newFile = async ({ name, parent, then, input }: NewFile, ai: any, deps: Deps): Promise<string> => {
+        const e = await makeFile(ai, deps.blank, ai.config.name, name ?? deps.blank, target(ai, parent))
+        await deps.gotoFile(e.id, then, input)
         return `created ${e.id}`
 }
-export const uploadFile = async ({ parent = '' }: { parent?: string }, ai: any): Promise<string> => {
+export const uploadFile = async ({ parent = '' }: { parent?: string }, ai: any, deps: Deps): Promise<string> => {
         const files = await pick(false)
         if (files.length === 0) return 'upload canceled'
         await storeFiles(
                 ai,
+                deps.blank,
                 files.map((f) => ({ path: f.name, file: f })),
                 parent,
         )
         return `uploaded ${files.map((f) => f.name).join(', ')} into ${parent === '' ? 'root' : parent}`
 }
-export const uploadFolder = async ({ parent = '' }: { parent?: string }, ai: any): Promise<Uploaded | string> => {
+export const uploadFolder = async ({ parent = '' }: { parent?: string }, ai: any, deps: Deps): Promise<Uploaded | string> => {
         const files = await pick(true)
         if (files.length === 0) return 'upload canceled'
         const items = files.map((f: any) => ({ path: f.webkitRelativePath || f.name, file: f as File }))
-        await storeFiles(ai, items, parent)
+        await storeFiles(ai, deps.blank, items, parent)
         const top = items[0].path.split('/')
         const folder = top.length > 1 ? pathname(top[0], parent) : parent
         return { folder, count: files.length }

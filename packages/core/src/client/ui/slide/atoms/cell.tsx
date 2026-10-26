@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { setAtom, useAtomValue, useClient } from '../../utils/react'
+import { setAtom, useAtomValue } from '../../utils/atom'
+import { useClient } from '../../utils/client'
 import { Icon } from '../../utils/atoms'
 import { createCellDrag } from '../utils/gesture/move'
 import { compress } from '../utils/layout'
@@ -12,7 +13,7 @@ import type { ElementEntry, SectionEntry } from '../types'
 import type { Placement } from '../utils/layout'
 import type { Scope } from './context'
 export const createCell = (scope: Scope, parts: any) => {
-        const { ai, m, input, usePid } = scope
+        const { ai, m, input, usePid, useRow } = scope
         const Handle = ({ pos, icon, turn, size = 18, drag }: any) => (
                 <span ref={drag.ref} className={'pointer-events-auto absolute flex size-6 touch-none items-center justify-center rounded-full bg-[#4185f4] text-white ' + pos} onClick={stop}>
                         <Icon name={icon} size={size} className={turn ? 'rotate-90' : ''} />
@@ -60,6 +61,7 @@ export const createCell = (scope: Scope, parts: any) => {
         }
         const Cell = ({ s, el, parent, locked, place, gspan, first }: { s: SectionEntry; el: ElementEntry; parent?: string; locked?: boolean; place?: Placement; gspan?: number; first?: boolean }) => {
                 const pid = usePid()
+                const row = useRow()
                 const key = parent ? `${s.id}:${parent}:${el.id}` : `${s.id}:${el.id}`
                 const parentKey = parent ? `${s.id}:${parent}` : undefined
                 const box = useRef<HTMLDivElement | null>(null)
@@ -121,7 +123,7 @@ export const createCell = (scope: Scope, parts: any) => {
                                 {isSelected && <parts.Float anchor={box}>{barOf(el, key)}</parts.Float>}
                                 {isSelected && <Frame vertical={kindVertical(el.kind)} horizontal={!locked} resizer={resizer} />}
                                 {el.kind !== 'group' && <Grip drag={mover.grip} shown={gripShown} />}
-                                {Custom && <Custom s={s} el={el} itemKey={key} pid={pid} live selected={isSelected} pick={pick} height={height} />}
+                                {Custom && <Custom s={s} el={el} itemKey={key} pid={pid} row={row} live selected={isSelected} pick={pick} height={height} />}
                                 {!Custom && el.kind === 'image' && el.src && <img src={el.src} alt={el.alt ?? el.caption} data-body draggable={false} className="w-full cursor-move object-cover" style={{ height: height ?? 247 }} onClick={pick} />}
                                 {!Custom && el.kind === 'image' && !el.src && (
                                         <div data-body className="flex w-full cursor-move items-center justify-center border border-dashed border-[#dadada] bg-[#f8f9fa]" style={{ height: height ?? 247 }} onClick={pick}>

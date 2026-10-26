@@ -7,10 +7,15 @@ export interface ItemView {
         el: ElementEntry
         itemKey: string
         pid: string
+        row: string
         live: boolean
         selected: boolean
         pick: (e: any) => void
         height?: number
+}
+export interface RowRef {
+        id: string
+        name: string
 }
 export interface SlideInput {
         render?: Record<string, ComponentType<ItemView>>
@@ -19,12 +24,17 @@ export interface SlideInput {
         pageLinks?: () => { id: string; name: string }[]
         pickImage?: () => Promise<string>
         pickImages?: (multiple?: boolean) => Promise<string[]>
+        rows?: (pid: string) => RowRef[]
+        onRow?: (pid: string, rid: string) => void
 }
 export interface Scope {
         ai: any
         m: Model
         input: SlideInput
         usePid: () => string
+        useRow: () => string
 }
 export const PageContext = createContext('')
+export const RowContext = createContext('')
 export const pidHook = (ai: any) => () => useContext(PageContext) || (ai.page as string)
+export const rowHook = () => () => useContext(RowContext)

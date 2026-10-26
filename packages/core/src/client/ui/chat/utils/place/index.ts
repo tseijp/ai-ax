@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { setAtom } from '../../../utils/react'
+import { setAtom } from '../../../utils/atom'
 import { dragEvent, vec2 } from '../../../utils/event'
 import { box } from '../../const'
 import { chatPosAtom } from '../../atoms'

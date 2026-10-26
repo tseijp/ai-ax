@@ -1,36 +1,26 @@
 import { Drop, Icon } from '../../utils/atoms'
-import { useClient } from '../../utils/react'
 import { icons } from '../icons'
-import { useShell } from '../context'
 import { marks } from '../utils/row'
 import type { ReactNode } from 'react'
 import type { Seg } from '../entry'
+import type { Item } from '../../utils/atoms'
 export interface CrumbsProps {
         segs?: Seg[]
         click?: (path: string) => void
         drop?: boolean
         tail?: ReactNode
         tailDrop?: string
-        caret?: boolean
+        caret?: ReactNode
 }
-export const Popup = () => {
-        const { ui, spec } = useShell()
-        const out = typeof spec.popup === 'function' ? spec.popup() : spec.popup
-        if (Array.isArray(out)) return <Drop align="left" cls="w-[300px]" items={out} pick={ui.pickInsert} />
-        return <>{out}</>
-}
-export const Caret = () => {
-        const { ui } = useShell()
-        const { shellMenu } = useClient(ui.ai)
-        return (
-                <span className="relative flex shrink-0">
-                        <button onClick={ui.flip('crumb')} className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-mute hover:bg-band">
-                                <Icon name={icons.arrowDropDown} size={20} />
-                        </button>
-                        {shellMenu === 'crumb' && <Popup />}
-                </span>
-        )
-}
+export const Popup = ({ items, pick, children }: { items: Item[] | null; pick: (m: Item) => void; children?: ReactNode }) => (items ? <Drop align="left" cls="w-[300px]" items={items} pick={pick} /> : <>{children}</>)
+export const Caret = ({ open, flip, children }: { open: boolean; flip: (e: any) => void; children: ReactNode }) => (
+        <span className="relative flex shrink-0">
+                <button onClick={flip} className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-mute hover:bg-band">
+                        <Icon name={icons.arrowDropDown} size={20} />
+                </button>
+                {open && children}
+        </span>
+)
 const Seg_ = ({ s, click, drop }: { s: Seg; click?: (path: string) => void; drop: boolean }) => {
         if (!click) return <span className="truncate text-mute">{s.name}</span>
         return (
@@ -39,7 +29,7 @@ const Seg_ = ({ s, click, drop }: { s: Seg; click?: (path: string) => void; drop
                 </button>
         )
 }
-export const Crumbs = ({ segs = [], click, drop = false, tail, tailDrop, caret = false }: CrumbsProps) => (
+export const Crumbs = ({ segs = [], click, drop = false, tail, tailDrop, caret }: CrumbsProps) => (
         <div className="flex min-w-0 flex-1 items-center gap-3 self-stretch">
                 <div className="flex min-w-0 items-center gap-1">
                         {segs.map((s, i) => (
@@ -55,7 +45,7 @@ export const Crumbs = ({ segs = [], click, drop = false, tail, tailDrop, caret =
                                 </span>
                         )}
                 </div>
-                {caret && <Caret />}
+                {caret}
         </div>
 )
 export const Back = ({ label, click }: { label: string; click: () => void }) => (

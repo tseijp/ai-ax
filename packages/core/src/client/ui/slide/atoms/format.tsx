@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { useAtomValue, useClient } from '../../utils/react'
+import { useAtomValue } from '../../utils/atom'
+import { useClient } from '../../utils/client'
 import { Divider, FitPopup, Icon, MenuRow, Modal, Popup, ToolButton } from '../../utils/atoms'
 import { watchTrim } from '../utils/layout'
 import { Palette } from './palette'
@@ -143,7 +144,17 @@ export const createFormat = (scope: Scope, parts: any) => {
                                                         {fm === 'align' && (
                                                                 <FitPopup className="left-0 top-full mt-1 w-[150px]">
                                                                         {aligns.map((a) => (
-                                                                                <MenuRow key={a.id} label={<span className="flex items-center gap-3"><Icon name={a.icon} size={18} />{a.label}</span>} checked={(v.align ?? 'left') === a.id} onClick={() => (void ai.set_format({ prop: 'align', value: a.id }), void ai.open_format_menu({ id: 'more' }))} />
+                                                                                <MenuRow
+                                                                                        key={a.id}
+                                                                                        label={
+                                                                                                <span className="flex items-center gap-3">
+                                                                                                        <Icon name={a.icon} size={18} />
+                                                                                                        {a.label}
+                                                                                                </span>
+                                                                                        }
+                                                                                        checked={(v.align ?? 'left') === a.id}
+                                                                                        onClick={() => (void ai.set_format({ prop: 'align', value: a.id }), void ai.open_format_menu({ id: 'more' }))}
+                                                                                />
                                                                         ))}
                                                                 </FitPopup>
                                                         )}

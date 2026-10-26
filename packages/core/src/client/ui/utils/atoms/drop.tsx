@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { check as checkIcon } from './icons'
+import { check as checkIcon } from './utils/icons'
 import { Icon, stop } from './icon'
 import { place } from './place'
 import type { ReactNode } from 'react'

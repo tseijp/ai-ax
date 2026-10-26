@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { clampRight } from './fit'
 import { Icon, prev, stop } from './icon'
-import { arrowDropDown, check, keyboardArrowUp } from './icons'
+import { arrowDropDown, check, keyboardArrowUp } from './utils/icons'
 export const Divider = ({ className = '' }: any) => <div className={'border-t border-[#dbdce0] ' + className} />
 export const Popup = ({ className = '', children }: any) => (
         <div className={'absolute z-30 rounded-[4px] bg-white py-2 shadow-[0_2px_10px_rgba(0,0,0,0.25)] ' + className} onClick={stop}>

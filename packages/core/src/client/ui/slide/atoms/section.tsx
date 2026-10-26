@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { setAtom, useAtomValue, useClient } from '../../utils/react'
+import { setAtom, useAtomValue } from '../../utils/atom'
+import { useClient } from '../../utils/client'
 import { Icon } from '../../utils/atoms'
 import { createSectionDrag } from '../utils/gesture/move'
 import { watchVisibleCenter } from '../utils/gesture/center'
@@ -53,7 +54,13 @@ export const createSection = (scope: Scope, parts: any) => {
                 if (s.kind === 'image')
                         return (
                                 <div className="flex flex-col">
-                                        {s.src ? <img src={s.src} alt={s.caption} draggable={false} className="w-full object-cover" style={{ height: s.height ?? 360 }} /> : <div className="flex w-full items-center justify-center border border-dashed border-[#dadada] bg-[#f8f9fa]" style={{ height: s.height ?? 360 }}><Icon name={imageFill} size={28} className="text-[#9a9da1]" /></div>}
+                                        {s.src ? (
+                                                <img src={s.src} alt={s.caption} draggable={false} className="w-full object-cover" style={{ height: s.height ?? 360 }} />
+                                        ) : (
+                                                <div className="flex w-full items-center justify-center border border-dashed border-[#dadada] bg-[#f8f9fa]" style={{ height: s.height ?? 360 }}>
+                                                        <Icon name={imageFill} size={28} className="text-[#9a9da1]" />
+                                                </div>
+                                        )}
                                         {s.caption && <span className="mt-3 text-center text-[#00657f]">{s.caption}</span>}
                                 </div>
                         )
@@ -76,24 +83,24 @@ export const createSection = (scope: Scope, parts: any) => {
         }
         const ColorPopup = ({ s, float }: { s: SectionEntry; float: boolean }) => {
                 return (
-                <div className={'absolute -top-3 z-20 w-[164px] rounded-[4px] bg-white pb-2 shadow-[0_2px_10px_rgba(0,0,0,0.25)] ' + (float ? 'right-9' : 'left-9')} onClick={stop}>
-                        <div className="flex h-[38px] items-center px-4 text-[12px] tracking-[0.8px] text-[#5e5e5e]">セクションの色</div>
-                        <div className="flex flex-col">
-                                {styles.map((row) => (
-                                        <button key={row.label} className={'flex h-12 items-center gap-4 px-4 text-left ' + (s.style === row.label ? 'bg-[#dadada]' : 'hover:bg-[#f9f9f9]')} onClick={() => void ai.set_style({ id: s.id, style: row.label as any })}>
-                                                <span className={'flex size-6 items-center justify-center text-[13px] ' + (row.border ? 'border border-[#dadada]' : '')} style={{ background: row.swatch, color: row.ink }}>
-                                                        A
-                                                </span>
-                                                <span className="text-[#3c4043]">{row.label}</span>
-                                        </button>
-                                ))}
+                        <div className={'absolute -top-3 z-20 w-[164px] rounded-[4px] bg-white pb-2 shadow-[0_2px_10px_rgba(0,0,0,0.25)] ' + (float ? 'right-9' : 'left-9')} onClick={stop}>
+                                <div className="flex h-[38px] items-center px-4 text-[12px] tracking-[0.8px] text-[#5e5e5e]">セクションの色</div>
+                                <div className="flex flex-col">
+                                        {styles.map((row) => (
+                                                <button key={row.label} className={'flex h-12 items-center gap-4 px-4 text-left ' + (s.style === row.label ? 'bg-[#dadada]' : 'hover:bg-[#f9f9f9]')} onClick={() => void ai.set_style({ id: s.id, style: row.label as any })}>
+                                                        <span className={'flex size-6 items-center justify-center text-[13px] ' + (row.border ? 'border border-[#dadada]' : '')} style={{ background: row.swatch, color: row.ink }}>
+                                                                A
+                                                        </span>
+                                                        <span className="text-[#3c4043]">{row.label}</span>
+                                                </button>
+                                        ))}
+                                </div>
+                                <button className="flex h-12 w-full items-center gap-4 px-4 text-left hover:bg-[#f9f9f9]" onClick={() => void ai.upload_section_image({ id: s.id })}>
+                                        <Icon name={imageFill} size={22} className="text-[#3c4043]" />
+                                        <span className="flex-1 text-[#3c4043]">画像</span>
+                                        <Icon name={arrowRight} size={20} className="text-[#5e5e5e]" />
+                                </button>
                         </div>
-                        <button className="flex h-12 w-full items-center gap-4 px-4 text-left hover:bg-[#f9f9f9]" onClick={() => void ai.upload_section_image({ id: s.id })}>
-                                <Icon name={imageFill} size={22} className="text-[#3c4043]" />
-                                <span className="flex-1 text-[#3c4043]">画像</span>
-                                <Icon name={arrowRight} size={20} className="text-[#5e5e5e]" />
-                        </button>
-                </div>
                 )
         }
         const SectionView = ({ s, cols = 12, sp, bar: barMode }: { s: SectionEntry; cols?: number; sp?: boolean; bar?: boolean }) => {

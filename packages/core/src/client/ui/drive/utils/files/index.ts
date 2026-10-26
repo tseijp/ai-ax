@@ -2,7 +2,7 @@ import { ask, notice } from '../../../utils/atoms'
 import { folderAsk, folderDefault, homeMenu, infoOf, renameAsk } from '../../const'
 import type { Entry } from '../../types'
 import type { Item } from '../../../utils/atoms'
-import type { ShellInput } from '../../spec'
+import type { ShellInput } from '../../types'
 export interface Nav {
         closeShell: () => void
         toFolder: (path: string) => void

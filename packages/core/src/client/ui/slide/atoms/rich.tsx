@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { setAtom } from '../../utils/react'
+import { setAtom } from '../../utils/atom'
 import { TextEditor, TextView } from '../utils/rich/text'
 import { richAtom } from '../atoms'
 import { prev, stop } from '../../utils/atoms'
 import type { Scope } from './context'
-export const createRich = (scope: Scope, parts: any) => {
+export const createRich = (scope: Scope, _parts: any) => {
         const { ai, m } = scope
         const useFrag = (path: string) => {
                 const [, bump] = useState(0)

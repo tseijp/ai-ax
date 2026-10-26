@@ -1,4 +1,3 @@
-import { useClient } from '../../utils/react'
 import { Drop, Icon, check } from '../../utils/atoms'
 import { DOW, addDays, dayOf, iso, todayIso } from '../utils/date'
 import { todayItem, viewMenu } from '../const'
@@ -52,32 +51,31 @@ export const MiniCal = ({ value, month, onPick, onMonth }: { value: string; mont
                 </div>
         )
 }
-import type { Scope } from '../context'
-export const createPick = (scope: Scope, parts: any) => {
-        const { ai } = scope
-        const Period = ({ flip, menu, close }: { flip: (id: string) => (e: any) => void; menu: string; close: () => void }) => {
-                const view = useClient(ai).view
-                const cur = viewMenu.find((v) => v.id === view) ?? viewMenu[1]
-                const items: Item[] = [todayItem, ...viewMenu.map((v, i) => (i === 0 ? { ...v, top: true } : v))]
-                const pick = (m: Item) => {
-                        close()
-                        if (m.id === 'today') return void ai.set_date({ date: '' })
-                        void ai.set_view({ view: m.id })
-                }
-                return (
-                        <div className="relative flex h-8 items-center overflow-visible rounded-lg border border-edge">
-                                <button onClick={() => void ai.shift_date({ dir: 'prev' })} className="flex h-full w-7 items-center justify-center text-mute hover:bg-pale">
-                                        <Icon name={arrowBack} size={18} />
-                                </button>
-                                <button onClick={flip('plan:view')} className="h-full border-x border-edge px-2 text-[12px] hover:bg-pale">
-                                        {cur.label}
-                                </button>
-                                <button onClick={() => void ai.shift_date({ dir: 'next' })} className="flex h-full w-7 items-center justify-center text-mute hover:bg-pale">
-                                        <Icon name={arrowForward} size={18} />
-                                </button>
-                                {menu === 'plan:view' && <Drop align="left" cls="w-40" items={items} value={view} pick={pick} check={check} />}
-                        </div>
-                )
+export interface PeriodProps {
+        flip: (id: string) => (e: any) => void
+        menu: string
+        close: () => void
+}
+export const Period = ({ flip, menu, close, view, act }: PeriodProps & { view: string; act: (name: string, input?: any) => void }) => {
+        const cur = viewMenu.find((v) => v.id === view) ?? viewMenu[1]
+        const items: Item[] = [todayItem, ...viewMenu.map((v, i) => (i === 0 ? { ...v, top: true } : v))]
+        const pick = (m: Item) => {
+                close()
+                if (m.id === 'today') return act('set_date', { date: '' })
+                act('set_view', { view: m.id })
         }
-        return { Period }
+        return (
+                <div className="relative flex h-8 items-center overflow-visible rounded-lg border border-edge">
+                        <button onClick={() => act('shift_date', { dir: 'prev' })} className="flex h-full w-7 items-center justify-center text-mute hover:bg-pale">
+                                <Icon name={arrowBack} size={18} />
+                        </button>
+                        <button onClick={flip('plan:view')} className="h-full border-x border-edge px-2 text-[12px] hover:bg-pale">
+                                {cur.label}
+                        </button>
+                        <button onClick={() => act('shift_date', { dir: 'next' })} className="flex h-full w-7 items-center justify-center text-mute hover:bg-pale">
+                                <Icon name={arrowForward} size={18} />
+                        </button>
+                        {menu === 'plan:view' && <Drop align="left" cls="w-40" items={items} value={view} pick={pick} check={check} />}
+                </div>
+        )
 }

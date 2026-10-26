@@ -96,8 +96,11 @@ export const orderMenu = [
         { id: 'name', label: '名前順' },
         { id: 'reverse', label: '逆順' },
 ]
-export const pickLabel = '行'
+export const rowLabel = '行'
 export const orderLabel = '並べ替え'
+export const noPageLabel = 'ページがありません'
+export const noRowLabel = '行がありません'
+export const emptyPageLabel = '列を追加して内容を作成します'
 export const pickAll = 'すべてのページ'
 export const pageWidth = 1280
 export const maxShown = 4

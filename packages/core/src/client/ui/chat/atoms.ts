@@ -1,4 +1,4 @@
-import { atom, useAtomValue } from '../utils/react'
+import { atom, useAtomValue } from '../utils/atom'
 import { models } from './const'
 import type { ChatMsg } from './types'
 export const chatOpenAtom = atom(false)

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { Ai, Route } from 'ai-ax'
 export const atom = <T,>(initial: T) => ({ value: initial, listeners: new Set<(v: T) => void>() })
 export type Atom<T> = ReturnType<typeof atom<T>>
 export const setAtom = <T,>(a: Atom<T>, v: T | ((p: T) => T)) => {
@@ -25,18 +24,4 @@ export const useAtom = <T,>(a: Atom<T>): [T, (v: T) => void] => {
 }
 export const AtomValue = <T,>({ atom, children }: { atom: Atom<T>; children: (v: T) => ReactNode }): ReactNode => {
         return children(useAtomValue(atom))
-}
-export const useClient = <T extends object>(ai: T, route?: Route): T => {
-        const [, bump] = useState(0)
-        useEffect(() => {
-                void import('../../../index').then(({ client }) => client(ai, route))
-                const map = (ai as Ai).data()
-                const fn = () => bump((x: number) => x + 1)
-                map.observe(fn)
-                return () => map.unobserve(fn)
-        }, [ai])
-        return ai
-}
-export const Client = <T extends object>({ ai, route, children }: { ai: T; route?: Route; children: (ai: T) => ReactNode }): ReactNode => {
-        return children(useClient(ai, route))
 }
