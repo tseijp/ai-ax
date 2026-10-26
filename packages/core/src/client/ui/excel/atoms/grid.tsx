@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { Drop, Icon, add, ask, check, closeIcon, confirm } from '../../utils/atoms'
 import { CELL, COLS, GUTTER, HEAD, ROWS, addChartLabel, addRowLabel, colMenu, insertColLabel, kindMenu, letters, nameAsk, optionsAsk, removeColAsk, removeColLabel, rowMenu } from '../const'
 import { inSel, laneAt, lanesOf, norm, readCell } from '../utils/lanes'
@@ -12,7 +12,16 @@ import type { Item } from '../../utils/atoms'
 import type { Scope } from '../context'
 export const createGrid = (scope: Scope, parts: any) => {
         const { ai } = scope
-        const optionItems = (col: ColDef | undefined, value: string): Item[] => [{ id: '', label: '（空白）' }, ...(col?.options ?? []).map((o) => ({ id: o, label: o }))].map((m) => ({ ...m, icon: value.split(',').map((x) => x.trim()).includes(m.id) ? check : undefined }))
+        const optionItems = (col: ColDef | undefined, value: string): Item[] =>
+                [{ id: '', label: '（空白）' }, ...(col?.options ?? []).map((o) => ({ id: o, label: o }))].map((m) => ({
+                        ...m,
+                        icon: value
+                                .split(',')
+                                .map((x) => x.trim())
+                                .includes(m.id)
+                                ? check
+                                : undefined,
+                }))
         const Resize = ({ onSpan }: { onSpan: (delta: number) => void }) => (
                 <span
                         className="absolute inset-y-0 -right-[3px] z-30 w-[6px] cursor-col-resize hover:bg-ink/30"
@@ -102,7 +111,10 @@ export const createGrid = (scope: Scope, parts: any) => {
                         const col = colOf(c)
                         const cur = value(c, r)
                         if (col?.kind !== 'multi') return (closePop(), void ai.set_cell({ col: letters[c], row: r, value: m.id }))
-                        const parts = cur.split(',').map((x) => x.trim()).filter(Boolean)
+                        const parts = cur
+                                .split(',')
+                                .map((x) => x.trim())
+                                .filter(Boolean)
                         const next = m.id === '' ? [] : parts.includes(m.id) ? parts.filter((x) => x !== m.id) : [...parts, m.id]
                         void ai.set_cell({ col: letters[c], row: r, value: next.join(', ') })
                 }
@@ -117,7 +129,14 @@ export const createGrid = (scope: Scope, parts: any) => {
                         if (m.id === 'kind') return (setPop({ id: 'kind', col: c, row: 0 }), void ai.set_shell_menu({ id: `excel:kind:${c}:0` }))
                         if (m.id === 'options') {
                                 const text = ask(optionsAsk, (col?.options ?? []).join(', '))
-                                if (text !== null) void ai.set_col({ col: letters[c], options: text.split(/[,、]/).map((x) => x.trim()).filter(Boolean) })
+                                if (text !== null)
+                                        void ai.set_col({
+                                                col: letters[c],
+                                                options: text
+                                                        .split(/[,、]/)
+                                                        .map((x) => x.trim())
+                                                        .filter(Boolean),
+                                        })
                                 return
                         }
                         if (m.id === 'rename') {

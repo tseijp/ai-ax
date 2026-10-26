@@ -1,4 +1,4 @@
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { Icon, check } from '../../utils/atoms'
 import { blankLabel, choosy, fmt, hueOf, parts as partsOf } from '../../excel'
 import { fieldLabel } from '../const'
@@ -15,7 +15,9 @@ export const createField = (scope: Scope, parts: any) => {
                                 <select value={value} onChange={(e) => set(e.target.value)} className="h-9 w-full rounded-lg border border-edge bg-white px-2 text-[14px] outline-none">
                                         <option value="">{blankLabel}</option>
                                         {options.map((o) => (
-                                                <option key={o} value={o}>{o}</option>
+                                                <option key={o} value={o}>
+                                                        {o}
+                                                </option>
                                         ))}
                                 </select>
                         )

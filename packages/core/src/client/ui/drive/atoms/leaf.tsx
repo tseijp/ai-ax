@@ -1,5 +1,5 @@
 import { More as MoreAtom } from '../../utils/atoms'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { usePoint } from '../atoms'
 import { useShell } from '../context'
 import { Row } from './row'

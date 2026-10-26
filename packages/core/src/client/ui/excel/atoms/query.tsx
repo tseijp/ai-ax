@@ -1,11 +1,11 @@
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { Chip, check } from '../../utils/atoms'
 import { blankLabel, colLabel, groupLabel, noColsLabel, noValuesLabel, rowLabel, sortLabel } from '../const'
 import { arrowDownward, arrowUpward } from '../icons'
 import type { Item } from '../../utils/atoms'
 import type { ColDef, QueryProps } from '../types'
 import type { Scope } from '../context'
-export const createQuery = (scope: Scope, parts: any) => {
+export const createQuery = (scope: Scope, _parts: any) => {
         const { ai } = scope
         const empty = (label: string): Item[] => [{ id: '', label, disabled: true }]
         const colItems = (cols: ColDef[]): Item[] => (cols.length ? cols.map((c) => ({ id: c.id, label: c.name || c.id })) : empty(noColsLabel))

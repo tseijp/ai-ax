@@ -1,5 +1,5 @@
 import { eidOf, kidsOf, listSpot, nextSection, edgeLine, rectOf, slotOf } from '../guide' // @MEMO PC / 90 度回転の移動先判定は move.ts (itemSpot / gridSpot)、共有語彙は guide.ts にあり再実装しないこと。SP 対応をやめる場合は gesture/mobile/ ごと削除し move.ts の mobileSpot 分岐 1 行を消す
-import type { Probe } from '../guide'
+import type { Probe } from '../guide/types'
 export interface MobileCtx {
         sid: string
         root: HTMLElement

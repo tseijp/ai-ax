@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { setAtom, useAtomValue, useClient } from '../../utils/react'
+import { setAtom, useAtomValue } from '../../utils/atom'
+import { useClient } from '../../utils/client'
 import { Icon } from '../../utils/atoms'
 import { createCellDrag } from '../utils/gesture/move'
 import { compress } from '../utils/layout'

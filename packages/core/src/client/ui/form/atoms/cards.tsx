@@ -118,7 +118,7 @@ export const createCards = (scope: Scope, parts: any) => {
                                         const hue = v ? hueOf(v, col?.options ?? []) : { bg: '#f1f1f1', ink: '#8b8b8b' }
                                         const mine = rows.filter((r) => !r.trashed && (v === '' ? of(r) === '' : partsOf(of(r)).includes(v)))
                                         return (
-                                                <div key={v} className={`flex min-h-[240px] shrink-0 flex-col gap-3 rounded-xl p-1 ${over === v ? 'bg-band ring-2 ring-ink/30' : ''}`} style={{ width }} onDragOver={(e) => (e.preventDefault(), over !== v && setOver(v))} onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget) && setOver('')} onDrop={drop(v)}>
+                                                <div key={v} className={`flex min-h-[240px] shrink-0 flex-col gap-3 rounded-xl p-1 ${over === v ? 'bg-band ring-2 ring-ink/30' : ''}`} style={{ width }} onDragOver={(e) => (e.preventDefault(), over !== v && setOver(v))} onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as any) && setOver('')} onDrop={drop(v)}>
                                                         <span className={`flex h-7 w-fit items-center gap-1 rounded-md px-2 text-[12px] ${v === active ? 'ring-1 ring-ink/40' : ''}`} style={{ background: hue.bg, color: hue.ink }}>
                                                                 {v || blankLabel}
                                                                 <span className="opacity-60">{mine.length}</span>

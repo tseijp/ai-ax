@@ -1,4 +1,4 @@
-import { atom, setAtom } from '../../../utils/react'
+import { atom, setAtom } from '../../../utils/atom'
 import { chatDraftAtom } from '../../atoms'
 export const chatListenAtom = atom(false)
 let recognizer: any = null

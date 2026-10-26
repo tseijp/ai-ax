@@ -1,7 +1,7 @@
 import { Drop } from '../../utils/atoms'
 import * as drive from '../utils/model'
 import { crumbSegs } from '../entry'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { icons } from '../icons'
 import { bandLabel, rootCrumb, trashCrumb } from '../const'
 import { moreItems } from '../const'

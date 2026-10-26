@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { createForm } from './model'
+import { createForm } from './form'
 import { uid } from '../utils/atoms'
 import { defaultOptions, defaultTitle } from './const'
 import { choosy } from '../excel/const'
@@ -101,7 +101,9 @@ export const actions = <T extends object>(a: Ai<T>, input: FormInput): Ai<T & Fo
                                 const c = { ...r, id: uid('r'), at: Date.now(), pinned: false, trashed: false }
                                 ai.tx(() => {
                                         f.put(c, p)
-                                        f.cols(p).filter((col) => col.kind === 'text').forEach((col) => input.rich.fill(input.rich.ensure(ai, f.richPath(c.id, col.id, p)), f.valueOf(r, col, p)))
+                                        f.cols(p)
+                                                .filter((col) => col.kind === 'text')
+                                                .forEach((col) => input.rich.fill(input.rich.ensure(ai, f.richPath(c.id, col.id, p)), f.valueOf(r, col, p)))
                                 })
                                 return c.id
                         },

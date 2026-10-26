@@ -1,4 +1,4 @@
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { BarButton, DropButton, HBar, MenuRow, Popup, ToolButton, asking, confirm } from '../../utils/atoms'
 import { choosy } from '../../excel'
 import { fieldKinds, fieldLabel, nameLabel, optionsAsk, optionsLabel, removeAsk, requiredLabel, titleAsk } from '../const'
@@ -18,7 +18,21 @@ export const createBar = (scope: Scope, parts: any) => {
                                 <HBar>
                                         <DropButton label={fieldLabel[v.field] ?? v.field} width="max-w-[160px]" open={fm === 'kind'} onFlip={() => void ai.open_field_menu({ id: fm === 'kind' ? '' : 'kind' })} />
                                         <BarButton label={v.title || nameLabel} cls="max-w-[200px] truncate" onClick={() => asking(titleAsk, v.title ?? '', (t) => patch({ title: t }))} />
-                                        {choosy(v.field) && <BarButton label={optionsLabel} onClick={() => asking(optionsAsk, (v.options ?? []).join(', '), (t) => patch({ options: t.split(/[,、]/).map((x: string) => x.trim()).filter(Boolean) }))} />}
+                                        {choosy(v.field) && (
+                                                <BarButton
+                                                        label={optionsLabel}
+                                                        onClick={() =>
+                                                                asking(optionsAsk, (v.options ?? []).join(', '), (t) =>
+                                                                        patch({
+                                                                                options: t
+                                                                                        .split(/[,、]/)
+                                                                                        .map((x: string) => x.trim())
+                                                                                        .filter(Boolean),
+                                                                        }),
+                                                                )
+                                                        }
+                                                />
+                                        )}
                                         <BarButton label={requiredLabel} on={!!v.required} onClick={() => patch({ required: !v.required })} />
                                         <ToolButton icon={contentCopy} title="複製" onClick={() => void f.input.copy(ai, itemKey)} />
                                         <ToolButton icon={deleteIcon} title="削除" onClick={remove} />

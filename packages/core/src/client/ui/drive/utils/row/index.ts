@@ -1,6 +1,6 @@
 import { kinds } from '../../const'
 import type { Entry } from '../../types'
-import type { Kind } from '../../spec'
+import type { Kind } from '../../types'
 export const marks = (path?: string, own = true) => ({ 'data-drop': path, 'data-drop-mark': own ? path : undefined })
 export const targetOf = (e: Entry) => (e.kind.startsWith('folder') && !e.trashed ? e.id : undefined)
 export const kindOf = (own: Record<string, Kind> | undefined, e: Entry): Kind => ({ ...kinds, ...own })[e.kind] ?? kinds.file

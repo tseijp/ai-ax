@@ -5,8 +5,8 @@ import { mobileSpot } from './mobile/rule'
 import { TRACKS } from '../../const'
 let compress: (spans: number[]) => number[] = (spans) => spans
 import type { DragState } from '../../../utils/event'
-import type { Hint, ItemSpot, Mark, Metrics, Probe } from './guide'
-export type { Adjust, ItemSpot } from './guide'
+import type { Hint, ItemSpot, Mark, Metrics, Probe } from './guide/types'
+export type { Adjust, ItemSpot } from './guide/types'
 export interface MoveOpts {
         box: () => HTMLElement | null
         onStart?: () => void

@@ -1,4 +1,4 @@
-import { createForm } from './model'
+import { createForm } from './form'
 import { createQuery, createSheet } from './utils/sheet'
 import { createField } from './atoms/field'
 import { createBar } from './atoms/bar'

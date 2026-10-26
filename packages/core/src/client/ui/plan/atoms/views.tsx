@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { DOW, EN, addDays, dayOf, fmtHour, fromIso, md, monday, monthDays, occurs, sameMonth, todayIso } from '../utils/date'
 import { HOUR, moreLabel, toneOf } from '../const'
 import { ampm } from '../utils/date'

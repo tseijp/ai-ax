@@ -1,4 +1,4 @@
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { Chip, Stepper, Tabs } from '../../utils/atoms'
 import { noPageLabel, noRowLabel, orderLabel, orderMenu, pickAll, rowLabel } from '../const'
 import type { Item } from '../../utils/atoms'

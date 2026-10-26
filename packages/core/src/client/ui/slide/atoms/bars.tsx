@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { DropButton, HBar, Icon, MenuRow, Popup, ToolButton, VBar } from '../../utils/atoms'
 import { aligns, btnStyles, socialScales, socialShapes, socialTones } from '../const'
 import { add, arrowDropDown, check, contentCopy, deleteIcon, editIcon, formatAlignLeft, link as linkIcon, moreHoriz, remove } from '../icons'
@@ -24,22 +24,22 @@ export const createBars = (scope: Scope, parts: any) => {
         }
         const GroupToolbar = ({ v }: any) => {
                 return (
-                <div className="flex items-center gap-5 rounded-[8px] bg-[#f9f9f9] px-4 py-3 shadow-[0_1px_6px_rgba(0,0,0,0.3)]" onClick={stop}>
-                        <button className="flex items-center gap-3" onClick={() => void ai.toggle_collapsible({})}>
-                                <span className={'relative h-[14px] w-[34px] rounded-full transition-colors ' + (v.collapsible ? 'bg-[#9fa8db]' : 'bg-[#dbdce0]')}>
-                                        <span className={'absolute -top-[3px] flex size-5 items-center justify-center rounded-full text-white transition-all ' + (v.collapsible ? 'left-[17px] bg-[#3f51b5]' : '-left-[3px] bg-[#5f6368]')}>
-                                                <Icon name={v.collapsible ? check : remove} size={12} />
+                        <div className="flex items-center gap-5 rounded-[8px] bg-[#f9f9f9] px-4 py-3 shadow-[0_1px_6px_rgba(0,0,0,0.3)]" onClick={stop}>
+                                <button className="flex items-center gap-3" onClick={() => void ai.toggle_collapsible({})}>
+                                        <span className={'relative h-[14px] w-[34px] rounded-full transition-colors ' + (v.collapsible ? 'bg-[#9fa8db]' : 'bg-[#dbdce0]')}>
+                                                <span className={'absolute -top-[3px] flex size-5 items-center justify-center rounded-full text-white transition-all ' + (v.collapsible ? 'left-[17px] bg-[#3f51b5]' : '-left-[3px] bg-[#5f6368]')}>
+                                                        <Icon name={v.collapsible ? check : remove} size={12} />
+                                                </span>
                                         </span>
-                                </span>
-                                <span className="whitespace-nowrap text-[#3c4043]">折りたたみ可能</span>
-                        </button>
-                        <button className="text-[#5e5e5e] hover:text-[#202124]" onClick={() => void ai.copy_element({})}>
-                                <Icon name={contentCopy} size={20} />
-                        </button>
-                        <button className="text-[#5e5e5e] hover:text-[#202124]" onClick={() => void ai.remove_element({})}>
-                                <Icon name={deleteIcon} size={20} />
-                        </button>
-                </div>
+                                        <span className="whitespace-nowrap text-[#3c4043]">折りたたみ可能</span>
+                                </button>
+                                <button className="text-[#5e5e5e] hover:text-[#202124]" onClick={() => void ai.copy_element({})}>
+                                        <Icon name={contentCopy} size={20} />
+                                </button>
+                                <button className="text-[#5e5e5e] hover:text-[#202124]" onClick={() => void ai.remove_element({})}>
+                                        <Icon name={deleteIcon} size={20} />
+                                </button>
+                        </div>
                 )
         }
         const ImageToolbar = ({ v }: any) => {
@@ -99,7 +99,14 @@ export const createBars = (scope: Scope, parts: any) => {
         const ButtonToolbar = ({ v }: any) => {
                 const fm = useClient(ai).formatMenu
                 const social = v.kind === 'social'
-                const rows = (id: string, items: { id: string; label: string }[], cur: string, run: (m: any) => void, cls: string) => fm === id && <Popup className={cls}>{items.map((o) => <MenuRow key={o.id} label={o.label} checked={cur === o.id} onClick={() => run(o)} />)}</Popup>
+                const rows = (id: string, items: { id: string; label: string }[], cur: string, run: (m: any) => void, cls: string) =>
+                        fm === id && (
+                                <Popup className={cls}>
+                                        {items.map((o) => (
+                                                <MenuRow key={o.id} label={o.label} checked={cur === o.id} onClick={() => run(o)} />
+                                        ))}
+                                </Popup>
+                        )
                 return (
                         <HBar>
                                 <Drop id="btnstyle" label={btnStyles.find((b) => b.id === (v.btn ?? 'fill'))?.label} width="w-[110px]" />
@@ -114,7 +121,13 @@ export const createBars = (scope: Scope, parts: any) => {
                                 <ToolButton icon={contentCopy} title="複製" onClick={() => void ai.copy_element({})} />
                                 <ToolButton icon={deleteIcon} title="削除" onClick={() => void ai.remove_element({})} />
                                 {rows('btnstyle', btnStyles, v.btn ?? 'fill', (b) => void ai.set_button({ btn: b.id }), 'left-2 top-full mt-1 w-[130px]')}
-                                {rows('scale', socialScales.map((o) => ({ id: o, label: o })), v.scale ?? '中', (o) => void ai.set_social({ scale: o.id }), 'left-[120px] top-full mt-1 w-[80px]')}
+                                {rows(
+                                        'scale',
+                                        socialScales.map((o) => ({ id: o, label: o })),
+                                        v.scale ?? '中',
+                                        (o) => void ai.set_social({ scale: o.id }),
+                                        'left-[120px] top-full mt-1 w-[80px]',
+                                )}
                                 {rows('shape', socialShapes, v.shape ?? 'circle', (o) => void ai.set_social({ shape: o.id }), 'left-[176px] top-full mt-1 w-[110px]')}
                                 {rows('tone', socialTones, v.tone ?? 'brand', (o) => void ai.set_social({ tone: o.id }), 'left-[262px] top-full mt-1 w-[130px]')}
                                 {rows('align', aligns.slice(0, 3), v.align ?? 'left', (a) => void ai.set_format({ prop: 'align', value: a.id }), 'right-16 top-full mt-1 w-[130px]')}
@@ -140,10 +153,10 @@ export const createBars = (scope: Scope, parts: any) => {
         }
         const SmallToolbar = () => {
                 return (
-                <HBar>
-                        <ToolButton icon={contentCopy} title="複製" onClick={() => void ai.copy_element({})} />
-                        <ToolButton icon={deleteIcon} title="削除" onClick={() => void ai.remove_element({})} />
-                </HBar>
+                        <HBar>
+                                <ToolButton icon={contentCopy} title="複製" onClick={() => void ai.copy_element({})} />
+                                <ToolButton icon={deleteIcon} title="削除" onClick={() => void ai.remove_element({})} />
+                        </HBar>
                 )
         }
         const WidgetToolbar = ({ v }: any) => {

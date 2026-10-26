@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { Icon } from '../../utils/atoms'
 import { linkProps } from '../utils/rich/utils/link'
 import { collapseLook } from '../const'
@@ -18,7 +18,15 @@ export const createGroup = (scope: Scope, parts: any) => {
                 return (
                         <div className={'flex min-w-0 flex-col ' + (place || (el.span && gspan) ? '' : 'w-full')} style={{ gridColumn: place ? `${place.start + 1} / span ${place.span}` : undefined, width: !place && el.span && gspan ? `${(Math.min(el.span, gspan) / gspan) * 100}%` : undefined }}>
                                 {Custom && <Custom s={s} el={el} itemKey={key} pid={pid} row={row} live={false} selected={false} pick={() => {}} />}
-                                {!Custom && el.kind === 'image' && (el.src ? <a {...linkProps(el.href)}><img src={el.src} alt={el.alt ?? el.caption} className="w-full object-cover" style={{ height: el.height ?? 247 }} /></a> : <div className="w-full bg-[#f8f9fa]" style={{ height: el.height ?? 247 }} />)}
+                                {!Custom &&
+                                        el.kind === 'image' &&
+                                        (el.src ? (
+                                                <a {...linkProps(el.href)}>
+                                                        <img src={el.src} alt={el.alt ?? el.caption} className="w-full object-cover" style={{ height: el.height ?? 247 }} />
+                                                </a>
+                                        ) : (
+                                                <div className="w-full bg-[#f8f9fa]" style={{ height: el.height ?? 247 }} />
+                                        ))}
                                 {!Custom && el.kind === 'image' && el.caption && <span className="mt-4 pb-1 text-center text-[#00657f] underline">{el.caption}</span>}
                                 {!Custom && el.kind === 'text' && (
                                         <div className="py-2">

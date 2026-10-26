@@ -1,4 +1,4 @@
-import { setAtom } from '../utils/react'
+import { setAtom } from '../utils/atom'
 import { configureVoice, voiceEnd, voiceWrite, stopVoice } from './utils/voice/speak'
 import { markdown } from './utils/markdown'
 import { config } from './config'

@@ -1,5 +1,5 @@
 import { Icon } from '../../utils/atoms'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { icons } from '../icons'
 import { useShell } from '../context'
 import { kindOf, marks, targetOf } from '../utils/row'
@@ -7,7 +7,7 @@ import { rowMenuOf } from '../const'
 import { More } from './leaf'
 import { typeOf } from '../entry'
 import type { Entry } from '../types'
-import type { Kind } from '../spec'
+import type { Kind } from '../types'
 export const Meta = ({ e, cls = '' }: { e: Entry; cls?: string }) => {
         if (e.size === '—') return null
         return (

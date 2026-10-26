@@ -1,44 +1,5 @@
-import { TRACKS } from '../../const'
-export interface Metrics {
-        left: number
-        top: number
-        width: number
-        height: number
-        colw: number
-        gap: number
-        tracks: number
-}
-export interface Hint {
-        start: number
-        span: number
-        push?: boolean
-        top?: number
-        height?: number
-}
-export interface Seg {
-        left: number
-        top: number
-        width: number
-        height: number
-}
-export interface Box extends Seg {
-        right: number
-        bottom: number
-}
-export interface Adjust {
-        id: string
-        start: number
-        span?: number
-}
-export type ItemSpot = { kind: 'place'; container: string; start: number; span?: number; others?: Adjust[] } | { kind: 'into'; container: string; before?: string } | { kind: 'wrap'; target: string; side: 'top' | 'bottom' } | { kind: 'section'; before?: string }
-export type Mark = [HTMLElement, string]
-export interface Probe {
-        spot: ItemSpot | null
-        marks: Mark[]
-        grid?: Metrics
-        hints?: Hint[]
-        line?: Seg
-}
+import { TRACKS } from '../../../const'
+import { Box, Hint, Mark, Metrics, Probe, Seg } from './types'
 let rotated = false // @MEMO 90 度回転拡大表示の対応はこの lens (ptOf / rectOf / toScreen) と client.tsx の ZoomView / [data-zoom] のみ。回転をやめる場合はここを恒等化し data-zoom を grep して削除
 export const setRotated = (v: boolean) => (rotated = v)
 export const ptOf = (x: number, y: number): [number, number] => (rotated ? [y, -x] : [x, y])

@@ -17,7 +17,7 @@ import { Layout } from './atoms/layout'
 import type { Entry } from './types'
 import type { Item } from '../utils/atoms'
 import type { LayoutProps } from './atoms/layout'
-import type { ShellInput } from './spec'
+import type { ShellInput } from './types'
 const inControl = (ev: any) => !!ev.target?.closest?.('button, a, input, label')
 export const shell = (ai: any, input: ShellInput = {}) => {
         install(ai)

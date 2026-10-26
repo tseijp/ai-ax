@@ -1,10 +1,10 @@
 import { Chip, Icon } from '../../utils/atoms'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { icons } from '../icons'
 import { searchLabel } from '../const'
 import { useShell } from '../context'
 import type { ReactNode } from 'react'
-import type { ChipDef, SearchBox, ViewSwitch } from '../spec'
+import type { ChipDef, SearchBox, ViewSwitch } from '../types'
 import type { Item } from '../../utils/atoms'
 export interface ChipsProps {
         chips: ChipDef[]

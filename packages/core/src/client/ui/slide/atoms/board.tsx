@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { setAtom, useClient } from '../../utils/react'
+import { setAtom } from '../../utils/atom'
+import { useClient } from '../../utils/client'
 import { useWidth } from '../../utils/width'
 import { Icon } from '../../utils/atoms'
 import { watchDeselect } from '../utils/gesture/deselect'

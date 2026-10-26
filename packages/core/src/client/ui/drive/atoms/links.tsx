@@ -1,5 +1,5 @@
 import { Drop } from '../../utils/atoms'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { homeMenu, storageMenu, treeMenuOf } from '../const'
 import { useDrawer } from '../atoms'
 import { useShell } from '../context'
@@ -13,7 +13,7 @@ import { DriveTree } from './tree'
 import { useFile } from '../context'
 import * as drive from '../utils/model'
 import { kindRows } from '../entry'
-import type { NavLink } from '../spec'
+import type { NavLink } from '../types'
 const NavCaret = ({ id, home }: { id: string; home: boolean }) => {
         const { ui } = useShell()
         const { shellMenu } = useClient(ui.ai)

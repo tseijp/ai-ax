@@ -1,6 +1,6 @@
 import * as drive from '../utils/model'
 import { treeOf } from '../entry'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { treeMenuOf } from '../const'
 import { useShell } from '../context'
 import { iconOf } from '../utils/row'

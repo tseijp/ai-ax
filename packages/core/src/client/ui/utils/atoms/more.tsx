@@ -1,6 +1,6 @@
 import { Drop } from './drop'
 import { Icon } from './icon'
-import { moreVert } from './icons'
+import { moreVert } from './utils/icons'
 import type { Item, Point } from './types'
 export interface MoreProps {
         items: Item[]

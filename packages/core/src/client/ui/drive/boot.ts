@@ -1,4 +1,4 @@
-import { atom, setAtom } from '../utils/react'
+import { atom, setAtom } from '../utils/atom'
 import { isDrive, readRoute, urlOf } from './utils/url'
 import type { Route } from './types'
 export interface BootInput {

@@ -1,5 +1,5 @@
 import { Drop, Icon } from '../../utils/atoms'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { icons } from '../icons'
 import { useShell } from '../context'
 import { marks } from '../utils/row'

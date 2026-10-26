@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { cardCount, pageTitles } from '../const'
 import { ShellContext, useShell } from '../context'
 import { useDrawer } from '../atoms'
@@ -15,7 +15,7 @@ import { useBoot, useFile } from '../context'
 import { isDrive } from '../utils/url'
 import type { ReactNode } from 'react'
 import type { Shell } from '../shell'
-import type { ShellSpec } from '../spec'
+import type { ShellSpec } from '../types'
 import type { Item } from '../../utils/atoms'
 export interface LayoutProps {
         ui: Shell

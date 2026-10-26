@@ -1,5 +1,5 @@
 import { chipRows, extsOf, modeRows, orderRows, suggestRows } from '../entry'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { grid } from '../const'
 import { chips, emptyLabel, updatedMenu, userMenu, views } from '../const'
 import { useShell } from '../context'

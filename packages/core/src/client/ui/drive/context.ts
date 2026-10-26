@@ -1,9 +1,9 @@
 import { createContext, useContext } from 'react'
-import { useAtomValue } from '../utils/react'
+import { useAtomValue } from '../utils/atom'
 import { bootAtom } from './boot'
 import { readRoute } from './utils/url'
 import type { Shell } from './shell'
-import type { ShellSpec } from './spec'
+import type { ShellSpec } from './types'
 // @TODO REMOVE context
 export interface ShellContextValue {
         ui: Shell

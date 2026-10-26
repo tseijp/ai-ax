@@ -7,7 +7,7 @@ import type { Ai } from 'ai-ax'
 import type { DriveActions, DriveState } from './types'
 export type { DriveActions, DriveState, Entry, Storage } from './types'
 export type { Shell } from './shell'
-export type { ChipDef, Expand, Intent, Kind, NavLink, SearchBox, ShellInput, ShellSpec, ViewSwitch } from './spec'
+export type { ChipDef, Expand, Intent, Kind, NavLink, SearchBox, ShellInput, ShellSpec, ViewSwitch } from './types'
 const id = z.string().describe('ファイル id (R2 の full path)')
 const parent = z.string().optional().describe('ディレクトリの full path。省略時はホームの表示中ディレクトリ、それ以外の mode では root')
 const state: DriveState = { mode: '', folder: '', file: '', bar: true, band: true, expand: Object.values(tree), shellMenu: '', storage: usage(0), display: 'list', filters: {}, query: '', picked: '' }

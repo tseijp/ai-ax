@@ -1,4 +1,4 @@
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { Drop, Icon, check } from '../../utils/atoms'
 import { DOW, addDays, dayOf, iso, todayIso } from '../utils/date'
 import { todayItem, viewMenu } from '../const'
@@ -53,7 +53,7 @@ export const MiniCal = ({ value, month, onPick, onMonth }: { value: string; mont
         )
 }
 import type { Scope } from '../context'
-export const createPick = (scope: Scope, parts: any) => {
+export const createPick = (scope: Scope, _parts: any) => {
         const { ai } = scope
         const Period = ({ flip, menu, close }: { flip: (id: string) => (e: any) => void; menu: string; close: () => void }) => {
                 const view = useClient(ai).view

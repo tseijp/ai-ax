@@ -1,5 +1,5 @@
 import { Icon } from '../../utils/atoms'
-import { useClient } from '../../utils/react'
+import { useClient } from '../../utils/client'
 import { icons } from '../icons'
 import { heads } from '../const'
 import { rowMenuOf } from '../const'
