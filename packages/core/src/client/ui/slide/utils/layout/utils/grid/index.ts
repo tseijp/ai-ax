@@ -1,5 +1,4 @@
-import { TRACKS } from '../../const'
-export { TRACKS }
+import { TRACKS } from '../../../../const'
 export interface Placement {
         id: string
         start: number

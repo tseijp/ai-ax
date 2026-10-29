@@ -4,7 +4,7 @@ import { Icon } from '../../utils/atoms'
 import { linkProps } from '../utils/rich/utils/link'
 import { snapshot } from '../utils/rich/frag'
 import { buttonLook } from '../const'
-import { chevronLeft, chevronRight } from '../icons'
+import { chevronLeft, chevronRight } from '../utils/icons'
 import { stop } from '../../utils/atoms'
 import type { Scope } from './context'
 export const createViews = (scope: Scope, _parts: any) => {

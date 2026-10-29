@@ -2,13 +2,13 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { useAtomValue } from '../../utils/atom'
 import { useClient } from '../../utils/client'
 import { Divider, FitPopup, Icon, MenuRow, Modal, Popup, ToolButton } from '../../utils/atoms'
-import { watchTrim } from '../utils/layout'
 import { Palette } from './palette'
 import { aligns, descriptions, emojis, fontFamilies, fontSizes, formatBtns, headings, headingSizes, spacings } from '../const'
-import { arrowDropDown, contentCopy, deleteIcon, formatAlignLeft, formatClear, formatIndentDecrease, formatIndentIncrease, formatLineSpacing, formatListBulleted, formatListNumbered, formatStrikethrough, helpIcon, inkHighlighter, moreHoriz } from '../icons'
+import { arrowDropDown, contentCopy, deleteIcon, formatAlignLeft, formatClear, formatIndentDecrease, formatIndentIncrease, formatLineSpacing, formatListBulleted, formatListNumbered, formatStrikethrough, helpIcon, inkHighlighter, moreHoriz } from '../utils/icons'
 import { richAtom } from '../atoms'
 import { prev, stop } from '../../utils/atoms'
 import type { Scope } from './context'
+import { watchTrim } from '../utils/layout/utils/watch'
 export const createFormat = (scope: Scope, parts: any) => {
         const { ai, input } = scope
         const { FormatDrop: Drop } = parts

@@ -1,5 +1,5 @@
 import { Icon } from '../../utils/atoms'
-import { imageFill } from '../icons'
+import { imageFill } from '../utils/icons'
 const Ph = ({ className = '' }: any) => (
         <span className={'flex items-center justify-center border border-[#dadada] bg-white text-[#5e5e5e] ' + className}>
                 <Icon name={imageFill} size={11} />

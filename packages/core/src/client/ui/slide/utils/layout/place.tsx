@@ -1,7 +1,7 @@
 import { TRACKS } from '../../const'
-import type { Model } from '../../model'
-import type { Sections } from '../sections'
-import type { Placement } from '../layout'
+import type { Model } from './model'
+import type { Sections } from './sections'
+import type { Placement } from './utils/grid'
 export interface Place {
         id?: string
         container?: string

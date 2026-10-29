@@ -1,5 +1,5 @@
-import { TRACKS } from './grid'
-import type { Placement } from './grid'
+import { TRACKS } from '../../../../const'
+import type { Placement } from '../grid'
 const rawOf = (s: number, k: number): number => {
         if (k > 4) return Math.max(2, Math.min(2 * k, (s * k) / 6))
         const sp = Math.max(1, Math.min(k, Math.ceil((s * k) / 6)))
@@ -26,7 +26,7 @@ export const fit = (list: Placement[], k: number): Placement[] => {
         list.forEach((p) => {
                 const raw = rawOf(p.span, k)
                 const wrap = cur.length > 0 && (p.row !== from || used + raw > T + 1e-6)
-                if (wrap) rows.push(cur), (cur = []), (used = 0)
+                if (wrap) (rows.push(cur), (cur = []), (used = 0))
                 from = p.row
                 cur.push({ p, raw })
                 used += raw
@@ -34,7 +34,10 @@ export const fit = (list: Placement[], k: number): Placement[] => {
         if (cur.length) rows.push(cur)
         let x = 0
         return rows.flatMap((row, r) => {
-                const spans = balance(row.map((q) => q.raw), T)
+                const spans = balance(
+                        row.map((q) => q.raw),
+                        T,
+                )
                 x = (T - spans.reduce((a, b) => a + b, 0)) / 2
                 return row.map((q, i) => {
                         const out = { ...q.p, start: x, span: spans[i], row: r }

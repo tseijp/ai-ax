@@ -5,14 +5,14 @@ import { useWidth } from '../../utils/width'
 import { Icon } from '../../utils/atoms'
 import { watchDeselect } from '../utils/gesture/deselect'
 import { setRotated } from '../utils/gesture/guide'
-import { fitCount } from '../utils/layout'
 import { emptyPageLabel, maxShown, pageFont, pageWidth } from '../const'
 import { editAtom } from '../atoms'
-import { closeIcon } from '../icons'
+import { closeIcon } from '../utils/icons'
 import { PageContext, RowContext } from './context'
 import type { ReactNode } from 'react'
 import type { PageEntry } from '../types'
 import type { Scope } from './context'
+import { fitCount } from '../utils/layout/utils/utils'
 export interface Card {
         p: PageEntry
         row: string
@@ -65,13 +65,14 @@ export const createBoard = (scope: Scope, parts: any) => {
                         </PageContext.Provider>
                 )
         }
-        const PageCard = ({ p, row = '', width, zoom, head, live, cols, narrow }: { p: PageEntry; row?: string; width: number; zoom: number; head?: (p: PageEntry) => ReactNode; live: boolean; cols: number; narrow?: boolean }) => {
+        const PageCard = ({ p, row = '', width, zoom, head, live, cols, narrow, select }: { p: PageEntry; row?: string; width: number; zoom: number; head?: (p: PageEntry) => ReactNode; live: boolean; cols: number; narrow?: boolean; select?: boolean }) => {
                 const { page, theme, font } = useClient(ai)
                 const secs = m.sections(p.id)
                 const sp = cols < 12
                 const activate = (e: any) => {
                         if (e.target?.closest?.('button, a, input, [contenteditable]')) return
-                        if (narrow) return input.onRow?.(p.id, row)
+                        if (narrow) return (e.stopPropagation(), input.onRow?.(p.id, row))
+                        if (select) return (e.stopPropagation(), void ai.pick_page({ id: p.id }))
                         if (page !== p.id) void ai.set_page({ id: p.id })
                 }
                 return (
@@ -98,10 +99,11 @@ export const createBoard = (scope: Scope, parts: any) => {
                 const colW = w > 0 ? (w - gap * (n - 1)) / n : pageWidth
                 const zoom = Math.min(1, colW / pageWidth)
                 const narrow = !!pick && cards.length > 1
+                const select = !pick && cards.length > 1
                 return (
                         <div ref={ref} className="mt-3 flex gap-4 overflow-x-auto pb-24 md:mt-5" style={{ gap }}>
                                 {cards.map((c) => (
-                                        <PageCard key={`${c.p.id}:${c.row}`} p={c.p} row={c.row} width={colW} zoom={zoom} head={head} live={live} cols={pick && !narrow ? 12 : cols || 12} narrow={narrow} />
+                                        <PageCard key={`${c.p.id}:${c.row}`} p={c.p} row={c.row} width={colW} zoom={zoom} head={head} live={live} cols={pick && !narrow ? 12 : cols || 12} narrow={narrow} select={select} />
                                 ))}
                         </div>
                 )

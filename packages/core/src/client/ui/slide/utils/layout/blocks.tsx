@@ -1,5 +1,5 @@
-import type { Model } from '../../model'
-import type { Sections } from '../sections'
+import type { Model } from './model'
+import type { Sections } from './sections'
 import type { ElementEntry, SectionEntry } from '../../types'
 const img = (height: number) => ({ kind: 'image', src: '', height })
 const txt = (heading: string, extra: object = {}) => ({ kind: 'text', rich: { heading, ...extra } })
@@ -74,7 +74,9 @@ export const createBlocks = (m: Model, s: Sections) => {
                         if (!el || el.kind !== 'image') return 'no image selected'
                         const tid = uid('e')
                         ai.tx(() => {
-                                groupItems(sid, a).filter((q) => q.pos > el.pos).forEach((q) => (ai[itemPath(sid, a, q.id)] = { ...q, pos: q.pos + 1 }))
+                                groupItems(sid, a)
+                                        .filter((q) => q.pos > el.pos)
+                                        .forEach((q) => (ai[itemPath(sid, a, q.id)] = { ...q, pos: q.pos + 1 }))
                                 ai[itemPath(sid, a, tid)] = { id: tid, pos: el.pos + 1, kind: 'text' }
                                 richInit(itemPath(sid, a, tid))
                                 Object.assign(ai, { selected: `${sid}:${a}:${tid}`, formatMenu: '' })

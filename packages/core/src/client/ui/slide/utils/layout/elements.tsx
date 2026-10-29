@@ -1,6 +1,6 @@
-import type { Model } from '../../model'
-import type { Sections } from '../sections'
-import type { Placement } from '../layout'
+import type { Model } from './model'
+import type { Sections } from './sections'
+import type { Placement } from './utils/grid'
 export const createElements = (m: Model, s: Sections, deps: { flow: (els: any[]) => Placement[] }) => {
         const { flow } = deps
         const { ai, section, elements, elemPath, groupItems, itemPath, copyRich, grabRich, putRich, dropSubtree, settle, touch, uid } = m
@@ -12,7 +12,9 @@ export const createElements = (m: Model, s: Sections, deps: { flow: (els: any[])
                         if (!el) return `not found: ${sid}:${a}:${b}`
                         const e = { ...el, id: uid('e'), pos: el.pos + 1 }
                         ai.tx(() => {
-                                groupItems(sid, a).filter((q) => q.pos > el.pos).forEach((q) => (ai[itemPath(sid, a, q.id)] = { ...q, pos: q.pos + 1 }))
+                                groupItems(sid, a)
+                                        .filter((q) => q.pos > el.pos)
+                                        .forEach((q) => (ai[itemPath(sid, a, q.id)] = { ...q, pos: q.pos + 1 }))
                                 ai[itemPath(sid, a, e.id)] = e
                                 copyRich(itemPath(sid, a, b), itemPath(sid, a, e.id))
                                 ai.selected = `${sid}:${a}:${e.id}`

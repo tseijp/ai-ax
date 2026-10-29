@@ -2,7 +2,8 @@ import type { PlaceInput, Placed } from './types'
 export const place = (anchorEl?: Element | null, boxEl?: Element | null, input: PlaceInput = {}): Placed | null => {
         const { align = 'right', point = null, gap = 4, margin = 8 } = input
         const rect = anchorEl?.getBoundingClientRect()
-        const size = boxEl?.getBoundingClientRect()
+        const box = boxEl?.getBoundingClientRect()
+        const size = box && boxEl ? { width: box.width, height: Math.max(box.height, boxEl.scrollHeight) } : undefined
         const anchor = point ? { left: point.x, right: point.x, top: point.y, bottom: point.y } : rect
         if (!anchor || !size) return null
         const vw = window.innerWidth

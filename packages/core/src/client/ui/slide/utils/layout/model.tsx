@@ -1,9 +1,9 @@
 import * as Y from 'yjs'
-import { uid } from '../utils/atoms'
-import { build } from './utils/rich/frag'
-import { compress, flow } from './utils/layout'
-import type { Placement } from './utils/layout'
-import type { ElementEntry, PageEntry, SectionEntry } from './types'
+import { uid } from '../../../utils/atoms'
+import { build } from '../../utils/rich/frag'
+import { compress, flow } from './utils/grid'
+import type { ElementEntry, PageEntry, SectionEntry } from '../../types'
+import type { Placement } from './utils/grid'
 export { uid }
 export const createModel = (ai: any) => {
         const pagePath = (id: string) => `pages/${id}`

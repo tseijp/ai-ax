@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useClient } from '../../utils/client'
 import { DropButton, HBar, Icon, MenuRow, Popup, ToolButton, VBar } from '../../utils/atoms'
 import { aligns, btnStyles, socialScales, socialShapes, socialTones } from '../const'
-import { add, arrowDropDown, check, contentCopy, deleteIcon, editIcon, formatAlignLeft, link as linkIcon, moreHoriz, remove } from '../icons'
+import { add, arrowDropDown, check, contentCopy, deleteIcon, editIcon, formatAlignLeft, link as linkIcon, moreHoriz, remove } from '../utils/icons'
 import { prev, stop } from '../../utils/atoms'
 import type { Scope } from './context'
 export const createBars = (scope: Scope, parts: any) => {
