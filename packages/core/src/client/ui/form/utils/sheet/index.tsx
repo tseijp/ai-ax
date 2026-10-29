@@ -4,7 +4,10 @@ import type { Form } from '../../form'
 import type { RowEntry } from '../../types'
 export const createQuery = (f: Form) => {
         const { ai } = f
-        const rowed = (pid = ai.page): Rowed<RowEntry>[] => f.alive(pid).map((r) => ({ row: { ...r, page: pid }, values: Object.fromEntries(f.cols(pid).map((c) => [c.id, f.valueOf(r, c)])) }))
+        const rowed = (pid = ai.page): Rowed<RowEntry>[] => {
+                const cols = f.cols(pid)
+                return f.alive(pid).map((r) => ({ row: { ...r, page: pid }, values: Object.fromEntries(cols.map((c) => [c.id, f.valueOf(r, c, pid)])) }))
+        }
         const listed = (pid = ai.page): RowEntry[] => applyQuery(rowed(pid), f.cols(pid), queryOf(ai)).map((x) => x.row)
         const visibleCols = (pid = ai.page): ColDef[] => shownCols(f.cols(pid), ai.shown ?? [])
         return { rowed, listed, visibleCols }
@@ -12,20 +15,16 @@ export const createQuery = (f: Form) => {
 export const createSheet = (f: Form) => {
         const q = createQuery(f)
         return (a: any, pid = a.page): Sheet => {
-                const cols = () => f.cols(pid)
-                const data = () => q.listed(pid)
+                const cols = f.cols(pid)
+                const shown = applyQuery(q.rowed(pid), cols, queryOf(a))
                 const cell = (sq: number, r: number) => `pages/${pid}/cells/${sq}:${r}`
                 return {
-                        cols,
-                        rows: () => data().length,
-                        get: (c, i) => {
-                                const col = cols()[c]
-                                const row = data()[i]
-                                return col && row ? f.valueOf(row, col) : ''
-                        },
+                        cols: () => cols,
+                        rows: () => shown.length,
+                        get: (c, i) => shown[i]?.values[cols[c]?.id ?? ''] ?? '',
                         set: (c, i, v) => {
-                                const col = cols()[c]
-                                const row = data()[i]
+                                const col = cols[c]
+                                const row = shown[i]?.row
                                 if (!col) return
                                 if (row && !col.locked) return void a.set_value({ row: row.id, field: col.id, value: v, page: pid })
                                 if (!row && v !== '') return void a.add_row({ page: pid, values: { [col.id]: v } })
@@ -36,12 +35,12 @@ export const createSheet = (f: Form) => {
                         },
                         addRow: () => void a.add_row({ page: pid }),
                         removeRow: (i) => {
-                                const row = data()[i]
+                                const row = shown[i]?.row
                                 if (row) void a.remove_row({ row: row.id, page: pid })
                         },
                         addCol: () => void a.add_field({ field: 'text' }),
                         removeCol: (c) => {
-                                const col = cols()[c]
+                                const col = cols[c]
                                 if (col) void a.remove_field({ field: col.id, page: pid })
                         },
                         free: {

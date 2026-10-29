@@ -257,9 +257,10 @@ export const shell = (ai: any, input: ShellInput = {}) => {
                         )
                 }
                 const Layout = ({ children }: { children?: ReactNode }) => {
+                        const drawer = atoms.useDrawer()
                         const cover = (useClient(ai), spec.cover?.())
                         return (
-                                <Frame drawer={!cover && atoms.useDrawer()} close={ui.closeShell} dropRef={ui.drop}>
+                                <Frame drawer={!cover && drawer} close={ui.closeShell} dropRef={ui.drop}>
                                         {cover}
                                         {!cover && <SpTop />}
                                         {!cover && <SideBar />}
