@@ -102,9 +102,6 @@ export const noPageLabel = 'ページがありません'
 export const noRowLabel = '行がありません'
 export const emptyPageLabel = '列を追加して内容を作成します'
 export const pickAll = 'すべてのページ'
-export const pageWidth = 1280
-export const maxShown = 4
-export const minShown = 420
 export const devices = [
         { id: 'phone', label: 'スマートフォン', cols: 4, icon: mobile },
         { id: 'tablet', label: 'タブレット', cols: 6, icon: tabletIcon },

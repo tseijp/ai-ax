@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 export interface FrameProps {
-        width: number
+        width: number | ((avail: number) => number)
         margin?: number
         cls?: string
         style?: CSSProperties
@@ -24,9 +24,11 @@ export const useWidth = <T extends HTMLElement = HTMLDivElement>() => {
 export const fitZoom = (width: number, avail: number): number => (avail > 0 ? Math.min(1, Math.max(0.1, avail / width)) : 1)
 export const Frame = ({ width, margin = 0, cls = '', style, children, ...rest }: FrameProps) => {
         const { ref, w } = useWidth()
+        const avail = w - margin
+        const px = typeof width === 'function' ? width(avail) : width
         return (
                 <div ref={ref} className="w-full">
-                        <div {...rest} className={'mx-auto ' + cls} style={{ ...style, width, zoom: fitZoom(width, w - margin) }}>
+                        <div {...rest} className={'mx-auto ' + cls} style={{ ...style, width: px, zoom: fitZoom(px, avail) }}>
                                 {children}
                         </div>
                 </div>

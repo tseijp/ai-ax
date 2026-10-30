@@ -5,14 +5,14 @@ import { Frame, useWidth } from '../../utils/width'
 import { Icon } from '../../utils/atoms'
 import { watchDeselect } from '../utils/gesture/deselect'
 import { setRotated } from '../utils/gesture/guide'
-import { TRACKS, emptyPageLabel, pageFont, pageWidth } from '../const'
+import { TRACKS, emptyPageLabel, pageFont } from '../const'
 import { editAtom } from '../atoms'
 import { closeIcon } from '../utils/icons'
 import { PageContext, RowContext } from './context'
 import type { ReactNode } from 'react'
 import type { PageEntry } from '../types'
 import type { Scope } from './context'
-import { fitCount, frameOf } from '../utils/layout/utils/utils'
+import { fitCount, pageWidth, widthOf } from '../utils/layout/utils/frame'
 export interface Card {
         p: PageEntry
         row: string
@@ -79,7 +79,7 @@ export const createBoard = (scope: Scope, parts: any) => {
                         <PageContext.Provider value={p.id}>
                                 <RowContext.Provider value={row}>
                                         <div data-page={p.id} data-row={row} className="shrink-0" style={{ width }} onClickCapture={live ? activate : undefined}>
-                                                <Frame width={frameOf(cols)} cls={'flex flex-col bg-white md:rounded-[12px] md:border ' + (page === p.id && live && !narrow ? 'md:border-[#4185f4]' : 'md:border-[#D9D9D9]')} style={pageFont(theme, font)}>
+                                                <Frame width={widthOf(cols)} cls={'flex flex-col bg-white md:rounded-[12px] md:border ' + (page === p.id && live && !narrow ? 'md:border-[#4185f4]' : 'md:border-[#D9D9D9]')} style={pageFont(theme, font)}>
                                                         {head?.(p, cols)}
                                                         {secs.map((s) => (live ? <parts.SectionView key={s.id} s={s} cols={cols} sp={sp} bar={sp} /> : <parts.ReadSection key={s.id} s={s} cols={cols} />))}
                                                         {secs.length === 0 && <div className="flex h-40 items-center justify-center text-[14px] text-mute">{emptyPageLabel}</div>}

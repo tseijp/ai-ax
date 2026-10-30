@@ -20,7 +20,7 @@ interface SectionBodyProps {
         cols?: number
 }
 import type { Scope } from './context'
-import { gridCls } from '../utils/layout/utils/utils'
+import { gridCls } from '../utils/layout/utils/frame'
 export const createSection = (scope: Scope, parts: any) => {
         const { ai, m, input, usePid } = scope
         const SectionBody = (props: SectionBodyProps) => (
