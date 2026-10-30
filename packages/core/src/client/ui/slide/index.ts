@@ -3,9 +3,9 @@ import { shell } from './shell'
 import { editAtom, richAtom, syncedAtom } from './atoms'
 import { PageContext, RowContext } from './atoms/context'
 import { build, fill, plain, revive, snapshot } from './utils/rich'
-import { blocks, blocksLabel, fonts, maxShown, orderMenu, pageFont, pageWidth, rowItems, swatches, themes } from './const'
+import { blocks, blocksLabel, devices, fonts, maxShown, orderMenu, pageFont, pageWidth, rowItems, swatches, themes } from './const'
 import type { SlideState } from './types'
-import { SP_BREAK } from './utils/layout/utils/utils'
+import { SP_BREAK, colsOf, frameOf } from './utils/layout/utils/utils'
 import { createModel } from './utils/layout'
 import { uid } from '../utils'
 export type { ElementEntry, PageEntry, SectionEntry, SlideActions, SlideState } from './types'
@@ -24,4 +24,4 @@ const itemsOf = (kind: string) => ({
         copy: (ai: any, key: string) => ai.copy_element({ id: key }),
 })
 export type { Model } from './utils/layout/model'
-export const slide = { state, ui, actions, shell, model: createModel, uid, itemsOf, editAtom, richAtom, syncedAtom, PageContext, RowContext, revive, snapshot, plain, fill, build, pageWidth, maxShown, SP_BREAK, pageFont, rowItems, blocks, blocksLabel, orderMenu, fonts, swatches, themes }
+export const slide = { state, ui, actions, shell, model: createModel, uid, itemsOf, editAtom, richAtom, syncedAtom, PageContext, RowContext, revive, snapshot, plain, fill, build, pageWidth, maxShown, SP_BREAK, frameOf, colsOf, devices, pageFont, rowItems, blocks, blocksLabel, orderMenu, fonts, swatches, themes }

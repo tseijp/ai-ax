@@ -58,3 +58,6 @@ export { default as tableIcon } from '@material-symbols/svg-400/outlined/table.s
 export { default as textFields } from '@material-symbols/svg-400/outlined/text_fields.svg?raw'
 export { default as toc } from '@material-symbols/svg-400/outlined/toc.svg?raw'
 export { default as viewCarousel } from '@material-symbols/svg-400/outlined/view_carousel.svg?raw'
+export { default as computer } from '@material-symbols/svg-400/outlined/computer.svg?raw'
+export { default as mobile } from '@material-symbols/svg-400/outlined/mobile.svg?raw'
+export { default as tabletIcon } from '@material-symbols/svg-400/outlined/tablet.svg?raw'
