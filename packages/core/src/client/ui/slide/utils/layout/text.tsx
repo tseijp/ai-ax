@@ -1,5 +1,5 @@
-import type * as Rich from '../rich'
-import type { Model } from '../../model'
+import type * as Rich from '../../utils/rich'
+import type { Model } from './model'
 const toggles = ['bold', 'italic', 'underline', 'strike', 'code']
 const valued = ['color', 'font', 'size', 'highlight']
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(v)))

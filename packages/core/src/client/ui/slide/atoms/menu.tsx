@@ -1,6 +1,6 @@
 import { useClient } from '../../utils/client'
-import { Chip, Stepper, Tabs } from '../../utils/atoms'
-import { noPageLabel, noRowLabel, orderLabel, orderMenu, pickAll, rowLabel } from '../const'
+import { Chip, Icon, Stepper, Tabs } from '../../utils/atoms'
+import { devices, noPageLabel, noRowLabel, orderLabel, orderMenu, pickAll, rowLabel } from '../const'
 import type { Item } from '../../utils/atoms'
 import type { PageEntry } from '../types'
 export interface PickProps {
@@ -53,5 +53,19 @@ export const createMenu = (scope: Scope, parts: any) => {
                         </div>
                 )
         }
-        return { PagePick, RowsPick, ColsPick, OrderPick }
+        const DevicePick = ({ pick, value }: { pick?: (cols: number) => void; value?: number }) => {
+                const cols = useClient(ai).cols || 12
+                const cur = value ?? cols
+                const run = pick ?? ((n: number) => void ai.set_cols({ cols: n }))
+                return (
+                        <>
+                                {devices.map((d) => (
+                                        <button key={d.id} title={d.label} className={'flex size-9 items-center justify-center rounded-full ' + (cur === d.cols ? 'bg-white/20' : 'opacity-70 hover:opacity-100')} onClick={() => run(d.cols)}>
+                                                <Icon name={d.icon} size={20} />
+                                        </button>
+                                ))}
+                        </>
+                )
+        }
+        return { PagePick, RowsPick, ColsPick, OrderPick, DevicePick }
 }

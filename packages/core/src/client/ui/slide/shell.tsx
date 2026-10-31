@@ -1,4 +1,3 @@
-import { createModel } from './model'
 import { PageContext, RowContext, pidHook, rowHook } from './atoms/context'
 import { createBoard, shownPages, sortPages } from './atoms/board'
 import { createMenu } from './atoms/menu'
@@ -12,6 +11,7 @@ import { createBars } from './atoms/bars'
 import { Shape, sectionBg } from './atoms/atoms'
 import { Palette } from './atoms/palette'
 import type { SlideInput } from './atoms/context'
+import { createModel } from './utils/layout'
 const picked = (pick: () => Promise<string>, then: (src: string, a: any, input: any) => any) => async (input: any, _n: any, a: any) => {
         const src = await pick()
         if (!src) return 'canceled'

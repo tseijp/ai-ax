@@ -1,7 +1,7 @@
 import * as drive from '../utils/model'
 import { r2 } from './r2'
 import { mkdirp, relocate } from './files'
-import type { Entry } from '../types'
+import type { Deps, Entry } from '../types'
 const { ancestors, freeName, pathname } = drive.path
 const rows = (ai: any): Entry[] => ai.scan('files/')
 export const syncFiles = async (_input: any, ai: any): Promise<string> => {
@@ -46,10 +46,10 @@ export const removeFile = async ({ id }: { id: string }, ai: any): Promise<strin
         relocate(ai, id, to, { trashed: true })
         return `trashed ${e.name}`
 }
-export const restoreFile = async ({ id }: { id: string }, ai: any): Promise<string> => {
+export const restoreFile = async ({ id }: { id: string }, ai: any, deps: Deps): Promise<string> => {
         const e = ai[`files/${id}`] as Entry | undefined
         if (!e?.trashed) return `not trashed: ${id}`
-        const parent = await mkdirp(ai, e.parent)
+        const parent = await mkdirp(ai, deps.blank, e.parent)
         const fresh = freeName(e.name, rows(ai), parent)
         const to = pathname(fresh, parent)
         await r2.move(id, to)

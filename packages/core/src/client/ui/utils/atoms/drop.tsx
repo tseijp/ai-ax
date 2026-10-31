@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { check as checkIcon } from './utils/icons'
 import { Icon, stop } from './icon'
 import { place } from './place'
@@ -45,13 +45,17 @@ export const Pop = ({ cls = '', items = [], value, pick, style, check = checkIco
 )
 export const Drop = ({ items, value, pick, align = 'right', cls = 'w-72', point, check = checkIcon, children }: PopProps) => {
         const ref = useRef<HTMLSpanElement>(null)
-        const box = useRef<HTMLDivElement>(null)
         const [at, setAt] = useState<Placed | null>(null)
-        useLayoutEffect(() => setAt(place(ref.current?.parentElement, box.current?.firstElementChild, { align, point })), [])
+        const measure = (box: HTMLDivElement | null) => {
+                const next = box ? place(ref.current?.parentElement, box.firstElementChild, { align, point }) : null
+                if (!next) return
+                if (at && at.x === next.x && at.y === next.y && at.h === next.h) return
+                setAt(next)
+        }
         return (
                 <>
                         <span ref={ref} className="absolute h-0 w-0" />
-                        <div ref={box} className="fixed z-50" style={at ? { left: at.x, top: at.y } : { left: 0, top: 0, opacity: 0 }}>
+                        <div ref={measure} className="fixed z-50" style={at ? { left: at.x, top: at.y } : { left: 0, top: 0, opacity: 0 }}>
                                 <Pop cls={`left-0 top-0 overflow-y-auto ${cls}`} style={{ maxHeight: at?.h ?? window.innerHeight - 16 }} items={items} value={value} pick={pick} check={check}>
                                         {children}
                                 </Pop>

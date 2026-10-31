@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { ComponentType } from 'react'
-import type { Model } from '../model'
 import type { ElementEntry, SectionEntry } from '../types'
+import type { Model } from '../utils/layout/model'
 export interface ItemView {
         s: SectionEntry
         el: ElementEntry
@@ -34,6 +34,9 @@ export interface Scope {
         usePid: () => string
         useRow: () => string
 }
+/**
+ * @TODO REMOVE GLOBAL VARIABLES A.K.A. CONTEXT
+ */
 export const PageContext = createContext('')
 export const RowContext = createContext('')
 export const pidHook = (ai: any) => () => useContext(PageContext) || (ai.page as string)

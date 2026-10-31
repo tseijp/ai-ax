@@ -4,12 +4,13 @@ import { useClient } from '../../utils/client'
 import { Icon } from '../../utils/atoms'
 import { createSectionDrag } from '../utils/gesture/move'
 import { watchVisibleCenter } from '../utils/gesture/center'
-import { TRACKS, fit, flow, gridCls } from '../utils/layout'
 import { editAtom } from '../atoms'
-import { styles, widgets } from '../const'
-import { arrowRight, code as codeIcon, contentCopy, deleteIcon, expand, imageFill, palette } from '../icons'
+import { styles, TRACKS, widgets } from '../const'
+import { arrowRight, code as codeIcon, contentCopy, deleteIcon, expand, imageFill, palette } from '../utils/icons'
 import { sectionBg } from './atoms'
 import { prev, stop } from '../../utils/atoms'
+import { flow } from '../utils/layout/utils/grid'
+import { fit } from '../utils/layout/utils/fit'
 import type { ElementEntry, SectionEntry } from '../types'
 interface SectionBodyProps {
         s: SectionEntry
@@ -19,6 +20,7 @@ interface SectionBodyProps {
         cols?: number
 }
 import type { Scope } from './context'
+import { gridCls } from '../utils/layout/utils/frame'
 export const createSection = (scope: Scope, parts: any) => {
         const { ai, m, input, usePid } = scope
         const SectionBody = (props: SectionBodyProps) => (

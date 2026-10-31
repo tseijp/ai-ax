@@ -1,4 +1,4 @@
-import type { Model } from '../../model'
+import type { Model } from './model'
 import type { ElementEntry, SectionEntry } from '../../types'
 export const createSections = (m: Model, deps: { visibleSlot: (ids: string[]) => number }) => {
         const { visibleSlot } = deps
@@ -83,7 +83,9 @@ export const createSections = (m: Model, deps: { visibleSlot: (ids: string[]) =>
                 if (!s) return `not found: ${from}`
                 const e: SectionEntry = { ...s, id: uid('s'), pos: s.pos + 1 }
                 ai.tx(() => {
-                        sections().filter((q) => q.pos > s.pos).forEach((q) => (ai[sectionPath(q.id)] = { ...q, pos: q.pos + 1 }))
+                        sections()
+                                .filter((q) => q.pos > s.pos)
+                                .forEach((q) => (ai[sectionPath(q.id)] = { ...q, pos: q.pos + 1 }))
                         ai[sectionPath(e.id)] = e
                         copyRich(sectionPath(from), sectionPath(e.id))
                         elements(from).forEach((el) => {

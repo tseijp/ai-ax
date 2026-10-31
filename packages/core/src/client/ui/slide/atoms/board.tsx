@@ -1,18 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { setAtom } from '../../utils/atom'
 import { useClient } from '../../utils/client'
-import { useWidth } from '../../utils/width'
+import { Frame, useWidth } from '../../utils/width'
 import { Icon } from '../../utils/atoms'
 import { watchDeselect } from '../utils/gesture/deselect'
 import { setRotated } from '../utils/gesture/guide'
-import { fitCount } from '../utils/layout'
-import { emptyPageLabel, maxShown, pageFont, pageWidth } from '../const'
+import { TRACKS, emptyPageLabel, pageFont } from '../const'
 import { editAtom } from '../atoms'
-import { closeIcon } from '../icons'
+import { closeIcon } from '../utils/icons'
 import { PageContext, RowContext } from './context'
 import type { ReactNode } from 'react'
 import type { PageEntry } from '../types'
 import type { Scope } from './context'
+import { fitCount, pageWidth, widthOf } from '../utils/layout/utils/frame'
 export interface Card {
         p: PageEntry
         row: string
@@ -65,43 +65,44 @@ export const createBoard = (scope: Scope, parts: any) => {
                         </PageContext.Provider>
                 )
         }
-        const PageCard = ({ p, row = '', width, zoom, head, live, cols, narrow }: { p: PageEntry; row?: string; width: number; zoom: number; head?: (p: PageEntry) => ReactNode; live: boolean; cols: number; narrow?: boolean }) => {
+        const PageCard = ({ p, row = '', width, head, live, cols, narrow, select }: { p: PageEntry; row?: string; width: number; head?: (p: PageEntry, cols: number) => ReactNode; live: boolean; cols: number; narrow?: boolean; select?: boolean }) => {
                 const { page, theme, font } = useClient(ai)
                 const secs = m.sections(p.id)
-                const sp = cols < 12
+                const sp = cols < TRACKS
                 const activate = (e: any) => {
                         if (e.target?.closest?.('button, a, input, [contenteditable]')) return
-                        if (narrow) return input.onRow?.(p.id, row)
+                        if (narrow) return (e.stopPropagation(), input.onRow?.(p.id, row))
+                        if (select) return (e.stopPropagation(), void ai.pick_page({ id: p.id }))
                         if (page !== p.id) void ai.set_page({ id: p.id })
                 }
                 return (
                         <PageContext.Provider value={p.id}>
                                 <RowContext.Provider value={row}>
                                         <div data-page={p.id} data-row={row} className="shrink-0" style={{ width }} onClickCapture={live ? activate : undefined}>
-                                                <div className={'flex flex-col bg-white md:rounded-[12px] md:border ' + (page === p.id && live && !narrow ? 'md:border-[#4185f4]' : 'md:border-[#D9D9D9]')} style={{ zoom, width: pageWidth, ...pageFont(theme, font) }}>
-                                                        {head?.(p)}
+                                                <Frame width={widthOf(cols)} cls={'flex flex-col bg-white md:rounded-[12px] md:border ' + (page === p.id && live && !narrow ? 'md:border-[#4185f4]' : 'md:border-[#D9D9D9]')} style={pageFont(theme, font)}>
+                                                        {head?.(p, cols)}
                                                         {secs.map((s) => (live ? <parts.SectionView key={s.id} s={s} cols={cols} sp={sp} bar={sp} /> : <parts.ReadSection key={s.id} s={s} cols={cols} />))}
                                                         {secs.length === 0 && <div className="flex h-40 items-center justify-center text-[14px] text-mute">{emptyPageLabel}</div>}
-                                                </div>
+                                                </Frame>
                                         </div>
                                 </RowContext.Provider>
                         </PageContext.Provider>
                 )
         }
-        const Board = ({ head, live = true, filter }: { head?: (p: PageEntry) => ReactNode; live?: boolean; filter?: (p: PageEntry) => boolean }) => {
+        const Board = ({ head, live = true, filter }: { head?: (p: PageEntry, cols: number) => ReactNode; live?: boolean; filter?: (p: PageEntry) => boolean }) => {
                 const { pick, order, cols, row } = useClient(ai)
                 const pages = shownPages(m.pages(), pick, order).filter(filter ?? (() => true))
                 const cards = cardsOf(pages, pick, row ?? '')
                 const { ref, w } = useWidth()
-                const n = cards.length <= 1 ? 1 : Math.max(1, Math.min(fitCount(w, maxShown), cards.length))
+                const n = cards.length <= 1 ? 1 : Math.max(1, Math.min(fitCount(w), cards.length))
                 const gap = 16
                 const colW = w > 0 ? (w - gap * (n - 1)) / n : pageWidth
-                const zoom = Math.min(1, colW / pageWidth)
                 const narrow = !!pick && cards.length > 1
+                const select = !pick && cards.length > 1
                 return (
                         <div ref={ref} className="mt-3 flex gap-4 overflow-x-auto pb-24 md:mt-5" style={{ gap }}>
                                 {cards.map((c) => (
-                                        <PageCard key={`${c.p.id}:${c.row}`} p={c.p} row={c.row} width={colW} zoom={zoom} head={head} live={live} cols={pick && !narrow ? 12 : cols || 12} narrow={narrow} />
+                                        <PageCard key={`${c.p.id}:${c.row}`} p={c.p} row={c.row} width={colW} head={head} live={live} cols={cols || TRACKS} narrow={narrow} select={select} />
                                 ))}
                         </div>
                 )

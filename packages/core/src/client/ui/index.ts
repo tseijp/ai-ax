@@ -16,4 +16,4 @@ export type { Bar, ColDef, ColKind, Editing, ExcelActions, ExcelShell, ExcelStat
 export type { FieldEntry, FieldProps, Form, FormActions, FormInput, FormShell, FormState, FormUi, RowEntry } from './form'
 export type { PlanActions, PlanEvent, PlanInput, PlanShell, PlanState } from './plan'
 export type { ChartData, ChartKind, ChartSpec, Series, TableSpec, Theme } from './utils/chart'
-export type { PaperProps, PaperSize, PrintProps } from './utils/print'
+export type { CoverProps, PaperProps, PaperSize, PrintProps, SheetProps } from './utils/print'

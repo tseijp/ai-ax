@@ -2,7 +2,7 @@ import { actions } from './actions'
 import { shell } from './shell'
 import { COLS, letterOf } from './const'
 import { laneEnd, lanesOf } from './utils/lanes'
-import { alignOf, fmt } from './utils/values'
+import { alignOf, fmt, isNum } from './utils/values'
 import { dated, numeric } from './const'
 import { applyQuery, groupsOf, matches, queryOf, search, shownCols, valuesOf } from './utils/values'
 import type { ExcelState } from './types'
@@ -15,4 +15,4 @@ export type { Bar, ColDef, ColKind, Editing, ExcelActions, ExcelState, Free, Que
 export type { ExcelShell } from './shell'
 const state: ExcelState = { sel: { col: 0, row: 1, endCol: 0, endRow: 1 }, editing: null, filterCol: '', filterVal: '', shown: [], sortCol: '', sortDir: 'asc', group: '', groupVal: '' }
 const ui = ['sel', 'editing', 'filterCol', 'filterVal', 'shown', 'sortCol', 'sortDir', 'group', 'groupVal']
-export const excel = { state, ui, actions, shell, COLS, letterOf, lanesOf, laneEnd, fmt, alignOf, numeric, dated, applyQuery, shownCols, valuesOf, groupsOf, matches, queryOf, search }
+export const excel = { state, ui, actions, shell, COLS, letterOf, lanesOf, laneEnd, fmt, alignOf, isNum, numeric, dated, applyQuery, shownCols, valuesOf, groupsOf, matches, queryOf, search }

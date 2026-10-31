@@ -1,4 +1,4 @@
-import { formatAlignCenter, formatAlignJustify, formatAlignLeft, formatAlignRight, formatBold, formatColorText, formatItalic, formatUnderlined, link, mood, article, buttonsAlt, calendarMonth, expand, formsAddOn, horizontalRule, mapIcon, monitoring, slideshow, smartDisplay, spaceBar, share, tableChart, toc, viewCarousel, textFields, image, code, tableIcon, barChart } from './icons'
+import { formatAlignCenter, formatAlignJustify, formatAlignLeft, formatAlignRight, formatBold, formatColorText, formatItalic, formatUnderlined, link, mood, article, buttonsAlt, calendarMonth, expand, formsAddOn, horizontalRule, mapIcon, monitoring, slideshow, smartDisplay, spaceBar, share, tableChart, toc, viewCarousel, textFields, image, code, tableIcon, barChart, computer, mobile, tabletIcon } from './utils/icons'
 export { headings, headingSizes } from './utils/rich/schema'
 export const TRACKS = 12
 export const handles = ['left-0 top-1/2 -translate-x-1/2 -translate-y-1/2', 'right-0 top-1/2 translate-x-1/2 -translate-y-1/2', 'bottom-0 left-0 -translate-x-1/2 translate-y-1/2', 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2', 'bottom-0 right-0 translate-x-1/2 translate-y-1/2']
@@ -102,9 +102,11 @@ export const noPageLabel = 'ページがありません'
 export const noRowLabel = '行がありません'
 export const emptyPageLabel = '列を追加して内容を作成します'
 export const pickAll = 'すべてのページ'
-export const pageWidth = 1280
-export const maxShown = 4
-export const minShown = 420
+export const devices = [
+        { id: 'phone', label: 'スマートフォン', cols: 4, icon: mobile },
+        { id: 'tablet', label: 'タブレット', cols: 6, icon: tabletIcon },
+        { id: 'pc', label: 'PC', cols: 12, icon: computer },
+]
 export const descriptions: Record<string, string> = {
         heading: '段落の見出しレベル。題名 / 見出し / 小見出し / 標準テキスト / 文字サイズ小 で文字の大きさと太さが決まる',
         font: '文字の書体。選択範囲の文字だけに効く',

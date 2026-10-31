@@ -1,4 +1,4 @@
-import { useWidth } from '../width'
+import { Frame } from '../width'
 import { Drop, Icon, check, closeIcon } from '../atoms'
 import { orients, paperPx, papers } from './const'
 import { arrowBack, pictureAsPdf } from './icons'
@@ -15,8 +15,18 @@ export interface PaperProps {
         print: () => void
         label?: string
 }
-export interface PrintProps extends PaperProps {
+export interface CoverProps {
+        title?: string
+        close: () => void
+        pill?: ReactNode
+        children?: ReactNode
+}
+export interface SheetProps {
         pages: { key: string; body: ReactNode }[]
+        paper: string
+        orient: string
+}
+export interface PrintProps extends PaperProps, SheetProps {
         title?: string
         close: () => void
         extra?: ReactNode
@@ -41,35 +51,49 @@ export const PaperPick = ({ paper, orient, targets = [], target, open, flip, pic
                 </div>
         )
 }
-export const PrintView = ({ pages, title = '印刷表示 モード', close, extra, ...paper }: PrintProps) => {
-        const sheet = paperPx(paper.paper, paper.orient)
-        const { ref, w } = useWidth()
-        const scale = Math.min(1, (w - 32) / sheet.width)
-        return (
-                <div data-print-root className="flex h-dvh flex-1 flex-col overflow-hidden bg-white text-ink">
-                        <header data-print-hide className="flex h-14 flex-none items-center gap-5 px-5">
-                                <button className="h-[22px] text-mute" onClick={close}>
-                                        <Icon name={arrowBack} size={22} />
-                                </button>
-                                <span className="text-[18px]">{title}</span>
-                        </header>
-                        <div ref={ref} data-print-scroll className="min-h-0 flex-1 overflow-y-auto bg-[#f2f2f2]">
-                                <div data-print-sheet className="mx-auto flex flex-col gap-6 py-6" style={{ width: sheet.width, zoom: scale }}>
-                                        {pages.map((p) => (
-                                                <div key={p.key} data-print-page className="flex flex-col bg-white p-[12mm] shadow-[0_2px_12px_rgba(0,0,0,0.12)]" style={{ width: sheet.width, minHeight: sheet.height }}>
-                                                        {p.body}
-                                                </div>
-                                        ))}
-                                </div>
-                        </div>
-                        <div data-print-hide className="fixed bottom-6 right-8 z-30 flex items-center gap-1 rounded-full bg-[#202124] px-3 py-[6px] text-white shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
-                                {extra}
-                                <PaperPick {...paper} />
-                                <span className="mx-1 h-6 w-px bg-white/30" />
-                                <button title="終了" className="flex size-9 items-center justify-center rounded-full text-[#8ab4f8]" onClick={close}>
-                                        <Icon name={closeIcon} size={20} />
-                                </button>
-                        </div>
+export const Cover = ({ title = '印刷表示 モード', close, pill, children }: CoverProps) => (
+        <div data-print-root className="flex h-dvh flex-1 flex-col overflow-hidden bg-white text-ink">
+                <header data-print-hide className="flex h-14 flex-none items-center gap-5 px-5">
+                        <button className="h-[22px] text-mute" onClick={close}>
+                                <Icon name={arrowBack} size={22} />
+                        </button>
+                        <span className="text-[18px]">{title}</span>
+                </header>
+                <div data-print-scroll className="min-h-0 flex-1 overflow-y-auto bg-[#f2f2f2] [scrollbar-gutter:stable]">
+                        {children}
                 </div>
+                <div data-print-hide className="fixed bottom-6 right-8 z-30 flex items-center gap-1 rounded-full bg-[#202124] px-3 py-[6px] text-white shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
+                        {pill}
+                        <span className="mx-1 h-6 w-px bg-white/30" />
+                        <button title="終了" className="flex size-9 items-center justify-center rounded-full text-[#8ab4f8]" onClick={close}>
+                                <Icon name={closeIcon} size={20} />
+                        </button>
+                </div>
+        </div>
+)
+export const Sheets = ({ pages, paper, orient }: SheetProps) => {
+        const sheet = paperPx(paper, orient)
+        return (
+                <Frame data-print-sheet width={sheet.width} margin={32} cls="flex flex-col gap-6 py-6">
+                        {pages.map((p) => (
+                                <div key={p.key} data-print-page className="flex flex-col bg-white p-[12mm] shadow-[0_2px_12px_rgba(0,0,0,0.12)]" style={{ width: sheet.width, minHeight: sheet.height }}>
+                                        {p.body}
+                                </div>
+                        ))}
+                </Frame>
         )
 }
+export const PrintView = ({ pages, title, close, extra, ...paper }: PrintProps) => (
+        <Cover
+                title={title}
+                close={close}
+                pill={
+                        <>
+                                {extra}
+                                <PaperPick {...paper} />
+                        </>
+                }
+        >
+                <Sheets pages={pages} paper={paper.paper} orient={paper.orient} />
+        </Cover>
+)

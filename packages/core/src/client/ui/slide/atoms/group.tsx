@@ -3,11 +3,11 @@ import { useClient } from '../../utils/client'
 import { Icon } from '../../utils/atoms'
 import { linkProps } from '../utils/rich/utils/link'
 import { collapseLook } from '../const'
-import { arrowDownward, arrowUpward, keyboardArrowDown, keyboardArrowUp } from '../icons'
+import { arrowDownward, arrowUpward, keyboardArrowDown, keyboardArrowUp } from '../utils/icons'
 import { stop } from '../../utils/atoms'
 import type { ElementEntry, SectionEntry } from '../types'
-import type { Placement } from '../utils/layout'
 import type { Scope } from './context'
+import type { Placement } from '../utils/layout/utils/grid'
 export const createGroup = (scope: Scope, parts: any) => {
         const { ai, m, input, usePid, useRow } = scope
         const ReadCell = ({ s, el, place, gspan, parent }: { s: SectionEntry; el: ElementEntry; place?: Placement; gspan?: number; parent?: string }) => {

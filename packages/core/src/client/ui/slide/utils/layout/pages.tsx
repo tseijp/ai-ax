@@ -1,4 +1,4 @@
-import type { Model } from '../../model'
+import type { Model } from './model'
 import type { PageEntry } from '../../types'
 export const createPages = (m: Model) => {
         const { ai, page, pages, pagePath, dropSubtree, dup, uid } = m
@@ -21,7 +21,12 @@ export const createPages = (m: Model) => {
                         ai.tx(() => ((ai[pagePath(id)] = { ...p, trashed: true }), ai.page === id && (ai.page = pages().find((q) => q.home && !q.trashed)?.id ?? pages().find((q) => !q.trashed && q.id !== id)?.id ?? id)))
                         return `trashed ${p.name}`
                 }
-                const targets = [id, ...pages().filter((q) => q.parent === id).map((q) => q.id)]
+                const targets = [
+                        id,
+                        ...pages()
+                                .filter((q) => q.parent === id)
+                                .map((q) => q.id),
+                ]
                 ai.tx(() => targets.forEach((pid) => dropSubtree(pagePath(pid))))
                 return `deleted ${p.name}`
         }
@@ -69,7 +74,7 @@ export const createPages = (m: Model) => {
         }
         const pickPage = ({ id }: { id: string }): string => {
                 if (id !== '' && !page(id)) return `not found: ${id}`
-                ai.tx(() => ((ai.pick = id), id !== '' && (ai.page = id)))
+                ai.tx(() => ((ai.pick = id), (ai.row = ''), id !== '' && (ai.page = id)))
                 return id === '' ? 'pick cleared' : `picked ${id}`
         }
         return { createPage, removePage, copyPage, movePage, patchPage, setPage, pickPage }

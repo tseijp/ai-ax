@@ -12,7 +12,7 @@ export const Frame = ({ drawer, close, dropRef, children }: AppProps) => (
         </div>
 )
 export const Main = ({ drop, from, children }: { drop?: string; from?: string; children: ReactNode }) => (
-        <main data-drop={drop} data-drop-from={from} data-drop-scope="" className="flex min-w-0 flex-1 flex-col overflow-y-auto pt-14 md:pt-0">
+        <main data-drop={drop} data-drop-from={from} data-drop-scope="" className="flex min-w-0 flex-1 flex-col overflow-y-auto pt-14 [scrollbar-gutter:stable] md:pt-0">
                 {children}
         </main>
 )
