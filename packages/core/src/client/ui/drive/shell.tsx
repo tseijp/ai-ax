@@ -146,7 +146,7 @@ export const shell = (ai: any, input: ShellInput = {}) => {
                                                 const isOpen = f.id === file
                                                 return (
                                                         <div key={f.id}>
-                                                                <Row depth={1} on={isOpen} open={isOpen && opened} turn={isOpen ? ui.foldTree(drive.tree.open) : undefined} icon={iconOf(spec.kinds, f, 'folder')} label={f.name} click={isOpen ? undefined : ui.pickFile(f)} dclick={ui.openFile(f)} rclick={ui.context(`files:${f.id}`)} dragRef={ui.grab(f.id, 'tree')}>
+                                                                <Row depth={1} on={isOpen} open={isOpen && opened} turn={isOpen ? ui.foldTree(drive.tree.open) : undefined} icon={iconOf(spec.kinds, f)} label={f.name} click={isOpen ? undefined : ui.pickFile(f)} dclick={ui.openFile(f)} rclick={ui.context(`files:${f.id}`)} dragRef={ui.grab(f.id, 'tree')}>
                                                                         <More id={`files:${f.id}`} items={treeMenuOf(f)} pick={ui.pickRow(f)} />
                                                                 </Row>
                                                                 {isOpen && opened && spec.leaf()}
