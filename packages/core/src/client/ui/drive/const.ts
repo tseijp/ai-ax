@@ -12,6 +12,7 @@ export const trashCrumb = 'ゴミ箱'
 export const bandLabel = 'テンプレート'
 export const searchLabel = '検索'
 export const emptyLabel = 'ファイルがありません'
+export const emptyChip = '項目がありません'
 export const unpinLabel = 'ピン留めを解除'
 export const cardCount = 4
 export const side = { row: 36, indent: 20, slot: 20, icon: 20, gap: 8, brand: 22, width: 233 }

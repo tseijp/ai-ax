@@ -1,6 +1,6 @@
 import { Chip, Icon } from '../../utils/atoms'
 import { icons } from '../icons'
-import { searchLabel } from '../const'
+import { emptyChip, searchLabel } from '../const'
 import type { ReactNode } from 'react'
 import type { ChipDef, SearchBox, ViewSwitch } from '../types'
 import type { Item } from '../../utils/atoms'
@@ -36,11 +36,12 @@ const Chip_ = ({ chip, value, items, set, open, flip, close }: { chip: ChipDef; 
         const id = `chip:${chip.id}`
         const label = value === '' ? chip.label : (items.find((m) => m.id === value)?.label ?? value)
         const idle = value === '' || chip.fixed
+        const list = items.length ? items : [{ id: '', label: emptyChip, disabled: true }]
         const pick = (m: Item) => {
                 close()
                 set(chip.id, m.id === value && !chip.fixed ? '' : m.id)
         }
-        return <Chip label={label} on={!idle} open={open === id && items.length > 0} flip={flip(id)} items={items} value={value} pick={pick} clear={() => set(chip.id, '')} />
+        return <Chip label={label} on={!idle} open={open === id} flip={flip(id)} items={list} value={value} pick={pick} clear={() => set(chip.id, '')} />
 }
 export const Chips = ({ chips, values, menus, set, lead, view, search, open, flip, close }: ChipsProps) => (
         <div className="shrink-0 pt-7">

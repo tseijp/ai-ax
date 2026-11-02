@@ -65,7 +65,11 @@ export const shell = (ai: any, input: ShellInput = {}) => {
                 const menu = (e: Entry, id: string, btn: string, size: number) => <More id={id} items={rowMenuOf(e)} pick={ui.pickRow(e)} cls="flex" btn={btn} size={size} />
                 const Insert = () => {
                         const out = typeof spec.popup === 'function' ? spec.popup() : spec.popup
-                        return <Popup items={Array.isArray(out) ? out : null} pick={ui.pickInsert}>{Array.isArray(out) ? null : out}</Popup>
+                        return (
+                                <Popup items={Array.isArray(out) ? out : null} pick={ui.pickInsert}>
+                                        {Array.isArray(out) ? null : out}
+                                </Popup>
+                        )
                 }
                 const Card = ({ e, sm, zone }: { e: Entry; sm?: boolean; zone: string }) => {
                         const { picked } = useClient(ai)
@@ -94,7 +98,8 @@ export const shell = (ai: any, input: ShellInput = {}) => {
                         const base = modeRows(files, mode, folder, kindsOf(spec.links, mode))
                         const rows = orderRows(chipRows(base, filters, query), mode)
                         const picks = mode === '' ? suggestRows(files, folder) : []
-                        const menus = { kind: kindMenu(spec.kinds), user: userMenu, updated: updatedMenu, ext: extsOf(base).map((x) => ({ id: x, label: `.${x}` })) }
+                        const shown = (list: Item[]) => (base.length ? list : [])
+                        const menus = { kind: kindMenu(spec.kinds).filter((m) => base.some((e) => e.kind === m.id)), user: shown(userMenu), updated: shown(updatedMenu), ext: extsOf(base).map((x) => ({ id: x, label: `.${x}` })) }
                         const suggest = (
                                 <Suggest count={picks.length}>
                                         {picks.map((e) => (
