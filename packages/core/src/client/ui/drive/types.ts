@@ -46,7 +46,7 @@ export interface Deps {
 }
 export interface ShellSpec {
         brand: Brand
-        kinds?: Record<string, Kind>
+        kinds: Record<string, Kind>
         links: NavLink[]
         cards: Item[] | (() => Item[])
         help: string[]

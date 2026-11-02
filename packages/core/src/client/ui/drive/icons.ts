@@ -7,15 +7,12 @@ import closeIcon from '@material-symbols/svg-400/outlined/close.svg?raw'
 import cloud from '@material-symbols/svg-400/outlined/cloud.svg?raw'
 import createNewFolder from '@material-symbols/svg-400/outlined/create_new_folder.svg?raw'
 import deleteIcon from '@material-symbols/svg-400/outlined/delete.svg?raw'
-import description from '@material-symbols/svg-400/outlined/description.svg?raw'
 import download from '@material-symbols/svg-400/outlined/download.svg?raw'
 import driveFolderUpload from '@material-symbols/svg-400/outlined/drive_folder_upload.svg?raw'
 import edit from '@material-symbols/svg-400/outlined/edit.svg?raw'
-import folder from '@material-symbols/svg-400/outlined/folder.svg?raw'
 import gridView from '@material-symbols/svg-400/outlined/grid_view.svg?raw'
 import help from '@material-symbols/svg-400/outlined/help.svg?raw'
 import home from '@material-symbols/svg-400/outlined/home.svg?raw'
-import image from '@material-symbols/svg-400/outlined/image.svg?raw'
 import info from '@material-symbols/svg-400/outlined/info.svg?raw'
 import keep from '@material-symbols/svg-400/outlined/keep.svg?raw'
 import keepFill from '@material-symbols/svg-400/outlined/keep-fill.svg?raw'
@@ -24,24 +21,20 @@ import leftPanelClose from '@material-symbols/svg-400/outlined/left_panel_close.
 import leftPanelOpen from '@material-symbols/svg-400/outlined/left_panel_open.svg?raw'
 import menuIcon from '@material-symbols/svg-400/outlined/menu.svg?raw'
 import moreVert from '@material-symbols/svg-400/outlined/more_vert.svg?raw'
-import movie from '@material-symbols/svg-400/outlined/movie.svg?raw'
 import openInNew from '@material-symbols/svg-400/outlined/open_in_new.svg?raw'
-import pictureAsPdf from '@material-symbols/svg-400/outlined/picture_as_pdf.svg?raw'
 import redoIcon from '@material-symbols/svg-400/outlined/redo.svg?raw'
 import restoreFromTrash from '@material-symbols/svg-400/outlined/restore_from_trash.svg?raw'
 import schedule from '@material-symbols/svg-400/outlined/schedule.svg?raw'
 import searchIcon from '@material-symbols/svg-400/outlined/search.svg?raw'
 import settings from '@material-symbols/svg-400/outlined/settings.svg?raw'
 import sync from '@material-symbols/svg-400/outlined/sync.svg?raw'
-import table from '@material-symbols/svg-400/outlined/table.svg?raw'
 import undoIcon from '@material-symbols/svg-400/outlined/undo.svg?raw'
 import unfoldMore from '@material-symbols/svg-400/outlined/unfold_more.svg?raw'
 import uploadFile from '@material-symbols/svg-400/outlined/upload_file.svg?raw'
 import viewList from '@material-symbols/svg-400/outlined/view_list.svg?raw'
 import visibilityOff from '@material-symbols/svg-400/outlined/visibility_off.svg?raw'
 export const icons = {
-        add, arrowBack, arrowDropDown, check, chevronRight, closeIcon, cloud, createNewFolder, deleteIcon, description,
-        download, driveFolderUpload, edit, folder, gridView, help, home, image, info, keep, keepFill, keyboard,
-        leftPanelClose, leftPanelOpen, menuIcon, moreVert, movie, openInNew, pictureAsPdf, redoIcon, restoreFromTrash,
-        schedule, searchIcon, settings, sync, table, undoIcon, unfoldMore, uploadFile, viewList, visibilityOff,
+        add, arrowBack, arrowDropDown, check, chevronRight, closeIcon, cloud, createNewFolder, deleteIcon, download, driveFolderUpload, edit, gridView, help, home, info, keep, keepFill, keyboard,
+        leftPanelClose, leftPanelOpen, menuIcon, moreVert, openInNew, redoIcon, restoreFromTrash,
+        schedule, searchIcon, settings, sync, undoIcon, unfoldMore, uploadFile, viewList, visibilityOff,
 }

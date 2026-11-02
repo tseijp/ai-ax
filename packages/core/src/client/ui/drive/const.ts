@@ -1,8 +1,7 @@
 import { icons } from './icons'
-import { mute } from '../utils/atoms'
 import type { Item } from '../utils/atoms'
 import type { Entry } from './types'
-import type { ChipDef, Kind, NavLink } from './types'
+import type { ChipDef, NavLink } from './types'
 export const storageName = 'STORAGE'
 export const folderAsk = '新しいフォルダ'
 export const folderDefault = '無題のフォルダ'
@@ -25,14 +24,6 @@ export const links: Record<string, Partial<NavLink>> = {
         recent: { icon: icons.schedule, label: '最近使用したファイル' },
         trash: { icon: icons.deleteIcon, label: 'ゴミ箱' },
         storage: { icon: icons.cloud, label: '保存容量' },
-}
-export const kinds: Record<string, Kind> = {
-        folder: { icon: icons.folder, color: mute },
-        pdf: { icon: icons.pictureAsPdf, color: '#EA4335' },
-        mp4: { icon: icons.movie, color: '#EA4335' },
-        jpg: { icon: icons.image, color: '#EA4335' },
-        xlsx: { icon: icons.table, color: '#33A854' },
-        file: { icon: icons.description, color: mute },
 }
 export const pageTitles: Record<string, string> = { settings: '設定', help: 'ヘルプ', shortcuts: 'キーボードショートカット' }
 export const chips: ChipDef[] = [
