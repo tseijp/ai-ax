@@ -2,7 +2,21 @@ import type { Obj } from 'ai-ax'
 import type { Entry, Storage } from '../../types'
 const TRASH = '.trash'
 const OWNER = '自分'
-const KINDS = ['folder', 'pdf', 'mp4', 'jpg', 'xlsx', 'file']
+const CATEGORIES: Record<string, string[]> = {
+        image: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'bmp', 'avif', 'heic'],
+        video: ['mp4', 'mov', 'webm', 'mkv', 'avi', 'm4v'],
+        audio: ['mp3', 'wav', 'm4a', 'aac', 'flac', 'ogg'],
+        pdf: ['pdf'],
+        sheet: ['xlsx', 'xls', 'csv', 'tsv', 'numbers'],
+        doc: ['doc', 'docx', 'odt', 'rtf', 'pages'],
+        slide: ['ppt', 'pptx', 'key', 'odp'],
+        archive: ['zip', 'tar', 'gz', '7z', 'rar'],
+        code: ['js', 'mjs', 'ts', 'tsx', 'jsx', 'py', 'json', 'yaml', 'yml', 'xml', 'html', 'css', 'sh'],
+        text: ['txt', 'md', 'log'],
+        font: ['ttf', 'otf', 'woff', 'woff2'],
+}
+const LEGACY = ['jpg', 'mp4', 'xlsx']
+const KINDS = ['folder', 'file', ...LEGACY, ...Object.keys(CATEGORIES)]
 const QUOTA = 15360
 const GB = 1073741824
 const MB = 1048576
@@ -43,13 +57,9 @@ const ancestors = (id: string): string[] =>
                 .map((_, i, segs) => segs.slice(0, i + 1).join('/'))
                 .filter((dir) => dir !== TRASH)
 const extOf = (name: string) => (name.includes('.') ? (name.split('.').pop() ?? '').toLowerCase() : '')
-const kindOf = (name: string) => {
+const kindOf = (name: string): string => {
         const ext = extOf(name)
-        if (ext === 'pdf') return 'pdf'
-        if (ext === 'mp4' || ext === 'mov' || ext === 'webm') return 'mp4'
-        if (ext === 'jpg' || ext === 'jpeg' || ext === 'png' || ext === 'gif') return 'jpg'
-        if (ext === 'xlsx' || ext === 'xls' || ext === 'csv') return 'xlsx'
-        return 'file'
+        return Object.keys(CATEGORIES).find((k) => CATEGORIES[k].includes(ext)) ?? 'file'
 }
 const isFolder = (e: { kind: string }) => e.kind.startsWith('folder')
 const isEditor = (kind: string) => !KINDS.includes(kind)
@@ -58,7 +68,8 @@ const entryOf = (o: Obj, prev?: Entry): Entry => {
         const trashed = id.startsWith(`${TRASH}/`)
         const rel = trashed ? id.slice(TRASH.length + 1) : id
         const name = basename(rel)
-        const kind = o.kind ?? prev?.kind ?? (o.path.endsWith('/') ? 'folder' : kindOf(name))
+        const given = o.kind ?? prev?.kind
+        const kind = given && isEditor(given) ? given : o.path.endsWith('/') ? 'folder' : kindOf(name)
         const size = kind.startsWith('folder') ? '—' : sizeOf(o.size)
         return { owner: OWNER, ...prev, id, name, kind, date: stamp(o.date), iso: o.date, size, bytes: o.size, parent: parentOf(rel), trashed }
 }
