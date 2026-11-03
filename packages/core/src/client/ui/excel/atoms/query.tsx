@@ -28,6 +28,7 @@ export const ColPick = ({ cols, flip, menu, picked, act }: PickProps & { picked:
 }
 export const SortPick = ({ cols, flip, menu, close, col, dir, act }: PickProps & { col: string; dir: string }) => {
         const found = cols.find((c) => c.id === col)
-        if (col) return <Chip label={found?.name ?? col} on open={false} flip={() => act('set_sort', { col })} items={[]} pick={() => {}} clear={() => act('set_sort', { col: '', dir: 'asc' })} tail={dir === 'desc' ? arrowDownward : arrowUpward} />
-        return <Chip label={sortLabel} on={false} open={menu === 'excel:sort'} flip={flip('excel:sort')} items={colItems(cols)} value={col} pick={(m) => (close(), act('set_sort', { col: m.id }))} />
+        const tail = col ? (dir === 'desc' ? arrowDownward : arrowUpward) : undefined
+        const items = colItems(cols).map((m) => (m.id === col ? { ...m, tail: dir === 'desc' ? arrowUpward : arrowDownward } : m))
+        return <Chip label={col ? (found?.name ?? col) : sortLabel} on={!!col} open={menu === 'excel:sort'} flip={flip('excel:sort')} items={items} value={col} pick={(m) => (close(), act('set_sort', { col: m.id }))} clear={() => act('set_sort', { col: '', dir: 'asc' })} tail={tail} />
 }

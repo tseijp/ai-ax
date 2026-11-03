@@ -1,3 +1,4 @@
+import { lastPageLabel } from '../../const'
 import type { Model } from './model'
 import type { PageEntry } from '../../types'
 export const createPages = (m: Model) => {
@@ -17,6 +18,7 @@ export const createPages = (m: Model) => {
                 const p = page(id)
                 if (!p) return `not found: ${id}`
                 if (p.home) return 'ホームページは削除できません'
+                if (!p.trashed && pages().filter((q) => !q.trashed).length <= 1) return lastPageLabel
                 if (!p.trashed) {
                         ai.tx(() => ((ai[pagePath(id)] = { ...p, trashed: true }), ai.page === id && (ai.page = pages().find((q) => q.home && !q.trashed)?.id ?? pages().find((q) => !q.trashed && q.id !== id)?.id ?? id)))
                         return `trashed ${p.name}`

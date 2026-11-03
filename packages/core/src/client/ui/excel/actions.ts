@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { COLS, ROWS, indexOf } from './const'
 import { addr, laneAt, lanesOf, norm, readCell, writeCell } from './utils/lanes'
+import { queryOf, stamped } from './utils/values'
 import type { Ai } from 'ai-ax'
 import type { ExcelActions, Sheet } from './types'
 const col = z.string().describe('列 (A〜AI。方眼紙の 1 マスの文字)')
@@ -104,10 +105,10 @@ export const actions = <T extends object>(a: Ai<T>, sheet: (ai: any) => Sheet): 
                         '列を削除し、その列の入力済みの値も取り除く',
                         { col },
                 )
-                .action('set_filter', ({ col: c, value }: { col: string; value: string }, ai: any) => (ai.tx(() => ((ai.filterCol = c), (ai.filterVal = value))), c === '' ? 'filter cleared' : `filter: ${c} = ${value}`), 'menu 行の [行 ▼] (table 表示): 列の値が一致する行だけを表示する。空文字で解除', { col: z.string().describe('列 id。空文字で解除'), value: z.string().describe('一致させる値') })
-                .action('set_shown', ({ cols }: { cols: string[] }, ai: any) => ((ai.shown = cols), cols.length ? `shown: ${cols.join(', ')}` : 'all cols'), 'menu 行の [列 ▼]: 表示する列を絞る。空配列で全列', { cols: z.array(z.string()).describe('列 id の配列') })
-                .action('set_sort', ({ col: c, dir }: { col: string; dir?: 'asc' | 'desc' }, ai: any) => (ai.tx(() => ((ai.sortDir = dir ?? (ai.sortCol === c && ai.sortDir === 'asc' ? 'desc' : 'asc')), (ai.sortCol = c))), c === '' ? 'sort cleared' : `sort: ${c} ${ai.sortDir}`), 'menu 行の [並べ替え ▼]: 列で並べ替える。同じ列を再指定すると昇順 / 降順が反転する。空文字で解除', { col: z.string().describe('列 id。空文字で解除'), dir: z.enum(['asc', 'desc']).optional().describe('方向') })
-                .action('set_group', ({ col: c, value }: { col: string; value?: string }, ai: any) => (ai.tx(() => ((ai.group = c), (ai.groupVal = c === '' ? '' : (value ?? '')))), c === '' ? 'group cleared' : `group: ${c}${value ? ` / ${value}` : ''}`), 'menu 行の [行 ▼] (item 表示): 列を選び、さらに値を選ぶと item 一覧がその列の値ごとの kanban (縦の列) になる。value は先頭に表示する列 (lane)。空文字で解除', { col: z.string().describe('列 id。空文字で解除'), value: z.string().optional().describe('先頭に表示する値 (lane)') })
+                .action('set_filter', ({ col: c, value }: { col: string; value: string }, ai: any) => (ai.tx(() => Object.assign(ai, stamped(ai, { filterCol: c, filterVal: value }))), c === '' ? 'filter cleared' : `filter: ${c} = ${value}`), 'menu 行の [行 ▼] (table 表示): 列の値が一致する行だけを表示する。空文字で解除', { col: z.string().describe('列 id。空文字で解除'), value: z.string().describe('一致させる値') })
+                .action('set_shown', ({ cols }: { cols: string[] }, ai: any) => (ai.tx(() => Object.assign(ai, stamped(ai, { shown: cols }))), cols.length ? `shown: ${cols.join(', ')}` : 'all cols'), 'menu 行の [列 ▼]: 表示する列を絞る。空配列で全列', { cols: z.array(z.string()).describe('列 id の配列') })
+                .action('set_sort', ({ col: c, dir }: { col: string; dir?: 'asc' | 'desc' }, ai: any) => (ai.tx(() => Object.assign(ai, stamped(ai, { sortCol: c, sortDir: dir ?? (queryOf(ai).sortCol === c && queryOf(ai).sortDir === 'asc' ? 'desc' : 'asc') }))), c === '' ? 'sort cleared' : `sort: ${c} ${ai.sortDir}`), 'menu 行の [並べ替え ▼]: 列で並べ替える。同じ列を選ぶと昇順 / 降順が反転し、別の列を選ぶとその列の昇順になる。空文字で解除', { col: z.string().describe('列 id。空文字で解除'), dir: z.enum(['asc', 'desc']).optional().describe('方向') })
+                .action('set_group', ({ col: c, value }: { col: string; value?: string }, ai: any) => (ai.tx(() => Object.assign(ai, stamped(ai, { group: c, groupVal: c === '' ? '' : (value ?? '') }))), c === '' ? 'group cleared' : `group: ${c}${value ? ` / ${value}` : ''}`), 'menu 行の [行 ▼] (item 表示): 列を選び、さらに値を選ぶと item 一覧がその列の値ごとの kanban (縦の列) になる。value は先頭に表示する列 (lane)。空文字で解除', { col: z.string().describe('列 id。空文字で解除'), value: z.string().optional().describe('先頭に表示する値 (lane)') })
                 .action(
                         'set_bar',
                         ({ row: r, from, to }: { row: number; from: string; to: string }, ai: any) => {

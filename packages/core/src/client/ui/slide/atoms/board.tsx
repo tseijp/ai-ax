@@ -24,6 +24,11 @@ export const sortPages = (list: PageEntry[], order: string): PageEntry[] => {
         if (order === 'reverse') return tree.reverse()
         return tree
 }
+export const sortRows = <T extends { name: string }>(list: T[], order: string): T[] => {
+        if (order === 'name') return [...list].sort((a, b) => a.name.localeCompare(b.name))
+        if (order === 'reverse') return [...list].reverse()
+        return list
+}
 export const shownPages = (all: PageEntry[], pick: string, order: string): PageEntry[] => {
         const alive = all.filter((p) => !p.trashed)
         if (pick) return alive.filter((p) => p.id === pick)
@@ -32,14 +37,14 @@ export const shownPages = (all: PageEntry[], pick: string, order: string): PageE
 export const createBoard = (scope: Scope, parts: any) => {
         const { ai, m, input } = scope
         const rowsOf = (pid: string) => input.rows?.(pid) ?? []
-        const cardsOf = (pages: PageEntry[], pick: string, row: string): Card[] => {
+        const cardsOf = (pages: PageEntry[], pick: string, row: string, order = 'tree'): Card[] => {
                 if (!pick) return pages.map((p) => ({ p, row: rowsOf(p.id)[0]?.id ?? '' }))
                 const p = pages.find((x) => x.id === pick)
                 if (!p) return []
                 const rows = rowsOf(p.id)
                 if (row && rows.some((r) => r.id === row)) return [{ p, row }]
                 if (rows.length === 0) return [{ p, row: '' }]
-                return rows.map((r) => ({ p, row: r.id }))
+                return sortRows(rows, order).map((r) => ({ p, row: r.id }))
         }
         const Deselect = () => {
                 useEffect(
@@ -92,7 +97,7 @@ export const createBoard = (scope: Scope, parts: any) => {
         const Board = ({ head, live = true, filter }: { head?: (p: PageEntry, cols: number) => ReactNode; live?: boolean; filter?: (p: PageEntry) => boolean }) => {
                 const { pick, order, cols, row } = useClient(ai)
                 const pages = shownPages(m.pages(), pick, order).filter(filter ?? (() => true))
-                const cards = cardsOf(pages, pick, row ?? '')
+                const cards = cardsOf(pages, pick, row ?? '', order)
                 const { ref, w } = useWidth()
                 const n = cards.length <= 1 ? 1 : Math.max(1, Math.min(fitCount(w), cards.length))
                 const gap = 16

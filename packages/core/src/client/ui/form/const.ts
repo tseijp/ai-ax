@@ -36,7 +36,7 @@ export const removeAsk = (n: number) => `入力済みの値が ${n} 件ありま
 export const requiredLabel = '必須'
 export const optionsLabel = '選択肢'
 export const nameLabel = '名前'
-export const rowName = (id: string) => `行 ${id.slice(1)}`
+export const rowName = (n: number) => `行 ${n}`
 export const cardWidth = 264
 export const laneMax = 4
 export const rowMenu = (r: { pinned?: boolean; trashed?: boolean }): Item[] =>

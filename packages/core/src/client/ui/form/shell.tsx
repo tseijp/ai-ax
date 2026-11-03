@@ -20,7 +20,7 @@ export const shell = (ai: any, input: FormInput, ui: FormUi) => {
         const f = createForm(ai, input)
         const { rowed, listed, visibleCols } = createQuery(f)
         const sheet = createSheet(f)
-        const rows = (pid: string) => f.alive(pid).map((r) => ({ id: r.id, name: f.titleOf(r, pid) || rowName(r.id) }))
+        const rows = (pid: string) => f.alive(pid).map((r, i) => ({ id: r.id, name: f.titleOf(r, pid) || rowName(i + 1) }))
         const FieldView = (p: FieldProps) => {
                 useClient(ai)
                 const r = p.row ? f.row(p.row, p.pid) : undefined
