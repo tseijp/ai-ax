@@ -23,26 +23,30 @@ const Desc = ({ m, value, check }: { m: Item; value?: string; check: string }) =
                 {value === m.id && <Icon name={check} size={18} color="#4185f4" />}
         </>
 )
-const Line = ({ m, value, check }: { m: Item; value?: string; check: string }) => (
+const Line = ({ m, value, check, lead }: { m: Item; value?: string; check: string; lead: boolean }) => (
         <>
                 {value === m.id && <Icon name={check} size={18} />}
                 {value !== m.id && m.icon && <Icon name={m.icon} size={18} color={m.color} className={m.color ? '' : 'text-mute'} />}
-                {value !== m.id && !m.icon && <span className="w-[18px] shrink-0" />}
+                {value !== m.id && !m.icon && lead && <span className="w-[18px] shrink-0" />}
                 <span className="truncate">{m.label}</span>
+                {m.tail && <Icon name={m.tail} size={18} className="ml-auto shrink-0 text-ink" />}
         </>
 )
-export const Pop = ({ cls = '', items = [], value, pick, style, check = checkIcon, children }: PopProps & { style?: any }) => (
-        <div className={`absolute z-50 rounded-xl border border-line bg-white py-2 text-ink shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${cls}`} style={style} onClick={stop}>
-                {children ??
-                        items.map((m) => (
-                                <div key={m.id} className={m.top ? 'mt-2 border-t border-line pt-2' : ''}>
-                                        <button disabled={m.disabled} onClick={() => pick?.(m)} className={`flex w-full items-center gap-3 px-4 text-left hover:bg-pale disabled:pointer-events-none disabled:opacity-40 ${m.desc ? 'py-2' : 'h-11'}`}>
-                                                {m.desc ? <Desc m={m} value={value} check={check} /> : <Line m={m} value={value} check={check} />}
-                                        </button>
-                                </div>
-                        ))}
-        </div>
-)
+export const Pop = ({ cls = '', items = [], value, pick, style, check = checkIcon, children }: PopProps & { style?: any }) => {
+        const lead = items.some((m) => !!m.icon || m.id === value)
+        return (
+                <div className={`absolute z-50 rounded-xl border border-line bg-white py-2 text-ink shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${cls}`} style={style} onClick={stop}>
+                        {children ??
+                                items.map((m) => (
+                                        <div key={m.id} className={m.top ? 'mt-2 border-t border-line pt-2' : ''}>
+                                                <button disabled={m.disabled} onClick={() => pick?.(m)} className={`flex w-full items-center gap-3 px-4 text-left hover:bg-pale disabled:pointer-events-none disabled:opacity-40 ${m.desc ? 'py-2' : 'h-11'}`}>
+                                                        {m.desc ? <Desc m={m} value={value} check={check} /> : <Line m={m} value={value} check={check} lead={lead} />}
+                                                </button>
+                                        </div>
+                                ))}
+                </div>
+        )
+}
 export const Drop = ({ items, value, pick, align = 'right', cls = 'w-72', point, check = checkIcon, children }: PopProps) => {
         const ref = useRef<HTMLSpanElement>(null)
         const [at, setAt] = useState<Placed | null>(null)

@@ -3,6 +3,7 @@ import { Grid as GridView } from './atoms/grid'
 import { ColPick as ColPickView, GroupPick as GroupPickView, RowPick as RowPickView, SortPick as SortPickView } from './atoms/query'
 import { COLS, csvAccept, letters } from './const'
 import { laneEnd, lanesOf, readCell } from './utils/lanes'
+import { queryOf } from './utils/values'
 import { fromCsv, toCsv } from './utils/csv'
 import { download, pickFiles } from '../utils/atoms'
 import type { QueryProps, Sheet } from './types'
@@ -36,17 +37,17 @@ export const shell = (ai: any, sheet: (a: any) => Sheet, name: () => string = ()
                 return <GridView sheet={s} sel={sel} editing={editing} menu={shellMenu} act={act} chart={chart} onChart={onChart} />
         }
         const RowPick = (props: QueryProps) => {
-                const { filterCol, filterVal } = useClient(ai)
-                return <RowPickView {...props} col={filterCol} val={filterVal} act={act} />
+                const q = queryOf(useClient(ai))
+                return <RowPickView {...props} col={q.filterCol} val={q.filterVal} act={act} />
         }
         const GroupPick = (props: QueryProps) => {
-                const { group, groupVal } = useClient(ai)
-                return <GroupPickView {...props} col={group} val={groupVal} act={act} />
+                const q = queryOf(useClient(ai))
+                return <GroupPickView {...props} col={q.group} val={q.groupVal} act={act} />
         }
-        const ColPick = (props: QueryProps) => <ColPickView {...props} picked={useClient(ai).shown ?? []} act={act} />
+        const ColPick = (props: QueryProps) => <ColPickView {...props} picked={queryOf(useClient(ai)).shown} act={act} />
         const SortPick = (props: QueryProps) => {
-                const { sortCol, sortDir } = useClient(ai)
-                return <SortPickView {...props} col={sortCol} dir={sortDir} act={act} />
+                const q = queryOf(useClient(ai))
+                return <SortPickView {...props} col={q.sortCol} dir={q.sortDir} act={act} />
         }
         return { ai, Grid, RowPick, GroupPick, ColPick, SortPick }
 }

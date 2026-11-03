@@ -1,5 +1,6 @@
 import { numeric } from '../../const'
-import type { ColDef, Query, Rowed } from '../../types'
+import type { ColDef, Query, QueryState, Rowed } from '../../types'
+const blank: QueryState = { filterCol: '', filterVal: '', shown: [], sortCol: '', sortDir: 'asc', group: '', groupVal: '', queryPage: '' }
 export const isNum = (v: string) => v.trim() !== '' && !Number.isNaN(Number(v.replace(/[,¥%]/g, '')))
 export const toNum = (v: string) => Number(String(v).replace(/[,¥%]/g, '')) || 0
 export const fmt = (kind: string, v: string): string => {
@@ -39,7 +40,8 @@ export const groupsOf = (col: ColDef | undefined, values: string[]): string[] =>
         if (col.kind === 'check') return ['true', 'false']
         return values
 }
-export const queryOf = (ai: any): Query => ({ filterCol: ai.filterCol ?? '', filterVal: ai.filterVal ?? '', shown: ai.shown ?? [], sortCol: ai.sortCol ?? '', sortDir: ai.sortDir ?? 'asc', group: ai.group ?? '' })
+export const queryOf = (ai: any): QueryState => (ai.queryPage === ai.page ? { filterCol: ai.filterCol ?? '', filterVal: ai.filterVal ?? '', shown: ai.shown ?? [], sortCol: ai.sortCol ?? '', sortDir: ai.sortDir ?? 'asc', group: ai.group ?? '', groupVal: ai.groupVal ?? '', queryPage: ai.page } : blank)
+export const stamped = (ai: any, patch: Partial<QueryState>): QueryState => ({ ...queryOf(ai), ...patch, queryPage: ai.page })
 export const search = <T>(rows: Rowed<T>[], text: string): Rowed<T>[] => {
         const q = text.toLowerCase()
         if (q === '') return rows

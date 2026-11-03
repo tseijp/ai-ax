@@ -12,7 +12,7 @@ export interface MoreProps {
         btn?: string
         size?: number
 }
-export const More = ({ items, pick, open, flip, point, cls = 'hidden md:flex', btn = 'h-8 w-8 hover:bg-line', size = 16 }: MoreProps) => (
+export const More = ({ items, pick, open, flip, point, cls = 'flex', btn = 'h-8 w-8 hover:bg-line', size = 16 }: MoreProps) => (
         <span data-ghost-hide="" className={`relative shrink-0 ${cls}`}>
                 <button onClick={flip} className={`flex cursor-pointer items-center justify-center rounded-full text-mute ${btn}`}>
                         <Icon name={moreVert} size={size} />

@@ -62,7 +62,7 @@ export const shell = (ai: any, input: ShellInput = {}) => {
         }
         const layout = (spec: ShellSpec) => {
                 const entry = (e: Entry, zone: string, id: string) => ({ e, k: kindOf(spec.kinds, e), dragRef: e.trashed ? undefined : ui.grab(e.id, zone), marks: marks(targetOf(e)), click: ui.selectRow(e), dclick: ui.openFile(e), rclick: ui.context(id) })
-                const menu = (e: Entry, id: string, btn: string, size: number) => <More id={id} items={rowMenuOf(e)} pick={ui.pickRow(e)} cls="flex" btn={btn} size={size} />
+                const menu = (e: Entry, id: string, btn: string, size: number) => <More id={id} items={rowMenuOf(e)} pick={ui.pickRow(e)} btn={btn} size={size} />
                 const Insert = () => {
                         const out = typeof spec.popup === 'function' ? spec.popup() : spec.popup
                         return (

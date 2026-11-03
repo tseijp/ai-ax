@@ -33,13 +33,13 @@ export const actions = <T extends object>(a: Ai<T>): Ai<T & SlideActions> => {
                         'ページの名前を変更する',
                         { id: pid, name: z.string().describe('新しい名前') },
                 )
-                .action('remove_page', p.removePage, 'ページをゴミ箱 (trashed) へ移す。trashed のページへ再実行すると key ごと完全削除する 2 段階削除。ホームページは削除できない', { id: pid })
+                .action('remove_page', p.removePage, 'ページをゴミ箱 (trashed) へ移す。trashed のページへ再実行すると key ごと完全削除する 2 段階削除。ホームページと、残る最後の 1 ページは削除できない', { id: pid })
                 .action('copy_page', p.copyPage, 'ページを sections ごと複製し「名前」のコピー としてすぐ下に作成する', { id: pid })
                 .action('move_page', p.movePage, 'ページ tree を編集する。parent で入れ子に、before で兄弟内の位置を指定する (drag 相当)', { id: pid, parent: z.string().optional().describe('新しい親ページ id。省略で root'), before: z.string().optional().describe('この id の前に挿入。省略で末尾') })
                 .action('set_page', p.setPage, '編集対象のページを切り替える (canvas がそのページの sections を表示する)', { id: pid })
                 .action('pick_page', p.pickPage, 'menu 行の [行 ▼] でページを 1 つ選び、そのページだけを main いっぱいに表示する。空文字で解除して複数ページの横並びへ戻る', { id: z.string().describe('ページ id。空文字で解除') })
                 .action('set_cols', ({ cols }: { cols: number }, ai: any) => ((ai.cols = Math.max(1, Math.min(TRACKS, Math.round(cols)))), `cols: ${ai.cols}`), 'menu 行の [− N +] で 12 grid の表示列数 (1〜12) を変える', { cols: z.number().describe('列数 1〜12') })
-                .action('set_order', ({ order }: { order: string }, ai: any) => ((ai.order = order), `order: ${order}`), '複数ページを横に並べる順番 (tree / updated / name / reverse) を設定する', { order: z.enum(['tree', 'updated', 'name', 'reverse']).describe('並べ替え') })
+                .action('set_order', ({ order }: { order: string }, ai: any) => ((ai.order = order), `order: ${order}`), '横並びの順番 (tree / updated / name / reverse) を設定する。page 未選択なら複数ページの順、page 選択中 (pick_page) ならその page の行 (instance) の順 (tree / updated は更新の新しい順、name は 1 つ目の文字列の値の順、reverse はその逆)。対象が 1 つ以下なら menu 行の [並べ替え ▼] は選べない', { order: z.enum(['tree', 'updated', 'name', 'reverse']).describe('並べ替え') })
                 .action('set_active', ({ id }: { id: string }, ai: any) => (id !== '' && !m.section(id) ? `not found: ${id}` : ((ai.active = id), id === '' ? 'active cleared' : `active: ${id}`)), 'アクティブなセクションを切り替える。挿入系はこのセクションの下に追加される', { id: z.string().describe('セクション id。空文字で解除') })
                 .action('set_zoom', ({ id }: { id: string }, ai: any) => ((ai.zoom = id), id ? `zoom: ${id}` : 'zoom closed'), 'レイアウト編集 (ページ全体を 90 度回転して 12 column 表示する拡大 view) を開閉する', { id: z.string().describe('セクション id。空文字で閉じる') })
                 .action('set_select', ({ id }: { id: string }, ai: any) => (ai.tx(() => Object.assign(ai, { selected: id, formatMenu: '', range: null, ...(id ? { active: id.split(':')[0] } : {}) })), id === '' ? 'selection cleared' : `selected: ${id}`), 'セクションまたはアイテムを選択する (選択枠とツールバーが出る)。"s1" でセクション、"s1:e2" でアイテム、空文字で解除', { id: z.string().describe('"セクションid" か "セクションid:アイテムid"。空文字で解除') })

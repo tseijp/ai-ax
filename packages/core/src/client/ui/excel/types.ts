@@ -49,6 +49,7 @@ export interface Rowed<T> {
 }
 export interface QueryState extends Query {
         groupVal: string
+        queryPage: string
 }
 export interface QueryActions {
         set_filter(input: { col: string; value: string }): Promise<string>

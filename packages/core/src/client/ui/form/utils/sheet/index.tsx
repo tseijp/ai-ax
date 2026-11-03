@@ -9,7 +9,7 @@ export const createQuery = (f: Form) => {
                 return f.alive(pid).map((r) => ({ row: { ...r, page: pid }, values: Object.fromEntries(cols.map((c) => [c.id, f.valueOf(r, c, pid)])) }))
         }
         const listed = (pid = ai.page): RowEntry[] => applyQuery(rowed(pid), f.cols(pid), queryOf(ai)).map((x) => x.row)
-        const visibleCols = (pid = ai.page): ColDef[] => shownCols(f.cols(pid), ai.shown ?? [])
+        const visibleCols = (pid = ai.page): ColDef[] => shownCols(f.cols(pid), queryOf(ai).shown)
         return { rowed, listed, visibleCols }
 }
 export const createSheet = (f: Form) => {
