@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { SHELL } from '../../../const'
+import { SHELL } from '../../../utils/const'
 import { mirror, owner, path, trash, tree, usage } from './utils/model'
 import { filterFiles, openFolder, redo, searchFiles, selectFile, setDisplay, setMode, setShellMenu, toggleBand, toggleBar, togglePin, toggleTree, undo } from './utils/state'
 import { shell } from './shell'

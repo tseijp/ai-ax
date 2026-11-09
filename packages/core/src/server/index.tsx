@@ -1,6 +1,6 @@
 import * as Y from 'yjs'
 import { YServer } from 'y-partyserver'
-import { SHELL } from './const'
+import { SHELL } from '../utils/const'
 import type { Ai, Config, Saved } from 'ai-ax'
 interface FileInput {
         path?: string

@@ -3,7 +3,7 @@ import { auth, userSub } from './auth'
 import { llm } from './llm'
 import { mcp } from './mcp'
 import { party } from './party'
-import { LLM_PATH, MCP_PATH } from '../const'
+import { LLM_PATH, MCP_PATH } from '../utils/const'
 import type { Ai, Config } from 'ai-ax'
 const AUTH_PATH = '/api/auth/'
 const isPage = (c: any) => c.req.method === 'GET' && !c.req.header('Upgrade') && !c.req.path.startsWith('/api/') && !c.req.path.startsWith('/parties/')
