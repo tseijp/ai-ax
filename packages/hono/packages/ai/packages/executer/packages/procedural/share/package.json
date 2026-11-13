@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/hono-ai-executer-procedural-share",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {}
+}

@@ -1,0 +1,43 @@
+{
+        "extends": "../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/hono-r2-compiler": [
+                                "./packages/compiler/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-compiler-declarative-tmp": [
+                                "./packages/compiler/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-compiler-procedural-share": [
+                                "./packages/compiler/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-compiler-declarative-tmp-declarative-tmp": [
+                                "./packages/compiler/packages/declarative/tmp/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-compiler-declarative-tmp-procedural-tmp": [
+                                "./packages/compiler/packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-executer": [
+                                "./packages/executer/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-executer-declarative-tmp": [
+                                "./packages/executer/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-executer-procedural-share": [
+                                "./packages/executer/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-executer-declarative-tmp-declarative-tmp": [
+                                "./packages/executer/packages/declarative/tmp/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-executer-declarative-tmp-procedural-tmp": [
+                                "./packages/executer/packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

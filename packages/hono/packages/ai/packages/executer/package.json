@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/hono-ai-executer",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/hono-ai-executer-declarative-tmp": "workspace:*",
+                "@ai-ax/hono-ai-executer-procedural-share": "workspace:*"
+        }
+}

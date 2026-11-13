@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/client-ui-plan-compiler",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/client-ui-plan-compiler-declarative-tmp": "workspace:*",
+                "@ai-ax/client-ui-plan-compiler-procedural-share": "workspace:*"
+        }
+}

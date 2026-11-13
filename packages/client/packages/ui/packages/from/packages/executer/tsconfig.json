@@ -1,0 +1,25 @@
+{
+        "extends": "../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-from-executer-declarative-tmp": [
+                                "./packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-executer-procedural-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-executer-declarative-tmp-declarative-tmp": [
+                                "./packages/declarative/tmp/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-executer-declarative-tmp-procedural-tmp": [
+                                "./packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}
