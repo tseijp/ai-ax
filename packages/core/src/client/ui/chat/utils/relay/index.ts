@@ -1,4 +1,4 @@
-import { LLM_PATH } from '../../../../../const'
+import { LLM_PATH } from '../../../../../utils/const'
 export interface StreamTool {
         server: string
         name: string

@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/client-ui-drive-executer",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/client-ui-drive-executer-declarative-tmp": "workspace:*",
+                "@ai-ax/client-ui-drive-executer-procedural-share": "workspace:*"
+        }
+}

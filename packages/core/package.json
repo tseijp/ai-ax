@@ -73,7 +73,7 @@
                 "README.md"
         ],
         "scripts": {
-                "build": "tsdown --config ../../tsdown.config.ts",
+                "build": "tsdown",
                 "mmd": "for f in concept stack grant; do mmdc -i media/$f.mmd -o media/$f.svg; done"
         },
         "devDependencies": {

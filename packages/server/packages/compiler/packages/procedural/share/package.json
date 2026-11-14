@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/server-compiler-procedural-share",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {}
+}

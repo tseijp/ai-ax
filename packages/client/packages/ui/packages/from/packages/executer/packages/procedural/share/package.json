@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/client-ui-from-executer-procedural-share",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {}
+}

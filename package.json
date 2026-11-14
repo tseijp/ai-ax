@@ -11,7 +11,8 @@
                 "build": "cd packages/core && npm run build",
                 "pub": "cd packages/core && npm publish",
                 "ls": "cd packages/core && npm publish --dry-run",
-                "mmd": "cd packages/core && npm run mmd"
+                "mmd": "cd packages/core && npm run mmd",
+                "pkg": "node projects/chore/src/pkg.mjs"
         },
         "workspaces": [
                 "packages/*",

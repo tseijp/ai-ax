@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/hono-r2-compiler",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/hono-r2-compiler-declarative-tmp": "workspace:*",
+                "@ai-ax/hono-r2-compiler-procedural-share": "workspace:*"
+        }
+}

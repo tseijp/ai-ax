@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/server-compiler-declarative-tmp",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/server-compiler-procedural-share": "workspace:*",
+                "@ai-ax/server-compiler-declarative-tmp-declarative-tmp": "workspace:*",
+                "@ai-ax/server-compiler-declarative-tmp-procedural-tmp": "workspace:*"
+        }
+}

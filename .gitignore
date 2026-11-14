@@ -145,3 +145,4 @@ vite.config.ts.timestamp-*
 # my created
 test-results
 tcss.css
+.DS_Store

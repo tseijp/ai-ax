@@ -1,0 +1,25 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/hono-r2-compiler-declarative-tmp": [
+                                "./packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-compiler-procedural-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-compiler-declarative-tmp-declarative-tmp": [
+                                "./packages/declarative/tmp/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/hono-r2-compiler-declarative-tmp-procedural-tmp": [
+                                "./packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

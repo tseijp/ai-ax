@@ -1,0 +1,46 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-share": [
+                                "../share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-compiler": [
+                                "./packages/compiler/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-compiler-declarative-tmp": [
+                                "./packages/compiler/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-compiler-procedural-share": [
+                                "./packages/compiler/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-compiler-declarative-tmp-declarative-tmp": [
+                                "./packages/compiler/packages/declarative/tmp/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-compiler-declarative-tmp-procedural-tmp": [
+                                "./packages/compiler/packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-executer": [
+                                "./packages/executer/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-executer-declarative-tmp": [
+                                "./packages/executer/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-executer-procedural-share": [
+                                "./packages/executer/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-executer-declarative-tmp-declarative-tmp": [
+                                "./packages/executer/packages/declarative/tmp/packages/declarative/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-from-executer-declarative-tmp-procedural-tmp": [
+                                "./packages/executer/packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}
