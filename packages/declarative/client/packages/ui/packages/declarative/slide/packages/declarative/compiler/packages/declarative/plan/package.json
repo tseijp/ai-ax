@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/client-ui-slide-compiler-plan",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/client-ui-slide-compiler-share": "workspace:*",
+                "@ai-ax/client-ui-slide-compiler-plan-tmp": "workspace:*",
+                "@ai-ax/client-ui-slide-compiler-plan-procedural-tmp": "workspace:*"
+        }
+}

@@ -1,0 +1,55 @@
+{
+        "extends": "../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-db-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-share": [
+                                "./packages/declarative/compiler/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-parse-tmp": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/declarative/tmp/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-parse-procedural-tmp": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-tmp": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/tmp/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-procedural-tmp": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/tmp/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-executer": [
+                                "./packages/declarative/executer/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-executer-tmp": [
+                                "./packages/declarative/executer/packages/declarative/tmp/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-executer-share": [
+                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-executer-tmp-tmp": [
+                                "./packages/declarative/executer/packages/declarative/tmp/packages/declarative/tmp/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-executer-tmp-procedural-tmp": [
+                                "./packages/declarative/executer/packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

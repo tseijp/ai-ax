@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/core-executer-tmp",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/core-executer-share": "workspace:*",
+                "@ai-ax/core-executer-tmp-tmp": "workspace:*",
+                "@ai-ax/core-executer-tmp-procedural-tmp": "workspace:*"
+        }
+}

@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/server-ai-executer",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/server-ai-share": "workspace:*",
+                "@ai-ax/server-ai-executer-tmp": "workspace:*",
+                "@ai-ax/server-ai-executer-share": "workspace:*"
+        }
+}

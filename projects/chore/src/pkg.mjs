@@ -8,7 +8,7 @@ const _SCOPE = '@ai-ax'
 
 const _GROUPS = ['declarative', 'procedural']
 
-const _SKIP = ['core']
+const _SKIP = ['_core']
 
 const _OWNED = { 'package.json': ['name', 'private', 'type', 'exports', 'dependencies'], 'tsconfig.json': ['extends', 'compilerOptions', 'include'] }
 
@@ -23,11 +23,14 @@ const _children = (dir) => _dirs(join(dir, 'packages')).flatMap((sub) => (_GROUP
 
 const _scan = (dir) => [dir, ..._children(dir).flatMap(_scan)]
 
-const _nameOf = (dir) =>
-        `${_SCOPE}/${relative(join(_ROOT, 'packages'), dir)
-                .split('/')
-                .filter((part) => part !== 'packages')
-                .join('-')}`
+const _isClash = (dir, name) => basename(dir) === 'procedural' && existsSync(join(dirname(dir), 'declarative', name))
+
+const _nameOf = (dir) => {
+        const parts = relative(join(_ROOT, 'packages'), dir).split('/')
+        const pathOf = (i) => join(_ROOT, 'packages', ...parts.slice(0, i + 1))
+        const isDropped = (part, i) => part === 'packages' || (_GROUPS.includes(part) && !_isClash(pathOf(i), parts[i + 1]))
+        return `${_SCOPE}/${parts.filter((part, i) => !isDropped(part, i)).join('-')}`
+}
 
 const _shareOf = (dir) => {
         const parent = dirname(dir)
@@ -35,7 +38,7 @@ const _shareOf = (dir) => {
         return share !== dir && existsSync(share) ? [share] : []
 }
 
-const _entryOf = (dir) => (existsSync(join(dir, 'src', 'index.tsx')) ? './src/index.tsx' : './src/index.ts')
+const _entryOf = (dir) => (basename(dirname(dir)) === 'declarative' ? './src/index.tsx' : './src/index.ts')
 
 const _relative = (to, from) => {
         const path = relative(from, to)
@@ -61,7 +64,7 @@ const _writeEntry = (pkg) => {
 }
 
 export const scanPackages = () => {
-        const dirs = _dirs(join(_ROOT, 'packages'))
+        const dirs = _children(_ROOT)
                 .filter((dir) => !_SKIP.includes(basename(dir)))
                 .flatMap(_scan)
         return dirs.map((dir) => ({ dir, name: _nameOf(dir), entry: join(dir, _entryOf(dir)), deps: [..._shareOf(dir), ..._children(dir)].map(_nameOf) }))

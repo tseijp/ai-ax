@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/server-db-compiler-parse",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/server-db-compiler-share": "workspace:*",
+                "@ai-ax/server-db-compiler-parse-tmp": "workspace:*",
+                "@ai-ax/server-db-compiler-parse-procedural-tmp": "workspace:*"
+        }
+}

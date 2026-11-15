@@ -1,0 +1,22 @@
+{
+        "extends": "../../../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-slide-compiler-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-slide-compiler-parse-tmp": [
+                                "./packages/declarative/tmp/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-slide-compiler-parse-procedural-tmp": [
+                                "./packages/procedural/tmp/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

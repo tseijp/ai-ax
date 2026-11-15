@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/hono-executer-tmp",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/hono-executer-share": "workspace:*",
+                "@ai-ax/hono-executer-tmp-tmp": "workspace:*",
+                "@ai-ax/hono-executer-tmp-procedural-tmp": "workspace:*"
+        }
+}

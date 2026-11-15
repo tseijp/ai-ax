@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/client-ui-form-executer-tmp",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/client-ui-form-executer-share": "workspace:*",
+                "@ai-ax/client-ui-form-executer-tmp-tmp": "workspace:*",
+                "@ai-ax/client-ui-form-executer-tmp-procedural-tmp": "workspace:*"
+        }
+}

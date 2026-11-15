@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/client-ui-drive-compiler-parse-tmp",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {}
+}
