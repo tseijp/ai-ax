@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/test-ui-compiler",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/test-ui-share": "workspace:*",
+                "@ai-ax/test-ui-compiler-parse": "workspace:*",
+                "@ai-ax/test-ui-compiler-plan": "workspace:*",
+                "@ai-ax/test-ui-compiler-share": "workspace:*"
+        }
+}

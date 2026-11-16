@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/test-ai",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/test-ai-compiler": "workspace:*",
+                "@ai-ax/test-ai-executer": "workspace:*",
+                "@ai-ax/test-ai-share": "workspace:*"
+        }
+}
