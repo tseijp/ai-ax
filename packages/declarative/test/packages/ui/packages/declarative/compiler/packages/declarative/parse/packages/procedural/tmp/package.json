@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/test-ui-compiler-parse-procedural-tmp",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}

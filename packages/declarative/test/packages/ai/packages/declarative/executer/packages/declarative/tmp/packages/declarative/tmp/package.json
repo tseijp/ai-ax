@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/test-ai-executer-tmp-tmp",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "dependencies": {}
-}

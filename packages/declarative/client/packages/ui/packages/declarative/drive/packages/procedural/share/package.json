@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-drive-share",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}

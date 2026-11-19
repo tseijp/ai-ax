@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-form-executer-tmp-procedural-tmp",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}

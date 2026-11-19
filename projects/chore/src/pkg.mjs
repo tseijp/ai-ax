@@ -8,7 +8,7 @@ const _SCOPE = '@ai-ax'
 
 const _GROUPS = ['declarative', 'procedural']
 
-const _SKIP = ['_core']
+const _SKIP = ['core']
 
 const _OWNED = { 'package.json': ['name', 'private', 'type', 'exports', 'dependencies'], 'tsconfig.json': ['extends', 'compilerOptions', 'include'] }
 

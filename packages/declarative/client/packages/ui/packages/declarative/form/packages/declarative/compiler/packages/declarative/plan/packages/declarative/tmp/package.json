@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-form-compiler-plan-tmp",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "dependencies": {}
-}
