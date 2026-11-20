@@ -34,6 +34,7 @@ export interface Sheet {
         free?: Free
         bars?: () => Bar[]
         setBar?: (bar: Bar) => void
+        view?: (col: number, row: number) => any
 }
 export interface Query {
         filterCol: string
