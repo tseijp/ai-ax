@@ -1,4 +1,4 @@
-import type * as Rich from '../../utils/rich'
+import type * as Rich from '../rich'
 import type { Model } from './model'
 const toggles = ['bold', 'italic', 'underline', 'strike', 'code']
 const valued = ['color', 'font', 'size', 'highlight']

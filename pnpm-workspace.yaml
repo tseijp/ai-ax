@@ -3,7 +3,7 @@ allowBuilds:
         sharp: true
         workerd: true
 packages:
-        - 'packages/*'
+        - 'packages/**'
         - 'projects/*'
 minimumReleaseAgeExclude:
         - ai-ax

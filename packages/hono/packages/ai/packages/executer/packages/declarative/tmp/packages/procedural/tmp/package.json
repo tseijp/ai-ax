@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/hono-ai-executer-declarative-tmp-procedural-tmp",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}

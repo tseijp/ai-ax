@@ -1,6 +1,6 @@
 import * as Y from 'yjs'
 import { uid } from '../../../utils/atoms'
-import { build } from '../../utils/rich/frag'
+import { build } from '../rich/frag'
 import { compress, flow } from './utils/grid'
 import type { ElementEntry, PageEntry, SectionEntry } from '../../types'
 import type { Placement } from './utils/grid'

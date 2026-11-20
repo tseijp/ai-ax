@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-chat-compiler-declarative-tmp-declarative-tmp",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}

@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/hono-ai-compiler-declarative-tmp-declarative-tmp",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}
