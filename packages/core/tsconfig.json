@@ -5,6 +5,7 @@
                 "declaration": true,
                 "emitDeclarationOnly": true,
                 "lib": ["ESNext", "DOM"],
+                "types": [],
                 "jsx": "react-jsx",
                 "jsxImportSource": "react"
         },
