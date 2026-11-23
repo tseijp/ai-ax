@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/test-db-compiler",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/test-db-share": "workspace:*",
+                "@ai-ax/test-db-compiler-parse": "workspace:*",
+                "@ai-ax/test-db-compiler-plan": "workspace:*",
+                "@ai-ax/test-db-compiler-share": "workspace:*"
+        }
+}

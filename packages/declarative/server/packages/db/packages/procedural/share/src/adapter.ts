@@ -1,0 +1,52 @@
+import type { Part, Store } from './types.ts'
+
+const _hex = (bytes: ArrayBuffer) => [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('')
+
+export const r2Store = (bucket: any, prefix: string): Store => ({
+        async get(key, offset = 0, length) {
+                const found = await bucket.get(`${prefix}/${key}`, { range: length === undefined ? { offset } : { offset, length } })
+                if (!found) return null
+                return { bytes: new Uint8Array(await found.arrayBuffer()), tag: found.etag }
+        },
+        async put(key, bytes, tag) {
+                const onlyIf = new Headers(tag ? { 'if-match': `"${tag}"` } : { 'if-none-match': '*' })
+                const saved = await bucket.put(`${prefix}/${key}`, bytes, { onlyIf })
+                return saved ? saved.etag : null
+        },
+        delete: (keys) => bucket.delete(keys.map((key) => `${prefix}/${key}`)),
+})
+
+export const memStore = (seed: Record<number, Part> = {}): Store & { dump(): Record<number, Part> } => {
+        const _objects = new Map<number, Part>(Object.entries(seed).map(([key, part]) => [Number(key), { bytes: part.bytes.slice(), tag: part.tag }]))
+        let _count = 0
+        return {
+                async get(key, offset = 0, length) {
+                        const found = _objects.get(key)
+                        if (!found) return null
+                        return { bytes: found.bytes.slice(offset, length === undefined ? undefined : offset + length), tag: found.tag }
+                },
+                async put(key, bytes, tag) {
+                        if ((_objects.get(key)?.tag ?? '') !== tag) return null
+                        _objects.set(key, { bytes: bytes.slice(), tag: `t${++_count}` })
+                        return _objects.get(key)!.tag
+                },
+                async delete(keys) {
+                        keys.forEach((key) => _objects.delete(key))
+                },
+                dump: () => Object.fromEntries([..._objects].map(([key, part]) => [key, { bytes: part.bytes.slice(), tag: part.tag }])),
+        }
+}
+
+export const r2Assets = (bucket: any, prefix: string) => ({
+        async put(bytes: Uint8Array, type: string) {
+                const id = _hex(await crypto.subtle.digest('SHA-256', bytes as any))
+                await bucket.put(`${prefix}/a/${id}`, bytes, { httpMetadata: { contentType: type } })
+                return id
+        },
+        get: (id: string) => bucket.get(`${prefix}/a/${id}`),
+        async wipe() {
+                const found = await bucket.list({ prefix: `${prefix}/` })
+                if (found.objects.length) await bucket.delete(found.objects.map((object: any) => object.key))
+                return found.objects.length
+        },
+})

@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/client-ui-drive-compiler",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/client-ui-drive-share": "workspace:*",
+                "@ai-ax/client-ui-drive-compiler-parse": "workspace:*",
+                "@ai-ax/client-ui-drive-compiler-plan": "workspace:*"
+        }
+}

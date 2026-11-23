@@ -1,7 +1,0 @@
-export { default as add } from '@material-symbols/svg-400/outlined/add.svg?raw'
-export { default as arrowDropDown } from '@material-symbols/svg-400/outlined/arrow_drop_down.svg?raw'
-export { default as check } from '@material-symbols/svg-400/outlined/check.svg?raw'
-export { default as closeIcon } from '@material-symbols/svg-400/outlined/close.svg?raw'
-export { default as keyboardArrowUp } from '@material-symbols/svg-400/outlined/keyboard_arrow_up.svg?raw'
-export { default as moreVert } from '@material-symbols/svg-400/outlined/more_vert.svg?raw'
-export { default as remove } from '@material-symbols/svg-400/outlined/remove.svg?raw'

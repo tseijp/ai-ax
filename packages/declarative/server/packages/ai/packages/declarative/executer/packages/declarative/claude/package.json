@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/server-ai-executer-claude",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/server-ai-executer-share": "workspace:*",
+                "@ai-ax/server-ai-executer-claude-sse": "workspace:*"
+        }
+}

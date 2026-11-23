@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/client-db",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/client-db-compiler": "workspace:*",
+                "@ai-ax/client-db-executer": "workspace:*",
+                "@ai-ax/client-db-share": "workspace:*"
+        }
+}

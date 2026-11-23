@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/client-ui-drive",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/client-ui-share": "workspace:*",
+                "@ai-ax/client-ui-drive-compiler": "workspace:*",
+                "@ai-ax/client-ui-drive-executer": "workspace:*",
+                "@ai-ax/client-ui-drive-share": "workspace:*"
+        }
+}

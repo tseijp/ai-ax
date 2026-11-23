@@ -1,0 +1,19 @@
+{
+        "extends": "../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-db-compiler-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-parse-check": [
+                                "./packages/procedural/check/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

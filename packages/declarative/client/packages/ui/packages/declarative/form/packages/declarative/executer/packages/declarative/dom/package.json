@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/client-ui-form-executer-dom",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {}
+}

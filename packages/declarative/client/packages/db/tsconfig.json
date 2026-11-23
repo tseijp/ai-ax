@@ -1,0 +1,52 @@
+{
+        "extends": "../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-db-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-share": [
+                                "./packages/declarative/compiler/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-parse-csv": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/csv/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-cursor": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/cursor/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-name": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/name/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-executer": [
+                                "./packages/declarative/executer/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-executer-dom": [
+                                "./packages/declarative/executer/packages/declarative/dom/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-executer-share": [
+                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-executer-state": [
+                                "./packages/declarative/executer/packages/declarative/state/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-executer-state-wire": [
+                                "./packages/declarative/executer/packages/declarative/state/packages/declarative/wire/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

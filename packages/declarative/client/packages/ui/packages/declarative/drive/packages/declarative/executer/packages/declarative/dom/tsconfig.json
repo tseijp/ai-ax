@@ -1,0 +1,19 @@
+{
+        "extends": "../../../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-drive-executer-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-drive-executer-dom-rows": [
+                                "./packages/procedural/rows/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

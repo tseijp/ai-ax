@@ -1,0 +1,31 @@
+{
+        "extends": "../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-ai-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-ai-executer-claude": [
+                                "./packages/declarative/claude/src/index.tsx"
+                        ],
+                        "@ai-ax/server-ai-executer-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-ai-executer-claude-sse": [
+                                "./packages/declarative/claude/packages/procedural/sse/src/index.ts"
+                        ],
+                        "@ai-ax/server-ai-executer-sandbox": [
+                                "./packages/declarative/sandbox/src/index.tsx"
+                        ],
+                        "@ai-ax/server-ai-executer-sandbox-wrap": [
+                                "./packages/declarative/sandbox/packages/procedural/wrap/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

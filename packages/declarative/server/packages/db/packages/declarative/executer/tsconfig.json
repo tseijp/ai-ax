@@ -1,0 +1,40 @@
+{
+        "extends": "../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-db-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite": [
+                                "./packages/declarative/sqlite/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executer-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-page": [
+                                "./packages/declarative/sqlite/packages/declarative/page/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-page-store": [
+                                "./packages/declarative/sqlite/packages/declarative/page/packages/declarative/store/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-page-store-codec": [
+                                "./packages/declarative/sqlite/packages/declarative/page/packages/declarative/store/packages/procedural/codec/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-page-frame": [
+                                "./packages/declarative/sqlite/packages/declarative/page/packages/procedural/frame/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-guard": [
+                                "./packages/declarative/sqlite/packages/procedural/guard/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-tree": [
+                                "./packages/declarative/tree/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

@@ -1,8 +1,0 @@
-export { watchVisibleCenter } from './center'
-export { watchDeselect } from './deselect'
-export { hideGuide, metricsOf, ptOf, rectOf, setRotated, showGuide, showHint, showLine } from './guide'
-export { createCellDrag, createItemDrag, createSectionDrag, itemSpot, sectionSpot } from './move'
-export { createResizer, snapHeight } from './resize'
-export type { Adjust, ItemSpot, Metrics, Probe } from './guide/types'
-export type { CellDragOpts, MoveOpts, SectionMoveOpts } from './move'
-export type { ResizeOpts, ResizeResult, Resizer } from './resize'

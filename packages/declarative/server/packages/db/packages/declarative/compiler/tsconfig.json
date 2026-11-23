@@ -1,0 +1,40 @@
+{
+        "extends": "../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-db-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-parse": [
+                                "./packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-parse-check": [
+                                "./packages/declarative/parse/packages/procedural/check/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-plan": [
+                                "./packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-sync": [
+                                "./packages/declarative/plan/packages/declarative/sync/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-share": [
+                                "./packages/declarative/plan/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-write": [
+                                "./packages/declarative/plan/packages/declarative/write/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-write-table": [
+                                "./packages/declarative/plan/packages/declarative/write/packages/declarative/table/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}
