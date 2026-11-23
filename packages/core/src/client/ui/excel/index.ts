@@ -8,7 +8,6 @@ import { applyQuery, groupsOf, matches, queryOf, search, shownCols, stamped, val
 import type { ExcelState } from './types'
 export * from './const'
 export * from './utils/values'
-export * from './utils/values'
 export * from './utils/lanes'
 export * from './utils/csv'
 export type { Bar, ColDef, ColKind, Editing, ExcelActions, ExcelState, Free, Query, QueryActions, QueryProps, QueryState, Rowed, Sel, Sheet } from './types'

@@ -1,7 +1,7 @@
 import { useClient } from '../utils/client'
 import { Grid as GridView } from './atoms/grid'
 import { ColPick as ColPickView, GroupPick as GroupPickView, RowPick as RowPickView, SortPick as SortPickView } from './atoms/query'
-import { COLS, csvAccept, letters } from './const'
+import { COLS, csvAccept } from './const'
 import { laneEnd, lanesOf, readCell } from './utils/lanes'
 import { queryOf } from './utils/values'
 import { fromCsv, toCsv } from './utils/csv'
@@ -18,7 +18,7 @@ export const shell = (ai: any, sheet: (a: any) => Sheet, name: () => string = ()
                 const s = sheet(a)
                 const lanes = lanesOf(s.cols())
                 const width = Math.max(laneEnd(lanes), COLS)
-                const grid = Array.from({ length: s.rows() + 1 }, (_, i) => letters.slice(0, width).map((_l, c) => readCell(s, lanes, c, i + 1)))
+                const grid = Array.from({ length: s.rows() + 1 }, (_, i) => Array.from({ length: width }, (_l, c) => readCell(s, lanes, c, i + 1)))
                 const trimmed = grid.map((line) =>
                         line.slice(
                                 0,

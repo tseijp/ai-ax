@@ -16,6 +16,7 @@ export interface TdProps {
         onMenu: (e: any) => void
         onChip: (e: any) => void
         onToggle: () => void
+        custom?: any
 }
 const Chip = ({ value, options, multi, onChip }: { value: string; options: string[]; multi: boolean; onChip: (e: any) => void }) => {
         const list = multi ? parts(value) : value ? [value] : []
@@ -30,13 +31,14 @@ const Chip = ({ value, options, multi, onChip }: { value: string; options: strin
                 </button>
         )
 }
-export const Td = ({ col, value, anchor, ranged, head, width, onDown, onEnter, onDouble, onMenu, onChip, onToggle }: TdProps) => {
-        const kind = head ? 'text' : (col?.kind ?? 'text')
+export const Td = ({ col, value, anchor, ranged, head, width, onDown, onEnter, onDouble, onMenu, onChip, onToggle, custom }: TdProps) => {
+        const kind = custom !== undefined ? 'custom' : head ? 'text' : (col?.kind ?? 'text')
         const chip = !head && choosy(kind)
         const al = head ? 'left' : alignOf(kind)
         const cls = `relative flex shrink-0 items-center overflow-hidden border-b border-r border-line px-1.5 text-[13px] ${ranged ? 'bg-[#e8f0fe]' : head ? 'bg-band font-bold text-mute' : 'bg-white'} ${anchor ? 'outline-2 -outline-offset-2 outline-ink z-10' : ''} ${al === 'right' ? 'justify-end' : al === 'center' ? 'justify-center' : ''}`
         return (
                 <div className={cls} style={{ width }} onMouseDown={onDown} onMouseEnter={onEnter} onDoubleClick={onDouble} onContextMenu={onMenu}>
+                        {kind === 'custom' && <div className="flex h-full min-w-0 flex-1 items-center">{custom}</div>}
                         {chip && <Chip value={value} options={col?.options ?? []} multi={kind === 'multi'} onChip={onChip} />}
                         {!chip && kind === 'check' && (
                                 <button onClick={onToggle} className={`flex h-[14px] w-[14px] items-center justify-center rounded-[2px] border ${value === 'true' ? 'border-ink bg-ink text-white' : 'border-edge bg-white'}`}>
@@ -49,7 +51,7 @@ export const Td = ({ col, value, anchor, ranged, head, width, onDown, onEnter, o
                                         <Icon name={openInNew} size={12} />
                                 </a>
                         )}
-                        {!chip && kind !== 'check' && !(kind === 'link' && value) && <span className={`truncate ${kind === 'date' || kind === 'datetime' ? 'text-[#0957d0]' : ''}`}>{fmt(kind, value)}</span>}
+                        {!chip && kind !== 'check' && kind !== 'custom' && !(kind === 'link' && value) && <span className={`truncate ${kind === 'date' || kind === 'datetime' ? 'text-[#0957d0]' : ''}`}>{fmt(kind, value)}</span>}
                         {head && col && col.kind !== 'text' && (
                                 <button onClick={onMenu} className="ml-auto shrink-0 text-mute">
                                         <Icon name={arrowDropDown} size={16} />

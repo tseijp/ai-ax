@@ -22,6 +22,7 @@
                 "@types/node": "^26.2.0",
                 "prettier": "3.9.6",
                 "tsdown": "0.22.14",
-                "typescript": "^7.0.2"
+                "typescript": "^7.0.2",
+                "unrun": "^0.3.1"
         }
 }

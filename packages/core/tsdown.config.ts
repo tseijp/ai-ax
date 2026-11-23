@@ -6,7 +6,6 @@ export default defineConfig({
                 index: 'src/index.ts',
                 client: 'src/client/index.tsx',
                 'client/ui': 'src/client/ui/index.ts',
-                'client/db': 'src/client/db/index.ts',
                 // 'client/ui/chat': 'src/client/ui/chat/index.ts',
                 // 'client/ui/drive': 'src/client/ui/drive/index.tsx',
                 // 'client/ui/excel': 'src/client/ui/excel/index.ts',

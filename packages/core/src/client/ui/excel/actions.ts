@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { COLS, ROWS, indexOf } from './const'
-import { addr, laneAt, lanesOf, norm, readCell, writeCell } from './utils/lanes'
+import { addr, laneAt, laneEnd, lanesOf, norm, readCell, writeCell } from './utils/lanes'
 import { queryOf, stamped } from './utils/values'
 import type { Ai } from 'ai-ax'
 import type { ExcelActions, Sheet } from './types'
 const col = z.string().describe('列 (A〜AI。方眼紙の 1 マスの文字)')
 const row = z.number().describe('行 (1 始まり。1 行目は列名)')
-const clampCol = (c: number) => Math.max(0, Math.min(COLS - 1, c))
-const clampRow = (r: number) => Math.max(1, Math.min(ROWS, r))
+const _clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
+const _bounds = (s: Sheet) => ({ cols: Math.max(COLS, laneEnd(lanesOf(s.cols()))), rows: Math.max(ROWS, s.rows() + 6) })
 export const actions = <T extends object>(a: Ai<T>, sheet: (ai: any) => Sheet): Ai<T & ExcelActions> =>
         (a as any)
                 .action(
@@ -25,7 +25,7 @@ export const actions = <T extends object>(a: Ai<T>, sheet: (ai: any) => Sheet): 
                         ({ col: c, row: r, values }: { col: string; row: number; values: string[][] }, ai: any) => {
                                 const s = sheet(ai)
                                 const c0 = indexOf(c)
-                                ai.tx(() => values.forEach((line, i) => line.forEach((v, j) => c0 + j < COLS && writeCell(s, lanesOf(s.cols()), c0 + j, r + i, v))))
+                                ai.tx(() => values.forEach((line, i) => line.forEach((v, j) => c0 + j < _bounds(s).cols && writeCell(s, lanesOf(s.cols()), c0 + j, r + i, v))))
                                 return `wrote ${values.length} rows from ${addr(c0, r)}`
                         },
                         '2 次元配列を左上 cell から一括で書く (csv の貼り付け相当)',
@@ -47,9 +47,10 @@ export const actions = <T extends object>(a: Ai<T>, sheet: (ai: any) => Sheet): 
                 .action(
                         'set_selection',
                         ({ col: c, row: r, endCol, endRow }: { col: string; row: number; endCol?: string; endRow?: number }, ai: any) => {
-                                const ci = clampCol(indexOf(c))
-                                const ri = clampRow(r)
-                                ai.tx(() => ((ai.sel = { col: ci, row: ri, endCol: endCol ? clampCol(indexOf(endCol)) : ci, endRow: endRow ? clampRow(endRow) : ri }), (ai.editing = null)))
+                                const b = _bounds(sheet(ai))
+                                const ci = _clamp(indexOf(c), 0, b.cols - 1)
+                                const ri = _clamp(r, 1, b.rows)
+                                ai.tx(() => ((ai.sel = { col: ci, row: ri, endCol: endCol ? _clamp(indexOf(endCol), 0, b.cols - 1) : ci, endRow: endRow ? _clamp(endRow, 1, b.rows) : ri }), (ai.editing = null)))
                                 return `selected ${addr(ci, ri)}${endCol ? `:${endCol}${endRow ?? ri}` : ''}`
                         },
                         'cell または範囲を選択する',
@@ -60,7 +61,7 @@ export const actions = <T extends object>(a: Ai<T>, sheet: (ai: any) => Sheet): 
                         ({ col: c, row: r, value }: { col?: string; row?: number; value?: string } = {}, ai: any) => {
                                 if (!c || r === undefined) return ((ai.editing = null), 'edit closed')
                                 const s = sheet(ai)
-                                const ci = clampCol(indexOf(c))
+                                const ci = _clamp(indexOf(c), 0, _bounds(s).cols - 1)
                                 ai.tx(() => ((ai.sel = { col: ci, row: r, endCol: ci, endRow: r }), (ai.editing = { col: ci, row: r, value: value ?? readCell(s, lanesOf(s.cols()), ci, r) })))
                                 return `editing ${addr(ci, r)}`
                         },

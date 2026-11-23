@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Drop, Icon, add, ask, check, closeIcon, confirm } from '../../utils/atoms'
-import { CELL, COLS, GUTTER, HEAD, ROWS, addChartLabel, addRowLabel, colMenu, insertColLabel, kindMenu, letters, nameAsk, optionsAsk, removeColAsk, removeColLabel, rowMenu } from '../const'
-import { inSel, laneAt, lanesOf, norm, readCell } from '../utils/lanes'
+import { CELL, COLS, GUTTER, HEAD, ROWS, addChartLabel, addRowLabel, colMenu, insertColLabel, kindMenu, letterOf, nameAsk, optionsAsk, removeColAsk, removeColLabel, rowMenu } from '../const'
+import { inSel, laneAt, laneEnd, lanesOf, norm, readCell } from '../utils/lanes'
+import { matches, parts } from '../utils/values'
 import { Editor, Td } from './cell'
 import { Bars } from './bars'
 import { barChart } from '../icons'
@@ -20,12 +21,7 @@ export interface GridProps {
 const optionItems = (col: ColDef | undefined, value: string): Item[] =>
         [{ id: '', label: '（空白）' }, ...(col?.options ?? []).map((o) => ({ id: o, label: o }))].map((m) => ({
                 ...m,
-                icon: value
-                        .split(',')
-                        .map((x) => x.trim())
-                        .includes(m.id)
-                        ? check
-                        : undefined,
+                icon: matches(value, m.id) ? check : undefined,
         }))
 const Resize = ({ onSpan }: { onSpan: (delta: number) => void }) => (
         <span
@@ -50,7 +46,7 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
         const cols = sheet.cols()
         const lanes = lanesOf(cols)
         const rows = Math.max(ROWS, sheet.rows() + 6)
-        const squares = Array.from({ length: COLS }, (_, i) => i)
+        const squares = Array.from({ length: Math.max(COLS, laneEnd(lanes)) }, (_, i) => i)
         const laneOf = (c: number) => laneAt(lanes, c)
         const colOf = (c: number) => {
                 const l = laneOf(c)
@@ -61,26 +57,26 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
         const value = (c: number, r: number) => readCell(sheet, lanes, c, r)
         const dated = (c: number, r: number) => !!sheet.setBar && !laneOf(c) && r > 1
         const pick = (c: number, r: number) => (e: any) => {
-                if (e.button === 2) return act('set_selection', { col: letters[c], row: r })
+                if (e.button === 2) return act('set_selection', { col: letterOf(c), row: r })
                 drag.current = true
                 ref.current?.focus()
-                if (e.shiftKey) return act('set_selection', { col: letters[sel.col], row: sel.row, endCol: letters[c], endRow: r })
-                act('set_selection', { col: letters[c], row: r })
+                if (e.shiftKey) return act('set_selection', { col: letterOf(sel.col), row: sel.row, endCol: letterOf(c), endRow: r })
+                act('set_selection', { col: letterOf(c), row: r })
         }
-        const over = (c: number, r: number) => () => drag.current && act('set_selection', { col: letters[sel.col], row: sel.row, endCol: letters[c], endRow: r })
+        const over = (c: number, r: number) => () => drag.current && act('set_selection', { col: letterOf(sel.col), row: sel.row, endCol: letterOf(c), endRow: r })
         useEffect(() => {
                 const up = () => (drag.current = false)
                 window.addEventListener('mouseup', up)
                 return () => window.removeEventListener('mouseup', up)
         }, [])
-        const open = (c: number, r: number) => (dated(c, r) ? act('set_bar', { row: r, from: letters[c], to: letters[c] }) : act('edit_cell', { col: letters[c], row: r }))
+        const open = (c: number, r: number) => (dated(c, r) ? act('set_bar', { row: r, from: letterOf(c), to: letterOf(c) }) : act('edit_cell', { col: letterOf(c), row: r }))
         const commit = (c: number, r: number) => (v: string, move: number) => {
-                if (v !== value(c, r)) act('set_cell', { col: letters[c], row: r, value: v })
+                if (v !== value(c, r)) act('set_cell', { col: letterOf(c), row: r, value: v })
                 act('edit_cell')
-                if (move) act('set_selection', { col: letters[c], row: Math.min(rows, r + move) })
+                if (move) act('set_selection', { col: letterOf(c), row: Math.min(rows, r + move) })
         }
         const step = (c: number, dc: number) => {
-                if (dc > 0) return Math.min(COLS - 1, startOf(c) + (laneOf(c)?.span ?? 1))
+                if (dc > 0) return Math.min(squares.length - 1, startOf(c) + (laneOf(c)?.span ?? 1))
                 if (dc < 0) return Math.max(0, startOf(startOf(c) - 1))
                 return c
         }
@@ -96,13 +92,13 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
                         const from = e.shiftKey && e.key !== 'Tab' ? { c: sel.endCol, r: sel.endRow } : { c: sel.col, r: sel.row }
                         const nc = step(from.c, dc)
                         const nr = Math.max(1, Math.min(rows, from.r + dr))
-                        if (e.shiftKey && e.key !== 'Tab') return act('set_selection', { col: letters[sel.col], row: sel.row, endCol: letters[nc], endRow: nr })
-                        return act('set_selection', { col: letters[nc], row: nr })
+                        if (e.shiftKey && e.key !== 'Tab') return act('set_selection', { col: letterOf(sel.col), row: sel.row, endCol: letterOf(nc), endRow: nr })
+                        return act('set_selection', { col: letterOf(nc), row: nr })
                 }
                 if (e.key === 'Enter' || e.key === 'F2') return (e.preventDefault(), open(sel.col, sel.row))
                 if (e.key === 'Delete' || e.key === 'Backspace') return (e.preventDefault(), act('clear_cells'))
-                if (e.key === ' ' && colOf(sel.col)?.kind === 'check') return (e.preventDefault(), act('set_cell', { col: letters[sel.col], row: sel.row, value: value(sel.col, sel.row) === 'true' ? 'false' : 'true' }))
-                if (e.key.length === 1 && !meta) return (e.preventDefault(), act('edit_cell', { col: letters[sel.col], row: sel.row, value: e.key }))
+                if (e.key === ' ' && colOf(sel.col)?.kind === 'check') return (e.preventDefault(), act('set_cell', { col: letterOf(sel.col), row: sel.row, value: value(sel.col, sel.row) === 'true' ? 'false' : 'true' }))
+                if (e.key.length === 1 && !meta) return (e.preventDefault(), act('edit_cell', { col: letterOf(sel.col), row: sel.row, value: e.key }))
         }
         const menuAt = (id: string, c: number, r: number) => (e: any) => {
                 e.preventDefault()
@@ -114,20 +110,17 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
         const pickOption = (c: number, r: number) => (m: Item) => {
                 const col = colOf(c)
                 const cur = value(c, r)
-                if (col?.kind !== 'multi') return (closePop(), act('set_cell', { col: letters[c], row: r, value: m.id }))
-                const parts = cur
-                        .split(',')
-                        .map((x) => x.trim())
-                        .filter(Boolean)
-                const next = m.id === '' ? [] : parts.includes(m.id) ? parts.filter((x) => x !== m.id) : [...parts, m.id]
-                act('set_cell', { col: letters[c], row: r, value: next.join(', ') })
+                if (col?.kind !== 'multi') return (closePop(), act('set_cell', { col: letterOf(c), row: r, value: m.id }))
+                const list = parts(cur)
+                const next = m.id === '' ? [] : list.includes(m.id) ? list.filter((x) => x !== m.id) : [...list, m.id]
+                act('set_cell', { col: letterOf(c), row: r, value: next.join(', ') })
         }
-        const removeCol = (c: number) => confirm(removeColAsk) && act('remove_col', { col: letters[c] })
+        const removeCol = (c: number) => confirm(removeColAsk) && act('remove_col', { col: letterOf(c) })
         const pickColMenu = (c: number) => (m: Item) => {
                 const col = colOf(c)
                 closePop()
-                if (m.id === 'sort-asc') return act('set_sort', { col: col?.id ?? letters[c], dir: 'asc' })
-                if (m.id === 'sort-desc') return act('set_sort', { col: col?.id ?? letters[c], dir: 'desc' })
+                if (m.id === 'sort-asc') return act('set_sort', { col: col?.id ?? letterOf(c), dir: 'asc' })
+                if (m.id === 'sort-desc') return act('set_sort', { col: col?.id ?? letterOf(c), dir: 'desc' })
                 if (m.id === 'group') return act('set_group', { col: col?.id ?? '' })
                 if (m.id === 'filter') return act('set_filter', { col: col?.id ?? '', value: value(c, sel.row) })
                 if (m.id === 'kind') return (setPop({ id: 'kind', col: c, row: 0 }), act('set_shell_menu', { id: `excel:kind:${c}:0` }))
@@ -135,7 +128,7 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
                         const text = ask(optionsAsk, (col?.options ?? []).join(', '))
                         if (text !== null)
                                 act('set_col', {
-                                        col: letters[c],
+                                        col: letterOf(c),
                                         options: text
                                                 .split(/[,、]/)
                                                 .map((x) => x.trim())
@@ -145,17 +138,17 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
                 }
                 if (m.id === 'rename') {
                         const name = ask(nameAsk, col?.name ?? '')
-                        if (name) act('set_col', { col: letters[c], name })
+                        if (name) act('set_col', { col: letterOf(c), name })
                         return
                 }
-                if (m.id === 'insert') return act('insert_col', { col: letters[c] })
+                if (m.id === 'insert') return act('insert_col', { col: letterOf(c) })
                 if (m.id === 'remove') return removeCol(c)
         }
         const pickRowMenu = (r: number) => (m: Item) => {
                 closePop()
                 if (m.id === 'insert') return act('add_table_row', { row: r })
                 if (m.id === 'remove') return act('remove_table_row', { row: r })
-                if (m.id === 'clear') return (act('set_selection', { col: 'A', row: r, endCol: letters[COLS - 1], endRow: r }), act('clear_cells'))
+                if (m.id === 'clear') return (act('set_selection', { col: 'A', row: r, endCol: letterOf(squares.length - 1), endRow: r }), act('clear_cells'))
         }
         const bars: Bar[] = (sheet.bars?.() ?? []).map((b) => ({ ...b, row: b.row + 2 }))
         const n = norm(sel)
@@ -168,15 +161,15 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
                                 <div className="sticky top-0 z-30 flex" style={{ height: HEAD }}>
                                         <div className="sticky left-0 z-40 shrink-0 border-b border-r border-line bg-band" style={{ width: GUTTER }} />
                                         {squares.map((c) => (
-                                                <div key={c} className={`relative flex shrink-0 cursor-pointer items-center justify-center border-b border-r border-line text-[11px] ${c >= n.col && c <= n.endCol ? 'bg-[#dbe3f5] text-ink' : 'bg-band text-mute'}`} style={{ width: CELL }} onClick={() => act('set_selection', { col: letters[c], row: 1, endCol: letters[c], endRow: rows })} onContextMenu={menuAt('col', c, 0)}>
-                                                        {letters[c]}
+                                                <div key={c} className={`relative flex shrink-0 cursor-pointer items-center justify-center border-b border-r border-line text-[11px] ${c >= n.col && c <= n.endCol ? 'bg-[#dbe3f5] text-ink' : 'bg-band text-mute'}`} style={{ width: CELL }} onClick={() => act('set_selection', { col: letterOf(c), row: 1, endCol: letterOf(c), endRow: rows })} onContextMenu={menuAt('col', c, 0)}>
+                                                        {letterOf(c)}
                                                         {isOpen('col', c, 0) && <Drop align="left" cls="w-56" items={colMenu(!!colOf(c) && !!sheet.setCol)} pick={pickColMenu(startOf(c))} />}
-                                                        {isOpen('kind', c, 0) && <Drop align="left" cls="w-48" items={kindMenu} value={colOf(c)?.kind} pick={(m) => (closePop(), act('set_col', { col: letters[startOf(c)], kind: m.id }))} />}
+                                                        {isOpen('kind', c, 0) && <Drop align="left" cls="w-48" items={kindMenu} value={colOf(c)?.kind} pick={(m) => (closePop(), act('set_col', { col: letterOf(startOf(c)), kind: m.id }))} />}
                                                 </div>
                                         ))}
                                         {sheet.setCol && selLane && (
                                                 <div className="absolute top-0 z-40 flex h-full items-center gap-0.5" style={{ left: hintLeft - 2 }}>
-                                                        <button title={insertColLabel} onClick={() => act('insert_col', { col: letters[selLane.start] })} className="flex h-5 w-5 items-center justify-center rounded-full border border-edge bg-white text-mute shadow hover:text-ink">
+                                                        <button title={insertColLabel} onClick={() => act('insert_col', { col: letterOf(selLane.start) })} className="flex h-5 w-5 items-center justify-center rounded-full border border-edge bg-white text-mute shadow hover:text-ink">
                                                                 <Icon name={add} size={14} />
                                                         </button>
                                                         <button title={removeColLabel} onClick={() => removeCol(selLane.start)} className="flex h-5 w-5 items-center justify-center rounded-full border border-edge bg-white text-mute shadow hover:text-[#c5221f]">
@@ -188,7 +181,7 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
                                 <div className="relative">
                                         {Array.from({ length: rows }, (_, i) => i + 1).map((r) => (
                                                 <div key={r} className="flex" style={{ height: CELL }}>
-                                                        <div className={`sticky left-0 z-20 flex shrink-0 cursor-pointer items-center justify-center border-b border-r border-line text-[11px] ${r >= n.row && r <= n.endRow ? 'bg-[#dbe3f5] text-ink' : 'bg-band text-mute'}`} style={{ width: GUTTER }} onClick={() => act('set_selection', { col: 'A', row: r, endCol: letters[COLS - 1], endRow: r })} onContextMenu={menuAt('row', 0, r)}>
+                                                        <div className={`sticky left-0 z-20 flex shrink-0 cursor-pointer items-center justify-center border-b border-r border-line text-[11px] ${r >= n.row && r <= n.endRow ? 'bg-[#dbe3f5] text-ink' : 'bg-band text-mute'}`} style={{ width: GUTTER }} onClick={() => act('set_selection', { col: 'A', row: r, endCol: letterOf(squares.length - 1), endRow: r })} onContextMenu={menuAt('row', 0, r)}>
                                                                 {r}
                                                                 {isOpen('row', 0, r) && <Drop align="left" cls="w-48" items={rowMenu} pick={pickRowMenu(r)} />}
                                                         </div>
@@ -198,8 +191,8 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
                                                                 const isHead = r === 1 && !!l
                                                                 return (
                                                                         <div key={c} className="relative shrink-0" style={{ width: widthOf(c) }}>
-                                                                                <Td col={colOf(c)} value={value(c, r)} anchor={sel.col === c && sel.row === r} ranged={inSel(sel, c, r) && !(sel.col === c && sel.row === r && n.col === n.endCol && n.row === n.endRow)} head={isHead || (r === 1 && !l)} width={widthOf(c)} onDown={pick(c, r)} onEnter={over(c, r)} onDouble={() => open(c, r)} onMenu={menuAt(isHead ? 'col' : 'cell', c, r)} onChip={menuAt('chip', c, r)} onToggle={() => act('set_cell', { col: letters[c], row: r, value: value(c, r) === 'true' ? 'false' : 'true' })} />
-                                                                                {isHead && sheet.setCol && <Resize onSpan={(d) => act('set_col', { col: letters[c], width: (l?.span ?? 1) + d })} />}
+                                                                                <Td col={colOf(c)} value={value(c, r)} anchor={sel.col === c && sel.row === r} ranged={inSel(sel, c, r) && !(sel.col === c && sel.row === r && n.col === n.endCol && n.row === n.endRow)} head={isHead || (r === 1 && !l)} width={widthOf(c)} onDown={pick(c, r)} onEnter={over(c, r)} onDouble={() => open(c, r)} onMenu={menuAt(isHead ? 'col' : 'cell', c, r)} onChip={menuAt('chip', c, r)} onToggle={() => act('set_cell', { col: letterOf(c), row: r, value: value(c, r) === 'true' ? 'false' : 'true' })} custom={l && r > 1 && r - 2 < sheet.rows() ? sheet.view?.(l.col, r - 2) : undefined} />
+                                                                                {isHead && sheet.setCol && <Resize onSpan={(d) => act('set_col', { col: letterOf(c), width: (l?.span ?? 1) + d })} />}
                                                                                 {editing && editing.col === c && editing.row === r && <Editor value={editing.value} kind={isHead ? 'text' : (colOf(c)?.kind ?? 'text')} width={widthOf(c)} onCommit={commit(c, r)} onCancel={() => act('edit_cell')} />}
                                                                                 {isOpen('chip', c, r) && <Drop align="left" cls="w-48" items={optionItems(colOf(c), value(c, r))} pick={pickOption(c, r)} />}
                                                                                 {isOpen('col', c, r) && r > 0 && <Drop align="left" cls="w-56" items={colMenu(!!colOf(c) && !!sheet.setCol)} pick={pickColMenu(c)} />}
@@ -209,7 +202,7 @@ export const Grid = ({ sheet, sel, editing, menu: shellMenu, act, chart, onChart
                                                         })}
                                                 </div>
                                         ))}
-                                        <Bars bars={bars} widths={squares.map(() => CELL)} rowTop={(r) => (r - 1) * CELL} onMove={(b, from, to) => act('set_bar', { row: b.row, from: letters[from], to: letters[to] })} />
+                                        <Bars bars={bars} widths={squares.map(() => CELL)} rowTop={(r) => (r - 1) * CELL} onMove={(b, from, to) => act('set_bar', { row: b.row, from: letterOf(from), to: letterOf(to) })} />
                                 </div>
                         </div>
                         <div className="mt-2 flex shrink-0 items-center gap-2">

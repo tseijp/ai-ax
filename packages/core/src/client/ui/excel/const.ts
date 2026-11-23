@@ -8,7 +8,6 @@ export const defaultSpan: Record<string, number> = { text: 4, number: 2, select:
 export const spanOf = (kind: string, width?: number) => Math.max(1, Math.min(12, Math.round(width ?? defaultSpan[kind] ?? 3)))
 export const letterOf = (i: number): string => (i < 26 ? String.fromCharCode(65 + i) : letterOf(Math.floor(i / 26) - 1) + String.fromCharCode(65 + (i % 26)))
 export const indexOf = (letter: string): number => letter.toUpperCase().split('').reduce((n, c) => n * 26 + (c.charCodeAt(0) - 64), 0) - 1
-export const letters = Array.from({ length: COLS }, (_, i) => letterOf(i))
 export const addRowLabel = '行を追加'
 export const addChartLabel = 'グラフ行を追加'
 export const csvAccept = '.csv,text/csv'
