@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { dropEvent } from '@ai-ax/share'
 import { Scope, cx, fire, part, useScope, useSnap } from '@ai-ax/client-ui-share'
 import { AREA } from '@ai-ax/client-ui-drive-share'
-import { crumbsOf, entriesOf, rowsOf } from '@ai-ax/client-ui-drive-executer-dom-procedural-rows'
+import { crumbsOf, entriesOf, rowsOf } from '@ai-ax/client-ui-drive-executer-dom-rows'
 import type { ReactNode } from 'react'
 import type { Node } from '@ai-ax/client-ui-drive-share'
 

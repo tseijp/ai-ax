@@ -1,4 +1,4 @@
-import { keyOf } from '@ai-ax/client-ui-drive-compiler-parse-procedural-keys'
+import { keyOf } from '@ai-ax/client-ui-drive-compiler-parse-keys'
 import type { Event } from '@ai-ax/client-ui-drive-share'
 
 const _PARSERS: Record<string, (event: Event) => Event | null> = {

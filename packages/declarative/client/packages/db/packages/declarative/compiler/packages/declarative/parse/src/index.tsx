@@ -1,4 +1,4 @@
-import { toRows } from '@ai-ax/client-db-compiler-parse-procedural-csv'
+import { toRows } from '@ai-ax/client-db-compiler-parse-csv'
 import type { Event, Snap } from '@ai-ax/client-db-share'
 
 const _ARROWS: Record<string, [dx: number, dy: number]> = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }

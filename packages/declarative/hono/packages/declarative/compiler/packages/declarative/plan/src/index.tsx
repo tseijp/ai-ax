@@ -1,6 +1,6 @@
 import { ins } from '@ai-ax/share'
 import { OP } from '@ai-ax/hono-share'
-import { guardOf } from '@ai-ax/hono-compiler-plan-procedural-guard'
+import { guardOf } from '@ai-ax/hono-compiler-plan-guard'
 import type { Code } from '@ai-ax/share'
 import type { Op } from '@ai-ax/hono-compiler-share'
 

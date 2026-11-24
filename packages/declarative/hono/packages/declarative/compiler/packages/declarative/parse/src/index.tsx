@@ -1,5 +1,5 @@
 import { AUTH_PATH, PARTY_PATH } from '@ai-ax/hono-share'
-import { hookOf, isPage } from '@ai-ax/hono-compiler-parse-procedural-path'
+import { hookOf, isPage } from '@ai-ax/hono-compiler-parse-path'
 import type { Facts } from '@ai-ax/hono-share'
 import type { Op } from '@ai-ax/hono-compiler-share'
 

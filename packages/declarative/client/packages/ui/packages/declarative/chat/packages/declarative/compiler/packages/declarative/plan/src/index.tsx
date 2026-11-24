@@ -1,5 +1,5 @@
 import { emit, state } from '@ai-ax/client-ui-share'
-import { asked, turnsOf } from '@ai-ax/client-ui-chat-compiler-plan-procedural-talk'
+import { asked, turnsOf } from '@ai-ax/client-ui-chat-compiler-plan-talk'
 import type { Code } from '@ai-ax/share'
 import type { Event } from '@ai-ax/client-ui-chat-share'
 

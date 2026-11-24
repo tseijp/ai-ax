@@ -1,5 +1,5 @@
 import { state } from '@ai-ax/client-ui-share'
-import { fitOf, flow, spanOf, widthOf } from '@ai-ax/client-ui-slide-compiler-plan-procedural-grid'
+import { fitOf, flow, spanOf, widthOf } from '@ai-ax/client-ui-slide-compiler-plan-grid'
 import type { Code } from '@ai-ax/share'
 import type { Event } from '@ai-ax/client-ui-slide-share'
 

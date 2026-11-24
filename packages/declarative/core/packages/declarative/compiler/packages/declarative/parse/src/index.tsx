@@ -1,6 +1,6 @@
 import { bind, decode } from '@ai-ax/share'
 import { OPS } from '@ai-ax/core-share'
-import { isAny, isKey, isNone, isPair } from '@ai-ax/core-compiler-parse-procedural-check'
+import { isAny, isKey, isNone, isPair } from '@ai-ax/core-compiler-parse-check'
 import type { Code } from '@ai-ax/share'
 
 const _SHAPES: Record<string, (p4: any) => boolean> = {

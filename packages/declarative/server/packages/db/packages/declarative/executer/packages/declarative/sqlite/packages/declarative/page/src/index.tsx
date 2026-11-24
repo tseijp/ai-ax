@@ -1,7 +1,7 @@
 import { SQLITE_CANTOPEN, SQLITE_IOERR, SQLITE_IOERR_SHORT_READ, SQLITE_NOTFOUND, SQLITE_OK, SQLITE_OPEN_MAIN_DB } from 'wa-sqlite'
 import { CHUNK, PAGE } from '@ai-ax/server-db-share'
 import { createStorage } from '@ai-ax/server-db-executer-sqlite-page-store'
-import { chunkOf, isSame, sliceOf } from '@ai-ax/server-db-executer-sqlite-page-procedural-frame'
+import { chunkOf, isSame, sliceOf } from '@ai-ax/server-db-executer-sqlite-page-frame'
 import type { Sheet, Store } from '@ai-ax/server-db-share'
 
 const _ZERO = new Uint8Array(PAGE)

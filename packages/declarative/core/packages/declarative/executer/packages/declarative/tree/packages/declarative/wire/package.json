@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/core-executer-tree-wire",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {}
+}

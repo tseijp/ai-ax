@@ -1,5 +1,5 @@
 import { MAX_TOKENS, MAX_TURNS, MODEL, TIMEOUT } from '@ai-ax/server-ai-share'
-import { isNames, isPath, isScript, isText, isTurns, isUrl } from '@ai-ax/server-ai-compiler-parse-procedural-check'
+import { isNames, isPath, isScript, isText, isTurns, isUrl } from '@ai-ax/server-ai-compiler-parse-check'
 import type { Op } from '@ai-ax/server-ai-share'
 
 const _SHAPES: Record<string, Record<string, [test: (value: any) => boolean, fallback?: any]>> = {

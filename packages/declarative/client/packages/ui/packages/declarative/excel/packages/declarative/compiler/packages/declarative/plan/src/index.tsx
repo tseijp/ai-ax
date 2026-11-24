@@ -1,5 +1,5 @@
 import { call, state } from '@ai-ax/client-ui-share'
-import { sqlOf, toggled } from '@ai-ax/client-ui-excel-compiler-plan-procedural-query'
+import { sqlOf, toggled } from '@ai-ax/client-ui-excel-compiler-plan-query'
 import type { Code } from '@ai-ax/share'
 import type { Event } from '@ai-ax/client-ui-excel-share'
 

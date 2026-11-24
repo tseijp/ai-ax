@@ -1,7 +1,7 @@
 import { BATCH, ROWS, WIDE } from '@ai-ax/client-db-share'
 import { IDLE as _IDLE, send as _send, state as _state } from '@ai-ax/client-db-compiler-share'
-import { toMarks, toMoved, toTarget, toText, toToggled } from '@ai-ax/client-db-compiler-plan-procedural-cursor'
-import { toName, toNames, toNext, toUnique } from '@ai-ax/client-db-compiler-plan-procedural-name'
+import { toMarks, toMoved, toTarget, toText, toToggled } from '@ai-ax/client-db-compiler-plan-cursor'
+import { toName, toNames, toNext, toUnique } from '@ai-ax/client-db-compiler-plan-name'
 import type { Code } from '@ai-ax/share'
 import type { Event, Snap } from '@ai-ax/client-db-share'
 

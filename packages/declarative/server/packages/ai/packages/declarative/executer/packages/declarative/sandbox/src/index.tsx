@@ -1,4 +1,4 @@
-import { idOf, isBound, wrap } from '@ai-ax/server-ai-executer-sandbox-procedural-wrap'
+import { idOf, isBound, wrap } from '@ai-ax/server-ai-executer-sandbox-wrap'
 import type { Devices } from '@ai-ax/server-ai-share'
 
 const _DATE = '2026-01-01'

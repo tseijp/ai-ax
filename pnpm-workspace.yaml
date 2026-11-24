@@ -7,3 +7,7 @@ packages:
         - 'projects/*'
 minimumReleaseAgeExclude:
         - ai-ax
+peerDependencyRules:
+        ignoreMissing:
+                - "@cloudflare/workers-types"
+shamefullyHoist: true

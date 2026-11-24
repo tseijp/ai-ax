@@ -1,8 +1,8 @@
 import { concat } from '@ai-ax/share'
 import { CHUNK, HEAD } from '@ai-ax/server-db-share'
-import { HEADER, IMAGE, PATCH, decodePatch, encodeImage, encodePatch, offsetOf, pack, readHead, unpack } from '@ai-ax/server-db-executer-sqlite-page-store-procedural-codec'
+import { HEADER, IMAGE, PATCH, decodePatch, encodeImage, encodePatch, offsetOf, pack, readHead, unpack } from '@ai-ax/server-db-executer-sqlite-page-store-codec'
 import type { Pulled, Sheet, Store } from '@ai-ax/server-db-share'
-import type { Head } from '@ai-ax/server-db-executer-sqlite-page-store-procedural-codec'
+import type { Head } from '@ai-ax/server-db-executer-sqlite-page-store-codec'
 
 interface Image extends Head {
         key: number

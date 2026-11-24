@@ -1,5 +1,5 @@
 import { emit, state } from '@ai-ax/client-ui-share'
-import { lacksOf, rowOf } from '@ai-ax/client-ui-form-compiler-plan-procedural-row'
+import { lacksOf, rowOf } from '@ai-ax/client-ui-form-compiler-plan-row'
 import type { Code } from '@ai-ax/share'
 import type { Event } from '@ai-ax/client-ui-form-share'
 

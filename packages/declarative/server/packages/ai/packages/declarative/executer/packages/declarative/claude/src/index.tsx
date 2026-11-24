@@ -1,7 +1,7 @@
 import { BETAS, CLAUDE_URL } from '@ai-ax/server-ai-share'
-import { apply, cut } from '@ai-ax/server-ai-executer-claude-procedural-sse'
+import { apply, cut } from '@ai-ax/server-ai-executer-claude-sse'
 import type { Devices } from '@ai-ax/server-ai-share'
-import type { Turn } from '@ai-ax/server-ai-executer-claude-procedural-sse'
+import type { Turn } from '@ai-ax/server-ai-executer-claude-sse'
 
 export const createClaude = () => {
         const _call = (body: any, { key, api }: Devices) => fetch(api ?? CLAUDE_URL, { method: 'POST', headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-beta': BETAS, 'content-type': 'application/json' }, body: JSON.stringify(body) })

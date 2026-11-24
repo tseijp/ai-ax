@@ -1,7 +1,7 @@
 import SQLiteESMFactory from 'wa-sqlite/dist/wa-sqlite-async.mjs'
 import * as SQLite from 'wa-sqlite'
 import { createPager } from '@ai-ax/server-db-executer-sqlite-page'
-import { guardOf } from '@ai-ax/server-db-executer-sqlite-procedural-guard'
+import { guardOf } from '@ai-ax/server-db-executer-sqlite-guard'
 import type { Store } from '@ai-ax/server-db-share'
 
 export const createSqlite = (wasm: WebAssembly.Module, store: Store) => {

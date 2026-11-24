@@ -8,11 +8,8 @@
                         "@ai-ax/core-compiler-share": [
                                 "../../procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/core-compiler-parse-tmp": [
-                                "./packages/declarative/tmp/src/index.tsx"
-                        ],
-                        "@ai-ax/core-compiler-parse-procedural-tmp": [
-                                "./packages/procedural/tmp/src/index.ts"
+                        "@ai-ax/core-compiler-parse-check": [
+                                "./packages/procedural/check/src/index.ts"
                         ]
                 }
         },

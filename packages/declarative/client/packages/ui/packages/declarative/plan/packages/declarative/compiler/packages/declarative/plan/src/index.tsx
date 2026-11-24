@@ -1,5 +1,5 @@
 import { call, state } from '@ai-ax/client-ui-share'
-import { daysOf, shifted } from '@ai-ax/client-ui-plan-compiler-plan-procedural-date'
+import { daysOf, shifted } from '@ai-ax/client-ui-plan-compiler-plan-date'
 import type { Code } from '@ai-ax/share'
 import type { Event } from '@ai-ax/client-ui-plan-share'
 

@@ -1,6 +1,6 @@
 import { ins } from '@ai-ax/share'
 import { OP } from '@ai-ax/server-ai-share'
-import { bodyOf } from '@ai-ax/server-ai-compiler-plan-procedural-body'
+import { bodyOf } from '@ai-ax/server-ai-compiler-plan-body'
 import type { Code } from '@ai-ax/share'
 import type { Op } from '@ai-ax/server-ai-share'
 

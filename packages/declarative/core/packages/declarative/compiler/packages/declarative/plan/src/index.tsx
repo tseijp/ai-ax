@@ -1,6 +1,6 @@
 import { ins } from '@ai-ax/share'
 import { OPS } from '@ai-ax/core-share'
-import { hopsOf, sideOf } from '@ai-ax/core-compiler-plan-procedural-side'
+import { hopsOf, sideOf } from '@ai-ax/core-compiler-plan-side'
 import type { Code } from '@ai-ax/share'
 
 const _SIDES: Record<string, (p4: any, sides: Record<string, string>) => number> = {

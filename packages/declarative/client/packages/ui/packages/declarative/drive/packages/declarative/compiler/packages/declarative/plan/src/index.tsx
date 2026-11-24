@@ -1,5 +1,5 @@
 import { call, emit, state } from '@ai-ax/client-ui-share'
-import { toggled } from '@ai-ax/client-ui-drive-compiler-plan-procedural-list'
+import { toggled } from '@ai-ax/client-ui-drive-compiler-plan-list'
 import type { Code } from '@ai-ax/share'
 import type { Event } from '@ai-ax/client-ui-drive-share'
 

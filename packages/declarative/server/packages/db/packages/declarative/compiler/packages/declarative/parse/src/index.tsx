@@ -1,5 +1,5 @@
 import { toOp } from '@ai-ax/server-db-compiler-share'
-import { isCount, isFlag, isMarks, isName, isNames, isQuery, isRows, isSpan, isText, isWord } from '@ai-ax/server-db-compiler-parse-procedural-check'
+import { isCount, isFlag, isMarks, isName, isNames, isQuery, isRows, isSpan, isText, isWord } from '@ai-ax/server-db-compiler-parse-check'
 import type { Op } from '@ai-ax/server-db-share'
 
 const _SHAPES: Record<string, Record<string, (value: any) => boolean>> = {

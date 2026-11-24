@@ -8,7 +8,7 @@ const t = (text: string) => text
 const doc = new Y.Doc()
 
 const send = (op: object) =>
-        fetch('/op', { method: 'POST', body: JSON.stringify(op) })
+        fetch('/api/op', { method: 'POST', body: JSON.stringify(op) })
                 .then((res) => res.json() as Promise<{ value?: any; error?: string }>)
                 .then((out) => (out.error ? Promise.reject(new Error(out.error)) : out.value))
 
