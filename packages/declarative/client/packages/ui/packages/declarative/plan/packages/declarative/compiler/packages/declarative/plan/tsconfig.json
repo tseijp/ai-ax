@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-plan-compiler-plan-date": [
+                                "./packages/procedural/date/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

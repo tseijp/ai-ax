@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/client-ui-chat-executer-dom-wire",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {}
+}

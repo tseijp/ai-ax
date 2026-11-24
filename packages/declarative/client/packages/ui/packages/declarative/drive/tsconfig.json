@@ -1,0 +1,46 @@
+{
+        "extends": "../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-drive-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-drive-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-drive-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-drive-compiler-parse-keys": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/keys/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-drive-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-drive-compiler-plan-list": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/list/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-drive-executer": [
+                                "./packages/declarative/executer/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-drive-executer-dom": [
+                                "./packages/declarative/executer/packages/declarative/dom/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-drive-executer-share": [
+                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-drive-executer-dom-rows": [
+                                "./packages/declarative/executer/packages/declarative/dom/packages/procedural/rows/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

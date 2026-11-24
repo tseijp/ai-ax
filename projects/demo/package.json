@@ -24,7 +24,7 @@
                 "zod": "4.4.3"
         },
         "devDependencies": {
-                "@auth/core": "0.34.3",
+                "@auth/core": "0.41.2",
                 "@auth/drizzle-adapter": "1.11.2",
                 "@cloudflare/vite-plugin": "^1.43.0",
                 "@hono/auth-js": "1.1.1",

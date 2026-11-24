@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/server-db-executer-sqlite-page-frame",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {}
+}

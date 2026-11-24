@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/core-compiler",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/core-share": "workspace:*",
+                "@ai-ax/core-compiler-parse": "workspace:*",
+                "@ai-ax/core-compiler-plan": "workspace:*",
+                "@ai-ax/core-compiler-share": "workspace:*"
+        }
+}

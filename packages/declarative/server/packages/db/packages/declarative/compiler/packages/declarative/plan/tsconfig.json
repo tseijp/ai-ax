@@ -1,0 +1,28 @@
+{
+        "extends": "../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-db-compiler-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-sync": [
+                                "./packages/declarative/sync/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-write": [
+                                "./packages/declarative/write/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-write-table": [
+                                "./packages/declarative/write/packages/declarative/table/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

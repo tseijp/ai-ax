@@ -1,0 +1,49 @@
+{
+        "extends": "../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/hono-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/hono-compiler-share": [
+                                "./packages/declarative/compiler/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-compiler-parse-path": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/path/src/index.ts"
+                        ],
+                        "@ai-ax/hono-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/hono-compiler-plan-guard": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/guard/src/index.ts"
+                        ],
+                        "@ai-ax/hono-executer": [
+                                "./packages/declarative/executer/src/index.tsx"
+                        ],
+                        "@ai-ax/hono-executer-auth": [
+                                "./packages/declarative/executer/packages/declarative/auth/src/index.tsx"
+                        ],
+                        "@ai-ax/hono-executer-share": [
+                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-executer-relay": [
+                                "./packages/declarative/executer/packages/declarative/relay/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

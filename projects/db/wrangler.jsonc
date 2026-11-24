@@ -1,0 +1,43 @@
+{
+        "$schema": "./node_modules/wrangler/config-schema.json",
+        "name": "demo",
+        "compatibility_date": "2025-08-03",
+        "compatibility_flags": ["nodejs_compat"],
+        "main": "./src/index.tsx",
+        "assets": {
+                "binding": "ASSETS",
+                "not_found_handling": "single-page-application",
+                "run_worker_first": ["/api/*", "/parties/*"],
+        },
+        // "d1_databases": [
+        //         {
+        //                 "binding": "my_d1_aiax",
+        //                 "database_name": "my-d1-aiax",
+        //                 "database_id": "110e2fdf-d2e3-41d4-88cc-8f6a33bfe517",
+        //         },
+        // ],
+        "r2_buckets": [
+                {
+                        "binding": "BUCKET",
+                        "bucket_name": "my-r2-aiax",
+                },
+        ],
+        "durable_objects": {
+                "bindings": [
+                        {
+                                "name": "DB",
+                                "class_name": "DbServer",
+                        },
+                ],
+        },
+        "migrations": [
+                {
+                        "tag": "v1",
+                        "new_sqlite_classes": ["DbServer"],
+                },
+        ],
+        "observability": {
+                "enabled": true,
+        },
+        "keep_vars": true,
+}

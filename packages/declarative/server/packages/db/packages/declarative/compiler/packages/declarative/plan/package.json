@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/server-db-compiler-plan",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/server-db-compiler-share": "workspace:*",
+                "@ai-ax/server-db-compiler-plan-sync": "workspace:*",
+                "@ai-ax/server-db-compiler-plan-write": "workspace:*",
+                "@ai-ax/server-db-compiler-plan-share": "workspace:*"
+        }
+}

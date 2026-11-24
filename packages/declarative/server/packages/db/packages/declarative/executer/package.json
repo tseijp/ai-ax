@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/server-db-executer",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/server-db-share": "workspace:*",
+                "@ai-ax/server-db-executer-sqlite": "workspace:*",
+                "@ai-ax/server-db-executer-tree": "workspace:*",
+                "@ai-ax/server-db-executer-share": "workspace:*"
+        }
+}

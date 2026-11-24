@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/server-ai",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/server-ai-compiler": "workspace:*",
+                "@ai-ax/server-ai-executer": "workspace:*",
+                "@ai-ax/server-ai-share": "workspace:*"
+        }
+}

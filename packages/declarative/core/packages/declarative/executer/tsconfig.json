@@ -1,0 +1,25 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/core-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/core-executer-tree": [
+                                "./packages/declarative/tree/src/index.tsx"
+                        ],
+                        "@ai-ax/core-executer-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/core-executer-tree-wire": [
+                                "./packages/declarative/tree/packages/declarative/wire/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

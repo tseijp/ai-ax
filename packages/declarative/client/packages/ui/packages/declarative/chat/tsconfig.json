@@ -1,0 +1,43 @@
+{
+        "extends": "../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-chat-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-talk": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/talk/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-executer": [
+                                "./packages/declarative/executer/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-chat-executer-dom": [
+                                "./packages/declarative/executer/packages/declarative/dom/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-chat-executer-share": [
+                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-executer-dom-wire": [
+                                "./packages/declarative/executer/packages/declarative/dom/packages/declarative/wire/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

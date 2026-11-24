@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/test",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/test-ai": "workspace:*",
+                "@ai-ax/test-db": "workspace:*",
+                "@ai-ax/test-ui": "workspace:*"
+        }
+}

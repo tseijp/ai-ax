@@ -1,0 +1,28 @@
+import { explain } from '@ai-ax/share'
+import { OPS, fire, on, snap } from '@ai-ax/client-ui-share'
+import { compile, types } from '@ai-ax/client-ui-chat-compiler'
+import { execute } from '@ai-ax/client-ui-chat-executer'
+import { AREA } from '@ai-ax/client-ui-chat-share'
+import type { Event } from '@ai-ax/client-ui-chat-share'
+
+const _EMPTY = 8
+
+const _handle = (event: Event) => {
+        const bytes = compile(event, snap())
+        execute(bytes)
+        return bytes.length > _EMPTY
+}
+
+on(AREA, _handle)
+
+export const chat = {
+        types,
+        compile,
+        execute,
+        explain: (bytes: Uint8Array) => explain(bytes, OPS),
+        dispatch: (event: Event) => fire(AREA, event),
+}
+
+export { Chat } from '@ai-ax/client-ui-chat-executer'
+
+export type { Event as ChatEvent, Talk } from '@ai-ax/client-ui-chat-share'

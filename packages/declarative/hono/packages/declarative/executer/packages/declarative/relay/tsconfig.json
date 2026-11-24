@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/hono-executer-share": [
+                                "../../procedural/share/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

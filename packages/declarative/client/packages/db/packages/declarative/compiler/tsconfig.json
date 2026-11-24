@@ -1,0 +1,34 @@
+{
+        "extends": "../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-db-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-parse": [
+                                "./packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-parse-csv": [
+                                "./packages/declarative/parse/packages/procedural/csv/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-plan": [
+                                "./packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-cursor": [
+                                "./packages/declarative/plan/packages/procedural/cursor/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-name": [
+                                "./packages/declarative/plan/packages/procedural/name/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

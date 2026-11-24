@@ -1,0 +1,70 @@
+{
+        "extends": "../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-db-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-share": [
+                                "./packages/declarative/compiler/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-parse-check": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/check/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-sync": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/sync/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-share": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-write": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/write/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-compiler-plan-write-table": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/write/packages/declarative/table/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executer": [
+                                "./packages/declarative/executer/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite": [
+                                "./packages/declarative/executer/packages/declarative/sqlite/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executer-share": [
+                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-page": [
+                                "./packages/declarative/executer/packages/declarative/sqlite/packages/declarative/page/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-page-store": [
+                                "./packages/declarative/executer/packages/declarative/sqlite/packages/declarative/page/packages/declarative/store/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-page-store-codec": [
+                                "./packages/declarative/executer/packages/declarative/sqlite/packages/declarative/page/packages/declarative/store/packages/procedural/codec/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-page-frame": [
+                                "./packages/declarative/executer/packages/declarative/sqlite/packages/declarative/page/packages/procedural/frame/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-sqlite-guard": [
+                                "./packages/declarative/executer/packages/declarative/sqlite/packages/procedural/guard/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executer-tree": [
+                                "./packages/declarative/executer/packages/declarative/tree/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}
