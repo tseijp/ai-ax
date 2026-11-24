@@ -1,6 +1,6 @@
 import { bind, decode } from '@ai-ax/share'
 import { OPS } from '@ai-ax/core-share'
-import { isAny, isKey, isNone, isPair } from '@ai-ax/core-compiler-parse-check'
+import { isAny, isKey, isKeys, isNone, isPair } from '@ai-ax/core-compiler-parse-check'
 import type { Code } from '@ai-ax/share'
 
 const _SHAPES: Record<string, (p4: any) => boolean> = {
@@ -10,6 +10,8 @@ const _SHAPES: Record<string, (p4: any) => boolean> = {
         wipe: isKey,
         dev: isPair,
         unless: isNone,
+        dump: isKeys,
+        load: isAny,
 }
 
 const _check = (code: Code, addr: number): Code => {

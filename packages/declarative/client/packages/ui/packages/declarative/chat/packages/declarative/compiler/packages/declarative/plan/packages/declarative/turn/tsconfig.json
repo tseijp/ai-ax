@@ -1,0 +1,22 @@
+{
+        "extends": "../../../../../../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-chat-compiler-plan-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-turn-speech": [
+                                "./packages/procedural/speech/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-turn-talk": [
+                                "./packages/procedural/talk/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

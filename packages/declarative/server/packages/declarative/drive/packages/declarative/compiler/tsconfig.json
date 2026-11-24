@@ -1,0 +1,28 @@
+{
+        "extends": "../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-drive-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-drive-compiler-parse": [
+                                "./packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive-compiler-parse-check": [
+                                "./packages/declarative/parse/packages/procedural/check/src/index.ts"
+                        ],
+                        "@ai-ax/server-drive-compiler-plan": [
+                                "./packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive-compiler-plan-name": [
+                                "./packages/declarative/plan/packages/procedural/name/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

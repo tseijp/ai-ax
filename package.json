@@ -7,13 +7,13 @@
         "type": "module",
         "sideEffects": false,
         "scripts": {
-                "dev": "cd projects/demo && npm run dev",
-                "build": "cd packages/core && npm run build",
-                "pub": "cd packages/core && npm publish",
-                "ls": "cd packages/core && npm publish --dry-run",
-                "mmd": "cd packages/core && npm run mmd",
-                "pkg": "node .claude/script/pkg.mjs",
-                "dag": "node .claude/script/dag.mjs > node .claude/script/dag.md"
+                "dev": "cd projects/demo && pnpm run dev",
+                "build": "cd packages/declarative/core && pnpm exec tsdown",
+                "pub": "cd packages/declarative/core && npm publish",
+                "ls": "cd packages/declarative/core && npm publish --dry-run",
+                "mmd": "cd packages/declarative/core && npm run mmd",
+                "pkg": "node .claude/skills/ai-ax/script/pkg.mjs",
+                "dag": "node .claude/skills/ai-ax/script/dag.mjs > node .claude/script/dag.md"
         },
         "workspaces": [
                 "packages/*",

@@ -16,18 +16,20 @@ export const createExecuter = (input: NodeInput) => {
                 wipe: (head) => _tree.wipe(head),
                 dev: ([name, payload]) => (_devices.has(name) ? _devices.get(name)!(payload) : Promise.reject(new Error(`no device: ${name}`))),
                 unless: () => undefined,
+                dump: (heads) => _tree.dump(heads),
+                load: (text) => _tree.load(text),
         }
         const _each = async (bytes: Uint8Array, seed: any) => {
                 const codes = decode(bytes)
                 const reg = { out: undefined as any, acc: seed }
                 for (let pc = 0; pc < codes.length; pc++) {
-                        const [op, , p2, , p4, p5] = codes[pc]
+                        const [op, p1, p2, , p4, p5] = codes[pc]
                         const found = Object.fromEntries(refsOf(p4).map((key) => [key, _tree.get(key)]))
                         if (p5 !== 0 && p5 !== SIDE[input.side]) return _tree.send(SIDES[p5], encode(rebase(codes.slice(pc), -pc)), reg.acc)
                         const value = await _CODES[OPS[op]](resolve(p4, found, reg.acc))
                         if (_isDebug) _trace.push([pc, OPS[op], p2, p4, p5])
                         if (OPS[op] === 'unless' && isEmpty(reg.acc)) pc = p2 - 1
-                        if (value !== undefined) reg.acc = reg.out = value
+                        if (value !== undefined && p1 === 0) reg.acc = reg.out = value
                 }
                 return reg.out
         }

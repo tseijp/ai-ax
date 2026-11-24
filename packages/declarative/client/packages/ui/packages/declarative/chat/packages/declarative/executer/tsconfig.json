@@ -11,11 +11,11 @@
                         "@ai-ax/client-ui-chat-executer-dom": [
                                 "./packages/declarative/dom/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-chat-executer-share": [
-                                "./packages/procedural/share/src/index.ts"
+                        "@ai-ax/client-ui-chat-executer-voice": [
+                                "./packages/declarative/voice/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-chat-executer-dom-wire": [
-                                "./packages/declarative/dom/packages/declarative/wire/src/index.tsx"
+                        "@ai-ax/client-ui-chat-executer-wire": [
+                                "./packages/declarative/wire/src/index.tsx"
                         ]
                 }
         },

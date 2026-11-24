@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/server-drive",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/server-drive-compiler": "workspace:*",
+                "@ai-ax/server-drive-executer": "workspace:*",
+                "@ai-ax/server-drive-share": "workspace:*"
+        }
+}

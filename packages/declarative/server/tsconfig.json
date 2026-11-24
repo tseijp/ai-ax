@@ -109,6 +109,36 @@
                         ],
                         "@ai-ax/server-db-executer-tree": [
                                 "./packages/db/packages/declarative/executer/packages/declarative/tree/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive": [
+                                "./packages/declarative/drive/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive-compiler": [
+                                "./packages/declarative/drive/packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive-share": [
+                                "./packages/declarative/drive/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-drive-compiler-parse": [
+                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive-compiler-parse-check": [
+                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/parse/packages/procedural/check/src/index.ts"
+                        ],
+                        "@ai-ax/server-drive-compiler-plan": [
+                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive-compiler-plan-name": [
+                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/procedural/name/src/index.ts"
+                        ],
+                        "@ai-ax/server-drive-executer": [
+                                "./packages/declarative/drive/packages/declarative/executer/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive-executer-tree": [
+                                "./packages/declarative/drive/packages/declarative/executer/packages/declarative/tree/src/index.tsx"
+                        ],
+                        "@ai-ax/server-drive-executer-tree-entry": [
+                                "./packages/declarative/drive/packages/declarative/executer/packages/declarative/tree/packages/procedural/entry/src/index.ts"
                         ]
                 }
         },

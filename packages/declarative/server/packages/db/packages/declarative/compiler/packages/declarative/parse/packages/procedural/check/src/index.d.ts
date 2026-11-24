@@ -1,0 +1,10 @@
+export declare const isCount: (value: any) => boolean;
+export declare const isSpan: (value: any) => boolean;
+export declare const isText: (value: any) => boolean;
+export declare const isFlag: (value: any) => boolean;
+export declare const isQuery: (value: any) => boolean;
+export declare const isWord: (value: any) => boolean;
+export declare const isName: (value: any) => boolean;
+export declare const isNames: (value: any) => boolean;
+export declare const isMarks: (value: any) => boolean;
+export declare const isRows: (value: any) => boolean;

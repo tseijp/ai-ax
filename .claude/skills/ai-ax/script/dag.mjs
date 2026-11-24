@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const _ROOT = fileURLToPath(new URL('../../../packages', import.meta.url))
+const _ROOT = fileURLToPath(new URL('../../../../packages', import.meta.url))
 
 const _SKIP = ['node_modules', 'dist', '.git']
 

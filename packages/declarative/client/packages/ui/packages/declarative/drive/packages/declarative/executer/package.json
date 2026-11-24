@@ -6,6 +6,7 @@
         "dependencies": {
                 "@ai-ax/client-ui-drive-share": "workspace:*",
                 "@ai-ax/client-ui-drive-executer-dom": "workspace:*",
-                "@ai-ax/client-ui-drive-executer-share": "workspace:*"
+                "@ai-ax/client-ui-drive-executer-route": "workspace:*",
+                "@ai-ax/client-ui-drive-executer-gesture": "workspace:*"
         }
 }

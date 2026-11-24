@@ -1,4 +1,4 @@
-export const OPS = ['mint', 'post', 'load', 'spawn', 'say']
+export const OPS = ['post', 'load', 'spawn', 'say']
 
 export const OP: Record<string, number> = Object.fromEntries(OPS.map((name, at) => [name, at]))
 

@@ -1,236 +1,624 @@
-# ai-ax package graph
+# package graph
 
-import 文から機械生成。実線 = 親から子 package への import。share (`*-share`、`share`) への import は本数が多いため図から除外し、下の表に本数を記載。
+`packages/` 以下の 196 package を import から機械的に生成した graph です (2026-11-24)。四角が declarative、丸が procedural です。
 
 ```mermaid
-flowchart LR
-    n0["client"]
-    n1["client-db"]
-    n2["client-db-compiler"]
-    n3["client-db-compiler-parse"]
-    n4(["client-db-compiler-parse-procedural-csv"])
-    n5["client-db-compiler-plan"]
-    n6(["client-db-compiler-plan-procedural-cursor"])
-    n7(["client-db-compiler-plan-procedural-name"])
-    n9["client-db-executer"]
-    n10["client-db-executer-dom"]
-    n12["client-db-executer-state"]
-    n13["client-db-executer-state-wire"]
-    n15["client-ui"]
-    n16["client-ui-chat"]
-    n17["client-ui-chat-compiler"]
-    n18["client-ui-chat-compiler-parse"]
-    n19["client-ui-chat-compiler-plan"]
-    n20(["client-ui-chat-compiler-plan-procedural-talk"])
-    n21["client-ui-chat-executer"]
-    n22["client-ui-chat-executer-dom"]
-    n23["client-ui-chat-executer-dom-wire"]
-    n26["client-ui-drive"]
-    n27["client-ui-drive-compiler"]
-    n28["client-ui-drive-compiler-parse"]
-    n29(["client-ui-drive-compiler-parse-procedural-keys"])
-    n30["client-ui-drive-compiler-plan"]
-    n31(["client-ui-drive-compiler-plan-procedural-list"])
-    n32["client-ui-drive-executer"]
-    n33["client-ui-drive-executer-dom"]
-    n34(["client-ui-drive-executer-dom-procedural-rows"])
-    n37["client-ui-excel"]
-    n38["client-ui-excel-compiler"]
-    n39["client-ui-excel-compiler-parse"]
-    n40["client-ui-excel-compiler-plan"]
-    n41(["client-ui-excel-compiler-plan-procedural-query"])
-    n42["client-ui-excel-executer"]
-    n43["client-ui-excel-executer-dom"]
-    n45["client-ui-form"]
-    n46["client-ui-form-compiler"]
-    n47["client-ui-form-compiler-parse"]
-    n48["client-ui-form-compiler-plan"]
-    n49(["client-ui-form-compiler-plan-procedural-row"])
-    n50["client-ui-form-executer"]
-    n51["client-ui-form-executer-dom"]
-    n53["client-ui-plan"]
-    n54["client-ui-plan-compiler"]
-    n55["client-ui-plan-compiler-parse"]
-    n56["client-ui-plan-compiler-plan"]
-    n57(["client-ui-plan-compiler-plan-procedural-date"])
-    n58["client-ui-plan-executer"]
-    n59["client-ui-plan-executer-dom"]
-    n62["client-ui-slide"]
-    n63["client-ui-slide-compiler"]
-    n64["client-ui-slide-compiler-parse"]
-    n65["client-ui-slide-compiler-plan"]
-    n66(["client-ui-slide-compiler-plan-procedural-grid"])
-    n67["client-ui-slide-executer"]
-    n68["client-ui-slide-executer-dom"]
-    n70["core"]
-    n71["core-compiler"]
-    n72["core-compiler-parse"]
-    n73(["core-compiler-parse-procedural-check"])
-    n74["core-compiler-plan"]
-    n75(["core-compiler-plan-procedural-side"])
-    n77["core-executer"]
-    n79["core-executer-tree"]
-    n80["core-executer-tree-wire"]
-    n82["hono"]
-    n83["hono-compiler"]
-    n84["hono-compiler-parse"]
-    n85(["hono-compiler-parse-procedural-path"])
-    n86["hono-compiler-plan"]
-    n87(["hono-compiler-plan-procedural-guard"])
-    n89["hono-executer"]
-    n90["hono-executer-auth"]
-    n91["hono-executer-relay"]
-    n94["server"]
-    n95["server-ai"]
-    n96["server-ai-compiler"]
-    n97["server-ai-compiler-parse"]
-    n98(["server-ai-compiler-parse-procedural-check"])
-    n99["server-ai-compiler-plan"]
-    n100(["server-ai-compiler-plan-procedural-body"])
-    n102["server-ai-executer"]
-    n103["server-ai-executer-claude"]
-    n104(["server-ai-executer-claude-procedural-sse"])
-    n105["server-ai-executer-sandbox"]
-    n106(["server-ai-executer-sandbox-procedural-wrap"])
-    n109["server-db"]
-    n110["server-db-compiler"]
-    n111["server-db-compiler-parse"]
-    n112(["server-db-compiler-parse-procedural-check"])
-    n113["server-db-compiler-plan"]
-    n115["server-db-compiler-plan-sync"]
-    n116["server-db-compiler-plan-write"]
-    n117["server-db-compiler-plan-write-table"]
-    n119["server-db-executer"]
-    n121["server-db-executer-sqlite"]
-    n122["server-db-executer-sqlite-page"]
-    n123(["server-db-executer-sqlite-page-procedural-frame"])
-    n124["server-db-executer-sqlite-page-store"]
-    n125(["server-db-executer-sqlite-page-store-procedural-codec"])
-    n126(["server-db-executer-sqlite-procedural-guard"])
-    n127["server-db-executer-tree"]
-    n1 --> n2
-    n1 --> n9
-    n2 --> n3
-    n2 --> n5
-    n3 --> n4
-    n5 --> n6
-    n5 --> n7
-    n9 --> n10
-    n9 --> n12
-    n12 --> n13
-    n15 --> n16
-    n15 --> n26
-    n15 --> n37
-    n15 --> n45
-    n15 --> n53
-    n15 --> n62
-    n16 --> n17
-    n16 --> n21
-    n17 --> n18
-    n17 --> n19
-    n19 --> n20
-    n21 --> n22
-    n22 --> n23
-    n26 --> n27
-    n26 --> n32
-    n27 --> n28
-    n27 --> n30
-    n28 --> n29
-    n30 --> n31
-    n32 --> n33
-    n33 --> n34
-    n37 --> n38
-    n37 --> n42
-    n38 --> n39
-    n38 --> n40
-    n40 --> n41
-    n42 --> n43
-    n45 --> n46
-    n45 --> n50
-    n46 --> n47
-    n46 --> n48
-    n48 --> n49
-    n50 --> n51
-    n53 --> n54
-    n53 --> n58
-    n54 --> n55
-    n54 --> n56
-    n56 --> n57
-    n58 --> n59
-    n62 --> n63
-    n62 --> n67
-    n63 --> n64
-    n63 --> n65
-    n65 --> n66
-    n67 --> n68
-    n70 --> n71
-    n70 --> n77
-    n71 --> n72
-    n71 --> n74
-    n72 --> n73
-    n74 --> n75
-    n77 --> n79
-    n79 --> n80
-    n82 --> n83
-    n82 --> n89
-    n83 --> n84
-    n83 --> n86
-    n84 --> n85
-    n86 --> n87
-    n89 --> n90
-    n89 --> n91
-    n95 --> n96
-    n95 --> n102
-    n96 --> n97
-    n96 --> n99
-    n97 --> n98
-    n99 --> n100
-    n102 --> n103
-    n102 --> n105
-    n103 --> n104
-    n105 --> n106
-    n109 --> n110
-    n109 --> n119
-    n110 --> n111
-    n110 --> n113
-    n111 --> n112
-    n113 --> n115
-    n113 --> n116
-    n116 --> n117
-    n119 --> n121
-    n119 --> n127
-    n121 --> n122
-    n121 --> n126
-    n122 --> n123
-    n122 --> n124
-    n124 --> n125
+graph TD
+        _ai_ax_client["@ai-ax/client"]
+        _ai_ax_client_db["@ai-ax/client-db"]
+        _ai_ax_client_db_compiler["@ai-ax/client-db-compiler"]
+        _ai_ax_client_db_compiler_parse["@ai-ax/client-db-compiler-parse"]
+        _ai_ax_client_db_compiler_parse_csv(["@ai-ax/client-db-compiler-parse-csv"])
+        _ai_ax_client_db_compiler_plan["@ai-ax/client-db-compiler-plan"]
+        _ai_ax_client_db_compiler_plan_cursor(["@ai-ax/client-db-compiler-plan-cursor"])
+        _ai_ax_client_db_compiler_plan_name(["@ai-ax/client-db-compiler-plan-name"])
+        _ai_ax_client_db_compiler_share(["@ai-ax/client-db-compiler-share"])
+        _ai_ax_client_db_executer["@ai-ax/client-db-executer"]
+        _ai_ax_client_db_executer_dom["@ai-ax/client-db-executer-dom"]
+        _ai_ax_client_db_executer_state["@ai-ax/client-db-executer-state"]
+        _ai_ax_client_db_executer_state_wire["@ai-ax/client-db-executer-state-wire"]
+        _ai_ax_client_db_executer_share(["@ai-ax/client-db-executer-share"])
+        _ai_ax_client_db_share(["@ai-ax/client-db-share"])
+        _ai_ax_client_ui["@ai-ax/client-ui"]
+        _ai_ax_client_ui_chat["@ai-ax/client-ui-chat"]
+        _ai_ax_client_ui_chat_compiler["@ai-ax/client-ui-chat-compiler"]
+        _ai_ax_client_ui_chat_compiler_parse["@ai-ax/client-ui-chat-compiler-parse"]
+        _ai_ax_client_ui_chat_compiler_parse_items(["@ai-ax/client-ui-chat-compiler-parse-items"])
+        _ai_ax_client_ui_chat_compiler_plan["@ai-ax/client-ui-chat-compiler-plan"]
+        _ai_ax_client_ui_chat_compiler_plan_deck["@ai-ax/client-ui-chat-compiler-plan-deck"]
+        _ai_ax_client_ui_chat_compiler_plan_deck_habit(["@ai-ax/client-ui-chat-compiler-plan-deck-habit"])
+        _ai_ax_client_ui_chat_compiler_plan_deck_history(["@ai-ax/client-ui-chat-compiler-plan-deck-history"])
+        _ai_ax_client_ui_chat_compiler_plan_turn["@ai-ax/client-ui-chat-compiler-plan-turn"]
+        _ai_ax_client_ui_chat_compiler_plan_turn_speech(["@ai-ax/client-ui-chat-compiler-plan-turn-speech"])
+        _ai_ax_client_ui_chat_compiler_plan_turn_talk(["@ai-ax/client-ui-chat-compiler-plan-turn-talk"])
+        _ai_ax_client_ui_chat_compiler_plan_share(["@ai-ax/client-ui-chat-compiler-plan-share"])
+        _ai_ax_client_ui_chat_executer["@ai-ax/client-ui-chat-executer"]
+        _ai_ax_client_ui_chat_executer_dom["@ai-ax/client-ui-chat-executer-dom"]
+        _ai_ax_client_ui_chat_executer_voice["@ai-ax/client-ui-chat-executer-voice"]
+        _ai_ax_client_ui_chat_executer_wire["@ai-ax/client-ui-chat-executer-wire"]
+        _ai_ax_client_ui_chat_share(["@ai-ax/client-ui-chat-share"])
+        _ai_ax_client_ui_drive["@ai-ax/client-ui-drive"]
+        _ai_ax_client_ui_drive_compiler["@ai-ax/client-ui-drive-compiler"]
+        _ai_ax_client_ui_drive_compiler_parse["@ai-ax/client-ui-drive-compiler-parse"]
+        _ai_ax_client_ui_drive_compiler_parse_keys(["@ai-ax/client-ui-drive-compiler-parse-keys"])
+        _ai_ax_client_ui_drive_compiler_plan["@ai-ax/client-ui-drive-compiler-plan"]
+        _ai_ax_client_ui_drive_compiler_plan_file["@ai-ax/client-ui-drive-compiler-plan-file"]
+        _ai_ax_client_ui_drive_compiler_plan_nav["@ai-ax/client-ui-drive-compiler-plan-nav"]
+        _ai_ax_client_ui_drive_compiler_plan_share(["@ai-ax/client-ui-drive-compiler-plan-share"])
+        _ai_ax_client_ui_drive_executer["@ai-ax/client-ui-drive-executer"]
+        _ai_ax_client_ui_drive_executer_dom["@ai-ax/client-ui-drive-executer-dom"]
+        _ai_ax_client_ui_drive_executer_dom_rows(["@ai-ax/client-ui-drive-executer-dom-rows"])
+        _ai_ax_client_ui_drive_executer_route["@ai-ax/client-ui-drive-executer-route"]
+        _ai_ax_client_ui_drive_executer_gesture(["@ai-ax/client-ui-drive-executer-gesture"])
+        _ai_ax_client_ui_drive_share(["@ai-ax/client-ui-drive-share"])
+        _ai_ax_client_ui_excel["@ai-ax/client-ui-excel"]
+        _ai_ax_client_ui_excel_compiler["@ai-ax/client-ui-excel-compiler"]
+        _ai_ax_client_ui_excel_compiler_parse["@ai-ax/client-ui-excel-compiler-parse"]
+        _ai_ax_client_ui_excel_compiler_plan["@ai-ax/client-ui-excel-compiler-plan"]
+        _ai_ax_client_ui_excel_compiler_plan_query(["@ai-ax/client-ui-excel-compiler-plan-query"])
+        _ai_ax_client_ui_excel_executer["@ai-ax/client-ui-excel-executer"]
+        _ai_ax_client_ui_excel_executer_dom["@ai-ax/client-ui-excel-executer-dom"]
+        _ai_ax_client_ui_excel_share(["@ai-ax/client-ui-excel-share"])
+        _ai_ax_client_ui_form["@ai-ax/client-ui-form"]
+        _ai_ax_client_ui_form_compiler["@ai-ax/client-ui-form-compiler"]
+        _ai_ax_client_ui_form_compiler_parse["@ai-ax/client-ui-form-compiler-parse"]
+        _ai_ax_client_ui_form_compiler_plan["@ai-ax/client-ui-form-compiler-plan"]
+        _ai_ax_client_ui_form_compiler_plan_row(["@ai-ax/client-ui-form-compiler-plan-row"])
+        _ai_ax_client_ui_form_executer["@ai-ax/client-ui-form-executer"]
+        _ai_ax_client_ui_form_executer_dom["@ai-ax/client-ui-form-executer-dom"]
+        _ai_ax_client_ui_form_share(["@ai-ax/client-ui-form-share"])
+        _ai_ax_client_ui_plan["@ai-ax/client-ui-plan"]
+        _ai_ax_client_ui_plan_compiler["@ai-ax/client-ui-plan-compiler"]
+        _ai_ax_client_ui_plan_compiler_parse["@ai-ax/client-ui-plan-compiler-parse"]
+        _ai_ax_client_ui_plan_compiler_plan["@ai-ax/client-ui-plan-compiler-plan"]
+        _ai_ax_client_ui_plan_compiler_plan_date(["@ai-ax/client-ui-plan-compiler-plan-date"])
+        _ai_ax_client_ui_plan_executer["@ai-ax/client-ui-plan-executer"]
+        _ai_ax_client_ui_plan_executer_dom["@ai-ax/client-ui-plan-executer-dom"]
+        _ai_ax_client_ui_plan_share(["@ai-ax/client-ui-plan-share"])
+        _ai_ax_client_ui_slide["@ai-ax/client-ui-slide"]
+        _ai_ax_client_ui_slide_compiler["@ai-ax/client-ui-slide-compiler"]
+        _ai_ax_client_ui_slide_compiler_parse["@ai-ax/client-ui-slide-compiler-parse"]
+        _ai_ax_client_ui_slide_compiler_plan["@ai-ax/client-ui-slide-compiler-plan"]
+        _ai_ax_client_ui_slide_compiler_plan_grid(["@ai-ax/client-ui-slide-compiler-plan-grid"])
+        _ai_ax_client_ui_slide_executer["@ai-ax/client-ui-slide-executer"]
+        _ai_ax_client_ui_slide_executer_dom["@ai-ax/client-ui-slide-executer-dom"]
+        _ai_ax_client_ui_slide_share(["@ai-ax/client-ui-slide-share"])
+        _ai_ax_client_ui_share(["@ai-ax/client-ui-share"])
+        ai_ax["ai-ax"]
+        _ai_ax_core_compiler["@ai-ax/core-compiler"]
+        _ai_ax_core_compiler_parse["@ai-ax/core-compiler-parse"]
+        _ai_ax_core_compiler_parse_check(["@ai-ax/core-compiler-parse-check"])
+        _ai_ax_core_compiler_plan["@ai-ax/core-compiler-plan"]
+        _ai_ax_core_compiler_plan_side(["@ai-ax/core-compiler-plan-side"])
+        _ai_ax_core_compiler_share(["@ai-ax/core-compiler-share"])
+        _ai_ax_core_executer["@ai-ax/core-executer"]
+        _ai_ax_core_executer_tree["@ai-ax/core-executer-tree"]
+        _ai_ax_core_executer_tree_wire["@ai-ax/core-executer-tree-wire"]
+        _ai_ax_core_executer_share(["@ai-ax/core-executer-share"])
+        _ai_ax_core_share(["@ai-ax/core-share"])
+        _ai_ax_hono["@ai-ax/hono"]
+        _ai_ax_hono_compiler["@ai-ax/hono-compiler"]
+        _ai_ax_hono_compiler_parse["@ai-ax/hono-compiler-parse"]
+        _ai_ax_hono_compiler_parse_path(["@ai-ax/hono-compiler-parse-path"])
+        _ai_ax_hono_compiler_plan["@ai-ax/hono-compiler-plan"]
+        _ai_ax_hono_compiler_plan_guard(["@ai-ax/hono-compiler-plan-guard"])
+        _ai_ax_hono_compiler_share(["@ai-ax/hono-compiler-share"])
+        _ai_ax_hono_executer["@ai-ax/hono-executer"]
+        _ai_ax_hono_executer_auth["@ai-ax/hono-executer-auth"]
+        _ai_ax_hono_executer_relay["@ai-ax/hono-executer-relay"]
+        _ai_ax_hono_executer_share(["@ai-ax/hono-executer-share"])
+        _ai_ax_hono_share(["@ai-ax/hono-share"])
+        _ai_ax_server["@ai-ax/server"]
+        _ai_ax_server_ai["@ai-ax/server-ai"]
+        _ai_ax_server_ai_compiler["@ai-ax/server-ai-compiler"]
+        _ai_ax_server_ai_compiler_parse["@ai-ax/server-ai-compiler-parse"]
+        _ai_ax_server_ai_compiler_parse_check(["@ai-ax/server-ai-compiler-parse-check"])
+        _ai_ax_server_ai_compiler_plan["@ai-ax/server-ai-compiler-plan"]
+        _ai_ax_server_ai_compiler_plan_body(["@ai-ax/server-ai-compiler-plan-body"])
+        _ai_ax_server_ai_compiler_share(["@ai-ax/server-ai-compiler-share"])
+        _ai_ax_server_ai_executer["@ai-ax/server-ai-executer"]
+        _ai_ax_server_ai_executer_claude["@ai-ax/server-ai-executer-claude"]
+        _ai_ax_server_ai_executer_claude_sse(["@ai-ax/server-ai-executer-claude-sse"])
+        _ai_ax_server_ai_executer_sandbox["@ai-ax/server-ai-executer-sandbox"]
+        _ai_ax_server_ai_executer_sandbox_wrap(["@ai-ax/server-ai-executer-sandbox-wrap"])
+        _ai_ax_server_ai_executer_share(["@ai-ax/server-ai-executer-share"])
+        _ai_ax_server_ai_share(["@ai-ax/server-ai-share"])
+        _ai_ax_server_db["@ai-ax/server-db"]
+        _ai_ax_server_db_compiler["@ai-ax/server-db-compiler"]
+        _ai_ax_server_db_compiler_parse["@ai-ax/server-db-compiler-parse"]
+        _ai_ax_server_db_compiler_parse_check(["@ai-ax/server-db-compiler-parse-check"])
+        _ai_ax_server_db_compiler_plan["@ai-ax/server-db-compiler-plan"]
+        _ai_ax_server_db_compiler_plan_sync["@ai-ax/server-db-compiler-plan-sync"]
+        _ai_ax_server_db_compiler_plan_write["@ai-ax/server-db-compiler-plan-write"]
+        _ai_ax_server_db_compiler_plan_write_table["@ai-ax/server-db-compiler-plan-write-table"]
+        _ai_ax_server_db_compiler_plan_share(["@ai-ax/server-db-compiler-plan-share"])
+        _ai_ax_server_db_compiler_share(["@ai-ax/server-db-compiler-share"])
+        _ai_ax_server_db_executer["@ai-ax/server-db-executer"]
+        _ai_ax_server_db_executer_sqlite["@ai-ax/server-db-executer-sqlite"]
+        _ai_ax_server_db_executer_sqlite_page["@ai-ax/server-db-executer-sqlite-page"]
+        _ai_ax_server_db_executer_sqlite_page_store["@ai-ax/server-db-executer-sqlite-page-store"]
+        _ai_ax_server_db_executer_sqlite_page_store_codec(["@ai-ax/server-db-executer-sqlite-page-store-codec"])
+        _ai_ax_server_db_executer_sqlite_page_frame(["@ai-ax/server-db-executer-sqlite-page-frame"])
+        _ai_ax_server_db_executer_sqlite_guard(["@ai-ax/server-db-executer-sqlite-guard"])
+        _ai_ax_server_db_executer_tree["@ai-ax/server-db-executer-tree"]
+        _ai_ax_server_db_executer_share(["@ai-ax/server-db-executer-share"])
+        _ai_ax_server_db_share(["@ai-ax/server-db-share"])
+        _ai_ax_server_drive["@ai-ax/server-drive"]
+        _ai_ax_server_drive_compiler["@ai-ax/server-drive-compiler"]
+        _ai_ax_server_drive_compiler_parse["@ai-ax/server-drive-compiler-parse"]
+        _ai_ax_server_drive_compiler_parse_check(["@ai-ax/server-drive-compiler-parse-check"])
+        _ai_ax_server_drive_compiler_plan["@ai-ax/server-drive-compiler-plan"]
+        _ai_ax_server_drive_compiler_plan_name(["@ai-ax/server-drive-compiler-plan-name"])
+        _ai_ax_server_drive_executer["@ai-ax/server-drive-executer"]
+        _ai_ax_server_drive_executer_tree["@ai-ax/server-drive-executer-tree"]
+        _ai_ax_server_drive_executer_tree_entry(["@ai-ax/server-drive-executer-tree-entry"])
+        _ai_ax_server_drive_share(["@ai-ax/server-drive-share"])
+        _ai_ax_test["@ai-ax/test"]
+        _ai_ax_test_ai["@ai-ax/test-ai"]
+        _ai_ax_test_ai_compiler["@ai-ax/test-ai-compiler"]
+        _ai_ax_test_ai_compiler_parse["@ai-ax/test-ai-compiler-parse"]
+        _ai_ax_test_ai_compiler_parse_tmp["@ai-ax/test-ai-compiler-parse-tmp"]
+        _ai_ax_test_ai_compiler_parse_procedural_tmp(["@ai-ax/test-ai-compiler-parse-procedural-tmp"])
+        _ai_ax_test_ai_compiler_plan["@ai-ax/test-ai-compiler-plan"]
+        _ai_ax_test_ai_compiler_plan_tmp["@ai-ax/test-ai-compiler-plan-tmp"]
+        _ai_ax_test_ai_compiler_plan_procedural_tmp(["@ai-ax/test-ai-compiler-plan-procedural-tmp"])
+        _ai_ax_test_ai_compiler_share(["@ai-ax/test-ai-compiler-share"])
+        _ai_ax_test_ai_executer["@ai-ax/test-ai-executer"]
+        _ai_ax_test_ai_executer_tmp["@ai-ax/test-ai-executer-tmp"]
+        _ai_ax_test_ai_executer_tmp_tmp["@ai-ax/test-ai-executer-tmp-tmp"]
+        _ai_ax_test_ai_executer_tmp_procedural_tmp(["@ai-ax/test-ai-executer-tmp-procedural-tmp"])
+        _ai_ax_test_ai_executer_share(["@ai-ax/test-ai-executer-share"])
+        _ai_ax_test_ai_share(["@ai-ax/test-ai-share"])
+        _ai_ax_test_db["@ai-ax/test-db"]
+        _ai_ax_test_db_compiler["@ai-ax/test-db-compiler"]
+        _ai_ax_test_db_compiler_parse["@ai-ax/test-db-compiler-parse"]
+        _ai_ax_test_db_compiler_parse_tmp["@ai-ax/test-db-compiler-parse-tmp"]
+        _ai_ax_test_db_compiler_parse_procedural_tmp(["@ai-ax/test-db-compiler-parse-procedural-tmp"])
+        _ai_ax_test_db_compiler_plan["@ai-ax/test-db-compiler-plan"]
+        _ai_ax_test_db_compiler_plan_tmp["@ai-ax/test-db-compiler-plan-tmp"]
+        _ai_ax_test_db_compiler_plan_procedural_tmp(["@ai-ax/test-db-compiler-plan-procedural-tmp"])
+        _ai_ax_test_db_compiler_share(["@ai-ax/test-db-compiler-share"])
+        _ai_ax_test_db_executer["@ai-ax/test-db-executer"]
+        _ai_ax_test_db_executer_tmp["@ai-ax/test-db-executer-tmp"]
+        _ai_ax_test_db_executer_tmp_tmp["@ai-ax/test-db-executer-tmp-tmp"]
+        _ai_ax_test_db_executer_tmp_procedural_tmp(["@ai-ax/test-db-executer-tmp-procedural-tmp"])
+        _ai_ax_test_db_executer_share(["@ai-ax/test-db-executer-share"])
+        _ai_ax_test_db_share(["@ai-ax/test-db-share"])
+        _ai_ax_test_ui["@ai-ax/test-ui"]
+        _ai_ax_test_ui_compiler["@ai-ax/test-ui-compiler"]
+        _ai_ax_test_ui_compiler_parse["@ai-ax/test-ui-compiler-parse"]
+        _ai_ax_test_ui_compiler_parse_tmp["@ai-ax/test-ui-compiler-parse-tmp"]
+        _ai_ax_test_ui_compiler_parse_procedural_tmp(["@ai-ax/test-ui-compiler-parse-procedural-tmp"])
+        _ai_ax_test_ui_compiler_plan["@ai-ax/test-ui-compiler-plan"]
+        _ai_ax_test_ui_compiler_plan_tmp["@ai-ax/test-ui-compiler-plan-tmp"]
+        _ai_ax_test_ui_compiler_plan_procedural_tmp(["@ai-ax/test-ui-compiler-plan-procedural-tmp"])
+        _ai_ax_test_ui_compiler_share(["@ai-ax/test-ui-compiler-share"])
+        _ai_ax_test_ui_executer["@ai-ax/test-ui-executer"]
+        _ai_ax_test_ui_executer_tmp["@ai-ax/test-ui-executer-tmp"]
+        _ai_ax_test_ui_executer_tmp_tmp["@ai-ax/test-ui-executer-tmp-tmp"]
+        _ai_ax_test_ui_executer_tmp_procedural_tmp(["@ai-ax/test-ui-executer-tmp-procedural-tmp"])
+        _ai_ax_test_ui_executer_share(["@ai-ax/test-ui-executer-share"])
+        _ai_ax_test_ui_share(["@ai-ax/test-ui-share"])
+        _ai_ax_share(["@ai-ax/share"])
+        _ai_ax_client --> _ai_ax_share
+        _ai_ax_client_db --> _ai_ax_client_db_compiler
+        _ai_ax_client_db --> _ai_ax_client_db_executer
+        _ai_ax_client_db --> _ai_ax_client_db_share
+        _ai_ax_client_db --> _ai_ax_share
+        _ai_ax_client_db_compiler --> _ai_ax_client_db_compiler_parse
+        _ai_ax_client_db_compiler --> _ai_ax_client_db_compiler_plan
+        _ai_ax_client_db_compiler --> _ai_ax_client_db_share
+        _ai_ax_client_db_compiler --> _ai_ax_share
+        _ai_ax_client_db_compiler_parse --> _ai_ax_client_db_compiler_parse_csv
+        _ai_ax_client_db_compiler_parse --> _ai_ax_client_db_share
+        _ai_ax_client_db_compiler_plan --> _ai_ax_client_db_compiler_plan_cursor
+        _ai_ax_client_db_compiler_plan --> _ai_ax_client_db_compiler_plan_name
+        _ai_ax_client_db_compiler_plan --> _ai_ax_client_db_compiler_share
+        _ai_ax_client_db_compiler_plan --> _ai_ax_client_db_share
+        _ai_ax_client_db_compiler_plan --> _ai_ax_share
+        _ai_ax_client_db_compiler_plan_cursor --> _ai_ax_client_db_share
+        _ai_ax_client_db_compiler_share --> _ai_ax_client_db_share
+        _ai_ax_client_db_compiler_share --> _ai_ax_share
+        _ai_ax_client_db_executer --> _ai_ax_client_db_executer_dom
+        _ai_ax_client_db_executer --> _ai_ax_client_db_executer_state
+        _ai_ax_client_db_executer --> _ai_ax_client_db_share
+        _ai_ax_client_db_executer --> _ai_ax_share
+        _ai_ax_client_db_executer_dom --> _ai_ax_client_db_executer_share
+        _ai_ax_client_db_executer_dom --> _ai_ax_client_db_share
+        _ai_ax_client_db_executer_dom --> _ai_ax_share
+        _ai_ax_client_db_executer_state --> _ai_ax_client_db_executer_state_wire
+        _ai_ax_client_db_executer_state --> _ai_ax_client_db_share
+        _ai_ax_client_db_executer_state_wire --> _ai_ax_client_db_share
+        _ai_ax_client_ui --> _ai_ax_client_ui_chat
+        _ai_ax_client_ui --> _ai_ax_client_ui_drive
+        _ai_ax_client_ui --> _ai_ax_client_ui_excel
+        _ai_ax_client_ui --> _ai_ax_client_ui_form
+        _ai_ax_client_ui --> _ai_ax_client_ui_plan
+        _ai_ax_client_ui --> _ai_ax_client_ui_share
+        _ai_ax_client_ui --> _ai_ax_client_ui_slide
+        _ai_ax_client_ui_chat --> _ai_ax_client_ui_chat_compiler
+        _ai_ax_client_ui_chat --> _ai_ax_client_ui_chat_executer
+        _ai_ax_client_ui_chat --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_chat --> _ai_ax_share
+        _ai_ax_client_ui_chat_compiler --> _ai_ax_client_ui_chat_compiler_parse
+        _ai_ax_client_ui_chat_compiler --> _ai_ax_client_ui_chat_compiler_plan
+        _ai_ax_client_ui_chat_compiler --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler --> _ai_ax_share
+        _ai_ax_client_ui_chat_compiler_parse --> _ai_ax_client_ui_chat_compiler_parse_items
+        _ai_ax_client_ui_chat_compiler_parse --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler_parse_items --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler_plan --> _ai_ax_client_ui_chat_compiler_plan_deck
+        _ai_ax_client_ui_chat_compiler_plan --> _ai_ax_client_ui_chat_compiler_plan_share
+        _ai_ax_client_ui_chat_compiler_plan --> _ai_ax_client_ui_chat_compiler_plan_turn
+        _ai_ax_client_ui_chat_compiler_plan --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler_plan --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_chat_compiler_plan --> _ai_ax_share
+        _ai_ax_client_ui_chat_compiler_plan_deck --> _ai_ax_client_ui_chat_compiler_plan_deck_habit
+        _ai_ax_client_ui_chat_compiler_plan_deck --> _ai_ax_client_ui_chat_compiler_plan_deck_history
+        _ai_ax_client_ui_chat_compiler_plan_deck --> _ai_ax_client_ui_chat_compiler_plan_share
+        _ai_ax_client_ui_chat_compiler_plan_deck --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler_plan_deck --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_chat_compiler_plan_deck --> _ai_ax_share
+        _ai_ax_client_ui_chat_compiler_plan_deck_habit --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler_plan_deck_history --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler_plan_share --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler_plan_share --> _ai_ax_share
+        _ai_ax_client_ui_chat_compiler_plan_turn --> _ai_ax_client_ui_chat_compiler_plan_share
+        _ai_ax_client_ui_chat_compiler_plan_turn --> _ai_ax_client_ui_chat_compiler_plan_turn_speech
+        _ai_ax_client_ui_chat_compiler_plan_turn --> _ai_ax_client_ui_chat_compiler_plan_turn_talk
+        _ai_ax_client_ui_chat_compiler_plan_turn --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_compiler_plan_turn --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_chat_compiler_plan_turn --> _ai_ax_share
+        _ai_ax_client_ui_chat_compiler_plan_turn_talk --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_executer --> _ai_ax_client_ui_chat_executer_dom
+        _ai_ax_client_ui_chat_executer --> _ai_ax_client_ui_chat_executer_voice
+        _ai_ax_client_ui_chat_executer --> _ai_ax_client_ui_chat_executer_wire
+        _ai_ax_client_ui_chat_executer --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_executer --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_chat_executer_dom --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_executer_dom --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_chat_executer_dom --> _ai_ax_share
+        _ai_ax_client_ui_chat_executer_voice --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_executer_voice --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_chat_executer_wire --> _ai_ax_client_ui_chat_share
+        _ai_ax_client_ui_chat_executer_wire --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_chat_executer_wire --> _ai_ax_share
+        _ai_ax_client_ui_drive --> _ai_ax_client_ui_drive_compiler
+        _ai_ax_client_ui_drive --> _ai_ax_client_ui_drive_executer
+        _ai_ax_client_ui_drive --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive --> _ai_ax_share
+        _ai_ax_client_ui_drive_compiler --> _ai_ax_client_ui_drive_compiler_parse
+        _ai_ax_client_ui_drive_compiler --> _ai_ax_client_ui_drive_compiler_plan
+        _ai_ax_client_ui_drive_compiler --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_compiler --> _ai_ax_share
+        _ai_ax_client_ui_drive_compiler_parse --> _ai_ax_client_ui_drive_compiler_parse_keys
+        _ai_ax_client_ui_drive_compiler_parse --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_compiler_plan --> _ai_ax_client_ui_drive_compiler_plan_file
+        _ai_ax_client_ui_drive_compiler_plan --> _ai_ax_client_ui_drive_compiler_plan_nav
+        _ai_ax_client_ui_drive_compiler_plan --> _ai_ax_client_ui_drive_compiler_plan_share
+        _ai_ax_client_ui_drive_compiler_plan --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_compiler_plan --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive_compiler_plan --> _ai_ax_share
+        _ai_ax_client_ui_drive_compiler_plan_file --> _ai_ax_client_ui_drive_compiler_plan_share
+        _ai_ax_client_ui_drive_compiler_plan_file --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_compiler_plan_file --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive_compiler_plan_file --> _ai_ax_share
+        _ai_ax_client_ui_drive_compiler_plan_nav --> _ai_ax_client_ui_drive_compiler_plan_share
+        _ai_ax_client_ui_drive_compiler_plan_nav --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_compiler_plan_nav --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive_compiler_plan_nav --> _ai_ax_share
+        _ai_ax_client_ui_drive_compiler_plan_share --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_compiler_plan_share --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive_compiler_plan_share --> _ai_ax_share
+        _ai_ax_client_ui_drive_executer --> _ai_ax_client_ui_drive_executer_dom
+        _ai_ax_client_ui_drive_executer --> _ai_ax_client_ui_drive_executer_gesture
+        _ai_ax_client_ui_drive_executer --> _ai_ax_client_ui_drive_executer_route
+        _ai_ax_client_ui_drive_executer --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive_executer_dom --> _ai_ax_client_ui_drive_executer_dom_rows
+        _ai_ax_client_ui_drive_executer_dom --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_executer_dom --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive_executer_dom_rows --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_executer_dom_rows --> _ai_ax_share
+        _ai_ax_client_ui_drive_executer_gesture --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_executer_gesture --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive_executer_gesture --> _ai_ax_share
+        _ai_ax_client_ui_drive_executer_route --> _ai_ax_client_ui_drive_share
+        _ai_ax_client_ui_drive_executer_route --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_drive_share --> _ai_ax_share
+        _ai_ax_client_ui_excel --> _ai_ax_client_ui_excel_compiler
+        _ai_ax_client_ui_excel --> _ai_ax_client_ui_excel_executer
+        _ai_ax_client_ui_excel --> _ai_ax_client_ui_excel_share
+        _ai_ax_client_ui_excel --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_excel --> _ai_ax_share
+        _ai_ax_client_ui_excel_compiler --> _ai_ax_client_ui_excel_compiler_parse
+        _ai_ax_client_ui_excel_compiler --> _ai_ax_client_ui_excel_compiler_plan
+        _ai_ax_client_ui_excel_compiler --> _ai_ax_client_ui_excel_share
+        _ai_ax_client_ui_excel_compiler --> _ai_ax_share
+        _ai_ax_client_ui_excel_compiler_parse --> _ai_ax_client_ui_excel_share
+        _ai_ax_client_ui_excel_compiler_plan --> _ai_ax_client_ui_excel_compiler_plan_query
+        _ai_ax_client_ui_excel_compiler_plan --> _ai_ax_client_ui_excel_share
+        _ai_ax_client_ui_excel_compiler_plan --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_excel_compiler_plan --> _ai_ax_share
+        _ai_ax_client_ui_excel_executer --> _ai_ax_client_ui_excel_executer_dom
+        _ai_ax_client_ui_excel_executer --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_excel_executer_dom --> _ai_ax_client_ui_excel_share
+        _ai_ax_client_ui_excel_executer_dom --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_form --> _ai_ax_client_ui_form_compiler
+        _ai_ax_client_ui_form --> _ai_ax_client_ui_form_executer
+        _ai_ax_client_ui_form --> _ai_ax_client_ui_form_share
+        _ai_ax_client_ui_form --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_form --> _ai_ax_share
+        _ai_ax_client_ui_form_compiler --> _ai_ax_client_ui_form_compiler_parse
+        _ai_ax_client_ui_form_compiler --> _ai_ax_client_ui_form_compiler_plan
+        _ai_ax_client_ui_form_compiler --> _ai_ax_client_ui_form_share
+        _ai_ax_client_ui_form_compiler --> _ai_ax_share
+        _ai_ax_client_ui_form_compiler_parse --> _ai_ax_client_ui_form_share
+        _ai_ax_client_ui_form_compiler_plan --> _ai_ax_client_ui_form_compiler_plan_row
+        _ai_ax_client_ui_form_compiler_plan --> _ai_ax_client_ui_form_share
+        _ai_ax_client_ui_form_compiler_plan --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_form_compiler_plan --> _ai_ax_share
+        _ai_ax_client_ui_form_executer --> _ai_ax_client_ui_form_executer_dom
+        _ai_ax_client_ui_form_executer --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_form_executer_dom --> _ai_ax_client_ui_form_share
+        _ai_ax_client_ui_form_executer_dom --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_plan --> _ai_ax_client_ui_plan_compiler
+        _ai_ax_client_ui_plan --> _ai_ax_client_ui_plan_executer
+        _ai_ax_client_ui_plan --> _ai_ax_client_ui_plan_share
+        _ai_ax_client_ui_plan --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_plan --> _ai_ax_share
+        _ai_ax_client_ui_plan_compiler --> _ai_ax_client_ui_plan_compiler_parse
+        _ai_ax_client_ui_plan_compiler --> _ai_ax_client_ui_plan_compiler_plan
+        _ai_ax_client_ui_plan_compiler --> _ai_ax_client_ui_plan_share
+        _ai_ax_client_ui_plan_compiler --> _ai_ax_share
+        _ai_ax_client_ui_plan_compiler_parse --> _ai_ax_client_ui_plan_share
+        _ai_ax_client_ui_plan_compiler_plan --> _ai_ax_client_ui_plan_compiler_plan_date
+        _ai_ax_client_ui_plan_compiler_plan --> _ai_ax_client_ui_plan_share
+        _ai_ax_client_ui_plan_compiler_plan --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_plan_compiler_plan --> _ai_ax_share
+        _ai_ax_client_ui_plan_executer --> _ai_ax_client_ui_plan_executer_dom
+        _ai_ax_client_ui_plan_executer --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_plan_executer_dom --> _ai_ax_client_ui_plan_share
+        _ai_ax_client_ui_plan_executer_dom --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_share --> _ai_ax_share
+        _ai_ax_client_ui_slide --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_slide --> _ai_ax_client_ui_slide_compiler
+        _ai_ax_client_ui_slide --> _ai_ax_client_ui_slide_executer
+        _ai_ax_client_ui_slide --> _ai_ax_client_ui_slide_share
+        _ai_ax_client_ui_slide --> _ai_ax_share
+        _ai_ax_client_ui_slide_compiler --> _ai_ax_client_ui_slide_compiler_parse
+        _ai_ax_client_ui_slide_compiler --> _ai_ax_client_ui_slide_compiler_plan
+        _ai_ax_client_ui_slide_compiler --> _ai_ax_client_ui_slide_share
+        _ai_ax_client_ui_slide_compiler --> _ai_ax_share
+        _ai_ax_client_ui_slide_compiler_parse --> _ai_ax_client_ui_slide_share
+        _ai_ax_client_ui_slide_compiler_plan --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_slide_compiler_plan --> _ai_ax_client_ui_slide_compiler_plan_grid
+        _ai_ax_client_ui_slide_compiler_plan --> _ai_ax_client_ui_slide_share
+        _ai_ax_client_ui_slide_compiler_plan --> _ai_ax_share
+        _ai_ax_client_ui_slide_executer --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_slide_executer --> _ai_ax_client_ui_slide_executer_dom
+        _ai_ax_client_ui_slide_executer_dom --> _ai_ax_client_ui_share
+        _ai_ax_client_ui_slide_executer_dom --> _ai_ax_client_ui_slide_share
+        _ai_ax_core_compiler --> _ai_ax_core_compiler_parse
+        _ai_ax_core_compiler --> _ai_ax_core_compiler_plan
+        _ai_ax_core_compiler --> _ai_ax_core_compiler_share
+        _ai_ax_core_compiler --> _ai_ax_share
+        _ai_ax_core_compiler_parse --> _ai_ax_core_compiler_parse_check
+        _ai_ax_core_compiler_parse --> _ai_ax_core_share
+        _ai_ax_core_compiler_parse --> _ai_ax_share
+        _ai_ax_core_compiler_plan --> _ai_ax_core_compiler_plan_side
+        _ai_ax_core_compiler_plan --> _ai_ax_core_share
+        _ai_ax_core_compiler_plan --> _ai_ax_share
+        _ai_ax_core_compiler_plan_side --> _ai_ax_core_share
+        _ai_ax_core_executer --> _ai_ax_core_executer_share
+        _ai_ax_core_executer --> _ai_ax_core_executer_tree
+        _ai_ax_core_executer --> _ai_ax_core_share
+        _ai_ax_core_executer --> _ai_ax_share
+        _ai_ax_core_executer_share --> _ai_ax_share
+        _ai_ax_core_executer_tree --> _ai_ax_core_executer_tree_wire
+        _ai_ax_core_executer_tree --> _ai_ax_core_share
+        _ai_ax_core_executer_tree --> _ai_ax_share
+        _ai_ax_core_executer_tree_wire --> _ai_ax_core_share
+        _ai_ax_core_share --> _ai_ax_share
+        _ai_ax_hono --> _ai_ax_hono_compiler
+        _ai_ax_hono --> _ai_ax_hono_executer
+        _ai_ax_hono --> _ai_ax_hono_share
+        _ai_ax_hono --> _ai_ax_share
+        _ai_ax_hono_compiler --> _ai_ax_hono_compiler_parse
+        _ai_ax_hono_compiler --> _ai_ax_hono_compiler_plan
+        _ai_ax_hono_compiler --> _ai_ax_hono_share
+        _ai_ax_hono_compiler --> _ai_ax_share
+        _ai_ax_hono_compiler_parse --> _ai_ax_hono_compiler_parse_path
+        _ai_ax_hono_compiler_parse --> _ai_ax_hono_compiler_share
+        _ai_ax_hono_compiler_parse --> _ai_ax_hono_share
+        _ai_ax_hono_compiler_parse_path --> _ai_ax_hono_share
+        _ai_ax_hono_compiler_plan --> _ai_ax_hono_compiler_plan_guard
+        _ai_ax_hono_compiler_plan --> _ai_ax_hono_compiler_share
+        _ai_ax_hono_compiler_plan --> _ai_ax_hono_share
+        _ai_ax_hono_compiler_plan --> _ai_ax_share
+        _ai_ax_hono_compiler_plan_guard --> _ai_ax_hono_share
+        _ai_ax_hono_compiler_plan_guard --> _ai_ax_share
+        _ai_ax_hono_executer --> _ai_ax_hono_executer_auth
+        _ai_ax_hono_executer --> _ai_ax_hono_executer_relay
+        _ai_ax_hono_executer --> _ai_ax_hono_executer_share
+        _ai_ax_hono_executer --> _ai_ax_hono_share
+        _ai_ax_hono_executer --> _ai_ax_share
+        _ai_ax_hono_executer_auth --> _ai_ax_hono_share
+        _ai_ax_hono_executer_auth --> _ai_ax_share
+        _ai_ax_hono_executer_relay --> _ai_ax_hono_share
+        _ai_ax_hono_executer_relay --> _ai_ax_share
+        _ai_ax_server --> _ai_ax_server_drive
+        _ai_ax_server --> _ai_ax_share
+        _ai_ax_server_ai --> _ai_ax_server_ai_compiler
+        _ai_ax_server_ai --> _ai_ax_server_ai_executer
+        _ai_ax_server_ai --> _ai_ax_server_ai_share
+        _ai_ax_server_ai --> _ai_ax_share
+        _ai_ax_server_ai_compiler --> _ai_ax_server_ai_compiler_parse
+        _ai_ax_server_ai_compiler --> _ai_ax_server_ai_compiler_plan
+        _ai_ax_server_ai_compiler --> _ai_ax_server_ai_compiler_share
+        _ai_ax_server_ai_compiler --> _ai_ax_server_ai_share
+        _ai_ax_server_ai_compiler --> _ai_ax_share
+        _ai_ax_server_ai_compiler_parse --> _ai_ax_server_ai_compiler_parse_check
+        _ai_ax_server_ai_compiler_parse --> _ai_ax_server_ai_share
+        _ai_ax_server_ai_compiler_plan --> _ai_ax_server_ai_compiler_plan_body
+        _ai_ax_server_ai_compiler_plan --> _ai_ax_server_ai_share
+        _ai_ax_server_ai_compiler_plan --> _ai_ax_share
+        _ai_ax_server_ai_compiler_plan_body --> _ai_ax_server_ai_share
+        _ai_ax_server_ai_executer --> _ai_ax_server_ai_executer_claude
+        _ai_ax_server_ai_executer --> _ai_ax_server_ai_executer_sandbox
+        _ai_ax_server_ai_executer --> _ai_ax_server_ai_share
+        _ai_ax_server_ai_executer --> _ai_ax_share
+        _ai_ax_server_ai_executer_claude --> _ai_ax_server_ai_executer_claude_sse
+        _ai_ax_server_ai_executer_claude --> _ai_ax_server_ai_executer_share
+        _ai_ax_server_ai_executer_claude --> _ai_ax_server_ai_share
+        _ai_ax_server_ai_executer_sandbox --> _ai_ax_server_ai_executer_sandbox_wrap
+        _ai_ax_server_ai_executer_sandbox --> _ai_ax_server_ai_share
+        _ai_ax_server_ai_executer_sandbox_wrap --> _ai_ax_server_ai_share
+        _ai_ax_server_db --> _ai_ax_server_db_compiler
+        _ai_ax_server_db --> _ai_ax_server_db_executer
+        _ai_ax_server_db --> _ai_ax_server_db_share
+        _ai_ax_server_db --> _ai_ax_share
+        _ai_ax_server_db_compiler --> _ai_ax_server_db_compiler_parse
+        _ai_ax_server_db_compiler --> _ai_ax_server_db_compiler_plan
+        _ai_ax_server_db_compiler --> _ai_ax_server_db_share
+        _ai_ax_server_db_compiler --> _ai_ax_share
+        _ai_ax_server_db_compiler_parse --> _ai_ax_server_db_compiler_parse_check
+        _ai_ax_server_db_compiler_parse --> _ai_ax_server_db_compiler_share
+        _ai_ax_server_db_compiler_parse --> _ai_ax_server_db_share
+        _ai_ax_server_db_compiler_plan --> _ai_ax_server_db_compiler_plan_sync
+        _ai_ax_server_db_compiler_plan --> _ai_ax_server_db_compiler_plan_write
+        _ai_ax_server_db_compiler_plan --> _ai_ax_server_db_share
+        _ai_ax_server_db_compiler_plan --> _ai_ax_share
+        _ai_ax_server_db_compiler_plan_share --> _ai_ax_server_db_share
+        _ai_ax_server_db_compiler_plan_share --> _ai_ax_share
+        _ai_ax_server_db_compiler_plan_sync --> _ai_ax_server_db_compiler_plan_share
+        _ai_ax_server_db_compiler_plan_sync --> _ai_ax_server_db_share
+        _ai_ax_server_db_compiler_plan_sync --> _ai_ax_share
+        _ai_ax_server_db_compiler_plan_write --> _ai_ax_server_db_compiler_plan_share
+        _ai_ax_server_db_compiler_plan_write --> _ai_ax_server_db_compiler_plan_write_table
+        _ai_ax_server_db_compiler_plan_write --> _ai_ax_server_db_compiler_share
+        _ai_ax_server_db_compiler_plan_write --> _ai_ax_server_db_share
+        _ai_ax_server_db_compiler_plan_write --> _ai_ax_share
+        _ai_ax_server_db_compiler_plan_write_table --> _ai_ax_server_db_compiler_plan_share
+        _ai_ax_server_db_compiler_plan_write_table --> _ai_ax_server_db_share
+        _ai_ax_server_db_compiler_plan_write_table --> _ai_ax_share
+        _ai_ax_server_db_compiler_share --> _ai_ax_server_db_share
+        _ai_ax_server_db_executer --> _ai_ax_server_db_executer_share
+        _ai_ax_server_db_executer --> _ai_ax_server_db_executer_sqlite
+        _ai_ax_server_db_executer --> _ai_ax_server_db_executer_tree
+        _ai_ax_server_db_executer --> _ai_ax_server_db_share
+        _ai_ax_server_db_executer --> _ai_ax_share
+        _ai_ax_server_db_executer_sqlite --> _ai_ax_server_db_executer_sqlite_guard
+        _ai_ax_server_db_executer_sqlite --> _ai_ax_server_db_executer_sqlite_page
+        _ai_ax_server_db_executer_sqlite --> _ai_ax_server_db_share
+        _ai_ax_server_db_executer_sqlite_page --> _ai_ax_server_db_executer_sqlite_page_frame
+        _ai_ax_server_db_executer_sqlite_page --> _ai_ax_server_db_executer_sqlite_page_store
+        _ai_ax_server_db_executer_sqlite_page --> _ai_ax_server_db_share
+        _ai_ax_server_db_executer_sqlite_page_frame --> _ai_ax_server_db_share
+        _ai_ax_server_db_executer_sqlite_page_store --> _ai_ax_server_db_executer_sqlite_page_store_codec
+        _ai_ax_server_db_executer_sqlite_page_store --> _ai_ax_server_db_share
+        _ai_ax_server_db_executer_sqlite_page_store --> _ai_ax_share
+        _ai_ax_server_db_executer_sqlite_page_store_codec --> _ai_ax_server_db_share
+        _ai_ax_server_db_executer_tree --> _ai_ax_server_db_share
+        _ai_ax_server_drive --> _ai_ax_server_drive_compiler
+        _ai_ax_server_drive --> _ai_ax_server_drive_executer
+        _ai_ax_server_drive --> _ai_ax_server_drive_share
+        _ai_ax_server_drive --> _ai_ax_share
+        _ai_ax_server_drive_compiler --> _ai_ax_server_drive_compiler_parse
+        _ai_ax_server_drive_compiler --> _ai_ax_server_drive_compiler_plan
+        _ai_ax_server_drive_compiler --> _ai_ax_server_drive_share
+        _ai_ax_server_drive_compiler --> _ai_ax_share
+        _ai_ax_server_drive_compiler_parse --> _ai_ax_server_drive_compiler_parse_check
+        _ai_ax_server_drive_compiler_parse --> _ai_ax_server_drive_share
+        _ai_ax_server_drive_compiler_parse_check --> _ai_ax_server_drive_share
+        _ai_ax_server_drive_compiler_plan --> _ai_ax_server_drive_compiler_plan_name
+        _ai_ax_server_drive_compiler_plan --> _ai_ax_server_drive_share
+        _ai_ax_server_drive_compiler_plan --> _ai_ax_share
+        _ai_ax_server_drive_compiler_plan_name --> _ai_ax_server_drive_share
+        _ai_ax_server_drive_compiler_plan_name --> _ai_ax_share
+        _ai_ax_server_drive_executer --> _ai_ax_server_drive_executer_tree
+        _ai_ax_server_drive_executer --> _ai_ax_server_drive_share
+        _ai_ax_server_drive_executer --> _ai_ax_share
+        _ai_ax_server_drive_executer_tree --> _ai_ax_server_drive_executer_tree_entry
+        _ai_ax_server_drive_executer_tree --> _ai_ax_server_drive_share
+        _ai_ax_server_drive_executer_tree --> _ai_ax_share
+        _ai_ax_server_drive_executer_tree_entry --> _ai_ax_server_drive_share
+        _ai_ax_server_drive_executer_tree_entry --> _ai_ax_share
+        _ai_ax_server_drive_share --> _ai_ax_share
+        _ai_ax_test --> _ai_ax_share
+        _ai_ax_test --> _ai_ax_test_ai
+        _ai_ax_test --> _ai_ax_test_db
+        _ai_ax_test --> _ai_ax_test_ui
+        _ai_ax_test_ai --> _ai_ax_test_ai_compiler
+        _ai_ax_test_ai --> _ai_ax_test_ai_executer
+        _ai_ax_test_ai --> _ai_ax_test_ai_share
+        _ai_ax_test_ai_compiler --> _ai_ax_test_ai_compiler_parse
+        _ai_ax_test_ai_compiler --> _ai_ax_test_ai_compiler_plan
+        _ai_ax_test_ai_compiler --> _ai_ax_test_ai_compiler_share
+        _ai_ax_test_ai_compiler --> _ai_ax_test_ai_share
+        _ai_ax_test_ai_compiler_parse --> _ai_ax_test_ai_compiler_parse_procedural_tmp
+        _ai_ax_test_ai_compiler_parse --> _ai_ax_test_ai_compiler_parse_tmp
+        _ai_ax_test_ai_compiler_parse --> _ai_ax_test_ai_compiler_share
+        _ai_ax_test_ai_compiler_plan --> _ai_ax_test_ai_compiler_plan_procedural_tmp
+        _ai_ax_test_ai_compiler_plan --> _ai_ax_test_ai_compiler_plan_tmp
+        _ai_ax_test_ai_compiler_plan --> _ai_ax_test_ai_compiler_share
+        _ai_ax_test_ai_executer --> _ai_ax_test_ai_executer_share
+        _ai_ax_test_ai_executer --> _ai_ax_test_ai_executer_tmp
+        _ai_ax_test_ai_executer --> _ai_ax_test_ai_share
+        _ai_ax_test_ai_executer_tmp --> _ai_ax_test_ai_executer_share
+        _ai_ax_test_ai_executer_tmp --> _ai_ax_test_ai_executer_tmp_procedural_tmp
+        _ai_ax_test_ai_executer_tmp --> _ai_ax_test_ai_executer_tmp_tmp
+        _ai_ax_test_db --> _ai_ax_test_db_compiler
+        _ai_ax_test_db --> _ai_ax_test_db_executer
+        _ai_ax_test_db --> _ai_ax_test_db_share
+        _ai_ax_test_db_compiler --> _ai_ax_test_db_compiler_parse
+        _ai_ax_test_db_compiler --> _ai_ax_test_db_compiler_plan
+        _ai_ax_test_db_compiler --> _ai_ax_test_db_compiler_share
+        _ai_ax_test_db_compiler --> _ai_ax_test_db_share
+        _ai_ax_test_db_compiler_parse --> _ai_ax_test_db_compiler_parse_procedural_tmp
+        _ai_ax_test_db_compiler_parse --> _ai_ax_test_db_compiler_parse_tmp
+        _ai_ax_test_db_compiler_parse --> _ai_ax_test_db_compiler_share
+        _ai_ax_test_db_compiler_plan --> _ai_ax_test_db_compiler_plan_procedural_tmp
+        _ai_ax_test_db_compiler_plan --> _ai_ax_test_db_compiler_plan_tmp
+        _ai_ax_test_db_compiler_plan --> _ai_ax_test_db_compiler_share
+        _ai_ax_test_db_executer --> _ai_ax_test_db_executer_share
+        _ai_ax_test_db_executer --> _ai_ax_test_db_executer_tmp
+        _ai_ax_test_db_executer --> _ai_ax_test_db_share
+        _ai_ax_test_db_executer_tmp --> _ai_ax_test_db_executer_share
+        _ai_ax_test_db_executer_tmp --> _ai_ax_test_db_executer_tmp_procedural_tmp
+        _ai_ax_test_db_executer_tmp --> _ai_ax_test_db_executer_tmp_tmp
+        _ai_ax_test_ui --> _ai_ax_test_ui_compiler
+        _ai_ax_test_ui --> _ai_ax_test_ui_executer
+        _ai_ax_test_ui --> _ai_ax_test_ui_share
+        _ai_ax_test_ui_compiler --> _ai_ax_test_ui_compiler_parse
+        _ai_ax_test_ui_compiler --> _ai_ax_test_ui_compiler_plan
+        _ai_ax_test_ui_compiler --> _ai_ax_test_ui_compiler_share
+        _ai_ax_test_ui_compiler --> _ai_ax_test_ui_share
+        _ai_ax_test_ui_compiler_parse --> _ai_ax_test_ui_compiler_parse_procedural_tmp
+        _ai_ax_test_ui_compiler_parse --> _ai_ax_test_ui_compiler_parse_tmp
+        _ai_ax_test_ui_compiler_parse --> _ai_ax_test_ui_compiler_share
+        _ai_ax_test_ui_compiler_plan --> _ai_ax_test_ui_compiler_plan_procedural_tmp
+        _ai_ax_test_ui_compiler_plan --> _ai_ax_test_ui_compiler_plan_tmp
+        _ai_ax_test_ui_compiler_plan --> _ai_ax_test_ui_compiler_share
+        _ai_ax_test_ui_executer --> _ai_ax_test_ui_executer_share
+        _ai_ax_test_ui_executer --> _ai_ax_test_ui_executer_tmp
+        _ai_ax_test_ui_executer --> _ai_ax_test_ui_share
+        _ai_ax_test_ui_executer_tmp --> _ai_ax_test_ui_executer_share
+        _ai_ax_test_ui_executer_tmp --> _ai_ax_test_ui_executer_tmp_procedural_tmp
+        _ai_ax_test_ui_executer_tmp --> _ai_ax_test_ui_executer_tmp_tmp
+        ai_ax --> _ai_ax_client
+        ai_ax --> _ai_ax_client_db
+        ai_ax --> _ai_ax_client_ui
+        ai_ax --> _ai_ax_core_compiler
+        ai_ax --> _ai_ax_core_executer
+        ai_ax --> _ai_ax_core_share
+        ai_ax --> _ai_ax_hono
+        ai_ax --> _ai_ax_server
+        ai_ax --> _ai_ax_server_ai
+        ai_ax --> _ai_ax_server_db
+        ai_ax --> _ai_ax_share
+        ai_ax --> _ai_ax_test_ai
+        ai_ax --> _ai_ax_test_db
+        ai_ax --> _ai_ax_test_ui
 ```
-
-| share package | import される本数 |
-| --- | --- |
-| `client-db-compiler-share` | 1 |
-| `client-db-executer-share` | 1 |
-| `client-db-share` | 10 |
-| `client-ui-chat-executer-share` | 1 |
-| `client-ui-chat-share` | 7 |
-| `client-ui-drive-executer-share` | 1 |
-| `client-ui-drive-share` | 6 |
-| `client-ui-excel-share` | 5 |
-| `client-ui-form-share` | 5 |
-| `client-ui-plan-share` | 5 |
-| `client-ui-share` | 26 |
-| `client-ui-slide-share` | 5 |
-| `core-compiler-share` | 1 |
-| `core-executer-share` | 1 |
-| `core-share` | 7 |
-| `hono-compiler-share` | 2 |
-| `hono-executer-share` | 1 |
-| `hono-share` | 9 |
-| `server-ai-compiler-share` | 1 |
-| `server-ai-executer-share` | 1 |
-| `server-ai-share` | 9 |
-| `server-db-compiler-plan-share` | 3 |
-| `server-db-compiler-share` | 2 |
-| `server-db-executer-share` | 1 |
-| `server-db-share` | 16 |
-| `share` | 54 |

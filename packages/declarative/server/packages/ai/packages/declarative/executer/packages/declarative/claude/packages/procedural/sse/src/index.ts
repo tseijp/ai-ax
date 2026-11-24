@@ -3,6 +3,7 @@ export interface Turn {
         stop: string
         text: string
         tools: string[]
+        usage: number[]
 }
 
 export const cut = (buffer: string): [events: any[], rest: string] => {
@@ -21,6 +22,22 @@ const _grow = (block: any, delta: any) => {
 
 const _close = ({ json, ...block }: any) => (json === undefined ? block : { ...block, input: json === '' ? {} : JSON.parse(json) })
 
+const _used = (usage: number[], event: any) => {
+        const found = event.type === 'message_start' ? (event.message?.usage ?? {}) : {}
+        const cached = found.cache_read_input_tokens ?? 0
+        const output = event.type === 'message_delta' ? (event.usage?.output_tokens ?? usage[2]) : usage[2]
+        return [usage[0] + (found.input_tokens ?? 0) + (found.cache_creation_input_tokens ?? 0) + cached, usage[1] + cached, output]
+}
+
+const _said = (event: any, isTool: boolean) => {
+        if (isTool) return `\n${['[tool]', event.content_block.server_name, event.content_block.name].filter(Boolean).join(' ')}\n`
+        return event.type === 'content_block_delta' && event.delta.type === 'text_delta' ? event.delta.text : ''
+}
+
+export const START: Turn = { blocks: [], stop: '', text: '', tools: [], usage: [0, 0, 0] }
+
+export const usageOf = ([input, cached, output]: number[], stop: string) => `\n[usage] input ${input} (cache ${cached}) / output ${output} tokens (${stop})\n`
+
 export const apply = (turn: Turn, event: any): Turn => {
         const blocks = turn.blocks.slice()
         const isTool = event.type === 'content_block_start' && (event.content_block.type === 'mcp_tool_use' || event.content_block.type === 'tool_use')
@@ -31,7 +48,8 @@ export const apply = (turn: Turn, event: any): Turn => {
         return {
                 blocks,
                 stop: event.type === 'message_delta' ? (event.delta.stop_reason ?? turn.stop) : turn.stop,
-                text: event.type === 'content_block_delta' && event.delta.type === 'text_delta' ? event.delta.text : '',
+                text: _said(event, isTool),
                 tools: isTool ? [...turn.tools, event.content_block.name] : turn.tools,
+                usage: _used(turn.usage, event),
         }
 }

@@ -1,0 +1,10 @@
+export declare const PAGE = 4096;
+export declare const CHUNK = 512;
+export declare const LIMIT = 8192;
+export declare const SWAP = 2048;
+export declare const ROWS = 100;
+export declare const WIDTH = "4";
+export declare const HEAD: number;
+export declare const BUDGET = 10000;
+export declare const OPS: string[];
+export declare const OP: Record<string, number>;

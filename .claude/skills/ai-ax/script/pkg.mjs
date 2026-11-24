@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const _ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
+const _ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
 
 const _SCOPE = '@ai-ax'
 

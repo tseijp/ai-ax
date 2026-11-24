@@ -1,10 +1,14 @@
-export const OPS = ['auth', 'guard', 'party', 'mcp', 'hook', 'pass']
+export const OPS = ['auth', 'guard', 'grant', 'own', 'party', 'mcp', 'hook', 'pass']
 
 export const OP: Record<string, number> = Object.fromEntries(OPS.map((name, at) => [name, at]))
 
 export const AUTH_PATH = '/api/auth/'
 
 export const PARTY_PATH = '/parties/'
+
+export const SESSION = 0
+
+export const GRANT = 1
 
 export interface Hook {
         path: string
@@ -14,8 +18,10 @@ export interface Hook {
 
 export interface Tools {
         sub: string
+        url: string
+        own: (path: string) => Promise<string>
         mint: (path: string) => Promise<string>
-        call: (room: string, name: string, input: any) => Promise<any>
+        call: (path: string, name: string, input: any) => Promise<any>
 }
 
 export interface Config {
@@ -30,9 +36,9 @@ export interface Config {
         adapter?: (env: any) => any
         secret?: (env: any) => string
         domain?: (env: any) => string
+        host?: (env: any) => string
         open?: (c: any) => Promise<boolean> | boolean
         login?: (c: any) => string
-        room?: (sub: string, path: string) => string
         own?: (input: { env: any; sub: string; path: string }) => Promise<string> | string
 }
 

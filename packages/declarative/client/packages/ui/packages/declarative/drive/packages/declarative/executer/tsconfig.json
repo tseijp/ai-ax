@@ -11,11 +11,14 @@
                         "@ai-ax/client-ui-drive-executer-dom": [
                                 "./packages/declarative/dom/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-drive-executer-share": [
-                                "./packages/procedural/share/src/index.ts"
-                        ],
                         "@ai-ax/client-ui-drive-executer-dom-rows": [
                                 "./packages/declarative/dom/packages/procedural/rows/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-drive-executer-route": [
+                                "./packages/declarative/route/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-drive-executer-gesture": [
+                                "./packages/procedural/gesture/src/index.ts"
                         ]
                 }
         },

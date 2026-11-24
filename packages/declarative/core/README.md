@@ -34,7 +34,7 @@ import { z } from 'zod'
 
 export default x(
         { count: 0 },
-        { name: 'counter', tree: 'count is the current value. Observe before acting', own: ({ sub }) => sub },
+        { name: 'counter', tree: 'count is the current value. Observe before acting' },
 )
         .describe('A counting app.', (a) =>
                 a
@@ -59,16 +59,16 @@ All shared state lives in a single yjs map. State declared in the first argument
 
 The tree is also the persistence unit. The Durable Object keeps the whole doc in its own storage across hibernation, so a woken instance holds the same yjs items the browsers hold and nothing is rewritten on wake; `config.load` restores a file snapshot when `set_file` opens it, `config.save` persists one on the update debounce, and `ai.snapshot()` encodes it. `config.ui` names the volatile keys (a trailing `/` marks a prefix): they still sync and still show up in `get_tree`, but they are excluded from both the snapshot and the undo capture, so a saved file holds the work and not the open menus. `config.history` merges extra `Y.UndoManager` options such as `captureTimeout`. State that should stay out of the shared tree entirely deliberately steps off the road: the `ai-ax/client/ui` entry ships a small atom store (`atom`, `setAtom`, `useAtomValue`) for browser-local values like an IME buffer or a chat stream.
 
+Server-only configuration never goes into `x()`, because the file that calls `x()` is also bundled into the browser. It is given by `configure(ai, config)` from a server file (`index.ts` or `server.ts`), and `hono(ai, config)` is the same call followed by the middleware.
+
 ```ts
-x(
-        {},
-        {
-                name: 'notes',
-                own: async ({ env, sub, path }) => (await env.my_bucket.head(`${sub}/${path}`))?.customMetadata?.site ?? '',
-                load: async ({ env, sub, path }) => (await env.my_bucket.get(`${sub}/${path}`))?.arrayBuffer(),
-                save: ({ env, sub, path, site }, buf) => env.my_bucket.put(`${sub}/${path}`, buf, { customMetadata: { site } }),
-        },
-)
+// server.ts or index.ts (never bundled into the browser)
+import { configure } from 'ai-ax/server' // or 'ai-ax/hono'
+import ai from './actions'
+
+configure(ai, {
+        own: async ({ env, sub, path }) => (await env.my_bucket.head(`${sub}/${path}`))?.customMetadata?.site ?? '',
+})
 ```
 
 ### One road
@@ -80,11 +80,13 @@ The app touches the library through the one `ai` object, and each runtime has ex
 // index.ts (worker + Durable Object)
 import { Hono } from 'hono'
 import { hono } from 'ai-ax/hono'
-import { Server } from 'ai-ax/server'
+import { Server, configure } from 'ai-ax/server'
 import { PROMPT } from './prompt'
 import ai from './actions'
 
-export default new Hono().use('*', hono(ai, { system: PROMPT }))
+configure(ai, { own: ({ sub }) => sub })
+
+export default new Hono().use('*', hono(ai, { adapter }))
 export class PartyServer extends Server {
         ai = ai
 }
@@ -141,7 +143,7 @@ The worker expects a Durable Object binding named `v1` pointing at the exported 
 | --------- | -------------------------- | ----------------------------------------- | ----------------------------------------------------- |
 | name      | `string`                   | `'x'`                                     | service id, becomes the MCP server name               |
 | tree      | `string`                   | generic text                              | description of the built-in `get_tree` tool           |
-| own       | `(at: Peer) => string`     | none                                      | id of the file owned at `path`, `''` denies           |
+| own       | `(at: Peer) => string`     | none                                      | id of the room owned at `path`, `''` denies. Set by `configure(ai, …)` / `hono(ai, …)` in a server file, never in `x()` |
 | adapter   | `(env) => Adapter`         | none                                      | Auth.js adapter factory, its `getUser` gates requests |
 | load      | `(at: Saved) => buf`       | none                                      | snapshot of the file to open                          |
 | save      | `(at: Saved, buf) => void` | none                                      | snapshot persist on the update debounce               |
