@@ -12,7 +12,8 @@
                 "pub": "cd packages/core && npm publish",
                 "ls": "cd packages/core && npm publish --dry-run",
                 "mmd": "cd packages/core && npm run mmd",
-                "pkg": "node projects/chore/src/pkg.mjs"
+                "pkg": "node .claude/script/pkg.mjs",
+                "dag": "node .claude/script/dag.mjs > node .claude/script/dag.md"
         },
         "workspaces": [
                 "packages/*",
