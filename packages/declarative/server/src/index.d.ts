@@ -25,6 +25,4 @@ export declare class Server extends YServer {
     onClose(connection: any, code: number, reason: string, wasClean: boolean): Promise<void>;
     onRequest(request: Request): Promise<Response>;
 }
-export { FILES, MAX_PATH, createDrive, memFiles, normalize, r2Files } from '@ai-ax/server-drive';
-export type { Body, Entry, Files, Meta, Obj, Stat } from '@ai-ax/server-drive';
 export { configure } from '@ai-ax/share';

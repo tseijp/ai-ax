@@ -1,0 +1,9 @@
+{
+        "name": "@ai-ax/server-ui",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/server-ui-drive": "workspace:*"
+        }
+}

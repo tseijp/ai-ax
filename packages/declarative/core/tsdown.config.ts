@@ -11,6 +11,7 @@ export default defineConfig({
                 'client/ui': '../client/packages/ui/src/index.ts',
                 'server/ai': '../server/packages/ai/src/index.ts',
                 'server/db': '../server/packages/db/src/index.ts',
+                'server/ui': '../server/packages/ui/src/index.ts',
                 'test/ai': '../test/packages/ai/src/index.ts',
                 'test/db': '../test/packages/db/src/index.ts',
                 'test/ui': '../test/packages/ui/src/index.ts',

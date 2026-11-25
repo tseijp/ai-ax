@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/server-drive-compiler-parse-check",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}

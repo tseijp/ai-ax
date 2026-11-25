@@ -24,7 +24,8 @@ export const createExecuter = (config: Config, tools: () => { name: string; desc
                         const room = await own(path)
                         return room ? _relay.call(c, room, key, name, input) : { ok: false, error: 'forbidden' }
                 }
-                return { sub, own, call, url: `https://${config.host?.(env(c)) ?? new URL(c.req.url).host}${config.endpoint ?? MCP_PATH}`, mint: (path) => _auth.mint(c, sub, path) }
+                const host = (config.host?.(env(c)) || new URL(c.req.url).host).replace(/^https?:\/\//, '').replace(/\/+$/, '')
+                return { sub, own, call, url: `https://${host}${config.endpoint ?? MCP_PATH}`, mint: (path) => _auth.mint(c, sub, path) }
         }
         const _CODES: Record<string, (c: any, reg: Reg, next: () => Promise<void>, p1: number, p5: number) => any> = {
                 auth: (c) => _auth.init(c),
