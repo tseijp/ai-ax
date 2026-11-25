@@ -1,4 +1,5 @@
 import { YServer } from 'y-partyserver'
+import { TRUST, trustOf } from '@ai-ax/share'
 
 export class Server extends YServer {
         static options = { hibernate: true }
@@ -25,6 +26,13 @@ export class Server extends YServer {
         call(name: string, input?: any) {
                 return this.line(() => this.wire().call(name, input))
         }
+        inner(name: string, input?: any): Promise<any> {
+                const allow: string[] = this.ai.settings.allow ?? []
+                return allow.includes(name) ? this.wire().call(name, input) : Promise.reject(new Error(`not allowed: ${name}`))
+        }
+        trust(): Promise<string> {
+                return trustOf(this.ai.settings.secret?.(this.env) ?? this.env.AUTH_SECRET)
+        }
         execute(bytes: Uint8Array) {
                 return this.line(() => this.wire().run(bytes))
         }
@@ -46,9 +54,12 @@ export class Server extends YServer {
         async onRequest(request: Request): Promise<Response> {
                 if (request.method !== 'POST') return new Response('Not Found', { status: 404 })
                 const { name, input } = (await request.json()) as { name: string; input: any }
-                return this.call(name, input).then(
+                const done = request.headers.get(TRUST) === (await this.trust()) ? this.call(name, input) : this.inner(name, input)
+                return done.then(
                         (result) => Response.json({ ok: true, result: result ?? null }),
                         (error) => Response.json({ ok: false, error: String(error?.message ?? error) }),
                 )
         }
 }
+
+export { configure } from '@ai-ax/share'

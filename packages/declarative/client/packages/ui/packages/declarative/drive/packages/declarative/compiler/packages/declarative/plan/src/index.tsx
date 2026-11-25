@@ -1,33 +1,30 @@
-import { call, emit, state } from '@ai-ax/client-ui-share'
-import { toggled } from '@ai-ax/client-ui-drive-compiler-plan-list'
+import { emit, state } from '@ai-ax/client-ui-share'
+import { LIMIT, localOf } from '@ai-ax/client-ui-drive-share'
+import { closed, put, toggled } from '@ai-ax/client-ui-drive-compiler-plan-share'
+import { nav } from '@ai-ax/client-ui-drive-compiler-plan-nav'
+import { file } from '@ai-ax/client-ui-drive-compiler-plan-file'
 import type { Code } from '@ai-ax/share'
 import type { Event } from '@ai-ax/client-ui-drive-share'
+import type { Snap } from '@ai-ax/client-ui-drive-compiler-plan-share'
 
-const _CLOSED = { menu: '', dragging: '' }
-
-const _named = (name: string | undefined, input: any): Code[] => (name ? [call(name, input)] : [])
-
-const _PLANS: Record<string, (event: Event, snap: Record<string, any>) => Code[]> = {
+const _PLANS: Record<string, (event: Event, snap: Snap) => Code[]> = {
+        ...nav,
+        ...file,
+        boot: ({ calls = {}, self = '', limit = LIMIT, refuse = '' }, snap) => [put(snap, { calls, self, limit, refuse }), emit('mount'), emit('route')],
         bar: (_, snap) => [state({ bar: snap.bar === false })],
-        chat: (_, snap) => [state({ chat: !snap.chat })],
         band: (_, snap) => [state({ band: snap.band === false })],
         fold: ({ id }, snap) => [state({ expand: toggled(snap.expand, id) })],
-        menu: ({ id }, snap) => [state({ menu: snap.menu === id ? '' : id }, true)],
-        close: () => [state(_CLOSED, true)],
-        folder: ({ id, call: name }, snap) => [state({ mode: '', folder: id, picked: '', expand: toggled(snap.expand, id) }), state(_CLOSED, true), ..._named(name, { path: id })],
-        pick: ({ id, call: name }) => [state({ picked: id }), state(_CLOSED, true), ..._named(name, { id })],
-        open: ({ id, call: name }) => [..._named(name, { id }), emit('open', id)],
-        mode: ({ mode }) => [state({ mode, folder: '', picked: '' }), state(_CLOSED, true)],
-        crumb: ({ path }) => [state({ mode: '', folder: path, picked: '' })],
         display: ({ value }) => [state({ display: value })],
-        search: ({ text }) => [state({ query: text }, true)],
-        preview: ({ mode }) => [state({ preview: mode })],
-        move: ({ id, dir, call: name }) => [state(_CLOSED, true), ..._named(name, { id, dir })],
-        undo: ({ call: name }) => _named(name ?? 'undo', {}),
-        redo: ({ call: name }) => _named(name ?? 'redo', {}),
+        filter: ({ chip, value }, snap) => [...closed(snap), state({ filters: { ...snap.filters, [chip]: snap.filters?.[chip] === value ? '' : value } })],
+        search: ({ text }) => [state({ query: text })],
+        drawer: ({ isOpen }, snap) => [put(snap, { isDrawer: !!isOpen })],
+        menu: ({ id, x, y }, snap) => [state({ menu: x === undefined && snap.menu === id ? '' : id }), state({ point: x === undefined ? null : [x, y] }, true)],
+        close: (_, snap) => closed(snap),
+        check: ({ id }, snap) => [put(snap, { checked: toggled(localOf(snap).checked, id) })],
+        checkAll: ({ ids }, snap) => [put(snap, { checked: ids.every((id: string) => localOf(snap).checked.includes(id)) ? [] : ids })],
 }
 
-export const plan = (event: Event | null, snap: Record<string, any>): Code[] => {
+export const plan = (event: Event | null, snap: Snap): Code[] => {
         if (!event || !Object.hasOwn(_PLANS, event.type)) return []
         return _PLANS[event.type](event, snap)
 }

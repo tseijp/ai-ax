@@ -17,8 +17,14 @@
                         "@ai-ax/client-ui-drive-compiler-plan": [
                                 "./packages/declarative/plan/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-drive-compiler-plan-list": [
-                                "./packages/declarative/plan/packages/procedural/list/src/index.ts"
+                        "@ai-ax/client-ui-drive-compiler-plan-file": [
+                                "./packages/declarative/plan/packages/declarative/file/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-drive-compiler-plan-share": [
+                                "./packages/declarative/plan/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-drive-compiler-plan-nav": [
+                                "./packages/declarative/plan/packages/declarative/nav/src/index.tsx"
                         ]
                 }
         },

@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/client-ui-chat-compiler-plan-deck",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/client-ui-chat-compiler-plan-share": "workspace:*",
+                "@ai-ax/client-ui-chat-compiler-plan-deck-habit": "workspace:*",
+                "@ai-ax/client-ui-chat-compiler-plan-deck-history": "workspace:*"
+        }
+}

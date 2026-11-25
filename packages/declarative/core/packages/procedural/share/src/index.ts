@@ -1,7 +1,7 @@
 import { ins } from '@ai-ax/share'
 import type { Code } from '@ai-ax/share'
 
-export const OPS = ['say', 'set', 'del', 'wipe', 'dev', 'unless']
+export const OPS = ['say', 'set', 'del', 'wipe', 'dev', 'unless', 'dump', 'load']
 
 export const OP: Record<string, number> = Object.fromEntries(OPS.map((name, at) => [name, at]))
 

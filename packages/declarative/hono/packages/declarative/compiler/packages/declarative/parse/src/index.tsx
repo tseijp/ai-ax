@@ -7,7 +7,7 @@ const _KINDS: [kind: string, test: (facts: Facts) => boolean][] = [
         ['auth', (facts) => facts.path.startsWith(AUTH_PATH)],
         ['mcp', (facts) => facts.path === facts.endpoint],
         ['hook', (facts) => hookOf(facts) >= 0],
-        ['party', (facts) => facts.path.startsWith(PARTY_PATH)],
+        ['party', (facts) => facts.isUpgrade && facts.path.startsWith(PARTY_PATH)],
         ['next', () => true],
 ]
 

@@ -4,14 +4,7 @@
                 "types": [
                         "vite/client"
                 ],
-                "paths": {
-                        "@ai-ax/client-ui-chat-executer-share": [
-                                "../../procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-executer-dom-wire": [
-                                "./packages/declarative/wire/src/index.tsx"
-                        ]
-                }
+                "paths": {}
         },
         "include": [
                 "src"

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const _ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
+const _ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
 
 const _SCOPE = '@ai-ax'
 
@@ -14,7 +14,7 @@ const _MAIN = 'ai-ax'
 
 const _ALIAS = { [`${_SCOPE}/core`]: _MAIN }
 
-const _SUBPATHS = ['client', 'server', 'hono', 'client/db', 'client/ui', 'server/ai', 'server/db', 'test/ai', 'test/db', 'test/ui', 'share']
+const _SUBPATHS = ['client', 'server', 'hono', 'client/db', 'client/ui', 'server/ai', 'server/db', 'server/ui', 'test/ai', 'test/db', 'test/ui', 'share']
 
 const _OWNED = { 'package.json': ['name', 'private', 'type', 'exports', 'dependencies'], 'tsconfig.json': ['extends', 'compilerOptions', 'include'] }
 

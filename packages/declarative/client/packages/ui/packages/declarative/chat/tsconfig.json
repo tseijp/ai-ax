@@ -17,11 +17,32 @@
                         "@ai-ax/client-ui-chat-compiler-parse": [
                                 "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
                         ],
+                        "@ai-ax/client-ui-chat-compiler-parse-items": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/items/src/index.ts"
+                        ],
                         "@ai-ax/client-ui-chat-compiler-plan": [
                                 "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-chat-compiler-plan-talk": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/talk/src/index.ts"
+                        "@ai-ax/client-ui-chat-compiler-plan-deck": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-share": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-deck-habit": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/habit/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-deck-history": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/history/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-turn": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-turn-speech": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/speech/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-chat-compiler-plan-turn-talk": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/talk/src/index.ts"
                         ],
                         "@ai-ax/client-ui-chat-executer": [
                                 "./packages/declarative/executer/src/index.tsx"
@@ -29,11 +50,11 @@
                         "@ai-ax/client-ui-chat-executer-dom": [
                                 "./packages/declarative/executer/packages/declarative/dom/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-chat-executer-share": [
-                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        "@ai-ax/client-ui-chat-executer-voice": [
+                                "./packages/declarative/executer/packages/declarative/voice/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-chat-executer-dom-wire": [
-                                "./packages/declarative/executer/packages/declarative/dom/packages/declarative/wire/src/index.tsx"
+                        "@ai-ax/client-ui-chat-executer-wire": [
+                                "./packages/declarative/executer/packages/declarative/wire/src/index.tsx"
                         ]
                 }
         },

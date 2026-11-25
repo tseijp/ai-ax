@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/client-ui-chat-compiler-plan-turn",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/client-ui-chat-compiler-plan-share": "workspace:*",
+                "@ai-ax/client-ui-chat-compiler-plan-turn-speech": "workspace:*",
+                "@ai-ax/client-ui-chat-compiler-plan-turn-talk": "workspace:*"
+        }
+}

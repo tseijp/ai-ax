@@ -24,6 +24,9 @@ const _BASE: Record<string, (...args: any[]) => any> = {
         call: (name: string, input: any = {}) => ins(OP.dev, ['call', { name, input }]),
         get: (key: string) => ({ $get: key }),
         acc: (path = '') => ({ $acc: path }),
+        mute: ([op, , p2, p3, p4, p5]: Code) => ins(op, p4, 1, p2, p3, p5),
+        dump: (heads: string[]) => ins(OP.dump, heads),
+        load: (text: any) => ins(OP.load, text),
 }
 
 const _QUERY: any = new Proxy(_BASE, { get: (base, name) => base[String(name)] ?? ((payload: any = null) => ins(OP.dev, [String(name), payload])) })
@@ -55,6 +58,7 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
         const target: Record<string, any> = {
                 node,
                 layer: () => _layer,
+                settings: {} as Record<string, any>,
                 handlers: () => _handlers,
                 extend(...others: any[]) {
                         _layer = extend(_layer, ...others.map((other) => other.layer()))
@@ -76,10 +80,10 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                         const build: Build = rest.find((part) => typeof part === 'function')
                         const shape = rest.find((part) => part && typeof part === 'object')
                         const code = encode(_absolute(build(_QUERY, _PARAM)))
-                        _layer = extend(_layer, { statements: { [name]: { text: [..._texts, text].join(' '), code } }, inputs: shape ? { [name]: shape } : {} })
+                        _layer = extend(_layer, { statements: { [name]: { text: text === '' ? '' : [..._texts, text].join(' '), code } }, inputs: shape ? { [name]: shape } : {} })
                         return ai
                 },
-                tools: () => Object.keys(_layer.statements).map((name) => ({ name, description: _layer.statements[name].text, input: _layer.inputs[name] ?? {} })),
+                tools: () => Object.keys(_layer.statements).filter((name) => _layer.statements[name].text !== '').map((name) => ({ name, description: _layer.statements[name].text, input: _layer.inputs[name] ?? {} })),
                 open(input?: { doc?: Y.Doc; side?: string; id?: string }) {
                         _node ??= node(input)
                         return ai
@@ -91,6 +95,8 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                 call: (name: string, input?: any) => _open().call(name, input),
                 attach: (name: string, handler: Handler) => (_handlers.set(name, handler), _node?.attach(name, handler), ai),
                 data: () => _open().doc,
+                get: (key: string) => _open().get(key) ?? (_layer.state as any)[key],
+                set: (key: string, value: any) => _open().set(key, value),
                 snap: () => ({ ..._layer.state, ..._open().snap() }),
                 subscribe: (fan: () => void) => _open().subscribe(fan),
         }
@@ -99,11 +105,11 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                         if (typeof key !== 'string' || key in found) return found[key as string]
                         if (key === 'then' || key === 'toJSON') return undefined
                         if (_layer.statements[key]) return (input?: any) => target.call(key, input)
-                        return _open().get(key) ?? (_layer.state as any)[key]
+                        return found.get(key)
                 },
                 set(found, key, value) {
                         if (typeof key !== 'string' || key in found) return ((found[key as string] = value), true)
-                        return (_open().set(key, value), true)
+                        return (found.set(key, value), true)
                 },
         })
         return ai

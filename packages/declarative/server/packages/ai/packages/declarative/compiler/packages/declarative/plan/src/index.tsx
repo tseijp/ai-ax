@@ -5,7 +5,7 @@ import type { Code } from '@ai-ax/share'
 import type { Op } from '@ai-ax/server-ai-share'
 
 const _PLANS: Record<string, (op: Op) => Code[]> = {
-        chat: (op) => [ins(OP.mint, op.path), ins(OP.post, bodyOf(op), op.maxTurns)],
+        chat: (op) => [ins(OP.post, [op.path, bodyOf(op)], op.maxTurns)],
         exec: ({ path, service, allow, timeout }) => [ins(OP.load, path), ins(OP.spawn, { path, service, allow }, timeout), ins(OP.say)],
 }
 

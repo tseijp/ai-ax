@@ -8,7 +8,7 @@ import type { Event } from '@ai-ax/client-ui-chat-share'
 const _EMPTY = 8
 
 const _handle = (event: Event) => {
-        const bytes = compile(event, snap())
+        const bytes = compile({ now: Date.now(), ...event }, snap())
         execute(bytes)
         return bytes.length > _EMPTY
 }
@@ -25,4 +25,6 @@ export const chat = {
 
 export { Chat } from '@ai-ax/client-ui-chat-executer'
 
-export type { Event as ChatEvent, Talk } from '@ai-ax/client-ui-chat-share'
+export { MODELS } from '@ai-ax/client-ui-chat-share'
+
+export type { Chat as ChatState, Command, Event as ChatEvent, Habit, Talk, Tool } from '@ai-ax/client-ui-chat-share'

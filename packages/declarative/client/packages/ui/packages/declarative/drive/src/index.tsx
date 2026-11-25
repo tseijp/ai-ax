@@ -17,4 +17,6 @@ export const drive = {
 
 export { Layout, Left, Main, Preview, Tree } from '@ai-ax/client-ui-drive-executer'
 
-export type { Entry, Event as DriveEvent, Node } from '@ai-ax/client-ui-drive-share'
+export { PAGES, isDrive, localOf } from '@ai-ax/client-ui-drive-share'
+
+export type { Entry, Event as DriveEvent, Local, Node, Route } from '@ai-ax/client-ui-drive-share'

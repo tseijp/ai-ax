@@ -15,3 +15,11 @@ export const ALIAS = 'main'
 export const MCP_PATH = '/api/mcp'
 
 export const LLM_PATH = '/api/llm'
+
+export const STORAGE_PATH = '/api/storage'
+
+export const TRASH = '.trash'
+
+export const HIDDEN = '.ax'
+
+export const TREE = 'tree'

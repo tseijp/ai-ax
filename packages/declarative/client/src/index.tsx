@@ -1,5 +1,5 @@
 import YProvider from 'y-partyserver/provider'
-import { ALIAS, BINDING } from '@ai-ax/share'
+import { ALIAS, BINDING, TREE } from '@ai-ax/share'
 
 export interface Route {
         room?: string
@@ -26,7 +26,7 @@ export const hydrate = <T extends object>(ai: T, entries: Record<string, any>): 
         if (_opened.has(ai)) return ai
         _opened.set(ai, null)
         const doc = (ai as any).open({ side: 'client' }).data()
-        doc.transact(() => Object.entries(entries).forEach(([key, value]) => doc.getMap('tree').set(key, value)))
+        doc.transact(() => Object.entries(entries).forEach(([key, value]) => doc.getMap(TREE).set(key, value)))
         return ai
 }
 

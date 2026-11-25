@@ -2,7 +2,6 @@ import { decode } from '@ai-ax/share'
 import { OPS } from '@ai-ax/server-ai-share'
 import { createClaude } from '@ai-ax/server-ai-executer-claude'
 import { createSandbox } from '@ai-ax/server-ai-executer-sandbox'
-import { fill } from '@ai-ax/server-ai-executer-share'
 import type { Devices } from '@ai-ax/server-ai-share'
 
 export const createExecuter = () => {
@@ -10,8 +9,7 @@ export const createExecuter = () => {
         const _sandbox = createSandbox()
         const _trace: any[][] = []
         const _CODES: Record<string, (p4: any, p1: number, acc: any, devices: Devices) => any> = {
-                mint: (path, _, __, devices) => devices.mint?.(path) ?? '',
-                post: (body, turns, acc, devices) => _claude.post(fill(body, acc), turns, devices),
+                post: ([path, body], turns, _, devices) => _claude.post(path, body, turns, devices),
                 load: (path, _, __, devices) => devices.read?.(path) ?? null,
                 spawn: (job, timeout, acc, devices) => _sandbox.spawn(job, acc, timeout, devices),
                 say: (_, __, acc) => acc,

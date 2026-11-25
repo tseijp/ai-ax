@@ -6,6 +6,7 @@
         "dependencies": {
                 "@ai-ax/client-ui-chat-share": "workspace:*",
                 "@ai-ax/client-ui-chat-executer-dom": "workspace:*",
-                "@ai-ax/client-ui-chat-executer-share": "workspace:*"
+                "@ai-ax/client-ui-chat-executer-voice": "workspace:*",
+                "@ai-ax/client-ui-chat-executer-wire": "workspace:*"
         }
 }

@@ -2,16 +2,17 @@ import Google from '@auth/core/providers/google'
 import { decode, encode } from '@auth/core/jwt'
 import { getAuthUser, initAuthConfig } from '@hono/auth-js'
 import { env } from 'hono/adapter'
+import { trustOf } from '@ai-ax/share'
 import { AUTH_PATH } from '@ai-ax/hono-share'
 import type { Config } from '@ai-ax/hono-share'
 
 const _SALT = 'authjs.mcp-token'
 
-const _MAX_AGE = 12 * 60 * 60
+const _MAX_AGE = 60 * 60
 
 export const createAuth = (config: Config) => {
-        const _salt = config.salt ?? `${_SALT}.${config.name ?? ''}`
-        const _secret = (c: any) => config.secret?.(env<any>(c)) ?? env<any>(c).AUTH_SECRET
+        const _salt = () => config.salt ?? `${_SALT}.${config.name ?? ''}`
+        const _secret = (c: any): string => config.secret?.(env<any>(c)) ?? env<any>(c).AUTH_SECRET
         const _allow = async (c: any, sub: string): Promise<string> => {
                 if (!sub) return ''
                 if (config.adapter) return (await config.adapter(env<any>(c)).getUser?.(sub)) ? sub : ''
@@ -32,18 +33,27 @@ export const createAuth = (config: Config) => {
                 c.set('aiaxSub', found)
                 return found
         }
+        const owner = async (c: any, who: string, path: string): Promise<string> => {
+                if (!who) return ''
+                return config.own ? String((await config.own({ env: env(c), sub: who, path })) || '') : who
+        }
         return {
                 sub,
+                owner,
                 init: (c: any) => new Promise<void>((done) => void _init(c, async () => done())),
+                key: (c: any) => trustOf(_secret(c)),
                 async guard(c: any, isPage: boolean) {
                         const login = config.login?.(c) ?? `${AUTH_PATH}signin?callbackUrl=${encodeURIComponent(c.req.url)}`
                         if ((await config.open?.(c)) || (await sub(c))) return undefined
                         return isPage ? c.redirect(login) : c.text('Unauthorized', 401)
                 },
-                sign: (c: any, who: string, path: string): Promise<string> => encode<any>({ token: { sub: who, path }, secret: _secret(c), salt: _salt, maxAge: config.maxAge ?? _MAX_AGE }),
+                async mint(c: any, who: string, path: string): Promise<string> {
+                        if (!(await owner(c, who, path))) return ''
+                        return encode<any>({ token: { sub: who, path }, secret: _secret(c), salt: _salt(), maxAge: config.maxAge ?? _MAX_AGE })
+                },
                 async grant(c: any) {
                         const token = (c.req.header('Authorization') ?? '').replace(/^Bearer\s+/i, '')
-                        const jwt: any = token ? await decode<any>({ token, secret: _secret(c), salt: _salt }).catch(() => null) : null
+                        const jwt: any = token ? await decode<any>({ token, secret: _secret(c), salt: _salt() }).catch(() => null) : null
                         return { sub: await _allow(c, jwt?.sub ?? ''), path: String(jwt?.path ?? '') }
                 },
         }
