@@ -1,51 +1,87 @@
-import { decode } from '@ai-ax/share'
-import { CHECKED, MINTED, OPS } from '@ai-ax/server-ui-drive-share'
+import { HIDDEN, branch, decode, keep, resolve } from '@ai-ax/share'
+import { OPS } from '@ai-ax/server-ui-drive-share'
 import { createTree } from '@ai-ax/server-ui-drive-executer-tree'
-import type { Input } from '@ai-ax/server-ui-drive-share'
+import { isBinary, matchesOf, regexOf, shown, spliced } from '@ai-ax/server-ui-drive-executer-text'
+import type { Input, Obj } from '@ai-ax/server-ui-drive-share'
+
+const _path = (parts: any): string => (Array.isArray(parts) ? parts.join('') : String(parts ?? '')).replace(/\/+$/, '')
 
 export const createExecuter = ({ store, doc, quota }: Input) => {
         const _tree = createTree(doc, quota)
         const _trace: any[][] = []
         let _isDebug = false
-        const _guard = async (path: string, flags: number) => {
-                const bare = path.replace(/\/$/, '')
-                const isTaken = (flags & CHECKED) !== 0 && !!((await store.head(bare)) ?? (await store.head(`${bare}/`)))
-                if (isTaken) throw new Error(`occupied: ${bare}`)
+        const _text = async (path: string) => {
+                const found = await store.get(path)
+                const text = found ? await new Response(found.body).text() : ''
+                return found ? { text, size: found.size, etag: found.etag, isBinary: isBinary(text) } : null
         }
-        const _CODES: Record<string, (p4: any, p1: number, acc: any) => any> = {
-                list: (prefix) => store.list(prefix),
-                head: (path) => store.head(path),
-                async move([from, to], flags) {
-                        await _guard(to, flags)
-                        const count = await store.move(from, to)
-                        if (flags & CHECKED && count === 0) throw new Error(`missing: ${from}`)
-                        return count
+        const _files = async (source: string): Promise<Obj[]> => {
+                const regex = new RegExp(source)
+                return (await store.list('')).filter(({ path }) => !path.startsWith('.') && !path.endsWith('/') && regex.test(path))
+        }
+        const _CODES: Record<string, (args: any) => any> = {
+                list: ([prefix]) => store.list(prefix),
+                head: ([path]) => store.head(_path(path)),
+                taken: async ([path]) => (await store.head(_path(path))) ?? (await store.head(`${_path(path)}/`)),
+                text: ([path]) => _text(_path(path)),
+                put: ([path, body, meta]) => store.put(Array.isArray(path) ? path.join('') : path, body, meta),
+                move: ([from, to]) => store.move(_path(from), _path(to)),
+                drop: ([path]) => store.drop(_path(path)),
+                async dirs([id]) {
+                        for (const dir of _tree.missing(_path(id))) _tree.mirror(await store.put(`${dir}/`, '', { kind: 'folder' }), false)
                 },
-                drop: (path) => store.drop(path),
-                async put([path, body, meta], flags) {
-                        await _guard(path, flags)
-                        return store.put(path, body, flags & MINTED ? { ...meta, site: crypto.randomUUID() } : meta)
+                async purge([id]) {
+                        for (const entry of _tree.under(_path(id))) if (entry.site) await store.drop(`${HIDDEN}/${entry.site}`)
+                        return _tree.purge(_path(id))
                 },
+                mirror: ([found, isFull]) => _tree.mirror(found, isFull === true),
+                usage: ([found]) => _tree.usage(found),
+                find: ([id]) => _tree.find(_path(id)),
+                free: ([name, dir]) => _tree.free(name, _path(dir)),
+                shift: ([from, to]) => _tree.shift(_path(from), _path(to)),
+                pin: ([id]) => _tree.pin(_path(id)),
+                push: ([stack, op, depth]) => _tree.push(stack, op, depth),
+                pop: ([stack]) => _tree.pop(stack),
                 set: ([key, value]) => _tree.set(key, value),
-                del: (key) => _tree.del(key),
-                mirror: (_, isFull, acc) => _tree.mirror(acc, isFull === 1),
-                usage: (_, __, acc) => _tree.usage(acc),
-                say: (value, _, acc) => value ?? acc,
-                fail: (text) => Promise.reject(new Error(text)),
+                show: ([text, max, isRaw]) => shown(text, max, isRaw === true),
+                splice: ([text, old, next]) => spliced(text, old, next),
+                async scan([source, hits]) {
+                        const found = await _files(source)
+                        return { count: found.length, files: found.slice(0, hits).map(({ path, size, date }) => ({ path, size, date })) }
+                },
+                async grep([pattern, source, hits, budget]) {
+                        const regex = await regexOf(pattern)
+                        const matches: string[] = []
+                        let room: number = budget
+                        if (!regex) return null
+                        for (const { path, size } of await _files(source)) {
+                                if (matches.length >= hits || room < size) break
+                                room -= size
+                                const found = await _text(path)
+                                if (found && !found.isBinary) matches.push(...matchesOf(path, found.text, regex, hits - matches.length))
+                        }
+                        return { count: matches.length, matches }
+                },
+                unless: () => undefined,
+                if: () => undefined,
+                jump: () => undefined,
+                say: (value) => value,
+                fail: (parts) => Promise.reject(new Error(parts.join(''))),
         }
         return {
-                stat: _tree.stat,
                 async run(bytes: Uint8Array) {
                         const codes = decode(bytes)
-                        const reg = { acc: null as any, last: null as any }
+                        const regs: any[] = []
                         for (let pc = 0; pc < codes.length; pc++) {
-                                const [op, p1, , , p4] = codes[pc]
-                                const value = await _CODES[OPS[op]](p4, p1, OPS[op] === 'usage' ? reg.last : reg.acc)
-                                if (_isDebug) _trace.push([pc, OPS[op], p1, p4])
-                                if (OPS[op] === 'list') reg.last = value
-                                if (value !== undefined) reg.acc = value
+                                const [op, , p2, p3, p4] = codes[pc]
+                                const args = resolve(p4, regs)
+                                const next = branch(OPS[op], p2, args, regs[0])
+                                if (_isDebug) _trace.push([pc, OPS[op], p2, p3, p4])
+                                if (next >= 0) pc = next - 1
+                                if (next >= 0) continue
+                                keep(regs, p3, await _CODES[OPS[op]](args))
                         }
-                        return reg.acc
+                        return regs[0]
                 },
                 debug: (isOn: boolean) => void (_isDebug = isOn),
                 trace: () => _trace.splice(0),

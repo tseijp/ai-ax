@@ -3,7 +3,9 @@ import { OPS } from '@ai-ax/client-db-share'
 import { createState } from '@ai-ax/client-db-executer-state'
 import type { Event, Input, State } from '@ai-ax/client-db-share'
 
-export { View } from '@ai-ax/client-db-executer-dom'
+export { Cells, Editor, Heads, Letters, Menu, Numbers, Select, Text, View, useGrid } from '@ai-ax/client-db-executer-dom'
+
+export type { Field, Spot } from '@ai-ax/client-db-executer-dom'
 
 export const createExecuter = (input: Input) => {
         const _state = createState(input)
@@ -11,7 +13,8 @@ export const createExecuter = (input: Input) => {
         let _isDebug = false
         const _CODES: Record<string, (p4: any) => void> = {
                 state: (patch: Partial<State>) => _state.patch(patch),
-                send: ([op, key]: [Event, string | null]) => _state.send(op, key),
+                send: ([op, key, value]: [Event, string | null, any]) => _state.send(op, key, value),
+                clip: (text: string) => void globalThis.navigator?.clipboard?.writeText(text),
         }
         return {
                 run(bytes: Uint8Array) {

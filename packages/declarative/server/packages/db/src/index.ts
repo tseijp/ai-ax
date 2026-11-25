@@ -1,8 +1,10 @@
 import { explain } from '@ai-ax/share'
-import { compile, types } from '@ai-ax/server-db-compiler'
+import { compile, prepared, types } from '@ai-ax/server-db-compiler'
 import { createExecuter } from '@ai-ax/server-db-executer'
 import { OPS } from '@ai-ax/server-db-share'
 import type { Input, Op } from '@ai-ax/server-db-share'
+
+export const listing = (): Record<string, any[][]> => Object.fromEntries(Object.keys(prepared).map((type) => [type, explain(prepared[type], OPS)]))
 
 export const createDb = (input: Input) => {
         const _executer = createExecuter(input)
@@ -13,13 +15,15 @@ export const createDb = (input: Input) => {
                 return done
         }
         const _step = async (op: Op): Promise<any> => {
-                const out = await _executer.run(compile(op, _executer.stat()))
+                const out = await _executer.run(compile(op))
                 for (const echo of _executer.echo()) await _step(echo)
                 return out
         }
         return {
                 types,
+                prepared,
                 compile,
+                listing,
                 explain: (bytes: Uint8Array) => explain(bytes, OPS),
                 stat: _executer.stat,
                 debug: _executer.debug,

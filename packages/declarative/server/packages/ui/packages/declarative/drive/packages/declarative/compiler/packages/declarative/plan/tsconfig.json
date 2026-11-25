@@ -5,8 +5,14 @@
                         "vite/client"
                 ],
                 "paths": {
-                        "@ai-ax/server-ui-drive-compiler-plan-name": [
-                                "./packages/procedural/name/src/index.ts"
+                        "@ai-ax/server-ui-drive-compiler-plan-file": [
+                                "./packages/declarative/file/src/index.tsx"
+                        ],
+                        "@ai-ax/server-ui-drive-compiler-plan-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-ui-drive-compiler-plan-text": [
+                                "./packages/declarative/text/src/index.tsx"
                         ]
                 }
         },

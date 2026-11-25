@@ -1,7 +1,7 @@
-import { decode, encode } from '@ai-ax/share'
+import { branch, decode, encode, keep, resolve } from '@ai-ax/share'
 import { OPS, SIDE, SIDES, rebase } from '@ai-ax/core-share'
 import { createTree } from '@ai-ax/core-executer-tree'
-import { isEmpty, refsOf, resolve } from '@ai-ax/core-executer-share'
+import { filled, keyOf, refsOf } from '@ai-ax/core-executer-share'
 import type { NodeInput } from '@ai-ax/core-share'
 
 export const createExecuter = (input: NodeInput) => {
@@ -11,32 +11,37 @@ export const createExecuter = (input: NodeInput) => {
         let _isDebug = false
         const _CODES: Record<string, (p4: any) => any> = {
                 say: (value) => value,
-                set: ([key, value]) => _tree.set(key, value),
-                del: (key) => _tree.del(key),
-                wipe: (head) => _tree.wipe(head),
+                set: ([key, value]) => _tree.set(keyOf(key), value),
+                del: (key) => _tree.del(keyOf(key)),
+                wipe: (head) => _tree.wipe(keyOf(head)),
                 dev: ([name, payload]) => (_devices.has(name) ? _devices.get(name)!(payload) : Promise.reject(new Error(`no device: ${name}`))),
                 unless: () => undefined,
                 dump: (heads) => _tree.dump(heads),
                 load: (text) => _tree.load(text),
+                if: () => undefined,
+                jump: () => undefined,
         }
-        const _each = async (bytes: Uint8Array, seed: any) => {
+        const _args = (p4: any, regs: any[]) => resolve(filled(p4, Object.fromEntries(refsOf(p4).map((key) => [key, _tree.get(key)]))), regs)
+        const _each = async (bytes: Uint8Array, seed: any[]) => {
                 const codes = decode(bytes)
-                const reg = { out: undefined as any, acc: seed }
+                const regs = seed.slice()
                 for (let pc = 0; pc < codes.length; pc++) {
-                        const [op, p1, p2, , p4, p5] = codes[pc]
-                        const found = Object.fromEntries(refsOf(p4).map((key) => [key, _tree.get(key)]))
-                        if (p5 !== 0 && p5 !== SIDE[input.side]) return _tree.send(SIDES[p5], encode(rebase(codes.slice(pc), -pc)), reg.acc)
-                        const value = await _CODES[OPS[op]](resolve(p4, found, reg.acc))
-                        if (_isDebug) _trace.push([pc, OPS[op], p2, p4, p5])
-                        if (OPS[op] === 'unless' && isEmpty(reg.acc)) pc = p2 - 1
-                        if (value !== undefined && p1 === 0) reg.acc = reg.out = value
+                        const [op, p1, p2, p3, p4, p5] = codes[pc]
+                        if (p5 !== 0 && p5 !== SIDE[input.side]) return _tree.send(SIDES[p5], encode(rebase(codes.slice(pc), -pc)), regs)
+                        const args = _args(p4, regs)
+                        const next = branch(OPS[op], p2, args, regs[0])
+                        if (_isDebug) _trace.push([pc, OPS[op], p1, p2, p3, p4, p5])
+                        if (next >= 0) pc = next - 1
+                        if (next >= 0) continue
+                        const value = await _CODES[OPS[op]](args)
+                        keep(regs, p3, value)
                 }
-                return reg.out
+                return regs[0]
         }
-        const run = (bytes: Uint8Array, seed: any = null) => _each(bytes, seed)
+        const run = (bytes: Uint8Array, seed: any[] = []) => _each(bytes, seed)
         const pump = () => {
                 _tree.scan()
-                for (const [key, code, acc] of _tree.inbox()) void run(code, acc).then((value) => _tree.reply(key, value), (error) => _tree.reply(key, null, String(error?.message ?? error)))
+                for (const [key, code, regs] of _tree.inbox()) void run(code, regs).then((value) => _tree.reply(key, value), (error) => _tree.reply(key, null, String(error?.message ?? error)))
         }
         input.doc.on('afterTransaction', pump)
         return {

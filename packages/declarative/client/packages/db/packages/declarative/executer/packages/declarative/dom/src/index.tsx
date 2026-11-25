@@ -1,28 +1,28 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { dropEvent } from '@ai-ax/share'
-import { GUTTER, PAPER, ROWS, SQUARE } from '@ai-ax/client-db-share'
-import { leftsOf, letterOf } from '@ai-ax/client-db-executer-share'
-import { Cell, Editor, Head } from './cell.tsx'
-import type { CSSProperties, KeyboardEvent, WheelEvent } from 'react'
+import { GUTTER, SQUARE } from '@ai-ax/client-db-share'
+import { colAt, labelBox, letterOf } from '@ai-ax/client-db-executer-share'
+import { Scope, useGrid } from './cell.tsx'
+import type { KeyboardEvent, ReactNode } from 'react'
 import type { Dispatch, Snap } from '@ai-ax/client-db-share'
-import type { Look } from './cell.tsx'
 
-export interface ViewProps extends Partial<Look> {
+export { Cells, Editor, Heads, Select, Text, useGrid } from './cell.tsx'
+
+export type { Field, Spot } from './cell.tsx'
+
+export interface ViewProps {
         snap: Snap
         dispatch: Dispatch
         className?: string
+        paper?: string
+        children?: ReactNode
 }
 
-const _LOOK: Look = { label: '', head: '', cell: '', select: '', editor: '', handle: '', mark: '', asset: '' }
+type Props = Record<string, any>
 
-export const View = ({ snap, dispatch, className, ...rest }: ViewProps) => {
-        const look: Look = { ..._LOOK, ...rest }
+export const View = ({ snap, dispatch, className, paper, children }: ViewProps) => {
         const root = useRef<HTMLDivElement>(null)
-        const turn = useRef(0)
-        const lefts = leftsOf(snap.cols.map(([, width]) => width))
-        const total = Math.max(PAPER, lefts[lefts.length - 1])
-        const box = (slot: number, index: number): CSSProperties => ({ left: (GUTTER + lefts[index]) * SQUARE, top: (slot + 2) * SQUARE, width: (snap.cols[index]?.[1] ?? 0) * SQUARE, height: SQUARE })
-        const label = (left: number, top: number, width: number): CSSProperties => ({ position: 'absolute', left: left * SQUARE, top: top * SQUARE, width: width * SQUARE, height: SQUARE })
+        const turn = useRef([0, 0])
         const drop = useMemo(
                 () =>
                         dropEvent(() => {
@@ -32,34 +32,69 @@ export const View = ({ snap, dispatch, className, ...rest }: ViewProps) => {
                 [],
         )
         const onKey = (e: KeyboardEvent) => dispatch({ type: 'key', key: e.key, shift: e.shiftKey, meta: e.metaKey || e.ctrlKey, composing: e.nativeEvent.isComposing }) && e.preventDefault()
+        const onPaste = (e: any) => !e.target.closest('input, textarea') && dispatch({ type: 'paste', text: e.clipboardData.getData('text/plain') }) && e.preventDefault()
         const onWheel = (e: WheelEvent) => {
-                turn.current += e.deltaY
-                if (Math.abs(turn.current) < SQUARE * 3) return
-                dispatch({ type: 'wheel', dy: turn.current })
-                turn.current = 0
+                e.preventDefault()
+                turn.current = [turn.current[0] + e.deltaX + (e.shiftKey ? e.deltaY : 0), turn.current[1] + (e.shiftKey ? 0 : e.deltaY)]
+                if (Math.max(Math.abs(turn.current[0]), Math.abs(turn.current[1])) < SQUARE * 3) return
+                dispatch({ type: 'wheel', dx: turn.current[0], dy: turn.current[1] })
+                turn.current = [0, 0]
         }
+        const fit = () => void dispatch({ type: 'fit', wide: root.current!.clientWidth / SQUARE - GUTTER, tall: root.current!.clientHeight / SQUARE - 2 })
         useEffect(() => (drop.ref(root.current), () => drop.ref(null)), [])
         useEffect(() => void (snap.edit || root.current?.focus({ preventScroll: true })), [!snap.edit])
+        useEffect(() => {
+                const box = new ResizeObserver(fit)
+                box.observe(root.current!)
+                root.current!.addEventListener('wheel', onWheel, { passive: false })
+                return () => (box.disconnect(), root.current?.removeEventListener('wheel', onWheel))
+        }, [])
         return (
-                <div ref={root} tabIndex={0} data-part="grid" onKeyDown={onKey} onWheel={onWheel} className={className} style={{ overflowX: 'auto', outline: 'none' }}>
-                        <div data-part="paper" style={{ position: 'relative', userSelect: 'none', width: (total + GUTTER) * SQUARE, height: (ROWS + 2) * SQUARE }}>
-                                {Array.from({ length: total }, (_, index) => (
-                                        <div key={index} data-part="letter" className={look.label} style={label(GUTTER + index, 0, 1)}>
-                                                {letterOf(index)}
-                                        </div>
-                                ))}
-                                {Array.from({ length: ROWS }, (_, slot) => (
-                                        <div key={slot} data-part="number" className={look.label} style={label(0, slot + 2, GUTTER)}>
-                                                {snap.rows[slot]?.[0]}
-                                        </div>
-                                ))}
-                                {snap.cols.map(([name, width, kind], index) => (
-                                        <Head key={name} name={name} width={width} kind={kind} slot={-1} index={index} box={box(-1, index)} look={look} dispatch={dispatch} />
-                                ))}
-                                {snap.rows.map((row, slot) => snap.cols.map(([col, , kind], index) => <Cell key={`${row[0]}/${col}`} text={row[index + 1] ?? ''} marks={snap.marks[`${row[0]}/${col}`]} fill={snap.styles[`${row[0]}/${col}/fill`]} kind={kind} slot={slot} index={index} box={box(slot, index)} look={look} dispatch={dispatch} />))}
-                                {snap.sel && <div data-part="select" className={look.select} style={{ ...box(snap.sel[0], snap.sel[1]), position: 'absolute', pointerEvents: 'none' }} />}
-                                {snap.sel && snap.edit && <Editor edit={snap.edit} box={box(snap.sel[0], snap.sel[1])} look={look} dispatch={dispatch} />}
+                <div ref={root} tabIndex={0} data-part="grid" onKeyDown={onKey} onPaste={onPaste} className={className} style={{ overflow: 'hidden', outline: 'none' }}>
+                        <div data-part="paper" className={paper} style={{ position: 'relative', userSelect: 'none', width: (snap.wide + GUTTER) * SQUARE, height: (snap.tall + 2) * SQUARE }}>
+                                <Scope.Provider value={{ snap, dispatch }}>{children}</Scope.Provider>
                         </div>
+                </div>
+        )
+}
+
+export const Letters = ({ className }: Props) => {
+        const { snap, dispatch } = useGrid()
+        const context = (at: number) => (e: any) => (e.preventDefault(), void dispatch({ type: 'menu', kind: 'col', slot: -1, index: colAt(snap, snap.left + at), x: e.clientX, y: e.clientY }))
+        return (
+                <>
+                        {Array.from({ length: snap.wide }, (_, at) => (
+                                <div key={at} data-part="letter" className={className} style={labelBox(GUTTER + at, 0, 1)} onContextMenu={context(at)}>
+                                        {letterOf(snap.left + at)}
+                                </div>
+                        ))}
+                </>
+        )
+}
+
+export const Numbers = ({ className }: Props) => {
+        const { snap, dispatch } = useGrid()
+        const context = (slot: number) => (e: any) => (e.preventDefault(), void (slot >= 0 && dispatch({ type: 'menu', kind: 'row', slot, index: -1, x: e.clientX, y: e.clientY })))
+        return (
+                <>
+                        {Array.from({ length: snap.tall + 2 }, (_, at) => (
+                                <div key={at} data-part="number" className={className} style={{ ...labelBox(0, at, GUTTER), zIndex: 2 }} onContextMenu={context(at - 2)}>
+                                        {at < 2 ? '' : snap.rows[at - 2]?.[0]}
+                                </div>
+                        ))}
+                </>
+        )
+}
+
+export const Menu = ({ kind, className, children }: Props) => {
+        const { snap, dispatch } = useGrid()
+        const isOpen = snap.menu?.kind === kind
+        const close = () => void dispatch({ type: 'close' })
+        useEffect(() => (isOpen ? (window.addEventListener('pointerdown', close), () => window.removeEventListener('pointerdown', close)) : undefined), [isOpen])
+        if (!isOpen) return null
+        return (
+                <div data-part="menu" data-kind={kind} className={className} style={{ position: 'fixed', left: snap.menu!.x, top: snap.menu!.y, zIndex: 50 }} onPointerDown={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
+                        {children}
                 </div>
         )
 }

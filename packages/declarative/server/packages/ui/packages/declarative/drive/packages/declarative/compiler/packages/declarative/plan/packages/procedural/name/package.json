@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/server-ui-drive-compiler-plan-name",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}

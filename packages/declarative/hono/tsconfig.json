@@ -26,9 +26,6 @@
                         "@ai-ax/hono-compiler-plan": [
                                 "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
                         ],
-                        "@ai-ax/hono-compiler-plan-guard": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/guard/src/index.ts"
-                        ],
                         "@ai-ax/hono-executer": [
                                 "./packages/declarative/executer/src/index.tsx"
                         ],

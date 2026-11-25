@@ -7,6 +7,9 @@
                 "paths": {
                         "@ai-ax/server-ui-drive-executer-tree-entry": [
                                 "./packages/procedural/entry/src/index.ts"
+                        ],
+                        "@ai-ax/server-ui-drive-executer-tree-name": [
+                                "./packages/procedural/name/src/index.ts"
                         ]
                 }
         },

@@ -100,6 +100,6 @@ export const createPager = (store: Store) => {
                         await _storage.merge(_count, parts)
                         _reset(parts, _count, _count, [])
                 },
-                stat: () => ({ pages: _count, dirty: _dirty.size + Number(_count !== _commit), patch: _saved.size, ..._storage.stat() }),
+                stat: () => ({ pages: _count, dirty: _dirty.size + Number(_count !== _commit), patch: _saved.size, next: _saved.size + _dirty.size + Number(_count !== _commit), ..._storage.stat() }),
         }
 }

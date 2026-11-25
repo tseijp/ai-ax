@@ -22,11 +22,18 @@ const _SHAPES: Record<string, Record<string, [test: (value: any) => boolean, fal
         },
 }
 
+const _DERIVES: Record<string, (vars: Op) => object> = {
+        chat: ({ system, messages, prompt }) => ({ type: system === '' ? 'chat.plain' : 'chat', turns: [...messages, { role: 'user', content: prompt }] }),
+}
+
 export const parse = (op: Op): Op => {
         const shape = _SHAPES[op.type]
         if (!shape) throw new Error(`unknown op: ${op.type}`)
-        const filled = Object.keys(shape).map((key) => [key, op[key] === undefined || op[key] === '' ? (shape[key][1] ?? op[key]) : op[key]])
+        const filled = Object.keys(shape).map((key) => [key, op[key] === undefined || op[key] === null || op[key] === '' ? (shape[key][1] ?? op[key]) : op[key]])
         const bad = filled.find(([key, value]) => !shape[key][0](value))
+        const vars: Op = { type: op.type, ...Object.fromEntries(filled) }
         if (bad) throw new Error(`invalid ${op.type}.${bad[0]}`)
-        return { type: op.type, ...Object.fromEntries(filled) }
+        return { ...vars, ..._DERIVES[op.type]?.(vars) }
 }
+
+export const types = Object.keys(_SHAPES)

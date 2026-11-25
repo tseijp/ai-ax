@@ -1,14 +1,18 @@
 import { explain } from '@ai-ax/share'
-import { compile, types } from '@ai-ax/server-ai-compiler'
+import { compile, prepared, types } from '@ai-ax/server-ai-compiler'
 import { createExecuter } from '@ai-ax/server-ai-executer'
 import { OPS } from '@ai-ax/server-ai-share'
 import type { Devices, Op } from '@ai-ax/server-ai-share'
+
+export const listing = (): Record<string, any[][]> => Object.fromEntries(Object.keys(prepared).map((type) => [type, explain(prepared[type], OPS)]))
 
 export const createAi = () => {
         const _executer = createExecuter()
         return {
                 types,
+                prepared,
                 compile,
+                listing,
                 explain: (bytes: Uint8Array) => explain(bytes, OPS),
                 execute: _executer.run,
                 trace: _executer.trace,

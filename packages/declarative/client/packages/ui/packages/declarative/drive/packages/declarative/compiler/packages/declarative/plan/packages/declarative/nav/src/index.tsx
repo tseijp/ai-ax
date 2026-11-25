@@ -26,5 +26,8 @@ export const nav: Record<string, (event: Event, snap: Snap) => Code[]> = {
                 return isFolder(found) ? goto(snap, { folder: id }) : [_shown(found)]
         },
         entered: ({ result }, snap) => (result?.id ? goto(snap, { folder: result.id }) : []),
-        opened: ({ result }) => (result?.id ? [_shown(result)] : []),
+        opened: ({ result }, snap) => {
+                if (!result?.id) return []
+                return result.kind === localOf(snap).self ? goto(snap, { file: result.id }) : [_shown(result)]
+        },
 }

@@ -65,6 +65,12 @@
                         "@ai-ax/client-db-compiler-plan": [
                                 "../client/packages/db/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
                         ],
+                        "@ai-ax/client-db-compiler-plan-view": [
+                                "../client/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/view/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-write": [
+                                "../client/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/write/src/index.tsx"
+                        ],
                         "@ai-ax/client-db-compiler-plan-cursor": [
                                 "../client/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/procedural/cursor/src/index.ts"
                         ],
@@ -296,9 +302,6 @@
                         "@ai-ax/server-ai-compiler-parse": [
                                 "../server/packages/ai/packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
                         ],
-                        "@ai-ax/server-ai-compiler-share": [
-                                "../server/packages/ai/packages/declarative/compiler/packages/procedural/share/src/index.ts"
-                        ],
                         "@ai-ax/server-ai-compiler-parse-check": [
                                 "../server/packages/ai/packages/declarative/compiler/packages/declarative/parse/packages/procedural/check/src/index.ts"
                         ],
@@ -313,9 +316,6 @@
                         ],
                         "@ai-ax/server-ai-executer-claude": [
                                 "../server/packages/ai/packages/declarative/executer/packages/declarative/claude/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ai-executer-share": [
-                                "../server/packages/ai/packages/declarative/executer/packages/procedural/share/src/index.ts"
                         ],
                         "@ai-ax/server-ai-executer-claude-sse": [
                                 "../server/packages/ai/packages/declarative/executer/packages/declarative/claude/packages/procedural/sse/src/index.ts"
@@ -407,8 +407,14 @@
                         "@ai-ax/server-ui-drive-compiler-plan": [
                                 "../server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
                         ],
-                        "@ai-ax/server-ui-drive-compiler-plan-name": [
-                                "../server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/procedural/name/src/index.ts"
+                        "@ai-ax/server-ui-drive-compiler-plan-file": [
+                                "../server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/declarative/file/src/index.tsx"
+                        ],
+                        "@ai-ax/server-ui-drive-compiler-plan-share": [
+                                "../server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-ui-drive-compiler-plan-text": [
+                                "../server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/declarative/text/src/index.tsx"
                         ],
                         "@ai-ax/server-ui-drive-executer": [
                                 "../server/packages/ui/packages/declarative/drive/packages/declarative/executer/src/index.tsx"
@@ -418,6 +424,12 @@
                         ],
                         "@ai-ax/server-ui-drive-executer-tree-entry": [
                                 "../server/packages/ui/packages/declarative/drive/packages/declarative/executer/packages/declarative/tree/packages/procedural/entry/src/index.ts"
+                        ],
+                        "@ai-ax/server-ui-drive-executer-tree-name": [
+                                "../server/packages/ui/packages/declarative/drive/packages/declarative/executer/packages/declarative/tree/packages/procedural/name/src/index.ts"
+                        ],
+                        "@ai-ax/server-ui-drive-executer-text": [
+                                "../server/packages/ui/packages/declarative/drive/packages/declarative/executer/packages/procedural/text/src/index.ts"
                         ],
                         "@ai-ax/hono": [
                                 "../hono/src/index.tsx"
@@ -439,9 +451,6 @@
                         ],
                         "@ai-ax/hono-compiler-plan": [
                                 "../hono/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
-                        ],
-                        "@ai-ax/hono-compiler-plan-guard": [
-                                "../hono/packages/declarative/compiler/packages/declarative/plan/packages/procedural/guard/src/index.ts"
                         ],
                         "@ai-ax/hono-executer": [
                                 "../hono/packages/declarative/executer/src/index.tsx"

@@ -6,7 +6,6 @@
         "dependencies": {
                 "@ai-ax/server-ai-share": "workspace:*",
                 "@ai-ax/server-ai-executer-claude": "workspace:*",
-                "@ai-ax/server-ai-executer-sandbox": "workspace:*",
-                "@ai-ax/server-ai-executer-share": "workspace:*"
+                "@ai-ax/server-ai-executer-sandbox": "workspace:*"
         }
 }

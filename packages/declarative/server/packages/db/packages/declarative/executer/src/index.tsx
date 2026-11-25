@@ -1,8 +1,8 @@
-import { decode } from '@ai-ax/share'
+import { branch, decode, keep, resolve } from '@ai-ax/share'
 import { OPS } from '@ai-ax/server-db-share'
 import { createSqlite } from '@ai-ax/server-db-executer-sqlite'
 import { createTree } from '@ai-ax/server-db-executer-tree'
-import { isBoot, isEmpty, toTrace } from '@ai-ax/server-db-executer-share'
+import { isBoot, keyOf, paramsOf, tagOf, textOf, toTrace } from '@ai-ax/server-db-executer-share'
 import type { Input, Stat } from '@ai-ax/server-db-share'
 
 export const createExecuter = ({ wasm, store, doc }: Input) => {
@@ -11,8 +11,12 @@ export const createExecuter = ({ wasm, store, doc }: Input) => {
         const _trace: any[][] = []
         let _isOpen = false
         let _isDebug = false
-        const _view = async (name: string, text: string, params: any[]) => _tree.view(name, await _sqlite.all(text, params))
-        const _CODES: Record<string, (p4: any, p1: number, p2: number, p3: number, p5: number) => any> = {
+        const _all = (text: string, params: any[], names: Record<string, any>) => _sqlite.all(textOf(text, names), paramsOf(params))
+        const _view = async (name: string, text: string, params: any[], head: any[] | null) => {
+                const rows = await _sqlite.all(text, params)
+                _tree.view(name, head ? [head, ...rows] : rows)
+        }
+        const _CODES: Record<string, (p4: any, p1: number, p2: number, p5: number) => any> = {
                 pull: () => _sqlite.pull(),
                 open: async () => {
                         await _sqlite.open()
@@ -20,24 +24,34 @@ export const createExecuter = ({ wasm, store, doc }: Input) => {
                 },
                 begin: async () => void (await _sqlite.all('begin')),
                 commit: async () => void (await _sqlite.all('commit')),
-                sql: ([text, params]) => _sqlite.all(text, params),
-                read: (text, limit, budget, _, mode) => _sqlite.read(text, limit, budget, mode),
-                view: async ([name, text, params, tags]) => {
-                        await _view(name, text, params)
-                        _tree.keep(name, text, params, tags)
+                sql: ([text, params, names]) => _all(text, params, names),
+                batch: async (steps: any[][]) => {
+                        let out: any = []
+                        for (const [text, params, names] of steps) out = await _all(text, params, names)
+                        return out
+                },
+                read: (text, limit, budget, mode) => _sqlite.read(text, limit, budget, mode),
+                view: async ([name, text, params, tags, names, head]) => {
+                        const found = { name: keyOf(name), text: textOf(text, names), params: paramsOf(params), head: head ? head.flat() : null }
+                        await _view(found.name, found.text, found.params, found.head)
+                        _tree.keep(found.name, found.text, found.params, tags.map(tagOf), found.head)
                 },
                 refresh: async () => {
-                        for (const [name, text, params] of _tree.kept()) await _view(name, text, params)
+                        for (const [name, text, params, head] of _tree.kept()) await _view(name, text, params, head)
                 },
-                drop: (tag) => _tree.drop(tag),
-                fill: async ([key, text, params]) => _tree.fill(key, JSON.stringify(await _sqlite.all(text, params))),
-                set: ([key, value, origin]) => _tree.set(key, value, origin),
+                drop: (tag) => _tree.drop(tagOf(tag)),
+                fill: async ([key, text, params, names]) => _tree.fill(JSON.stringify(key), JSON.stringify(await _all(text, params, names))),
+                note: async ([key, text, params, names, origin]) => _tree.set(JSON.stringify(key), JSON.stringify(await _all(text, params, names)), origin),
                 undo: (origin) => _tree.undo(origin),
                 redo: (origin) => _tree.redo(origin),
                 forget: () => _tree.forget(),
                 push: () => _sqlite.push(),
                 merge: () => _sqlite.merge(),
+                stat: () => _sqlite.stat(),
                 unless: () => undefined,
+                if: () => undefined,
+                jump: () => undefined,
+                say: (value) => value,
                 fail: (text) => Promise.reject(new Error(text)),
         }
         const _mend = async (error: any) => {
@@ -45,29 +59,31 @@ export const createExecuter = ({ wasm, store, doc }: Input) => {
                 if (!(await _sqlite.mend())) return Promise.reject(error)
                 return { isFault: true, value: undefined }
         }
-        const _step = (name: string, [p1, p2, p3, p4, p5]: any[]) => {
+        const _step = (name: string, args: any, p1: number, p2: number, p5: number) => {
                 if (!_isOpen && !isBoot(name)) return Promise.reject(new Error('not open'))
                 return Promise.resolve()
-                        .then(() => _CODES[name](p4, p1, p2, p3, p5))
+                        .then(() => _CODES[name](args, p1, p2, p5))
                         .then((value) => ({ isFault: false, value }), _mend)
         }
         const _each = async (bytes: Uint8Array) => {
                 const codes = decode(bytes)
-                const reg = { out: undefined as any, acc: undefined as any, begin: -1, isHeld: false }
+                const regs: any[] = []
+                let begin = -1
                 for (let pc = 0; pc < codes.length; pc++) {
-                        const [op, ...operands] = codes[pc]
-                        const { isFault, value } = await _step(OPS[op], operands)
-                        if (_isDebug) _trace.push(toTrace(pc, OPS[op], operands, value))
-                        if (isFault) pc = (reg.begin < 0 ? pc : reg.begin) - 1
+                        const [op, p1, p2, p3, p4, p5] = codes[pc]
+                        const args = resolve(p4, regs)
+                        const next = branch(OPS[op], p2, args, regs[0])
+                        if (next >= 0) pc = next - 1
+                        if (next >= 0) continue
+                        const { isFault, value } = await _step(OPS[op], args, p1, p2, p5)
+                        if (_isDebug) _trace.push(toTrace(pc, OPS[op], [p1, p2, p3, p4, p5], value))
+                        if (isFault) pc = (begin < 0 ? pc : begin) - 1
                         if (isFault) continue
-                        if (OPS[op] === 'begin') reg.begin = pc
-                        if (OPS[op] === 'commit') reg.begin = -1
-                        if (OPS[op] === 'unless' && isEmpty(reg.acc)) pc = operands[1] - 1
-                        if (value !== undefined) reg.acc = value
-                        if (value !== undefined && !reg.isHeld) reg.out = value
-                        if (OPS[op] === 'read') reg.isHeld = true
+                        if (OPS[op] === 'begin') begin = pc
+                        if (OPS[op] === 'commit') begin = -1
+                        keep(regs, p3, value)
                 }
-                return reg.out
+                return regs[0]
         }
         return {
                 run: (bytes: Uint8Array) => _each(bytes).finally(() => _sqlite.settle()),

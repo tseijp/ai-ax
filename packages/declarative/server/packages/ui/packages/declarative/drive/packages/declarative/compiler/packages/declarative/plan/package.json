@@ -4,6 +4,8 @@
         "type": "module",
         "exports": "./src/index.tsx",
         "dependencies": {
-                "@ai-ax/server-ui-drive-compiler-plan-name": "workspace:*"
+                "@ai-ax/server-ui-drive-compiler-plan-file": "workspace:*",
+                "@ai-ax/server-ui-drive-compiler-plan-text": "workspace:*",
+                "@ai-ax/server-ui-drive-compiler-plan-share": "workspace:*"
         }
 }
