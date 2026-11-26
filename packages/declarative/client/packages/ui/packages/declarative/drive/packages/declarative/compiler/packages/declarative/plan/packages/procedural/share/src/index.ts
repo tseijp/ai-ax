@@ -16,6 +16,7 @@ export const closed = (snap: Snap): Code[] => [...(snap.menu ? [state({ menu: ''
 export const goto = (snap: Snap, { mode = '', folder = '', file = '' }: Partial<Route>, reply: [string, string] | null = null): Code[] => {
         const { calls } = localOf(snap)
         if (calls.file && file !== (snap.file ?? '')) return [call(calls.file, { path: file, mode, folder }, reply)]
+        if (calls.file && file !== '') return []
         if (folder !== '') return named(calls.folder, { path: folder }, reply)
         return named(calls.mode, { mode }, reply)
 }
