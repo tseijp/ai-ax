@@ -136,6 +136,4 @@ export const database = (product: any, given: any = {}) => databaseOf(test, prod
 
 export { hashOf }
 
-export { shape } from './shape.ts'
-
 export type { Fail, Form, Kind, Outcome, Region, Report, Step, World } from '@ai-ax/test-share'

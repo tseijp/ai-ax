@@ -78,11 +78,12 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                         if (scope) _texts = _texts.slice(0, -1)
                         return ai
                 },
-                device(name: string, where: string, handler?: Handler) {
+                machine(name: string, where: string, handler?: Handler) {
                         _layer = extend(_layer, { sides: { [name]: where } })
                         if (handler) _handlers.set(name, handler)
                         return ai
                 },
+                device: (name: string, where: string, handler?: Handler) => target.machine(name, where, handler),
                 prepare(name: string, text: string, ...rest: any[]) {
                         const build: Build = rest.find((part) => typeof part === 'function')
                         const shape = rest.find((part) => part && typeof part === 'object')
