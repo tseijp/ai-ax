@@ -13,12 +13,12 @@ type Pool = Record<string, any[]>
 
 const _FRESH: Record<string, (at: number) => string> = {
         ascii: (at) => `w${at}`,
-        日本語: (at) => `項目${at}`,
-        記号: (at) => `q"c ${at}%`,
-        長文: (at) => `long ${at} ${'x'.repeat(40)}`,
+        japanese: (at) => `項目${at}`,
+        symbol: (at) => `q"c ${at}%`,
+        lengthy: (at) => `long ${at} ${'x'.repeat(40)}`,
 }
 
-const _SIZES: Record<string, number> = { ascii: 12, 日本語: 24, 記号: 24, 長文: 300 }
+const _SIZES: Record<string, number> = { ascii: 12, japanese: 24, symbol: 24, lengthy: 300 }
 
 const _draw = (env: Env, ...salts: (string | number)[]) => roll(env.seed, env.at, ...salts)
 

@@ -22,6 +22,7 @@ export const createStore = () => {
         const _holds: Trap[] = []
         let _parked: Parked | null = null
         let _wake = () => {}
+        let _last: Call[] = []
         const _of = (store: string) => _stores.get(store) ?? _stores.set(store, new Map()).get(store)!
         const _signed = (call: Call) => {
                 const sign = `${call.id}|${call.store}|${call.sign}`
@@ -48,7 +49,7 @@ export const createStore = () => {
                 },
                 span: ([node]) => void _spans.set(node, _log.length),
                 forget: ([node]) => void [..._signs].filter((sign) => sign.startsWith(`${node}#`)).forEach((sign) => _signs.delete(sign)),
-                tally: ([store, node, actor = node]) => tallyOf(_log.slice(_spans.get(node) ?? 0).filter((call) => call.store === store && (actor === '' || call.node === actor))),
+                tally: ([store, node, actor = node]) => tallyOf((_last = _log.slice(_spans.get(node) ?? 0).filter((call) => call.store === store && (actor === '' || call.node === actor)))),
                 list: ([store]) => listOf(_of(store)),
                 digest: ([store]) => (store ? digestOf(_of(store)) : ''),
         }
@@ -72,6 +73,11 @@ export const createStore = () => {
                 names: () => [..._stores.keys()],
                 listed: (store: string) => listOf(_of(store)),
                 sums: (store: string) => sumsOf(_of(store)),
+                fresh() {
+                        const found = _last.filter((call) => !call.isBilled)
+                        found.forEach((call) => (call.isBilled = true))
+                        return tallyOf(found)
+                },
                 totals: (stores: string[]) => tallyOf(_log.filter((call) => stores.includes(call.store))),
         }
 }

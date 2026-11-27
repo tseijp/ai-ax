@@ -1272,6 +1272,12 @@ importers:
 
   packages/declarative/test/packages/procedural/share: {}
 
+  packages/procedural/chore:
+    dependencies:
+      '@ai-ax/share':
+        specifier: workspace:*
+        version: link:../share
+
   packages/procedural/share: {}
 
   projects/db:

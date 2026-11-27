@@ -180,11 +180,11 @@
 │  │  │  ├─ rule  d/c  114 ▇▇▇▇▇
 │  │  │  └─ share  p/c  44 ▇▇
 │  │  └─ share  p/c  46 ▇▇
-│  ├─ executor  d/e  97 ▇▇▇▇
+│  ├─ executor  d/e  98 ▇▇▇▇
 │  │  ├─ judge  d/e  37 ▇▇
 │  │  │  └─ cost  p/e  44 ▇▇
-│  │  ├─ store  d/e  78 ▇▇▇▇
-│  │  │  └─ object  p/e  117 ▇▇▇▇▇
+│  │  ├─ store  d/e  84 ▇▇▇▇
+│  │  │  └─ object  p/e  118 ▇▇▇▇▇
 │  │  ├─ world  d/e  64 ▇▇▇
 │  │  │  └─ pool  p/e  66 ▇▇▇
 │  │  └─ share  p/e  65 ▇▇▇
@@ -203,10 +203,10 @@
 | kind | role | package | 行 | 分岐 (if と ?:) |
 | --- | --- | --- | --- | --- |
 | declarative | compiler | 60 | 2320 | 212 |
-| declarative | executor | 39 | 2298 | 218 |
+| declarative | executor | 39 | 2305 | 219 |
 | declarative | other | 17 | 907 | 45 |
 | procedural | compiler | 32 | 879 | 117 |
-| procedural | executor | 19 | 1040 | 168 |
+| procedural | executor | 19 | 1041 | 168 |
 | procedural | other | 19 | 2862 | 274 |
 
 | area | package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
@@ -215,7 +215,7 @@
 | core | 14 | 376 | 125 | 96 | 209 |
 | hono | 11 | 243 | 68 | 59 | 170 |
 | server | 48 | 1574 | 890 | 942 | 1005 |
-| test | 29 | 1370 | 1169 | 1002 | 568 |
+| test | 29 | 1377 | 1170 | 1002 | 576 |
 | chore | 1 | 0 | 662 | 0 | 0 |
 | share | 1 | 0 | 564 | 0 | 0 |
 

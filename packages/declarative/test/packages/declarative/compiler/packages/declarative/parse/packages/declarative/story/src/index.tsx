@@ -52,7 +52,7 @@ export const grow = (world: World, region: Region, facts: Facts, round: number):
         const node = region.nodes[kind]?.[0] ?? ''
         const size = facts.stores[world.kinds[kind]?.store]?.bytes ?? 0
         if (!facts.alive[node] || size >= world.fill[region.bulk]) return []
-        const payload = payloadOf(world, { ...region, text: '長文' }, facts, kind, 100000 + round, 'table')
+        const payload = payloadOf(world, { ...region, text: 'lengthy' }, facts, kind, 100000 + round, 'table')
         return payload ? [['send', node, payload], ['recv', node], ..._flush(node)] : []
 }
 

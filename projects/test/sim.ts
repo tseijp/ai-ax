@@ -6,7 +6,7 @@ import { database } from 'ai-ax/test'
 
 const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite-async.wasm')))
 
-const known = { '起動の GET は宣言した上限以下': 'schema の page が先頭 chunk の外にある database は起動で chunk を 1 つ余分に読む' }
+const known = { 'boot stays within the declared limit of GET': 'a database whose schema pages lie outside the first chunk reads one more chunk on boot' }
 
 const { debounceWait, debounceMaxWait } = Server.callbackOptions
 

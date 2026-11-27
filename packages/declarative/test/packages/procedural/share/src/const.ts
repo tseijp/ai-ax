@@ -14,7 +14,7 @@ export const NONE: Outcome = { ok: null, error: '' }
 
 export const PENDING = 'pending'
 
-export const AXES = ['compile', '再現', '永続', '原子', 'writer', '検査', '堅牢', '期待', '可用', '回数']
+export const AXES = ['compile', 'replay', 'durable', 'atomic', 'writer', 'intact', 'robust', 'expect', 'available', 'count']
 
 export const CLASSES = ['word', 'count', 'flag', 'words', 'table', 'none', 'skip']
 

@@ -46,6 +46,7 @@ export const createExecutor = () => {
                 ..._store.codes,
                 ..._world.codes,
                 ..._judge.codes,
+                bill: ([kind, tally, list = null]) => _judge.codes.bill([kind, kind.startsWith('wait.') ? tally : { ..._store.fresh(), wrote: tally.wrote }, list]),
                 tick: (args) => void _then.push(..._world.codes.tick(args)),
                 until: (args) => void _then.push(..._world.codes.until(args)),
                 then: ([steps]) => void _then.push(...(steps ?? [])),

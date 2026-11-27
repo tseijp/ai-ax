@@ -27,7 +27,7 @@ const _entries = (scope: string, root: string) => new Map(packs(scope, root).fil
 export const register = () => {
         const found = existsSync(CORE) ? packs(`@${NAME}`, ROOT) : []
         const entries = new Map(found.filter((pack) => pack.entry).map((pack) => [pack.name, pack.entry]))
-        const anchors = found.map((pack) => pack.dir).filter((dir) => existsSync(join(dir, 'node_modules')))
+        const anchors = [dirname(ROOT), ...found.map((pack) => pack.dir)].filter((dir) => existsSync(join(dir, 'node_modules')))
         const locals = new Map<string, Map<string, string>>()
         const localOf = (specifier: string, parent: string): string => {
                 const root = parent.startsWith('file:') ? _rootOf(dirname(fileURLToPath(parent))) : ''
