@@ -70,6 +70,7 @@ export const table: Record<string, Item[]> = {
                 FORGET,
         ],
         'col.name': [
+                when([V.col, '!=', V.name], 'same'),
                 BEGIN,
                 run(sql`alter table ${id('page')} rename column ${id('col')} to ${id('name')}`, { ...CELL, name: V.name }),
                 run(sql`update "_style" set "col" = ${$('name')} where "page" = ${$('page')} and "col" = ${$('col')}`),
@@ -78,6 +79,7 @@ export const table: Record<string, Item[]> = {
                 ins(OP.drop, ['page:', V.page]),
                 REFRESH,
                 FORGET,
+                label('same'),
         ],
         'col.clear': [
                 BEGIN,

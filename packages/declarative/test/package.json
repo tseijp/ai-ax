@@ -5,8 +5,9 @@
         "exports": "./src/index.tsx",
         "dependencies": {
                 "@ai-ax/share": "workspace:*",
-                "@ai-ax/test-ai": "workspace:*",
-                "@ai-ax/test-db": "workspace:*",
-                "@ai-ax/test-ui": "workspace:*"
+                "@ai-ax/test-compiler": "workspace:*",
+                "@ai-ax/test-executer": "workspace:*",
+                "@ai-ax/test-node": "workspace:*",
+                "@ai-ax/test-share": "workspace:*"
         }
 }

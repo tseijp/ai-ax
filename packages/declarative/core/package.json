@@ -12,9 +12,7 @@
                 "./server/ai": "./src/server/ai.ts",
                 "./server/db": "./src/server/db.ts",
                 "./server/ui": "./src/server/ui.ts",
-                "./test/ai": "./src/test/ai.ts",
-                "./test/db": "./src/test/db.ts",
-                "./test/ui": "./src/test/ui.ts",
+                "./test": "./src/test.ts",
                 "./share": "./src/share.ts"
         },
         "dependencies": {
@@ -30,8 +28,6 @@
                 "@ai-ax/server-ai": "workspace:*",
                 "@ai-ax/server-db": "workspace:*",
                 "@ai-ax/server-ui": "workspace:*",
-                "@ai-ax/test-ai": "workspace:*",
-                "@ai-ax/test-db": "workspace:*",
-                "@ai-ax/test-ui": "workspace:*"
+                "@ai-ax/test": "workspace:*"
         }
 }

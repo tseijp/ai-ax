@@ -8,140 +8,89 @@
                         "@ai-ax/share": [
                                 "../../procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/test-ai": [
-                                "./packages/ai/src/index.ts"
+                        "@ai-ax/test-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-compiler": [
-                                "./packages/ai/packages/declarative/compiler/src/index.tsx"
+                        "@ai-ax/test-share": [
+                                "./packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/test-ai-share": [
-                                "./packages/ai/packages/procedural/share/src/index.ts"
+                        "@ai-ax/test-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-compiler-parse": [
-                                "./packages/ai/packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        "@ai-ax/test-compiler-share": [
+                                "./packages/declarative/compiler/packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/test-ai-compiler-share": [
-                                "./packages/ai/packages/declarative/compiler/packages/procedural/share/src/index.ts"
+                        "@ai-ax/test-compiler-parse-space": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/declarative/space/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-compiler-parse-tmp": [
-                                "./packages/ai/packages/declarative/compiler/packages/declarative/parse/packages/declarative/tmp/src/index.tsx"
+                        "@ai-ax/test-compiler-parse-share": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/test-ai-compiler-parse-procedural-tmp": [
-                                "./packages/ai/packages/declarative/compiler/packages/declarative/parse/packages/procedural/tmp/src/index.ts"
+                        "@ai-ax/test-compiler-parse-storm": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/declarative/storm/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-compiler-plan": [
-                                "./packages/ai/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        "@ai-ax/test-compiler-parse-story": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/declarative/story/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-compiler-plan-tmp": [
-                                "./packages/ai/packages/declarative/compiler/packages/declarative/plan/packages/declarative/tmp/src/index.tsx"
+                        "@ai-ax/test-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-compiler-plan-procedural-tmp": [
-                                "./packages/ai/packages/declarative/compiler/packages/declarative/plan/packages/procedural/tmp/src/index.ts"
+                        "@ai-ax/test-compiler-plan-act": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-executer": [
-                                "./packages/ai/packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/test-compiler-plan-share": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/test-ai-executer-tmp": [
-                                "./packages/ai/packages/declarative/executer/packages/declarative/tmp/src/index.tsx"
+                        "@ai-ax/test-compiler-plan-act-boot": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/packages/declarative/boot/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-executer-share": [
-                                "./packages/ai/packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        "@ai-ax/test-compiler-plan-act-save": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/packages/declarative/save/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-executer-tmp-tmp": [
-                                "./packages/ai/packages/declarative/executer/packages/declarative/tmp/packages/declarative/tmp/src/index.tsx"
+                        "@ai-ax/test-compiler-plan-book": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/src/index.tsx"
                         ],
-                        "@ai-ax/test-ai-executer-tmp-procedural-tmp": [
-                                "./packages/ai/packages/declarative/executer/packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        "@ai-ax/test-compiler-plan-book-boot": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/packages/declarative/boot/src/index.tsx"
                         ],
-                        "@ai-ax/test-db": [
-                                "./packages/db/src/index.ts"
+                        "@ai-ax/test-compiler-plan-book-land": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/packages/declarative/land/src/index.tsx"
                         ],
-                        "@ai-ax/test-db-compiler": [
-                                "./packages/db/packages/declarative/compiler/src/index.tsx"
+                        "@ai-ax/test-compiler-plan-rule": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/rule/src/index.tsx"
                         ],
-                        "@ai-ax/test-db-share": [
-                                "./packages/db/packages/procedural/share/src/index.ts"
+                        "@ai-ax/test-executer": [
+                                "./packages/declarative/executer/src/index.tsx"
                         ],
-                        "@ai-ax/test-db-compiler-parse": [
-                                "./packages/db/packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        "@ai-ax/test-executer-judge": [
+                                "./packages/declarative/executer/packages/declarative/judge/src/index.tsx"
                         ],
-                        "@ai-ax/test-db-compiler-share": [
-                                "./packages/db/packages/declarative/compiler/packages/procedural/share/src/index.ts"
+                        "@ai-ax/test-executer-share": [
+                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/test-db-compiler-parse-tmp": [
-                                "./packages/db/packages/declarative/compiler/packages/declarative/parse/packages/declarative/tmp/src/index.tsx"
+                        "@ai-ax/test-executer-judge-cost": [
+                                "./packages/declarative/executer/packages/declarative/judge/packages/procedural/cost/src/index.ts"
                         ],
-                        "@ai-ax/test-db-compiler-parse-procedural-tmp": [
-                                "./packages/db/packages/declarative/compiler/packages/declarative/parse/packages/procedural/tmp/src/index.ts"
+                        "@ai-ax/test-executer-store": [
+                                "./packages/declarative/executer/packages/declarative/store/src/index.tsx"
                         ],
-                        "@ai-ax/test-db-compiler-plan": [
-                                "./packages/db/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        "@ai-ax/test-executer-store-object": [
+                                "./packages/declarative/executer/packages/declarative/store/packages/procedural/object/src/index.ts"
                         ],
-                        "@ai-ax/test-db-compiler-plan-tmp": [
-                                "./packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/tmp/src/index.tsx"
+                        "@ai-ax/test-executer-world": [
+                                "./packages/declarative/executer/packages/declarative/world/src/index.tsx"
                         ],
-                        "@ai-ax/test-db-compiler-plan-procedural-tmp": [
-                                "./packages/db/packages/declarative/compiler/packages/declarative/plan/packages/procedural/tmp/src/index.ts"
+                        "@ai-ax/test-executer-world-pool": [
+                                "./packages/declarative/executer/packages/declarative/world/packages/procedural/pool/src/index.ts"
                         ],
-                        "@ai-ax/test-db-executer": [
-                                "./packages/db/packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/test-node": [
+                                "./packages/procedural/node/src/index.ts"
                         ],
-                        "@ai-ax/test-db-executer-tmp": [
-                                "./packages/db/packages/declarative/executer/packages/declarative/tmp/src/index.tsx"
+                        "@ai-ax/test-node-host": [
+                                "./packages/procedural/node/packages/procedural/host/src/index.ts"
                         ],
-                        "@ai-ax/test-db-executer-share": [
-                                "./packages/db/packages/declarative/executer/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-db-executer-tmp-tmp": [
-                                "./packages/db/packages/declarative/executer/packages/declarative/tmp/packages/declarative/tmp/src/index.tsx"
-                        ],
-                        "@ai-ax/test-db-executer-tmp-procedural-tmp": [
-                                "./packages/db/packages/declarative/executer/packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
-                        ],
-                        "@ai-ax/test-ui": [
-                                "./packages/ui/src/index.ts"
-                        ],
-                        "@ai-ax/test-ui-compiler": [
-                                "./packages/ui/packages/declarative/compiler/src/index.tsx"
-                        ],
-                        "@ai-ax/test-ui-share": [
-                                "./packages/ui/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-ui-compiler-parse": [
-                                "./packages/ui/packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
-                        ],
-                        "@ai-ax/test-ui-compiler-share": [
-                                "./packages/ui/packages/declarative/compiler/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-ui-compiler-parse-tmp": [
-                                "./packages/ui/packages/declarative/compiler/packages/declarative/parse/packages/declarative/tmp/src/index.tsx"
-                        ],
-                        "@ai-ax/test-ui-compiler-parse-procedural-tmp": [
-                                "./packages/ui/packages/declarative/compiler/packages/declarative/parse/packages/procedural/tmp/src/index.ts"
-                        ],
-                        "@ai-ax/test-ui-compiler-plan": [
-                                "./packages/ui/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
-                        ],
-                        "@ai-ax/test-ui-compiler-plan-tmp": [
-                                "./packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/declarative/tmp/src/index.tsx"
-                        ],
-                        "@ai-ax/test-ui-compiler-plan-procedural-tmp": [
-                                "./packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/procedural/tmp/src/index.ts"
-                        ],
-                        "@ai-ax/test-ui-executer": [
-                                "./packages/ui/packages/declarative/executer/src/index.tsx"
-                        ],
-                        "@ai-ax/test-ui-executer-tmp": [
-                                "./packages/ui/packages/declarative/executer/packages/declarative/tmp/src/index.tsx"
-                        ],
-                        "@ai-ax/test-ui-executer-share": [
-                                "./packages/ui/packages/declarative/executer/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-ui-executer-tmp-tmp": [
-                                "./packages/ui/packages/declarative/executer/packages/declarative/tmp/packages/declarative/tmp/src/index.tsx"
-                        ],
-                        "@ai-ax/test-ui-executer-tmp-procedural-tmp": [
-                                "./packages/ui/packages/declarative/executer/packages/declarative/tmp/packages/procedural/tmp/src/index.ts"
+                        "@ai-ax/test-node-peer": [
+                                "./packages/procedural/node/packages/procedural/peer/src/index.ts"
                         ]
                 }
         },

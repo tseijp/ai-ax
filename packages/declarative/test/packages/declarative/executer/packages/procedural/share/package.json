@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/test-executer-share",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {}
+}

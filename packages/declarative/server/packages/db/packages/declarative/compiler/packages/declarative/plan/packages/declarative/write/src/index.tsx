@@ -70,7 +70,7 @@ export const write: Record<string, Item[]> = {
                 label('end'),
         ],
         'row.del': [into(run(NAMES), 1), fill(['row', V.page, V.row], _readRow('row'), _PAIRS), BEGIN, ..._GONE, COMMIT, note(['row', V.page, V.row], _readRow('row'), _PAIRS), REFRESH],
-        'row.clear': [into(run(NAMES), 1), BEGIN, run(sql`update ${id('page')} set "_id" = "_id"${id('sets')} where "_id" = ${$('row')}`, { page: V.page, sets: [reg('1.*.0'), ', # = null'] }), run(db.delete(mark).where(_at(mark))), COMMIT, REFRESH, FORGET],
+        'row.clear': [into(run(NAMES), 1), BEGIN, run(sql`update ${id('page')} set "_id" = "_id"${id('sets')} where "_id" = ${$('row')} and (0${id('some')})`, { page: V.page, sets: [reg('1.*.0'), ', # = null'], some: [reg('1.*.0'), ' or # is not null'] }), run(db.delete(mark).where(_at(mark))), COMMIT, REFRESH, FORGET],
         cell: [run(sql`select 1 where ${HAS_ROW} and ${HAS_COL}`, PAGE), unless('end'), fill(_CELL_KEY, _READ_CELL, CELL), ..._CELL, note(_CELL_KEY, _READ_CELL, CELL), REFRESH, label('end')],
         style: [run(sql`select 1 where (${$('row')} = 0 or ${HAS_ROW}) and ${HAS_COL}`, PAGE), unless('end'), fill(_STYLE_KEY, _READ_STYLE), ..._STYLE, note(_STYLE_KEY, _READ_STYLE), REFRESH, label('end')],
         meta: [

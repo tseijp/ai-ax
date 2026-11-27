@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/test-compiler-plan-book-boot",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {}
+}

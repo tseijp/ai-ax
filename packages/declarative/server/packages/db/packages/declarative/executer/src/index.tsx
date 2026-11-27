@@ -47,6 +47,7 @@ export const createExecuter = ({ wasm, store, doc }: Input) => {
                 forget: () => _tree.forget(),
                 push: () => _sqlite.push(),
                 merge: () => _sqlite.merge(),
+                fetch: () => _sqlite.fetch(),
                 stat: () => _sqlite.stat(),
                 unless: () => undefined,
                 if: () => undefined,

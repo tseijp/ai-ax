@@ -8,6 +8,9 @@
                         "@ai-ax/core-compiler-share": [
                                 "../../procedural/share/src/index.ts"
                         ],
+                        "@ai-ax/core-compiler-plan-lock": [
+                                "./packages/procedural/lock/src/index.ts"
+                        ],
                         "@ai-ax/core-compiler-plan-side": [
                                 "./packages/procedural/side/src/index.ts"
                         ]

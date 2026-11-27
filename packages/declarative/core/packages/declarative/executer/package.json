@@ -6,6 +6,7 @@
         "dependencies": {
                 "@ai-ax/core-share": "workspace:*",
                 "@ai-ax/core-executer-tree": "workspace:*",
+                "@ai-ax/core-executer-lock": "workspace:*",
                 "@ai-ax/core-executer-share": "workspace:*"
         }
 }

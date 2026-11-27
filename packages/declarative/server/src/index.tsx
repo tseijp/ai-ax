@@ -1,13 +1,20 @@
 import { YServer } from 'y-partyserver'
 import { TRUST, trustOf } from '@ai-ax/share'
 
+const PUT = 4.5
+
+const SECOND = 1.6
+
+const WAIT = Math.round((PUT / SECOND) * 1000)
+
 export class Server extends YServer {
         static options = { hibernate: true }
-        static callbackOptions = { debounceWait: 28125, debounceMaxWait: 56250 }
+        static callbackOptions = { debounceWait: WAIT, debounceMaxWait: WAIT * 10 }
         declare env: any
         declare ctx: any
         ai: any = null
         node: any = null
+        ready: Promise<any> | null = null
         queue: Promise<any> = Promise.resolve()
         devices(): Record<string, (payload: any, node: any) => any> {
                 return {}
@@ -40,7 +47,7 @@ export class Server extends YServer {
                 return this.ai.layer().statements.save ? this.call('save') : Promise.resolve()
         }
         async onStart() {
-                await super.onStart()
+                await (this.ready ??= super.onStart())
                 this.wire()
                 if (this.ai.layer().statements.open) await this.call('open')
         }

@@ -47,6 +47,10 @@ export const createPager = (store: Store) => {
                 _kept = Math.min(kept, commit)
         }
         const _lack = () => Array.from({ length: Math.ceil(_kept / CHUNK) }, (_, index) => index).filter((index) => !_chunks.has(index))
+        const _fill = async () => {
+                const whole = _lack().length ? await _storage.image() : []
+                _lack().forEach((index) => _chunks.set(index, whole[index]))
+        }
         const vfs: any = {
                 name: 'pager',
                 xOpen: (_name: string, _file: number, flags: number, out: DataView) => {
@@ -93,9 +97,9 @@ export const createPager = (store: Store) => {
                         await _storage.push(_count, sheets)
                         _reset([..._chunks].reduce<Uint8Array[]>((found, [index, bytes]) => ((found[index] = bytes), found), []), _kept, _count, sheets)
                 },
+                fetch: _fill,
                 async merge() {
-                        const whole = _lack().length ? await _storage.image() : []
-                        _lack().forEach((index) => _chunks.set(index, whole[index]))
+                        await _fill()
                         const parts = Array.from({ length: Math.ceil(_count / CHUNK) }, (_, index) => _whole(index))
                         await _storage.merge(_count, parts)
                         _reset(parts, _count, _count, [])

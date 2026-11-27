@@ -1,0 +1,13 @@
+{
+        "name": "@ai-ax/test-compiler-plan",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/test-compiler-share": "workspace:*",
+                "@ai-ax/test-compiler-plan-act": "workspace:*",
+                "@ai-ax/test-compiler-plan-book": "workspace:*",
+                "@ai-ax/test-compiler-plan-rule": "workspace:*",
+                "@ai-ax/test-compiler-plan-share": "workspace:*"
+        }
+}

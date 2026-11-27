@@ -596,15 +596,9 @@ importers:
       '@ai-ax/share':
         specifier: workspace:*
         version: link:../../procedural/share
-      '@ai-ax/test-ai':
+      '@ai-ax/test':
         specifier: workspace:*
-        version: link:../test/packages/ai
-      '@ai-ax/test-db':
-        specifier: workspace:*
-        version: link:../test/packages/db
-      '@ai-ax/test-ui':
-        specifier: workspace:*
-        version: link:../test/packages/ui
+        version: link:../test
 
   packages/declarative/core/packages/declarative/compiler:
     dependencies:
@@ -634,6 +628,9 @@ importers:
 
   packages/declarative/core/packages/declarative/compiler/packages/declarative/plan:
     dependencies:
+      '@ai-ax/core-compiler-plan-lock':
+        specifier: workspace:*
+        version: link:packages/procedural/lock
       '@ai-ax/core-compiler-plan-side':
         specifier: workspace:*
         version: link:packages/procedural/side
@@ -641,12 +638,17 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
+  packages/declarative/core/packages/declarative/compiler/packages/declarative/plan/packages/procedural/lock: {}
+
   packages/declarative/core/packages/declarative/compiler/packages/declarative/plan/packages/procedural/side: {}
 
   packages/declarative/core/packages/declarative/compiler/packages/procedural/share: {}
 
   packages/declarative/core/packages/declarative/executer:
     dependencies:
+      '@ai-ax/core-executer-lock':
+        specifier: workspace:*
+        version: link:packages/procedural/lock
       '@ai-ax/core-executer-share':
         specifier: workspace:*
         version: link:packages/procedural/share
@@ -667,6 +669,12 @@ importers:
         version: link:packages/declarative/wire
 
   packages/declarative/core/packages/declarative/executer/packages/declarative/tree/packages/declarative/wire: {}
+
+  packages/declarative/core/packages/declarative/executer/packages/procedural/lock:
+    dependencies:
+      '@ai-ax/core-executer-share':
+        specifier: workspace:*
+        version: link:../share
 
   packages/declarative/core/packages/declarative/executer/packages/procedural/share: {}
 
@@ -1067,294 +1075,202 @@ importers:
       '@ai-ax/share':
         specifier: workspace:*
         version: link:../../procedural/share
-      '@ai-ax/test-ai':
-        specifier: workspace:*
-        version: link:packages/ai
-      '@ai-ax/test-db':
-        specifier: workspace:*
-        version: link:packages/db
-      '@ai-ax/test-ui':
-        specifier: workspace:*
-        version: link:packages/ui
-
-  packages/declarative/test/packages/ai:
-    dependencies:
-      '@ai-ax/test-ai-compiler':
+      '@ai-ax/test-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
-      '@ai-ax/test-ai-executer':
+      '@ai-ax/test-executer':
         specifier: workspace:*
         version: link:packages/declarative/executer
-      '@ai-ax/test-ai-share':
+      '@ai-ax/test-node':
+        specifier: workspace:*
+        version: link:packages/procedural/node
+      '@ai-ax/test-share':
         specifier: workspace:*
         version: link:packages/procedural/share
 
-  packages/declarative/test/packages/ai/packages/declarative/compiler:
+  packages/declarative/test/packages/declarative/compiler:
     dependencies:
-      '@ai-ax/test-ai-compiler-parse':
+      '@ai-ax/test-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
-      '@ai-ax/test-ai-compiler-plan':
+      '@ai-ax/test-compiler-plan':
         specifier: workspace:*
         version: link:packages/declarative/plan
-      '@ai-ax/test-ai-compiler-share':
+      '@ai-ax/test-compiler-share':
         specifier: workspace:*
         version: link:packages/procedural/share
-      '@ai-ax/test-ai-share':
+      '@ai-ax/test-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/test/packages/ai/packages/declarative/compiler/packages/declarative/parse:
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/parse:
     dependencies:
-      '@ai-ax/test-ai-compiler-parse-procedural-tmp':
-        specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-ai-compiler-parse-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-ai-compiler-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/test/packages/ai/packages/declarative/compiler/packages/declarative/parse/packages/declarative/tmp: {}
-
-  packages/declarative/test/packages/ai/packages/declarative/compiler/packages/declarative/parse/packages/procedural/tmp: {}
-
-  packages/declarative/test/packages/ai/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/test-ai-compiler-plan-procedural-tmp':
-        specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-ai-compiler-plan-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-ai-compiler-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/test/packages/ai/packages/declarative/compiler/packages/declarative/plan/packages/declarative/tmp: {}
-
-  packages/declarative/test/packages/ai/packages/declarative/compiler/packages/declarative/plan/packages/procedural/tmp: {}
-
-  packages/declarative/test/packages/ai/packages/declarative/compiler/packages/procedural/share: {}
-
-  packages/declarative/test/packages/ai/packages/declarative/executer:
-    dependencies:
-      '@ai-ax/test-ai-executer-share':
+      '@ai-ax/test-compiler-parse-share':
         specifier: workspace:*
         version: link:packages/procedural/share
-      '@ai-ax/test-ai-executer-tmp':
+      '@ai-ax/test-compiler-parse-space':
         specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-ai-share':
+        version: link:packages/declarative/space
+      '@ai-ax/test-compiler-parse-storm':
+        specifier: workspace:*
+        version: link:packages/declarative/storm
+      '@ai-ax/test-compiler-parse-story':
+        specifier: workspace:*
+        version: link:packages/declarative/story
+      '@ai-ax/test-compiler-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/test/packages/ai/packages/declarative/executer/packages/declarative/tmp:
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/parse/packages/declarative/space:
     dependencies:
-      '@ai-ax/test-ai-executer-share':
+      '@ai-ax/test-compiler-parse-share':
         specifier: workspace:*
         version: link:../../procedural/share
-      '@ai-ax/test-ai-executer-tmp-procedural-tmp':
-        specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-ai-executer-tmp-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
 
-  packages/declarative/test/packages/ai/packages/declarative/executer/packages/declarative/tmp/packages/declarative/tmp: {}
-
-  packages/declarative/test/packages/ai/packages/declarative/executer/packages/declarative/tmp/packages/procedural/tmp: {}
-
-  packages/declarative/test/packages/ai/packages/declarative/executer/packages/procedural/share: {}
-
-  packages/declarative/test/packages/ai/packages/procedural/share: {}
-
-  packages/declarative/test/packages/db:
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/parse/packages/declarative/storm:
     dependencies:
-      '@ai-ax/test-db-compiler':
+      '@ai-ax/test-compiler-parse-share':
         specifier: workspace:*
-        version: link:packages/declarative/compiler
-      '@ai-ax/test-db-executer':
+        version: link:../../procedural/share
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/parse/packages/declarative/story:
+    dependencies:
+      '@ai-ax/test-compiler-parse-share':
         specifier: workspace:*
-        version: link:packages/declarative/executer
-      '@ai-ax/test-db-share':
+        version: link:../../procedural/share
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/parse/packages/procedural/share: {}
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan:
+    dependencies:
+      '@ai-ax/test-compiler-plan-act':
+        specifier: workspace:*
+        version: link:packages/declarative/act
+      '@ai-ax/test-compiler-plan-book':
+        specifier: workspace:*
+        version: link:packages/declarative/book
+      '@ai-ax/test-compiler-plan-rule':
+        specifier: workspace:*
+        version: link:packages/declarative/rule
+      '@ai-ax/test-compiler-plan-share':
         specifier: workspace:*
         version: link:packages/procedural/share
+      '@ai-ax/test-compiler-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
 
-  packages/declarative/test/packages/db/packages/declarative/compiler:
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/act:
     dependencies:
-      '@ai-ax/test-db-compiler-parse':
+      '@ai-ax/test-compiler-plan-act-boot':
         specifier: workspace:*
-        version: link:packages/declarative/parse
-      '@ai-ax/test-db-compiler-plan':
+        version: link:packages/declarative/boot
+      '@ai-ax/test-compiler-plan-act-save':
         specifier: workspace:*
-        version: link:packages/declarative/plan
-      '@ai-ax/test-db-compiler-share':
+        version: link:packages/declarative/save
+      '@ai-ax/test-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/packages/declarative/boot: {}
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/packages/declarative/save: {}
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/book:
+    dependencies:
+      '@ai-ax/test-compiler-plan-book-boot':
+        specifier: workspace:*
+        version: link:packages/declarative/boot
+      '@ai-ax/test-compiler-plan-book-land':
+        specifier: workspace:*
+        version: link:packages/declarative/land
+      '@ai-ax/test-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/packages/declarative/boot: {}
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/packages/declarative/land: {}
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/rule:
+    dependencies:
+      '@ai-ax/test-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
+
+  packages/declarative/test/packages/declarative/compiler/packages/procedural/share: {}
+
+  packages/declarative/test/packages/declarative/executer:
+    dependencies:
+      '@ai-ax/test-executer-judge':
+        specifier: workspace:*
+        version: link:packages/declarative/judge
+      '@ai-ax/test-executer-share':
         specifier: workspace:*
         version: link:packages/procedural/share
-      '@ai-ax/test-db-share':
+      '@ai-ax/test-executer-store':
+        specifier: workspace:*
+        version: link:packages/declarative/store
+      '@ai-ax/test-executer-world':
+        specifier: workspace:*
+        version: link:packages/declarative/world
+      '@ai-ax/test-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/test/packages/db/packages/declarative/compiler/packages/declarative/parse:
+  packages/declarative/test/packages/declarative/executer/packages/declarative/judge:
     dependencies:
-      '@ai-ax/test-db-compiler-parse-procedural-tmp':
+      '@ai-ax/test-executer-judge-cost':
         specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-db-compiler-parse-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-db-compiler-share':
+        version: link:packages/procedural/cost
+      '@ai-ax/test-executer-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/test/packages/db/packages/declarative/compiler/packages/declarative/parse/packages/declarative/tmp: {}
+  packages/declarative/test/packages/declarative/executer/packages/declarative/judge/packages/procedural/cost: {}
 
-  packages/declarative/test/packages/db/packages/declarative/compiler/packages/declarative/parse/packages/procedural/tmp: {}
-
-  packages/declarative/test/packages/db/packages/declarative/compiler/packages/declarative/plan:
+  packages/declarative/test/packages/declarative/executer/packages/declarative/store:
     dependencies:
-      '@ai-ax/test-db-compiler-plan-procedural-tmp':
-        specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-db-compiler-plan-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-db-compiler-share':
+      '@ai-ax/test-executer-share':
         specifier: workspace:*
         version: link:../../procedural/share
+      '@ai-ax/test-executer-store-object':
+        specifier: workspace:*
+        version: link:packages/procedural/object
 
-  packages/declarative/test/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/tmp: {}
+  packages/declarative/test/packages/declarative/executer/packages/declarative/store/packages/procedural/object: {}
 
-  packages/declarative/test/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/procedural/tmp: {}
-
-  packages/declarative/test/packages/db/packages/declarative/compiler/packages/procedural/share: {}
-
-  packages/declarative/test/packages/db/packages/declarative/executer:
+  packages/declarative/test/packages/declarative/executer/packages/declarative/world:
     dependencies:
-      '@ai-ax/test-db-executer-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-      '@ai-ax/test-db-executer-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-db-share':
+      '@ai-ax/test-executer-share':
         specifier: workspace:*
         version: link:../../procedural/share
+      '@ai-ax/test-executer-world-pool':
+        specifier: workspace:*
+        version: link:packages/procedural/pool
 
-  packages/declarative/test/packages/db/packages/declarative/executer/packages/declarative/tmp:
+  packages/declarative/test/packages/declarative/executer/packages/declarative/world/packages/procedural/pool: {}
+
+  packages/declarative/test/packages/declarative/executer/packages/procedural/share: {}
+
+  packages/declarative/test/packages/procedural/node:
     dependencies:
-      '@ai-ax/test-db-executer-share':
+      '@ai-ax/test-node-host':
         specifier: workspace:*
-        version: link:../../procedural/share
-      '@ai-ax/test-db-executer-tmp-procedural-tmp':
+        version: link:packages/procedural/host
+      '@ai-ax/test-node-peer':
         specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-db-executer-tmp-tmp':
+        version: link:packages/procedural/peer
+      '@ai-ax/test-share':
         specifier: workspace:*
-        version: link:packages/declarative/tmp
+        version: link:../share
 
-  packages/declarative/test/packages/db/packages/declarative/executer/packages/declarative/tmp/packages/declarative/tmp: {}
+  packages/declarative/test/packages/procedural/node/packages/procedural/host: {}
 
-  packages/declarative/test/packages/db/packages/declarative/executer/packages/declarative/tmp/packages/procedural/tmp: {}
+  packages/declarative/test/packages/procedural/node/packages/procedural/peer: {}
 
-  packages/declarative/test/packages/db/packages/declarative/executer/packages/procedural/share: {}
-
-  packages/declarative/test/packages/db/packages/procedural/share: {}
-
-  packages/declarative/test/packages/ui:
-    dependencies:
-      '@ai-ax/test-ui-compiler':
-        specifier: workspace:*
-        version: link:packages/declarative/compiler
-      '@ai-ax/test-ui-executer':
-        specifier: workspace:*
-        version: link:packages/declarative/executer
-      '@ai-ax/test-ui-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-
-  packages/declarative/test/packages/ui/packages/declarative/compiler:
-    dependencies:
-      '@ai-ax/test-ui-compiler-parse':
-        specifier: workspace:*
-        version: link:packages/declarative/parse
-      '@ai-ax/test-ui-compiler-plan':
-        specifier: workspace:*
-        version: link:packages/declarative/plan
-      '@ai-ax/test-ui-compiler-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-      '@ai-ax/test-ui-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/test/packages/ui/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
-      '@ai-ax/test-ui-compiler-parse-procedural-tmp':
-        specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-ui-compiler-parse-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-ui-compiler-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/test/packages/ui/packages/declarative/compiler/packages/declarative/parse/packages/declarative/tmp: {}
-
-  packages/declarative/test/packages/ui/packages/declarative/compiler/packages/declarative/parse/packages/procedural/tmp: {}
-
-  packages/declarative/test/packages/ui/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/test-ui-compiler-plan-procedural-tmp':
-        specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-ui-compiler-plan-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-ui-compiler-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/test/packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/declarative/tmp: {}
-
-  packages/declarative/test/packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/procedural/tmp: {}
-
-  packages/declarative/test/packages/ui/packages/declarative/compiler/packages/procedural/share: {}
-
-  packages/declarative/test/packages/ui/packages/declarative/executer:
-    dependencies:
-      '@ai-ax/test-ui-executer-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-      '@ai-ax/test-ui-executer-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-      '@ai-ax/test-ui-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/test/packages/ui/packages/declarative/executer/packages/declarative/tmp:
-    dependencies:
-      '@ai-ax/test-ui-executer-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-      '@ai-ax/test-ui-executer-tmp-procedural-tmp':
-        specifier: workspace:*
-        version: link:packages/procedural/tmp
-      '@ai-ax/test-ui-executer-tmp-tmp':
-        specifier: workspace:*
-        version: link:packages/declarative/tmp
-
-  packages/declarative/test/packages/ui/packages/declarative/executer/packages/declarative/tmp/packages/declarative/tmp: {}
-
-  packages/declarative/test/packages/ui/packages/declarative/executer/packages/declarative/tmp/packages/procedural/tmp: {}
-
-  packages/declarative/test/packages/ui/packages/declarative/executer/packages/procedural/share: {}
-
-  packages/declarative/test/packages/ui/packages/procedural/share: {}
+  packages/declarative/test/packages/procedural/share: {}
 
   packages/procedural/share: {}
 

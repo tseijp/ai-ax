@@ -20,6 +20,9 @@
                         "@ai-ax/core-compiler-plan": [
                                 "./packages/declarative/plan/src/index.tsx"
                         ],
+                        "@ai-ax/core-compiler-plan-lock": [
+                                "./packages/declarative/plan/packages/procedural/lock/src/index.ts"
+                        ],
                         "@ai-ax/core-compiler-plan-side": [
                                 "./packages/declarative/plan/packages/procedural/side/src/index.ts"
                         ]
