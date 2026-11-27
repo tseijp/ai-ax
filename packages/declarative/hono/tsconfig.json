@@ -26,17 +26,17 @@
                         "@ai-ax/hono-compiler-plan": [
                                 "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
                         ],
-                        "@ai-ax/hono-executer": [
-                                "./packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/hono-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
-                        "@ai-ax/hono-executer-auth": [
-                                "./packages/declarative/executer/packages/declarative/auth/src/index.tsx"
+                        "@ai-ax/hono-executor-auth": [
+                                "./packages/declarative/executor/packages/declarative/auth/src/index.tsx"
                         ],
-                        "@ai-ax/hono-executer-share": [
-                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        "@ai-ax/hono-executor-share": [
+                                "./packages/declarative/executor/packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/hono-executer-relay": [
-                                "./packages/declarative/executer/packages/declarative/relay/src/index.tsx"
+                        "@ai-ax/hono-executor-relay": [
+                                "./packages/declarative/executor/packages/declarative/relay/src/index.tsx"
                         ]
                 }
         },

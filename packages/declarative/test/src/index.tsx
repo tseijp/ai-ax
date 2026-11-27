@@ -1,6 +1,6 @@
 import { SLOT, explain } from '@ai-ax/share'
 import { compile, grow, learning, next, prepare, prepared, print, q, space } from '@ai-ax/test-compiler'
-import { createExecuter, hashOf } from '@ai-ax/test-executer'
+import { createExecutor, hashOf } from '@ai-ax/test-executor'
 import { databaseOf, serviceOf } from '@ai-ax/test-node'
 import { OPS, baseOf, isMain, worldOf } from '@ai-ax/test-share'
 import { createAsks } from './asks.ts'
@@ -24,22 +24,22 @@ interface Layer {
 const _EPOCH = 1767225600000
 
 const _start = ({ world, statements }: Layer, { send, title = '', from = './sim.ts', trace }: Input) => {
-        const _executer = createExecuter()
+        const _executor = createExecutor()
         const _steps: Step[] = []
         const _dims: Record<string, number> = {}
-        const now = () => _EPOCH + Math.round(_executer.now() * 1000)
+        const now = () => _EPOCH + Math.round(_executor.now() * 1000)
         const _clock = createClock(now, baseOf)
-        const _ASKS = createAsks({ cap: world.cap, send, within: _clock.within, drop: _clock.drop, parked: _executer.parked })
+        const _ASKS = createAsks({ cap: world.cap, send, within: _clock.within, drop: _clock.drop, parked: _executor.parked })
         let _tail: Promise<any> = Promise.resolve()
         const _drive = async (first: Out): Promise<Out> => {
                 let out = first
-                while (out.ask) out = _executer.resume(await _ASKS[out.ask[0]](...out.ask.slice(1)))
+                while (out.ask) out = _executor.resume(await _ASKS[out.ask[0]](...out.ask.slice(1)))
                 return out
         }
-        const _woken = (): Step[] => _clock.overdue().map((id) => id.split('#')[0]).filter((node) => isMain(node) && !!_executer.facts().alive[node]).flatMap((node): Step[] => [['flushing', node], ['landing', node]])
+        const _woken = (): Step[] => _clock.overdue().map((id) => id.split('#')[0]).filter((node) => isMain(node) && !!_executor.facts().alive[node]).flatMap((node): Step[] => [['flushing', node], ['landing', node]])
         const _run = async (found: Step): Promise<any> => {
                 trace?.(found)
-                const { ret, then } = await _drive(_executer.start(compile(found, world, _executer.facts(), statements), _steps.length))
+                const { ret, then } = await _drive(_executor.start(compile(found, world, _executor.facts(), statements), _steps.length))
                 let out = ret
                 for (const more of then) out = (await _run(more)) ?? out
                 for (const more of found[0] === 'clock' ? _woken() : []) await _run(more)
@@ -84,25 +84,25 @@ const _start = ({ world, statements }: Layer, { send, title = '', from = './sim.
                         const region = space(world, seed, turns)
                         for (const name of [`use:${region.use}`, `event:${region.event}`, `bulk:${region.bulk}`, `text:${region.text}`]) _dims[name] = 1
                         for (let at = 0; at <= turns; at++) {
-                                for (const found of next(world, region, at, _executer.facts())) await step(found)
-                                for (let round = 0; round < 96 && learning(world, region, _executer.facts()).length > 0; round++) for (const found of learning(world, region, _executer.facts())) await _quiet(found)
-                                for (let round = 0; at === 0 && round < 48 && grow(world, region, _executer.facts(), round).length > 0; round++) for (const found of grow(world, region, _executer.facts(), round)) await step(found)
+                                for (const found of next(world, region, at, _executor.facts())) await step(found)
+                                for (let round = 0; round < 96 && learning(world, region, _executor.facts()).length > 0; round++) for (const found of learning(world, region, _executor.facts())) await _quiet(found)
+                                for (let round = 0; at === 0 && round < 48 && grow(world, region, _executor.facts(), round).length > 0; round++) for (const found of grow(world, region, _executor.facts(), round)) await step(found)
                         }
                         return region
                 },
                 async done(): Promise<Report> {
                         await _tail
-                        const found = _executer.close(world.cost)
+                        const found = _executor.close(world.cost)
                         const fails = found.fails.map((fail) => ({ ...fail, known: fail.known || (world.known[fail.note] ?? ''), step: _steps[fail.at - 1] }))
                         const axes = Object.fromEntries(Object.keys(found.axes).map((axis) => [axis, { ...found.axes[axis], fail: fails.filter((fail) => fail.axis === axis && !fail.known).length, known: fails.filter((fail) => fail.axis === axis && !!fail.known).length }]))
                         return { title, steps: _steps.length, ...found, axes, regions: { ...found.regions, ..._dims }, fails }
                 },
-                serve: _executer.serve,
-                facts: () => _executer.facts(),
-                bucket: (store: string, id: string) => bucketOf(_executer.serve, store, id),
-                sums: _executer.sums,
+                serve: _executor.serve,
+                facts: () => _executor.facts(),
+                bucket: (store: string, id: string) => bucketOf(_executor.serve, store, id),
+                sums: _executor.sums,
                 hash: hashOf,
-                explain: (found: Step) => explain(compile(found, world, _executer.facts(), statements), OPS),
+                explain: (found: Step) => explain(compile(found, world, _executor.facts(), statements), OPS),
                 script: () => print(_steps, title, from),
                 scope: _clock.scope,
                 pause: _ASKS.pause,
@@ -135,7 +135,5 @@ export const service = (given: Given) => serviceOf(test, given)
 export const database = (product: any, given: any = {}) => databaseOf(test, product, given)
 
 export { hashOf }
-
-export { shape } from './shape.ts'
 
 export type { Fail, Form, Kind, Outcome, Region, Report, Step, World } from '@ai-ax/test-share'

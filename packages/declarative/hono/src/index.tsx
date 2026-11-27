@@ -1,7 +1,7 @@
 import { createMiddleware } from 'hono/factory'
 import { MCP_PATH, configure, explain } from '@ai-ax/share'
 import { compile, prepared } from '@ai-ax/hono-compiler'
-import { createExecuter } from '@ai-ax/hono-executer'
+import { createExecutor } from '@ai-ax/hono-executor'
 import { OPS } from '@ai-ax/hono-share'
 import type { Config, Facts } from '@ai-ax/hono-share'
 
@@ -9,11 +9,11 @@ const _SUBS = new WeakMap<object, (c: any) => Promise<string>>()
 
 export const hono = (ai: any, extra: Config = {}) => {
         const config: Config = configure(ai, { name: ai.layer().config.name, ...extra }).settings
-        const executer = createExecuter(config, ai.tools)
+        const executor = createExecutor(config, ai.tools)
         const facts = (c: any): Facts => ({ method: c.req.method, path: c.req.path, isUpgrade: !!c.req.header('Upgrade'), endpoint: config.endpoint ?? MCP_PATH, hooks: (config.hooks ?? []).map((hook) => [hook.path, !!hook.isOpen]) })
-        _SUBS.set(config, executer.sub)
+        _SUBS.set(config, executor.sub)
         return createMiddleware(async (c, next) => {
-                const out = await executer.run(compile(facts(c)), c, next)
+                const out = await executor.run(compile(facts(c)), c, next)
                 if (out) return out as Response
         })
 }

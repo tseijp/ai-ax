@@ -6,7 +6,7 @@
         "dependencies": {
                 "@ai-ax/client-ui-share": "workspace:*",
                 "@ai-ax/client-ui-drive-compiler": "workspace:*",
-                "@ai-ax/client-ui-drive-executer": "workspace:*",
+                "@ai-ax/client-ui-drive-executor": "workspace:*",
                 "@ai-ax/client-ui-drive-share": "workspace:*"
         }
 }

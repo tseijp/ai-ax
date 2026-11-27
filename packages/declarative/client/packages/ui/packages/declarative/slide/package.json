@@ -6,7 +6,7 @@
         "dependencies": {
                 "@ai-ax/client-ui-share": "workspace:*",
                 "@ai-ax/client-ui-slide-compiler": "workspace:*",
-                "@ai-ax/client-ui-slide-executer": "workspace:*",
+                "@ai-ax/client-ui-slide-executor": "workspace:*",
                 "@ai-ax/client-ui-slide-share": "workspace:*"
         }
 }

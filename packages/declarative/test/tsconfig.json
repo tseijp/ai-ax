@@ -59,29 +59,29 @@
                         "@ai-ax/test-compiler-plan-rule": [
                                 "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/rule/src/index.tsx"
                         ],
-                        "@ai-ax/test-executer": [
-                                "./packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/test-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
-                        "@ai-ax/test-executer-judge": [
-                                "./packages/declarative/executer/packages/declarative/judge/src/index.tsx"
+                        "@ai-ax/test-executor-judge": [
+                                "./packages/declarative/executor/packages/declarative/judge/src/index.tsx"
                         ],
-                        "@ai-ax/test-executer-share": [
-                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
+                        "@ai-ax/test-executor-share": [
+                                "./packages/declarative/executor/packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/test-executer-judge-cost": [
-                                "./packages/declarative/executer/packages/declarative/judge/packages/procedural/cost/src/index.ts"
+                        "@ai-ax/test-executor-judge-cost": [
+                                "./packages/declarative/executor/packages/declarative/judge/packages/procedural/cost/src/index.ts"
                         ],
-                        "@ai-ax/test-executer-store": [
-                                "./packages/declarative/executer/packages/declarative/store/src/index.tsx"
+                        "@ai-ax/test-executor-store": [
+                                "./packages/declarative/executor/packages/declarative/store/src/index.tsx"
                         ],
-                        "@ai-ax/test-executer-store-object": [
-                                "./packages/declarative/executer/packages/declarative/store/packages/procedural/object/src/index.ts"
+                        "@ai-ax/test-executor-store-object": [
+                                "./packages/declarative/executor/packages/declarative/store/packages/procedural/object/src/index.ts"
                         ],
-                        "@ai-ax/test-executer-world": [
-                                "./packages/declarative/executer/packages/declarative/world/src/index.tsx"
+                        "@ai-ax/test-executor-world": [
+                                "./packages/declarative/executor/packages/declarative/world/src/index.tsx"
                         ],
-                        "@ai-ax/test-executer-world-pool": [
-                                "./packages/declarative/executer/packages/declarative/world/packages/procedural/pool/src/index.ts"
+                        "@ai-ax/test-executor-world-pool": [
+                                "./packages/declarative/executor/packages/declarative/world/packages/procedural/pool/src/index.ts"
                         ],
                         "@ai-ax/test-node": [
                                 "./packages/procedural/node/src/index.ts"

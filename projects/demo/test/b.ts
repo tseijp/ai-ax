@@ -1,0 +1,25 @@
+import { sim } from './a.ts'
+
+const t = sim({ title: 'two browsers play to a win, the room restarts, the board is reset' })
+const room = t.node('server1', 'server')
+const alice = t.node('client1', 'client')
+const bob = t.node('client2', 'client')
+const tree = async () => JSON.parse((await room.ask({ form: 'get_tree', input: {} })).ok)
+
+await room.boot()
+await alice.boot()
+await bob.boot()
+for (const [node, cell] of [[alice, 0], [bob, 4], [alice, 1], [bob, 5], [alice, 2]] as const) await node.feed({ form: 'place_mark', input: { cell } })
+await t.check('expect', (await tree()).status === 'o', 'three marks in a row decide the game', await tree())
+await bob.feed({ form: 'place_mark', input: { cell: 8 } })
+await t.check('expect', (await tree())[8] === undefined, 'no mark is placed after the game is decided', await tree())
+await room.kill()
+await room.boot()
+await t.check('expect', (await tree()).status === 'o', 'the board comes back from the browsers after the room restarts', await tree())
+await room.feed({ form: 'reset_board', input: {} })
+await t.check('expect', (await tree()).turn === 'o' && (await tree())[0] === '', 'reset empties the board', await tree())
+await room.audit()
+await alice.audit()
+await bob.audit()
+
+export default await t.done()

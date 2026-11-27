@@ -1,0 +1,19 @@
+{
+        "extends": "../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/test-executor-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/test-executor-judge-cost": [
+                                "./packages/procedural/cost/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

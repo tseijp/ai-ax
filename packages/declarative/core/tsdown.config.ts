@@ -13,6 +13,7 @@ export default defineConfig({
                 'server/db': '../server/packages/db/src/index.ts',
                 'server/ui': '../server/packages/ui/src/index.ts',
                 test: '../test/src/index.ts',
+                chore: '../../procedural/chore/src/index.ts',
                 share: '../../procedural/share/src/index.ts',
         },
         outDir: 'dist',

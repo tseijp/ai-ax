@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-db-executor-sqlite-page-store-codec": [
+                                "./packages/procedural/codec/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

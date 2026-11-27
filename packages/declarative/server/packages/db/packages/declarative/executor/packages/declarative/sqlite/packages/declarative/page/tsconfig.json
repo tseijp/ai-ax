@@ -1,0 +1,22 @@
+{
+        "extends": "../../../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-db-executor-sqlite-page-store": [
+                                "./packages/declarative/store/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executor-sqlite-page-store-codec": [
+                                "./packages/declarative/store/packages/procedural/codec/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executor-sqlite-page-frame": [
+                                "./packages/procedural/frame/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

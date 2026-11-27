@@ -1,0 +1,31 @@
+{
+        "extends": "../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-db-executor-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executor-sqlite-page": [
+                                "./packages/declarative/page/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executor-sqlite-page-store": [
+                                "./packages/declarative/page/packages/declarative/store/src/index.tsx"
+                        ],
+                        "@ai-ax/server-db-executor-sqlite-page-store-codec": [
+                                "./packages/declarative/page/packages/declarative/store/packages/procedural/codec/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executor-sqlite-page-frame": [
+                                "./packages/declarative/page/packages/procedural/frame/src/index.ts"
+                        ],
+                        "@ai-ax/server-db-executor-sqlite-guard": [
+                                "./packages/procedural/guard/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

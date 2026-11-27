@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-ai-executor-sandbox-wrap": [
+                                "./packages/procedural/wrap/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

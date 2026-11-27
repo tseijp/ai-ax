@@ -5,7 +5,7 @@
         "exports": "./src/index.ts",
         "dependencies": {
                 "@ai-ax/server-db-compiler": "workspace:*",
-                "@ai-ax/server-db-executer": "workspace:*",
+                "@ai-ax/server-db-executor": "workspace:*",
                 "@ai-ax/server-db-share": "workspace:*"
         }
 }

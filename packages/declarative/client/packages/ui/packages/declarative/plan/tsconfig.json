@@ -23,11 +23,11 @@
                         "@ai-ax/client-ui-plan-compiler-plan-date": [
                                 "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/date/src/index.ts"
                         ],
-                        "@ai-ax/client-ui-plan-executer": [
-                                "./packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/client-ui-plan-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-plan-executer-dom": [
-                                "./packages/declarative/executer/packages/declarative/dom/src/index.tsx"
+                        "@ai-ax/client-ui-plan-executor-dom": [
+                                "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
                         ]
                 }
         },

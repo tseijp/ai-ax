@@ -1,0 +1,25 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/hono-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-executor-auth": [
+                                "./packages/declarative/auth/src/index.tsx"
+                        ],
+                        "@ai-ax/hono-executor-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/hono-executor-relay": [
+                                "./packages/declarative/relay/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

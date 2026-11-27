@@ -23,20 +23,20 @@
                         "@ai-ax/server-ai-compiler-plan-body": [
                                 "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/body/src/index.ts"
                         ],
-                        "@ai-ax/server-ai-executer": [
-                                "./packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/server-ai-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
-                        "@ai-ax/server-ai-executer-claude": [
-                                "./packages/declarative/executer/packages/declarative/claude/src/index.tsx"
+                        "@ai-ax/server-ai-executor-claude": [
+                                "./packages/declarative/executor/packages/declarative/claude/src/index.tsx"
                         ],
-                        "@ai-ax/server-ai-executer-claude-sse": [
-                                "./packages/declarative/executer/packages/declarative/claude/packages/procedural/sse/src/index.ts"
+                        "@ai-ax/server-ai-executor-claude-sse": [
+                                "./packages/declarative/executor/packages/declarative/claude/packages/procedural/sse/src/index.ts"
                         ],
-                        "@ai-ax/server-ai-executer-sandbox": [
-                                "./packages/declarative/executer/packages/declarative/sandbox/src/index.tsx"
+                        "@ai-ax/server-ai-executor-sandbox": [
+                                "./packages/declarative/executor/packages/declarative/sandbox/src/index.tsx"
                         ],
-                        "@ai-ax/server-ai-executer-sandbox-wrap": [
-                                "./packages/declarative/executer/packages/declarative/sandbox/packages/procedural/wrap/src/index.ts"
+                        "@ai-ax/server-ai-executor-sandbox-wrap": [
+                                "./packages/declarative/executor/packages/declarative/sandbox/packages/procedural/wrap/src/index.ts"
                         ]
                 }
         },

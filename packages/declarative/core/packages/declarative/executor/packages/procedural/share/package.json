@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/core-executor-share",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {}
+}

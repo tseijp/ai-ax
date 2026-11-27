@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/test-executor-judge",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/test-executor-share": "workspace:*",
+                "@ai-ax/test-executor-judge-cost": "workspace:*"
+        }
+}

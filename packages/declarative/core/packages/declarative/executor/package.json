@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/core-executor",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/core-share": "workspace:*",
+                "@ai-ax/core-executor-tree": "workspace:*",
+                "@ai-ax/core-executor-lock": "workspace:*",
+                "@ai-ax/core-executor-share": "workspace:*"
+        }
+}

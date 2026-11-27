@@ -1,0 +1,7 @@
+{
+        "name": "@ai-ax/server-db-executor-share",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {}
+}

@@ -1,0 +1,12 @@
+{
+        "name": "@ai-ax/client-ui-chat-executor",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/client-ui-chat-share": "workspace:*",
+                "@ai-ax/client-ui-chat-executor-dom": "workspace:*",
+                "@ai-ax/client-ui-chat-executor-voice": "workspace:*",
+                "@ai-ax/client-ui-chat-executor-wire": "workspace:*"
+        }
+}

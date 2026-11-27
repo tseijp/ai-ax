@@ -32,20 +32,20 @@
                         "@ai-ax/client-ui-drive-compiler-plan-nav": [
                                 "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/nav/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-drive-executer": [
-                                "./packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/client-ui-drive-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-drive-executer-dom": [
-                                "./packages/declarative/executer/packages/declarative/dom/src/index.tsx"
+                        "@ai-ax/client-ui-drive-executor-dom": [
+                                "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-drive-executer-dom-rows": [
-                                "./packages/declarative/executer/packages/declarative/dom/packages/procedural/rows/src/index.ts"
+                        "@ai-ax/client-ui-drive-executor-dom-rows": [
+                                "./packages/declarative/executor/packages/declarative/dom/packages/procedural/rows/src/index.ts"
                         ],
-                        "@ai-ax/client-ui-drive-executer-route": [
-                                "./packages/declarative/executer/packages/declarative/route/src/index.tsx"
+                        "@ai-ax/client-ui-drive-executor-route": [
+                                "./packages/declarative/executor/packages/declarative/route/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-drive-executer-gesture": [
-                                "./packages/declarative/executer/packages/procedural/gesture/src/index.ts"
+                        "@ai-ax/client-ui-drive-executor-gesture": [
+                                "./packages/declarative/executor/packages/procedural/gesture/src/index.ts"
                         ]
                 }
         },

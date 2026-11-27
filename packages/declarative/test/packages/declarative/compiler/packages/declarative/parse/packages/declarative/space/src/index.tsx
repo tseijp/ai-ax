@@ -2,7 +2,7 @@ import { EVENTS, USES } from '@ai-ax/test-share'
 import { intOf, pickOf, roll } from '@ai-ax/test-compiler-share'
 import type { Region, World } from '@ai-ax/test-share'
 
-const _TEXTS = ['ascii', '日本語', '記号', '長文']
+const _TEXTS = ['ascii', 'japanese', 'symbol', 'lengthy']
 
 const _DIMS = [USES.length, USES.length * EVENTS.length]
 

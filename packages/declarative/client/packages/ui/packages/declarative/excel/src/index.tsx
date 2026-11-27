@@ -1,7 +1,7 @@
 import { explain } from '@ai-ax/share'
 import { OPS, fire, on, snap } from '@ai-ax/client-ui-share'
 import { compile, types } from '@ai-ax/client-ui-excel-compiler'
-import { execute } from '@ai-ax/client-ui-excel-executer'
+import { execute } from '@ai-ax/client-ui-excel-executor'
 import { AREA } from '@ai-ax/client-ui-excel-share'
 import type { Event } from '@ai-ax/client-ui-excel-share'
 
@@ -15,4 +15,4 @@ export const excel = {
         dispatch: (event: Event) => fire(AREA, event),
 }
 
-export { Excel } from '@ai-ax/client-ui-excel-executer'
+export { Excel } from '@ai-ax/client-ui-excel-executor'

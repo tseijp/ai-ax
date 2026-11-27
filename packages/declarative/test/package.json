@@ -6,7 +6,7 @@
         "dependencies": {
                 "@ai-ax/share": "workspace:*",
                 "@ai-ax/test-compiler": "workspace:*",
-                "@ai-ax/test-executer": "workspace:*",
+                "@ai-ax/test-executor": "workspace:*",
                 "@ai-ax/test-node": "workspace:*",
                 "@ai-ax/test-share": "workspace:*"
         }

@@ -1,5 +1,5 @@
 import { compile } from '@ai-ax/client-ui-plan-compiler';
-import { execute } from '@ai-ax/client-ui-plan-executer';
+import { execute } from '@ai-ax/client-ui-plan-executor';
 import type { Event } from '@ai-ax/client-ui-plan-share';
 export declare const plan: {
     types: string[];
@@ -8,4 +8,4 @@ export declare const plan: {
     explain: (bytes: Uint8Array) => any[][];
     dispatch: (event: Event) => any;
 };
-export { Plan } from '@ai-ax/client-ui-plan-executer';
+export { Plan } from '@ai-ax/client-ui-plan-executor';
