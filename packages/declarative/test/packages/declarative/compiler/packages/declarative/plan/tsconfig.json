@@ -1,0 +1,40 @@
+{
+        "extends": "../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/test-compiler-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/test-compiler-plan-act": [
+                                "./packages/declarative/act/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-plan-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/test-compiler-plan-act-boot": [
+                                "./packages/declarative/act/packages/declarative/boot/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-plan-act-save": [
+                                "./packages/declarative/act/packages/declarative/save/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-plan-book": [
+                                "./packages/declarative/book/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-plan-book-boot": [
+                                "./packages/declarative/book/packages/declarative/boot/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-plan-book-land": [
+                                "./packages/declarative/book/packages/declarative/land/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-plan-rule": [
+                                "./packages/declarative/rule/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

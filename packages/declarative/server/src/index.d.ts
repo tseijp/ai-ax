@@ -11,6 +11,7 @@ export declare class Server extends YServer {
     ctx: any;
     ai: any;
     node: any;
+    ready: Promise<any> | null;
     queue: Promise<any>;
     devices(): Record<string, (payload: any, node: any) => any>;
     wire(): any;

@@ -87,6 +87,7 @@ export const sync: Record<string, Item[]> = {
                 view([V.id, '/last'], sql`select max("_id") from ${id('page')}`, _TAGS, _NAMES),
                 view([V.id, '/page'], sql`select ${$('page')}`, _TAGS),
         ],
+        verify: [ins(OP.fetch), run(sql`pragma integrity_check`)],
         sql: [ins(OP.read, V.text, ROWS, BUDGET)],
         exec: [
                 BEGIN,

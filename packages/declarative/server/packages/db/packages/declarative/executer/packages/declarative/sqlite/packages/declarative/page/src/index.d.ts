@@ -4,6 +4,7 @@ export declare const createPager: (store: Store) => {
     pull(): Promise<void>;
     mend(): Promise<number>;
     push(): Promise<void>;
+    fetch: () => Promise<void>;
     merge(): Promise<void>;
     stat: () => {
         base: number;
@@ -12,5 +13,6 @@ export declare const createPager: (store: Store) => {
         pages: number;
         dirty: number;
         patch: number;
+        next: number;
     };
 };

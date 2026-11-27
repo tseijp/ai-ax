@@ -281,12 +281,27 @@ export declare const meta: import("drizzle-orm/sqlite-core").SQLiteTableWithColu
     };
     dialect: 'sqlite';
 }>;
-export declare const id: (name: string) => import("drizzle-orm").Name;
-export declare const list: (parts: any[]) => SQL<unknown>;
+export declare const V: any;
+export declare const $: (name: string) => any;
+export declare const id: (key: string) => import("drizzle-orm").Name;
 export declare const query: (built: any) => [text: string, params: any[]];
-export declare const run: (built: any) => Code;
+export declare const run: (built: any, names?: Record<string, any>) => Code;
+export declare const view: (name: any, built: any, tags: any[][], names?: Record<string, any>, head?: any[] | null) => Code;
+export declare const fill: (key: any[], built: any, names?: Record<string, any>) => Code;
+export declare const note: (key: any[], built: any, names?: Record<string, any>) => Code;
 export declare const create: (table: SQLiteTable) => SQL<unknown>;
+export declare const NAMES: SQL<unknown>;
+export declare const HAS_ROW: SQL<unknown>;
+export declare const HAS_COL: SQL<unknown>;
+export declare const PAGE: {
+    page: any;
+};
+export declare const CELL: {
+    page: any;
+    col: any;
+};
 export declare const BEGIN: Code;
 export declare const COMMIT: Code;
 export declare const REFRESH: Code;
 export declare const FORGET: Code;
+export declare const unless: (name: string) => import("@ai-ax/share").Item, when: (cond: any[], name: string) => import("@ai-ax/share").Item, jump: (name: string) => import("@ai-ax/share").Item;

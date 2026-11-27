@@ -14,7 +14,7 @@ const _MAIN = 'ai-ax'
 
 const _ALIAS = { [`${_SCOPE}/core`]: _MAIN }
 
-const _SUBPATHS = ['client', 'server', 'hono', 'client/db', 'client/ui', 'server/ai', 'server/db', 'server/ui', 'test/ai', 'test/db', 'test/ui', 'share']
+const _SUBPATHS = ['client', 'server', 'hono', 'client/db', 'client/ui', 'server/ai', 'server/db', 'server/ui', 'test', 'share']
 
 const _OWNED = { 'package.json': ['name', 'private', 'type', 'exports', 'dependencies'], 'tsconfig.json': ['extends', 'compilerOptions', 'include'] }
 

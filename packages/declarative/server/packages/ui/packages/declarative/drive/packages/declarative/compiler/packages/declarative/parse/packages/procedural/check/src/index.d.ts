@@ -1,0 +1,16 @@
+export type Field = [fix: (value: any) => any, isValid: (value: any) => boolean];
+declare const _size: (max: number) => Field;
+export declare const PATH: Field;
+export declare const DIR: Field;
+export declare const FILE: Field;
+export declare const NAME: Field;
+export declare const WORD: Field;
+export declare const WORDS: Field;
+export declare const TEXT: Field;
+export declare const FLAG: Field;
+export declare const FRESH: Field;
+export declare const STACK: Field;
+export declare const SIZE: typeof _size;
+export declare const mimeOf: (path: string) => string;
+export declare const sourceOf: (glob: string) => string;
+export {};

@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/test-executer-world",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/test-executer-share": "workspace:*",
+                "@ai-ax/test-executer-world-pool": "workspace:*"
+        }
+}

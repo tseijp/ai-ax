@@ -1,6 +1,5 @@
 export interface Op {
-    kind: string;
+    type: string;
     hook: number;
-    isOpen: boolean;
     isPage: boolean;
 }

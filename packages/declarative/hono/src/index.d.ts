@@ -3,4 +3,5 @@ export declare const hono: (ai: any, extra?: Config) => import("hono").Middlewar
 export declare const userSub: (c: any, ai: any) => Promise<string>;
 export { configure } from '@ai-ax/share';
 export declare const plan: (facts: Facts) => any[][];
+export declare const listing: () => Record<string, any[][]>;
 export type { Config, Facts, Hook, Tools } from '@ai-ax/hono-share';

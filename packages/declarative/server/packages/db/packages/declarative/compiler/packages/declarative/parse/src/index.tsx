@@ -6,6 +6,7 @@ import type { Field } from '@ai-ax/server-db-compiler-parse-check'
 const _SHAPES: Record<string, Record<string, Field>> = {
         open: {},
         save: { light: [isFlag, false] },
+        verify: {},
         'page.add': { page: [isName] },
         'page.del': { page: [isName] },
         'page.name': { page: [isName], name: [isName] },

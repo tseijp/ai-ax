@@ -22,6 +22,7 @@ export interface Stat {
     base: number;
     dirty: number;
     patch: number;
+    next: number;
     gen: number;
     head: number;
 }

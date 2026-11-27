@@ -1,37 +1,40 @@
-import type { CSSProperties } from 'react';
-import type { Dispatch, Edit } from '@ai-ax/client-db-share';
-export interface Look {
-    label: string;
-    head: string;
-    cell: string;
-    select: string;
-    editor: string;
-    handle: string;
-    mark: string;
-    asset: string;
-}
-interface Spot {
-    slot: number;
-    index: number;
-    box: CSSProperties;
-    look: Look;
-    dispatch: Dispatch;
-}
-export declare const Head: ({ name, width, kind, slot, index, box, look, dispatch }: Spot & {
+import type { ReactNode } from 'react';
+import type { Dispatch, Snap } from '@ai-ax/client-db-share';
+export interface Field {
     name: string;
+    label: string;
     width: number;
     kind: string;
-}) => import("react").JSX.Element;
-export declare const Cell: ({ text, marks, fill, kind, slot, index, box, look, dispatch }: Spot & {
+    index: number;
+}
+export interface Spot extends Field {
+    row: number;
+    slot: number;
     text: string;
-    marks?: any[][];
-    fill?: string;
-    kind: string;
-}) => import("react").JSX.Element;
-export declare const Editor: ({ edit, box, look, dispatch }: {
-    edit: Edit;
-    box: CSSProperties;
-    look: Look;
+    marks: any[][];
+    fill: string;
+    isPicked: boolean;
+}
+type Props = Record<string, any>;
+export declare const Scope: import("react").Context<{
+    snap: Snap;
     dispatch: Dispatch;
+}>;
+export declare const useGrid: () => {
+    snap: Snap;
+    dispatch: Dispatch;
+};
+export declare const Heads: ({ className, handle, children }: Props & {
+    children?: (field: Field) => ReactNode;
 }) => import("react").JSX.Element;
+export declare const Text: ({ text, marks, className }: {
+    text: string;
+    marks: any[][];
+    className?: string;
+}) => import("react").JSX.Element;
+export declare const Cells: ({ className, mark, children }: Props & {
+    children?: (spot: Spot) => ReactNode;
+}) => import("react").JSX.Element;
+export declare const Select: ({ className }: Props) => import("react").JSX.Element | null;
+export declare const Editor: ({ className }: Props) => import("react").JSX.Element | null;
 export {};

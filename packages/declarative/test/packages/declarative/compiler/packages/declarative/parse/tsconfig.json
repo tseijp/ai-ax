@@ -1,0 +1,28 @@
+{
+        "extends": "../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/test-compiler-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/test-compiler-parse-space": [
+                                "./packages/declarative/space/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-parse-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/test-compiler-parse-storm": [
+                                "./packages/declarative/storm/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-parse-story": [
+                                "./packages/declarative/story/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/test-node",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/test-share": "workspace:*",
+                "@ai-ax/test-node-host": "workspace:*",
+                "@ai-ax/test-node-peer": "workspace:*"
+        }
+}

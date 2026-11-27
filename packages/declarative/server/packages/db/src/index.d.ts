@@ -1,8 +1,11 @@
 import { compile } from '@ai-ax/server-db-compiler';
 import type { Input, Op } from '@ai-ax/server-db-share';
+export declare const listing: () => Record<string, any[][]>;
 export declare const createDb: (input: Input) => {
     types: string[];
+    prepared: Record<string, Uint8Array<ArrayBufferLike>>;
     compile: typeof compile;
+    listing: typeof listing;
     explain: (bytes: Uint8Array) => any[][];
     stat: () => import("@ai-ax/server-db-share").Stat;
     debug: (isOn: boolean) => undefined;

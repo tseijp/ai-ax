@@ -4,7 +4,7 @@ import type { Node } from '@ai-ax/client-ui-drive-share';
 import { Row } from './row.tsx';
 export { Main, Preview } from './main.tsx';
 type Props = Record<string, any>;
-declare const _Layout: ({ children, ...rest }: Props) => import("react").JSX.Element;
+declare const _Layout: ({ children, onClick, ...rest }: Props) => import("react").JSX.Element;
 declare const _Scrim: (props: Props) => import("react").JSX.Element | null;
 declare const _Left: ({ children, ...rest }: Props) => import("react").JSX.Element;
 declare const _Usage: ({ children }: {

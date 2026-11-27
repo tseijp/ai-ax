@@ -16,6 +16,9 @@
                         ],
                         "@ai-ax/core-executer-tree-wire": [
                                 "./packages/declarative/tree/packages/declarative/wire/src/index.tsx"
+                        ],
+                        "@ai-ax/core-executer-lock": [
+                                "./packages/procedural/lock/src/index.ts"
                         ]
                 }
         },

@@ -1,3 +1,6 @@
-export declare const isEmpty: (value: any) => boolean;
-export declare const isBoot: (name: string) => name is "fail" | "open" | "pull" | "unless";
+export declare const isBoot: (name: string) => boolean;
+export declare const textOf: (text: string, names?: Record<string, any>) => string;
+export declare const paramsOf: (params?: any[]) => any[];
+export declare const keyOf: (parts: any) => string;
+export declare const tagOf: (parts: any) => string;
 export declare const toTrace: (addr: number, name: string, operands: any[], value: any) => any[];

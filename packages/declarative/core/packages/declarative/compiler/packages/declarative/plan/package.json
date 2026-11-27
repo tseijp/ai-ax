@@ -5,6 +5,7 @@
         "exports": "./src/index.tsx",
         "dependencies": {
                 "@ai-ax/core-compiler-share": "workspace:*",
+                "@ai-ax/core-compiler-plan-lock": "workspace:*",
                 "@ai-ax/core-compiler-plan-side": "workspace:*"
         }
 }

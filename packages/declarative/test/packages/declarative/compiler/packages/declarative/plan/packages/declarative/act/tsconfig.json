@@ -1,0 +1,22 @@
+{
+        "extends": "../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/test-compiler-plan-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/test-compiler-plan-act-boot": [
+                                "./packages/declarative/boot/src/index.tsx"
+                        ],
+                        "@ai-ax/test-compiler-plan-act-save": [
+                                "./packages/declarative/save/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

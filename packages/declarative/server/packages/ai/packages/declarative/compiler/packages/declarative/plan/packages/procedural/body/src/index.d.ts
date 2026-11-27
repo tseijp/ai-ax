@@ -1,8 +1,4 @@
-import type { Op } from '@ai-ax/server-ai-share';
-export declare const TOKEN: {
-    $acc: string;
-};
-export declare const bodyOf: ({ model, maxTokens, system, messages, prompt, url, name }: Op) => {
+export declare const bodyOf: (isPlain: boolean) => {
     model: any;
     max_tokens: any;
     stream: boolean;
@@ -14,7 +10,7 @@ export declare const bodyOf: ({ model, maxTokens, system, messages, prompt, url,
             type: string;
         };
     }[] | undefined;
-    messages: any[];
+    messages: any;
     mcp_servers: {
         type: string;
         url: any;

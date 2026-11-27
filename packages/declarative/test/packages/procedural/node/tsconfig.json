@@ -1,0 +1,22 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/test-share": [
+                                "../share/src/index.ts"
+                        ],
+                        "@ai-ax/test-node-host": [
+                                "./packages/procedural/host/src/index.ts"
+                        ],
+                        "@ai-ax/test-node-peer": [
+                                "./packages/procedural/peer/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}
