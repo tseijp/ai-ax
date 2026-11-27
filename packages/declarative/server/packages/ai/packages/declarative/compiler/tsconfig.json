@@ -11,9 +11,6 @@
                         "@ai-ax/server-ai-compiler-parse": [
                                 "./packages/declarative/parse/src/index.tsx"
                         ],
-                        "@ai-ax/server-ai-compiler-share": [
-                                "./packages/procedural/share/src/index.ts"
-                        ],
                         "@ai-ax/server-ai-compiler-parse-check": [
                                 "./packages/declarative/parse/packages/procedural/check/src/index.ts"
                         ],

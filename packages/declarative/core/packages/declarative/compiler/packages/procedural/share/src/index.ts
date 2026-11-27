@@ -1,1 +1,1 @@
-export const inputOf = (input: any): Record<string, any> => (input && typeof input === 'object' && !Array.isArray(input) ? input : {})
+export const isSlot = (value: any) => !!value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 1 && ['$', '$get', '$acc', '$reg'].some((name) => typeof value[name] === 'string')

@@ -1,21 +1,18 @@
-import { pick } from '@ai-ax/share'
-
 const _isRecord = (value: any) => !!value && typeof value === 'object' && !Array.isArray(value) && !(value instanceof Uint8Array)
 
-const _isRef = (value: any, name: string) => _isRecord(value) && Object.keys(value).length === 1 && typeof value[name] === 'string'
+const _isGet = (value: any) => _isRecord(value) && Object.keys(value).length === 1 && typeof value.$get === 'string'
+
+export const keyOf = (parts: any): string => (Array.isArray(parts) ? parts.join('') : String(parts))
 
 export const refsOf = (value: any): string[] => {
-        if (_isRef(value, '$get')) return [value.$get]
+        if (_isGet(value)) return [value.$get]
         if (Array.isArray(value)) return value.flatMap(refsOf)
         return _isRecord(value) ? Object.values(value).flatMap(refsOf) : []
 }
 
-export const resolve = (value: any, found: Record<string, any>, acc: any): any => {
-        if (_isRef(value, '$get')) return found[value.$get] ?? null
-        if (_isRef(value, '$acc')) return pick(acc, value.$acc) ?? null
-        if (Array.isArray(value)) return value.map((item) => resolve(item, found, acc))
+export const filled = (value: any, found: Record<string, any>): any => {
+        if (_isGet(value)) return found[value.$get] ?? null
+        if (Array.isArray(value)) return value.map((item) => filled(item, found))
         if (!_isRecord(value)) return value
-        return Object.fromEntries(Object.keys(value).map((key) => [key, resolve(value[key], found, acc)]))
+        return Object.fromEntries(Object.keys(value).map((key) => [key, filled(value[key], found)]))
 }
-
-export const isEmpty = (value: any) => value === undefined || value === null || value === false || value === '' || (Array.isArray(value) && value.length === 0)

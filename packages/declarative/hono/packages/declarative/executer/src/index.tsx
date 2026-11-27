@@ -27,9 +27,9 @@ export const createExecuter = (config: Config, tools: () => { name: string; desc
                 const host = (config.host?.(env(c)) || new URL(c.req.url).host).replace(/^https?:\/\//, '').replace(/\/+$/, '')
                 return { sub, own, call, url: `https://${host}${config.endpoint ?? MCP_PATH}`, mint: (path) => _auth.mint(c, sub, path) }
         }
-        const _CODES: Record<string, (c: any, reg: Reg, next: () => Promise<void>, p1: number, p5: number) => any> = {
+        const _CODES: Record<string, (c: any, reg: Reg, next: () => Promise<void>, p4: any) => any> = {
                 auth: (c) => _auth.init(c),
-                guard: (c, _, __, ___, isPage) => _auth.guard(c, !!isPage),
+                guard: (c, _, __, isPage) => _auth.guard(c, isPage === true),
                 async grant(c, reg) {
                         Object.assign(reg, await _auth.grant(c))
                         return reg.sub ? undefined : c.text('Unauthorized', 401)
@@ -51,9 +51,9 @@ export const createExecuter = (config: Config, tools: () => { name: string; desc
                         const codes = decode(bytes)
                         const reg: Reg = { sub: '', path: '', room: '' }
                         for (let pc = 0; pc < codes.length; pc++) {
-                                const [op, p1, , , , p5] = codes[pc]
-                                const out = await _CODES[OPS[op]](c, reg, next, p1, p5)
-                                if (config.name === 'debug') _trace.push(toTrace(pc, OPS[op], [p1, p5], isDone(out)))
+                                const [op, , , , p4] = codes[pc]
+                                const out = await _CODES[OPS[op]](c, reg, next, p4)
+                                if (config.name === 'debug') _trace.push(toTrace(pc, OPS[op], [p4], isDone(out)))
                                 if (isDone(out)) return out
                         }
                         return undefined

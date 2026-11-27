@@ -5,6 +5,7 @@ interface Kept {
         text: string
         params: any[]
         tags: string[]
+        head: any[] | null
 }
 
 export const createTree = (doc: Y.Doc) => {
@@ -33,8 +34,8 @@ export const createTree = (doc: Y.Doc) => {
                                 _wipe(name, rows.length)
                         })
                 },
-                keep: (name: string, text: string, params: any[], tags: string[]) => void _kept.set(name, { text, params, tags }),
-                kept: () => [..._kept].map(([name, { text, params }]): [string, string, any[]] => [name, text, params]),
+                keep: (name: string, text: string, params: any[], tags: string[], head: any[] | null) => void _kept.set(name, { text, params, tags, head }),
+                kept: () => [..._kept].map(([name, { text, params, head }]): [string, string, any[], any[] | null] => [name, text, params, head]),
                 drop(tag: string) {
                         doc.transact(() => {
                                 for (const [name, { tags }] of _kept) if (tags.includes(tag)) (_kept.delete(name), _wipe(name, 0))

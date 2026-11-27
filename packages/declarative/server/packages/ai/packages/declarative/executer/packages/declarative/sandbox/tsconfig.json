@@ -5,9 +5,6 @@
                         "vite/client"
                 ],
                 "paths": {
-                        "@ai-ax/server-ai-executer-share": [
-                                "../../procedural/share/src/index.ts"
-                        ],
                         "@ai-ax/server-ai-executer-sandbox-wrap": [
                                 "./packages/procedural/wrap/src/index.ts"
                         ]

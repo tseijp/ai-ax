@@ -14,6 +14,6 @@ export const HEAD = CHUNK * PAGE
 
 export const BUDGET = 10000
 
-export const OPS = ['pull', 'open', 'begin', 'commit', 'sql', 'read', 'view', 'refresh', 'drop', 'fill', 'set', 'undo', 'redo', 'forget', 'push', 'merge', 'unless', 'fail']
+export const OPS = ['pull', 'open', 'begin', 'commit', 'sql', 'batch', 'read', 'view', 'refresh', 'drop', 'fill', 'note', 'undo', 'redo', 'forget', 'push', 'merge', 'stat', 'unless', 'if', 'jump', 'say', 'fail']
 
 export const OP: Record<string, number> = Object.fromEntries(OPS.map((name, at) => [name, at]))

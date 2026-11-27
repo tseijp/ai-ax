@@ -1,14 +1,17 @@
 import { createElement, useSyncExternalStore } from 'react'
 import { explain } from '@ai-ax/share'
 import { compile, types } from '@ai-ax/client-db-compiler'
-import { View, createExecuter } from '@ai-ax/client-db-executer'
+import { Cells, Editor, Heads, Letters, Menu, Numbers, Select, Text, View, createExecuter } from '@ai-ax/client-db-executer'
 import { OPS } from '@ai-ax/client-db-share'
+import type { ReactNode } from 'react'
 import type { Event, Input } from '@ai-ax/client-db-share'
+
+export const Sheet = { Letters, Numbers, Heads, Cells, Select, Editor, Menu, Text }
 
 export const createGrid = (input: Input) => {
         const _executer = createExecuter(input)
         const dispatch = (event: Event) => _executer.run(compile(event, _executer.snap())) > 0
-        const Grid = (look: Record<string, string>) => createElement(View, { ...look, snap: useSyncExternalStore(_executer.subscribe, _executer.snap), dispatch })
+        const Grid = (props: { className?: string; paper?: string; children?: ReactNode }) => createElement(View, { ...props, snap: useSyncExternalStore(_executer.subscribe, _executer.snap), dispatch })
         _executer.subscribe(() => void dispatch({ type: 'boot' }))
         dispatch({ type: 'boot' })
         return {
@@ -27,6 +30,10 @@ export const createGrid = (input: Input) => {
         }
 }
 
-export { BATCH, GUTTER, OPS, PAPER, ROWS, SQUARE, WIDE } from '@ai-ax/client-db-share'
+export { useGrid } from '@ai-ax/client-db-executer'
 
-export type { Event, Input, Snap, State } from '@ai-ax/client-db-share'
+export { BATCH, BUFFER, FIT, GUTTER, HIDDEN, OPS, PAPER, ROWS, SPARE, SQUARE, WIDE } from '@ai-ax/client-db-share'
+
+export type { Field, Spot } from '@ai-ax/client-db-executer'
+
+export type { Col, Event, Input, Look, Menu as MenuState, Snap, State } from '@ai-ax/client-db-share'

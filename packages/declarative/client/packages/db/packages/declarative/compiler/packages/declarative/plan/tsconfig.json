@@ -8,6 +8,12 @@
                         "@ai-ax/client-db-compiler-share": [
                                 "../../procedural/share/src/index.ts"
                         ],
+                        "@ai-ax/client-db-compiler-plan-view": [
+                                "./packages/declarative/view/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-write": [
+                                "./packages/declarative/write/src/index.tsx"
+                        ],
                         "@ai-ax/client-db-compiler-plan-cursor": [
                                 "./packages/procedural/cursor/src/index.ts"
                         ],

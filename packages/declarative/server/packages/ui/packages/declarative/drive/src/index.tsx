@@ -1,8 +1,10 @@
 import { explain } from '@ai-ax/share'
-import { compile, types } from '@ai-ax/server-ui-drive-compiler'
+import { compile, prepared, types } from '@ai-ax/server-ui-drive-compiler'
 import { createExecuter } from '@ai-ax/server-ui-drive-executer'
 import { OPS } from '@ai-ax/server-ui-drive-share'
 import type { Input, Op } from '@ai-ax/server-ui-drive-share'
+
+export const listing = (): Record<string, any[][]> => Object.fromEntries(Object.keys(prepared).map((type) => [type, explain(prepared[type], OPS)]))
 
 export const createDrive = (input: Input) => {
         const _executer = createExecuter(input)
@@ -12,18 +14,23 @@ export const createDrive = (input: Input) => {
                 _queue = done.catch(() => {})
                 return done
         }
+        const _step = async (op: Op): Promise<any> => {
+                const out = await _executer.run(compile({ ...op, seed: op.seed ?? crypto.randomUUID() }))
+                return out?.replay ? _step({ ...out.replay, into: out.into, isFresh: false }) : out
+        }
         return {
                 types,
+                prepared,
                 compile,
+                listing,
                 explain: (bytes: Uint8Array) => explain(bytes, OPS),
-                stat: _executer.stat,
                 debug: _executer.debug,
                 trace: _executer.trace,
                 execute: (bytes: Uint8Array) => _line(() => _executer.run(bytes)),
-                run: (op: Op) => _line(() => _executer.run(compile(op, _executer.stat()))),
+                run: (op: Op) => _line(() => _step(op)),
         }
 }
 
-export { FILES, MAX_PATH, OPS, memFiles, normalize, r2Files } from '@ai-ax/server-ui-drive-share'
+export { FILES, MAX_HITS, MAX_PATH, MAX_READ, MAX_SCAN, MAX_WRITE, OPS, memFiles, normalize, r2Files } from '@ai-ax/server-ui-drive-share'
 
-export type { Body, Entry, Files, Input, Meta, Obj, Op, Stat } from '@ai-ax/server-ui-drive-share'
+export type { Body, Entry, Files, Input, Meta, Obj, Op } from '@ai-ax/server-ui-drive-share'

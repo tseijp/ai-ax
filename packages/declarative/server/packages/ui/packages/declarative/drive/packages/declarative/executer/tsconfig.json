@@ -13,6 +13,12 @@
                         ],
                         "@ai-ax/server-ui-drive-executer-tree-entry": [
                                 "./packages/declarative/tree/packages/procedural/entry/src/index.ts"
+                        ],
+                        "@ai-ax/server-ui-drive-executer-tree-name": [
+                                "./packages/declarative/tree/packages/procedural/name/src/index.ts"
+                        ],
+                        "@ai-ax/server-ui-drive-executer-text": [
+                                "./packages/procedural/text/src/index.ts"
                         ]
                 }
         },

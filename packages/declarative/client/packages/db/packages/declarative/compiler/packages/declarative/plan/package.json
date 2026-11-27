@@ -5,6 +5,8 @@
         "exports": "./src/index.tsx",
         "dependencies": {
                 "@ai-ax/client-db-compiler-share": "workspace:*",
+                "@ai-ax/client-db-compiler-plan-view": "workspace:*",
+                "@ai-ax/client-db-compiler-plan-write": "workspace:*",
                 "@ai-ax/client-db-compiler-plan-cursor": "workspace:*",
                 "@ai-ax/client-db-compiler-plan-name": "workspace:*"
         }

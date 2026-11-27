@@ -6,7 +6,6 @@
         "dependencies": {
                 "@ai-ax/server-ai-share": "workspace:*",
                 "@ai-ax/server-ai-compiler-parse": "workspace:*",
-                "@ai-ax/server-ai-compiler-plan": "workspace:*",
-                "@ai-ax/server-ai-compiler-share": "workspace:*"
+                "@ai-ax/server-ai-compiler-plan": "workspace:*"
         }
 }

@@ -3,7 +3,7 @@ import type * as Y from 'yjs'
 
 export { memFiles, r2Files } from './adapter.ts'
 
-export const OPS = ['list', 'head', 'move', 'drop', 'put', 'set', 'del', 'mirror', 'usage', 'say', 'fail']
+export const OPS = ['list', 'head', 'taken', 'text', 'put', 'move', 'drop', 'dirs', 'purge', 'mirror', 'usage', 'find', 'free', 'shift', 'pin', 'push', 'pop', 'set', 'show', 'splice', 'scan', 'grep', 'unless', 'if', 'jump', 'say', 'fail']
 
 export const OP: Record<string, number> = Object.fromEntries(OPS.map((name, at) => [name, at]))
 
@@ -13,9 +13,13 @@ export const DEPTH = 20
 
 export const MAX_PATH = 512
 
-export const CHECKED = 1
+export const MAX_READ = 1048576
 
-export const MINTED = 2
+export const MAX_WRITE = 5242880
+
+export const MAX_HITS = 200
+
+export const MAX_SCAN = 4194304
 
 export interface Obj {
         path: string
@@ -62,13 +66,6 @@ export interface Entry {
 export interface Op {
         type: string
         [key: string]: any
-}
-
-export interface Stat {
-        entries: Entry[]
-        pins: string[]
-        undo: Op[]
-        redo: Op[]
 }
 
 export interface Input {

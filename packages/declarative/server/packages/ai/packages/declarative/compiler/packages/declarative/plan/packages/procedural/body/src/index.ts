@@ -1,14 +1,14 @@
-import type { Op } from '@ai-ax/server-ai-share'
+import { SLOT, acc } from '@ai-ax/share'
 
-export const TOKEN = { $acc: '' }
+const _SYSTEM = [{ type: 'text', text: SLOT.system, cache_control: { type: 'ephemeral' } }]
 
-export const bodyOf = ({ model, maxTokens, system, messages, prompt, url, name }: Op) => ({
-        model,
-        max_tokens: maxTokens,
+export const bodyOf = (isPlain: boolean) => ({
+        model: SLOT.model,
+        max_tokens: SLOT.maxTokens,
         stream: true,
         fallbacks: 'default',
-        ...(system ? { system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }] } : {}),
-        messages: [...messages, { role: 'user', content: prompt }],
-        mcp_servers: [{ type: 'url', url, name, authorization_token: TOKEN }],
-        tools: [{ type: 'mcp_toolset', mcp_server_name: name }],
+        ...(isPlain ? {} : { system: _SYSTEM }),
+        messages: SLOT.turns,
+        mcp_servers: [{ type: 'url', url: SLOT.url, name: SLOT.name, authorization_token: acc('token') }],
+        tools: [{ type: 'mcp_toolset', mcp_server_name: SLOT.name }],
 })

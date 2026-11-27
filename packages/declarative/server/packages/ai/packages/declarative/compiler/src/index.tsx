@@ -1,9 +1,13 @@
-import { encode } from '@ai-ax/share'
-import { parse } from '@ai-ax/server-ai-compiler-parse'
-import { plan } from '@ai-ax/server-ai-compiler-plan'
-import { TYPES } from '@ai-ax/server-ai-compiler-share'
+import { bind, encode } from '@ai-ax/share'
+import { parse, types } from '@ai-ax/server-ai-compiler-parse'
+import { plans } from '@ai-ax/server-ai-compiler-plan'
 import type { Op } from '@ai-ax/server-ai-share'
 
-export const types = TYPES
+export { types }
 
-export const compile = (op: Op): Uint8Array => encode(plan(parse(op)))
+export const prepared: Record<string, Uint8Array> = Object.fromEntries(Object.keys(plans).map((type) => [type, encode(plans[type])]))
+
+export const compile = (op: Op): Uint8Array => {
+        const vars = parse(op)
+        return bind(prepared[vars.type], vars)
+}

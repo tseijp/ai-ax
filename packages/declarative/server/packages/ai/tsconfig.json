@@ -14,9 +14,6 @@
                         "@ai-ax/server-ai-compiler-parse": [
                                 "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
                         ],
-                        "@ai-ax/server-ai-compiler-share": [
-                                "./packages/declarative/compiler/packages/procedural/share/src/index.ts"
-                        ],
                         "@ai-ax/server-ai-compiler-parse-check": [
                                 "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/check/src/index.ts"
                         ],
@@ -31,9 +28,6 @@
                         ],
                         "@ai-ax/server-ai-executer-claude": [
                                 "./packages/declarative/executer/packages/declarative/claude/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ai-executer-share": [
-                                "./packages/declarative/executer/packages/procedural/share/src/index.ts"
                         ],
                         "@ai-ax/server-ai-executer-claude-sse": [
                                 "./packages/declarative/executer/packages/declarative/claude/packages/procedural/sse/src/index.ts"

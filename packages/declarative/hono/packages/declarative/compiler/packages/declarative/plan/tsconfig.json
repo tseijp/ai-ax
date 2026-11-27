@@ -7,9 +7,6 @@
                 "paths": {
                         "@ai-ax/hono-compiler-share": [
                                 "../../procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/hono-compiler-plan-guard": [
-                                "./packages/procedural/guard/src/index.ts"
                         ]
                 }
         },

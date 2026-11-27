@@ -43,7 +43,8 @@ export const r2Assets = (bucket: any, prefix: string) => ({
                 await bucket.put(`${prefix}/a/${id}`, bytes, { httpMetadata: { contentType: type } })
                 return id
         },
-        get: (id: string) => bucket.get(`${prefix}/a/${id}`),
+        head: (id: string) => bucket.head(`${prefix}/a/${id}`),
+        get: (id: string, range?: { offset: number; length: number }) => bucket.get(`${prefix}/a/${id}`, range ? { range } : undefined),
         async wipe() {
                 const found = await bucket.list({ prefix: `${prefix}/` })
                 if (found.objects.length) await bucket.delete(found.objects.map((object: any) => object.key))

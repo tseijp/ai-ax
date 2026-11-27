@@ -1,5 +1,4 @@
 import { BETAS, CLAUDE_URL } from '@ai-ax/server-ai-share'
-import { fill } from '@ai-ax/server-ai-executer-share'
 import { START, apply, cut, usageOf } from '@ai-ax/server-ai-executer-claude-sse'
 import type { Devices } from '@ai-ax/server-ai-share'
 import type { Turn } from '@ai-ax/server-ai-executer-claude-sse'
@@ -20,19 +19,17 @@ export const createClaude = () => {
                 }
                 return turn
         }
-        const _turns = async (path: string, body: any, turns: number, devices: Devices): Promise<any> => {
-                const token = devices.mint ? await devices.mint(path) : ''
-                if (devices.mint && !token) return Promise.reject(new Error('forbidden'))
-                const res = await _call(fill(body, token), devices)
+        const _turns = async (body: any, turns: number, devices: Devices): Promise<any> => {
+                const res = await _call(body, devices)
                 if (!res.ok) return Promise.reject(new Error(`claude ${res.status}: ${(await res.text()).replace(/\n/g, ' ')}`))
                 const turn = await _drain(res, devices)
                 const next = { ...body, messages: [...body.messages, { role: 'assistant', content: turn.blocks }] }
-                if (turn.stop === 'pause_turn' && turns > 1) return _turns(path, next, turns - 1, devices).then((rest) => ({ ...rest, tools: [...turn.tools, ...rest.tools], usage: rest.usage.map((count: number, at: number) => count + turn.usage[at]) }))
+                if (turn.stop === 'pause_turn' && turns > 1) return _turns(next, turns - 1, devices).then((rest) => ({ ...rest, tools: [...turn.tools, ...rest.tools], usage: rest.usage.map((count: number, at: number) => count + turn.usage[at]) }))
                 return { stop: turn.stop, tools: turn.tools, messages: next.messages, usage: turn.usage }
         }
         return {
-                async post(path: string, body: any, turns: number, devices: Devices) {
-                        const out = await _turns(path, body, turns, devices)
+                async post(body: any, turns: number, devices: Devices) {
+                        const out = await _turns(body, turns, devices)
                         devices.write?.(usageOf(out.usage, out.stop))
                         return out
                 },

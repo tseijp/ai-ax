@@ -1,7 +1,7 @@
-import { bind, decode } from '@ai-ax/share'
+import { assemble } from '@ai-ax/share'
 import { OPS } from '@ai-ax/core-share'
-import { isAny, isKey, isKeys, isNone, isPair } from '@ai-ax/core-compiler-parse-check'
-import type { Code } from '@ai-ax/share'
+import { isAny, isCond, isKey, isKeys, isNone, isPair } from '@ai-ax/core-compiler-parse-check'
+import type { Code, Item } from '@ai-ax/share'
 
 const _SHAPES: Record<string, (p4: any) => boolean> = {
         say: isAny,
@@ -12,6 +12,8 @@ const _SHAPES: Record<string, (p4: any) => boolean> = {
         unless: isNone,
         dump: isKeys,
         load: isAny,
+        if: isCond,
+        jump: isNone,
 }
 
 const _check = (code: Code, addr: number): Code => {
@@ -21,4 +23,4 @@ const _check = (code: Code, addr: number): Code => {
         return code
 }
 
-export const parse = (code: Uint8Array, input: Record<string, any>): Code[] => decode(bind(code, input)).map(_check)
+export const parse = (items: Item[]): Code[] => assemble(items).map(_check)

@@ -3,6 +3,8 @@ import type { Event, Snap } from '@ai-ax/client-db-share'
 
 const _ARROWS: Record<string, [dx: number, dy: number]> = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }
 
+const _META: Record<string, Event> = { z: { type: 'undo' }, y: { type: 'redo' }, c: { type: 'copy', kind: 'cell' }, x: { type: 'cut', kind: 'cell' } }
+
 const _key = ({ key, shift, meta, composing }: Event, snap: Snap): Event | null => {
         const lower = key.toLowerCase()
         const isChar = key.length === 1 && !meta
@@ -11,8 +13,10 @@ const _key = ({ key, shift, meta, composing }: Event, snap: Snap): Event | null 
         if (snap.edit && key === 'Tab') return { type: 'commit', dx: shift ? -1 : 1, dy: 0 }
         if (snap.edit && key === 'Escape') return { type: 'cancel' }
         if (snap.edit) return null
-        if (meta && lower === 'z') return { type: shift ? 'redo' : 'undo' }
-        if (meta && lower === 'y') return { type: 'redo' }
+        if (meta && lower === 'z' && shift) return { type: 'redo' }
+        if (meta && Object.hasOwn(_META, lower)) return _META[lower]
+        if (meta) return null
+        if (snap.menu && key === 'Escape') return { type: 'close' }
         if (_ARROWS[key]) return { type: 'move', dx: _ARROWS[key][0], dy: _ARROWS[key][1] }
         if (key === 'Tab') return { type: 'move', dx: shift ? -1 : 1, dy: 0 }
         if (key === 'Enter' || key === 'F2') return { type: 'edit' }
@@ -21,7 +25,7 @@ const _key = ({ key, shift, meta, composing }: Event, snap: Snap): Event | null 
         return null
 }
 
-const _wheel = ({ dy }: Event): Event => ({ type: 'scroll', dy: Math.sign(dy) * 3 })
+const _wheel = ({ dx = 0, dy = 0 }: Event): Event => (Math.abs(dx) > Math.abs(dy) ? { type: 'slide', dx: Math.sign(dx) * 3 } : { type: 'scroll', dy: Math.sign(dy) * 3 })
 
 const _file = ({ name, text }: Event): Event => {
         const [names = [], ...rows] = toRows(text)

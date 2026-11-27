@@ -29,6 +29,12 @@
                         "@ai-ax/client-db-compiler-plan": [
                                 "./packages/db/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
                         ],
+                        "@ai-ax/client-db-compiler-plan-view": [
+                                "./packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/view/src/index.tsx"
+                        ],
+                        "@ai-ax/client-db-compiler-plan-write": [
+                                "./packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/write/src/index.tsx"
+                        ],
                         "@ai-ax/client-db-compiler-plan-cursor": [
                                 "./packages/db/packages/declarative/compiler/packages/declarative/plan/packages/procedural/cursor/src/index.ts"
                         ],

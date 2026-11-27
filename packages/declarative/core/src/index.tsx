@@ -1,53 +1,60 @@
 import * as Y from 'yjs'
 import { z } from 'zod'
-import { encode, explain, extend, ins } from '@ai-ax/share'
+import { SLOT, acc, bind, explain, extend, ins, into, label, mute, reg, to } from '@ai-ax/share'
 import { compile, cost } from '@ai-ax/core-compiler'
 import { createExecuter } from '@ai-ax/core-executer'
 import { OP, OPS } from '@ai-ax/core-share'
-import type { Code } from '@ai-ax/share'
+import type { Item } from '@ai-ax/share'
 import type { Layer } from '@ai-ax/core-share'
 
 export type Handler = (payload: any, node: any) => any
 
-export type Build = (q: any, $: any) => Code[]
+export type Build = (q: any, $: any) => Item[]
+
+export type Programs = Record<string, Record<string, any[][]>>
 
 export const side = typeof window === 'undefined' ? 'server' : 'client'
 
-const _PARAM: any = new Proxy({}, { get: (_, name) => ({ $: String(name) }) })
-
 const _BASE: Record<string, (...args: any[]) => any> = {
         say: (value: any) => ins(OP.say, value),
-        set: (key: string, value: any) => ins(OP.set, [key, value]),
-        del: (key: string) => ins(OP.del, key),
-        wipe: (head: string) => ins(OP.wipe, head),
-        unless: (count: number) => ins(OP.unless, null, 0, count),
-        call: (name: string, input: any = {}) => ins(OP.dev, ['call', { name, input }]),
-        get: (key: string) => ({ $get: key }),
-        acc: (path = '') => ({ $acc: path }),
-        mute: ([op, , p2, p3, p4, p5]: Code) => ins(op, p4, 1, p2, p3, p5),
+        set: (key: any, value: any) => ins(OP.set, [key, value]),
+        del: (key: any) => ins(OP.del, key),
+        wipe: (head: any) => ins(OP.wipe, head),
         dump: (heads: string[]) => ins(OP.dump, heads),
         load: (text: any) => ins(OP.load, text),
+        call: (name: string, input: any = {}) => ins(OP.dev, ['call', { name, input }]),
+        get: (key: string) => ({ $get: key }),
+        acc,
+        reg,
+        into,
+        label,
+        mute,
+        unless: (name: string) => to(ins(OP.unless), name),
+        when: (cond: any[], name: string) => to(ins(OP.if, cond), name),
+        jump: (name: string) => to(ins(OP.jump), name),
 }
 
 const _QUERY: any = new Proxy(_BASE, { get: (base, name) => base[String(name)] ?? ((payload: any = null) => ins(OP.dev, [String(name), payload])) })
 
-const _absolute = (codes: Code[]): Code[] => codes.map((code, at) => (code[0] === OP.unless ? ins(OP.unless, null, 0, at + 1 + code[2]) : code))
+const _vars = (input: any): Record<string, any> => (input && typeof input === 'object' && !Array.isArray(input) ? input : {})
+
+const _listed = (code: Uint8Array, programs: Programs) => explain(code, OPS).map((row) => (row[1] === 'dev' && programs[row[5]?.[0]]?.[row[5]?.[1]?.type] ? [...row, programs[row[5][0]][row[5][1].type]] : row))
 
 export const x = <S extends object = {}>(state: S = {} as S, config: Record<string, any> = {}): any => {
         const _handlers = new Map<string, Handler>()
         let _layer: Layer = { state, config, statements: {}, inputs: {}, sides: { call: 'both' } }
         let _texts: string[] = []
         let _node: any = null
-        const _compile = (name: string, input: any = {}) => {
+        const _bound = (name: string, input: any = {}) => {
                 const found = _layer.statements[name]
                 const shape = _layer.inputs[name]
                 if (!found) throw new Error(`unknown statement: ${name}`)
-                return compile(found.code, shape ? z.object(shape).parse(input ?? {}) : input, _layer.sides)
+                return bind(found.code, shape ? z.object(shape).parse(input ?? {}) : _vars(input))
         }
         const node = (input: { doc?: Y.Doc; side?: string; id?: string } = {}) => {
                 const doc = input.doc ?? new Y.Doc()
                 const executer = createExecuter({ doc, side: input.side ?? side, id: input.id ?? String(doc.clientID) })
-                const call = (name: string, payload?: any) => Promise.resolve().then(() => executer.run(_compile(name, payload)))
+                const call = (name: string, payload?: any) => Promise.resolve().then(() => executer.run(_bound(name, payload)))
                 const attach = (name: string, handler: Handler) => executer.attach(name, (payload) => handler(payload, self))
                 const self = { ...executer, doc, call, attach, side: input.side ?? side }
                 _handlers.forEach((handler, name) => attach(name, handler))
@@ -79,7 +86,7 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                 prepare(name: string, text: string, ...rest: any[]) {
                         const build: Build = rest.find((part) => typeof part === 'function')
                         const shape = rest.find((part) => part && typeof part === 'object')
-                        const code = encode(_absolute(build(_QUERY, _PARAM)))
+                        const code = compile(build(_QUERY, SLOT), _layer.sides)
                         _layer = extend(_layer, { statements: { [name]: { text: text === '' ? '' : [..._texts, text].join(' '), code } }, inputs: shape ? { [name]: shape } : {} })
                         return ai
                 },
@@ -88,9 +95,13 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                         _node ??= node(input)
                         return ai
                 },
-                compile: _compile,
-                cost: (name: string, input: any = {}) => cost(_layer.statements[name].code, input, _layer.sides),
-                explain: (bytes: Uint8Array) => explain(bytes, OPS),
+                compile: _bound,
+                cost: (name: string) => cost(_layer.statements[name].code),
+                explain(name?: string | Uint8Array, programs: Programs = {}) {
+                        if (name instanceof Uint8Array) return _listed(name, programs)
+                        if (typeof name === 'string') return _listed(_layer.statements[name].code, programs)
+                        return Object.fromEntries(Object.keys(_layer.statements).map((found) => [found, _listed(_layer.statements[found].code, programs)]))
+                },
                 execute: (bytes: Uint8Array) => _open().run(bytes),
                 call: (name: string, input?: any) => _open().call(name, input),
                 attach: (name: string, handler: Handler) => (_handlers.set(name, handler), _node?.attach(name, handler), ai),

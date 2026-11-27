@@ -1,71 +1,104 @@
-import { useMemo, useState } from 'react'
+import { createContext, useContext, useMemo } from 'react'
 import { dragEvent } from '@ai-ax/share'
-import { SQUARE } from '@ai-ax/client-db-share'
-import { spansOf } from '@ai-ax/client-db-executer-share'
-import type { CSSProperties } from 'react'
-import type { Dispatch, Edit } from '@ai-ax/client-db-share'
+import { SQUARE, spanOf, textAt } from '@ai-ax/client-db-share'
+import { boxOf, spansOf } from '@ai-ax/client-db-executer-share'
+import type { ReactNode } from 'react'
+import type { Dispatch, Snap } from '@ai-ax/client-db-share'
 
-export interface Look {
+export interface Field {
+        name: string
         label: string
-        head: string
-        cell: string
-        select: string
-        editor: string
-        handle: string
-        mark: string
-        asset: string
-}
-
-interface Spot {
-        slot: number
+        width: number
+        kind: string
         index: number
-        box: CSSProperties
-        look: Look
-        dispatch: Dispatch
 }
 
-const _Handle = ({ index, width, look, dispatch }: { index: number; width: number; look: Look; dispatch: Dispatch }) => {
-        const [grow, setGrow] = useState(0)
+export interface Spot extends Field {
+        row: number
+        slot: number
+        text: string
+        marks: any[][]
+        fill: string
+        isPicked: boolean
+}
+
+type Props = Record<string, any>
+
+export const Scope = createContext<{ snap: Snap; dispatch: Dispatch }>({ snap: {} as Snap, dispatch: () => false })
+
+export const useGrid = () => useContext(Scope)
+
+const _fieldOf = (snap: Snap, index: number): Field => ({ name: snap.cols[index][0], label: snap.styles[`0/${snap.cols[index][0]}/label`] ?? snap.cols[index][0], width: snap.cols[index][1], kind: snap.cols[index][2], index })
+
+const _spotOf = (snap: Snap, slot: number, index: number): Spot => {
+        const field = _fieldOf(snap, index)
+        const row: number = snap.rows[slot][0]
+        return { ...field, row, slot, text: textAt(snap, slot, field.name), marks: snap.marks[`${row}/${field.name}`] ?? [], fill: snap.styles[`${row}/${field.name}/fill`] ?? '', isPicked: snap.sel?.[0] === slot && snap.sel?.[1] === index }
+}
+
+const _events = (dispatch: Dispatch, kind: string, slot: number, index: number) => ({
+        onPointerDown: (e: any) => void (e.button === 0 && dispatch({ type: 'pick', slot, index })),
+        onDoubleClick: () => void dispatch({ type: 'edit' }),
+        onContextMenu: (e: any) => (e.preventDefault(), void dispatch({ type: 'menu', kind, slot, index, x: e.clientX, y: e.clientY })),
+})
+
+const _Handle = ({ index, width, className }: { index: number; width: number; className?: string }) => {
+        const { dispatch } = useGrid()
         const drag = useMemo(
                 () =>
                         dragEvent(() => {
-                                if (drag.isDragging) setGrow((drag.memo.grow = Math.round(drag.movement[0] / SQUARE)))
-                                if (!drag.isDragEnd) return
-                                dispatch({ type: 'resize', index, width: width + (drag.memo.grow ?? 0) })
-                                setGrow((drag.memo.grow = 0))
+                                if (drag.isDragging) dispatch({ type: 'drag', index, width: width + Math.round(drag.movement[0] / SQUARE) })
+                                if (drag.isDragEnd) dispatch({ type: 'resize', index, width: width + Math.round(drag.movement[0] / SQUARE) })
                         }),
                 [index, width],
         )
-        return <div ref={drag.ref} data-part="handle" className={look.handle} style={{ position: 'absolute', right: 0, top: 0, height: '100%', touchAction: 'none', transform: `translateX(${grow * SQUARE}px)` }} />
+        return <div ref={drag.ref} data-part="handle" className={className} onPointerDown={(e) => e.stopPropagation()} style={{ position: 'absolute', right: 0, top: 0, height: '100%', touchAction: 'none' }} />
 }
 
-const _Body = ({ text, marks, kind, look }: { text: string; marks?: any[][]; kind: string; look: Look }) => {
-        if (kind === 'image' && text) return <img src={look.asset + text} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+export const Heads = ({ className, handle, children }: Props & { children?: (field: Field) => ReactNode }) => {
+        const { snap, dispatch } = useGrid()
         return (
                 <>
-                        {spansOf(text, marks).map((span) => (
-                                <span key={span.from} data-mark={span.names.join(' ')} className={span.names.length ? look.mark : undefined}>
-                                        {span.text}
-                                </span>
+                        {spanOf(snap, snap.left, snap.wide).map((index) => (
+                                <div key={snap.cols[index][0]} data-part="head" data-kind={snap.cols[index][2]} className={className} style={boxOf(snap, -1, index)} {..._events(dispatch, 'head', -1, index)}>
+                                        {children ? children(_fieldOf(snap, index)) : _fieldOf(snap, index).label}
+                                        <_Handle index={index} width={snap.cols[index][1]} className={handle} />
+                                </div>
                         ))}
                 </>
         )
 }
 
-export const Head = ({ name, width, kind, slot, index, box, look, dispatch }: Spot & { name: string; width: number; kind: string }) => (
-        <div data-part="head" data-kind={kind} className={look.head} style={{ ...box, position: 'absolute' }} onPointerDown={() => void dispatch({ type: 'pick', slot, index })} onDoubleClick={() => void dispatch({ type: 'edit' })}>
-                {name}
-                <_Handle index={index} width={width} look={look} dispatch={dispatch} />
-        </div>
+export const Text = ({ text, marks, className }: { text: string; marks: any[][]; className?: string }) => (
+        <>
+                {spansOf(text, marks).map((span) => (
+                        <span key={span.from} data-mark={span.names.join(' ')} className={span.names.length ? className : undefined}>
+                                {span.text}
+                        </span>
+                ))}
+        </>
 )
 
-export const Cell = ({ text, marks, fill, kind, slot, index, box, look, dispatch }: Spot & { text: string; marks?: any[][]; fill?: string; kind: string }) => (
-        <div data-part="cell" data-kind={kind} className={look.cell} style={{ ...box, position: 'absolute', background: fill || undefined }} onPointerDown={() => void dispatch({ type: 'pick', slot, index })} onDoubleClick={() => void dispatch({ type: 'edit' })}>
-                <_Body text={text} marks={marks} kind={kind} look={look} />
-        </div>
-)
+export const Cells = ({ className, mark, children }: Props & { children?: (spot: Spot) => ReactNode }) => {
+        const { snap, dispatch } = useGrid()
+        const span = spanOf(snap, snap.left, snap.wide)
+        const cell = (spot: Spot) => (
+                <div key={`${spot.row}/${spot.name}`} data-part="cell" data-kind={spot.kind} data-picked={spot.isPicked} className={className} style={{ ...boxOf(snap, spot.slot, spot.index), background: spot.fill || undefined }} {..._events(dispatch, 'cell', spot.slot, spot.index)}>
+                        {children?.(spot) ?? <Text text={spot.text} marks={spot.marks} className={mark} />}
+                </div>
+        )
+        return <>{snap.rows.slice(0, snap.tall).map((_, slot) => span.map((index) => cell(_spotOf(snap, slot, index))))}</>
+}
 
-export const Editor = ({ edit, box, look, dispatch }: { edit: Edit; box: CSSProperties; look: Look; dispatch: Dispatch }) => {
+export const Select = ({ className }: Props) => {
+        const { snap } = useGrid()
+        const isSeen = !!snap.sel && !!snap.cols[snap.sel[1]] && snap.sel[0] < snap.tall
+        return isSeen ? <div data-part="select" className={className} style={{ ...boxOf(snap, snap.sel![0], snap.sel![1]), pointerEvents: 'none' }} /> : null
+}
+
+export const Editor = ({ className }: Props) => {
+        const { snap, dispatch } = useGrid()
         const onType = (e: any) => void dispatch({ type: 'type', text: e.currentTarget.value, start: e.currentTarget.selectionStart ?? 0, stop: e.currentTarget.selectionEnd ?? 0 })
-        return <input autoFocus data-part="editor" value={edit.text} onChange={onType} onSelect={onType} onBlur={() => void dispatch({ type: 'commit', dx: 0, dy: 0 })} className={look.editor} style={{ ...box, position: 'absolute' }} />
+        if (!snap.sel || !snap.edit || !snap.cols[snap.sel[1]]) return null
+        return <input autoFocus data-part="editor" value={snap.edit.text} onChange={onType} onSelect={onType} onBlur={() => void dispatch({ type: 'commit', dx: 0, dy: 0 })} className={className} style={boxOf(snap, snap.sel[0], snap.sel[1])} />
 }

@@ -1,6 +1,6 @@
 import { createMiddleware } from 'hono/factory'
 import { MCP_PATH, configure, explain } from '@ai-ax/share'
-import { compile } from '@ai-ax/hono-compiler'
+import { compile, prepared } from '@ai-ax/hono-compiler'
 import { createExecuter } from '@ai-ax/hono-executer'
 import { OPS } from '@ai-ax/hono-share'
 import type { Config, Facts } from '@ai-ax/hono-share'
@@ -23,5 +23,7 @@ export const userSub = (c: any, ai: any): Promise<string> => _SUBS.get(ai.settin
 export { configure } from '@ai-ax/share'
 
 export const plan = (facts: Facts) => explain(compile(facts), OPS)
+
+export const listing = (): Record<string, any[][]> => Object.fromEntries(Object.keys(prepared).map((type) => [type, explain(prepared[type], OPS)]))
 
 export type { Config, Facts, Hook, Tools } from '@ai-ax/hono-share'
