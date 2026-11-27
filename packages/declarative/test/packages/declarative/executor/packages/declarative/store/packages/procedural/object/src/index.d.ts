@@ -16,6 +16,7 @@ export interface Call {
     fault: string;
     isDone: boolean;
     isRepeat: boolean;
+    isBilled?: boolean;
 }
 export interface Trap {
     store: string;

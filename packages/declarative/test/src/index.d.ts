@@ -131,5 +131,4 @@ export declare const database: (product: any, given?: any) => {
     }) => any;
 };
 export { hashOf };
-export { shape } from './shape.ts';
 export type { Fail, Form, Kind, Outcome, Region, Report, Step, World } from '@ai-ax/test-share';

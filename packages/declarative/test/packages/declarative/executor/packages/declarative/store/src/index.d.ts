@@ -8,6 +8,7 @@ export declare const createStore: () => {
     names: () => string[];
     listed: (store: string) => import("@ai-ax/test-share").Listing;
     sums: (store: string) => Record<string, string>;
+    fresh(): import("@ai-ax/test-share").Tally;
     totals: (stores: string[]) => import("@ai-ax/test-share").Tally;
 };
 export {};

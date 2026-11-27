@@ -22,6 +22,6 @@ const chat = async (c: any, { own, mint, url }: Tools) => {
         return llm.stream({ type: 'chat', prompt, model, messages, path, url, name: 'demo', system: PROMPT }, { key: c.env.ANTHROPIC_API_KEY, mint })
 }
 
-export default new Hono().use('*', hono(ai, { hooks: [{ path: LLM_PATH, run: chat }] })).use('/api/auth/*', authHandler())
+export default new Hono().use('*', hono(ai, { hooks: [{ path: LLM_PATH, run: chat }], host: (env) => env.MCP_HOST })).use('/api/auth/*', authHandler())
 
 export * from './server'
