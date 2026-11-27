@@ -1,0 +1,10 @@
+import { grow, learning, space } from '@ai-ax/test-compiler-parse';
+import { q } from '@ai-ax/test-compiler-plan';
+import { print } from '@ai-ax/test-compiler-share';
+import type { Item } from '@ai-ax/share';
+import type { Facts, Region, Statement, Step, World } from '@ai-ax/test-share';
+export declare const prepared: Record<string, Statement>;
+export declare const prepare: (params: string[], items: Item[]) => Statement;
+export declare const compile: ([kind, ...args]: Step, world: World, facts: Facts, statements: Record<string, Statement>) => Uint8Array;
+export declare const next: (world: World, region: Region, at: number, facts: Facts) => Step[];
+export { grow, learning, print, q, space };
