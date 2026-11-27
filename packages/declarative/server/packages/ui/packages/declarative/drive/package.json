@@ -5,7 +5,7 @@
         "exports": "./src/index.tsx",
         "dependencies": {
                 "@ai-ax/server-ui-drive-compiler": "workspace:*",
-                "@ai-ax/server-ui-drive-executer": "workspace:*",
+                "@ai-ax/server-ui-drive-executor": "workspace:*",
                 "@ai-ax/server-ui-drive-share": "workspace:*"
         }
 }

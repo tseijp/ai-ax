@@ -45,7 +45,7 @@ const _packOf = (scope: string, root: string, dir: string): Pack => {
         const parts = relative(root, dir).split('/')
         const text = texts.join('\n')
         const specs = [...new Set([...text.matchAll(IMPORT)].map((match) => match[1]))]
-        const role = parts.includes('executer') ? 'executer' : parts.includes('compiler') ? 'compiler' : 'other'
+        const role = parts.includes('executor') ? 'executor' : parts.includes('compiler') ? 'compiler' : 'other'
         const entry = ['index.tsx', 'index.ts'].map((name) => join(dir, 'src', name)).find((path) => existsSync(path)) ?? ''
         const externals = [...new Set(specs.filter((spec) => !spec.startsWith('.') && !spec.startsWith('node:') && !spec.startsWith(`${scope}/`)).map(_outer))].sort()
         return { name: nameOf(scope, root, dir), dir, entry, kind: basename(dirname(dir)) === 'procedural' ? 'procedural' : 'declarative', role, area: parts[1] ?? parts[0], lines: texts.length ? _count(text, /\n/g) + texts.length : 0, longest: Math.max(0, ...texts.map((one) => _count(one, /\n/g) + 1)), branches: _count(text, /\bif \(/g) + _count(text, / \? /g), imports: specs.filter((spec) => spec.startsWith(`${scope}/`)), externals, children: childrenOf(dir).map((kid) => nameOf(scope, root, kid)) }

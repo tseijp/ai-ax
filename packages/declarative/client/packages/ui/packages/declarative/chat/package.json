@@ -6,7 +6,7 @@
         "dependencies": {
                 "@ai-ax/client-ui-share": "workspace:*",
                 "@ai-ax/client-ui-chat-compiler": "workspace:*",
-                "@ai-ax/client-ui-chat-executer": "workspace:*",
+                "@ai-ax/client-ui-chat-executor": "workspace:*",
                 "@ai-ax/client-ui-chat-share": "workspace:*"
         }
 }

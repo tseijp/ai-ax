@@ -1,9 +1,0 @@
-{
-        "name": "@ai-ax/server-db-executer-sqlite-page-store",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "dependencies": {
-                "@ai-ax/server-db-executer-sqlite-page-store-codec": "workspace:*"
-        }
-}

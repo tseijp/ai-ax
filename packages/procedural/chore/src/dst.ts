@@ -48,6 +48,17 @@ export const world = ({ kinds, policy, cost, known }: any): Part[] => [
         table(['不変条件', '観測'], Object.keys(known).map((note) => [note, known[note]])),
 ]
 
+export const forms = async (sim: (options: any) => any): Promise<Part[]> => {
+        const t = sim({ title: 'forms' })
+        await t.explore({ seed: 0, turns: 1 })
+        const memo = t.facts().memo
+        const keys = Object.keys(memo).filter((key) => key.startsWith('forms/'))
+        const shapes = [...new Set(keys.map((key) => JSON.stringify(memo[key])))]
+        const rows = shapes.flatMap((shape) => JSON.parse(shape).map((form: any) => [keys.filter((key) => JSON.stringify(memo[key]) === shape).map((key) => key.slice(6)).join('、'), form.name, Object.keys(form.fields).map((field) => `${field}: ${form.fields[field] || 'word'}`).join('、') || '-', form.state ?? '未定']))
+        await t.done()
+        return ['型は word = 文字列、count = 数、flag = 真偽、words = 文字列の列、table = 行の列、none = null、one:[…] = 列挙、skip = 作れない、先頭の ? = 省略可。状態が done の入力だけを seed が使う。', table(['kind/vm', '入力', 'field: 型', '状態'], rows)]
+}
+
 export const summary = (name: string, report: any): Part[] => [`### ${name}: ${report.title}`, _axes(report), _costs(report), ..._fails(report)]
 
 const _traced = async (sim: (options: any) => any, seed: number, turns: number) => {

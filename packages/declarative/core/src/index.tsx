@@ -2,7 +2,7 @@ import * as Y from 'yjs'
 import { z } from 'zod'
 import { SLOT, acc, bind, explain, extend, ins, into, label, mute, reg, to } from '@ai-ax/share'
 import { compile, cost } from '@ai-ax/core-compiler'
-import { createExecuter } from '@ai-ax/core-executer'
+import { createExecutor } from '@ai-ax/core-executor'
 import { OP, OPS } from '@ai-ax/core-share'
 import type { Item } from '@ai-ax/share'
 import type { Layer } from '@ai-ax/core-share'
@@ -53,10 +53,10 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
         }
         const node = (input: { doc?: Y.Doc; side?: string; id?: string } = {}) => {
                 const doc = input.doc ?? new Y.Doc()
-                const executer = createExecuter({ doc, side: input.side ?? side, id: input.id ?? String(doc.clientID) })
-                const call = (name: string, payload?: any) => Promise.resolve().then(() => executer.run(_bound(name, payload)))
-                const attach = (name: string, handler: Handler) => executer.attach(name, (payload) => handler(payload, self))
-                const self = { ...executer, doc, call, attach, side: input.side ?? side }
+                const executor = createExecutor({ doc, side: input.side ?? side, id: input.id ?? String(doc.clientID) })
+                const call = (name: string, payload?: any) => Promise.resolve().then(() => executor.run(_bound(name, payload)))
+                const attach = (name: string, handler: Handler) => executor.attach(name, (payload) => handler(payload, self))
+                const self = { ...executor, doc, call, attach, side: input.side ?? side }
                 _handlers.forEach((handler, name) => attach(name, handler))
                 attach('call', ({ name, input: payload }) => call(name, payload))
                 return self

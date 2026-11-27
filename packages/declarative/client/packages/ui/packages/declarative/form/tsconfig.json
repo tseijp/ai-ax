@@ -23,11 +23,11 @@
                         "@ai-ax/client-ui-form-compiler-plan-row": [
                                 "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/row/src/index.ts"
                         ],
-                        "@ai-ax/client-ui-form-executer": [
-                                "./packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/client-ui-form-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-form-executer-dom": [
-                                "./packages/declarative/executer/packages/declarative/dom/src/index.tsx"
+                        "@ai-ax/client-ui-form-executor-dom": [
+                                "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
                         ]
                 }
         },

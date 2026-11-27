@@ -1,6 +1,60 @@
-# DST の状態空間と不変条件
+# DST の世界、状態空間、不変条件
 
 コードから生成した file。直接は編集しない。
+
+## node の種類
+
+| kind | vm | store | 宛先 | 数 | store 以外の状態 | 起動時 | 保存時 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| do | db | main | - | 1〜1 | なし | {form: "open", input: {}} | {form: "save", input: {}} |
+
+## 時間 (秒) と費用 (GET 換算) の重み
+
+| idle | max | evict | lag | get | head | put | list | delete | unit | second |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2.813 | 28.13 | 12.813 | 0 | 1 | 1 | 12.5 | 12.5 | 0 | 8388608 | 4.444 |
+
+## 既知として宣言した不一致
+
+| 不変条件 | 観測 |
+| --- | --- |
+| 起動の GET は宣言した上限以下 | schema の page が先頭 chunk の外にある database は起動で chunk を 1 つ余分に読む |
+
+## 入力の形
+
+型は word = 文字列、count = 数、flag = 真偽、words = 文字列の列、table = 行の列、none = null、one:[…] = 列挙、skip = 作れない、先頭の ? = 省略可。状態が done の入力だけを seed が使う。
+
+| kind/vm | 入力 | field: 型 | 状態 |
+| --- | --- | --- | --- |
+| do/db | open | - | done |
+| do/db | save | light: flag | done |
+| do/db | window | isFirst: word、page: word、first: count、cols: words、isSorted: word、id: word、top: count、isAll: word、value: word、find: word、size: count、col: word、by: word、scan: words、desc: flag、num: flag、skip: count | done |
+| do/db | verify | - | done |
+| do/db | sql | text: word | done |
+| do/db | exec | text: word | done |
+| do/db | query | text: word、params: words、names: none | done |
+| do/db | apply | steps: skip | dead |
+| do/db | leave | id: word | done |
+| do/db | undo | id: word | done |
+| do/db | redo | id: word | done |
+| do/db | page.add | page: word | done |
+| do/db | page.del | page: word | done |
+| do/db | page.name | page: word、name: word | done |
+| do/db | page.copy | page: word、name: word | done |
+| do/db | col.add | page: word、col: word、before: word | done |
+| do/db | col.del | page: word、col: word | done |
+| do/db | col.name | col: word、name: word、page: word | done |
+| do/db | col.clear | page: word、col: word | done |
+| do/db | row.add | at: count、page: word、id: word | done |
+| do/db | row.del | page: word、row: count、id: word | done |
+| do/db | row.clear | page: word、row: count | done |
+| do/db | cell | row: count、page: word、col: word、text: word、marks: none、id: word | done |
+| do/db | style | row: count、page: word、col: word、name: word、value: word、id: word | done |
+| do/db | meta | value: word、key: word | done |
+| do/db | import | page: word、names: words、rows: table | done |
+| do/db | echo.cell | text: word、row: count、page: word、col: word、marks: none | done |
+| do/db | echo.style | value: word、page: word、row: count、col: word、name: word | done |
+| do/db | echo.row | row: skip、page: word、isAlive: word、values: word、names: word | dead |
 
 ## 不変条件
 

@@ -4,7 +4,7 @@ import { OPS as CORE } from '@ai-ax/core-share'
 import { grow, next, space } from '@ai-ax/test-compiler'
 import { R } from '@ai-ax/test-compiler-plan-share'
 import { AXES, EVENTS, USES } from '@ai-ax/test-share'
-import { dims, handed, invariants, machine, page, plans, regions, seeded, structure, table, turn, world } from 'ai-ax/chore'
+import { dims, forms, handed, invariants, machine, page, plans, regions, seeded, structure, table, turn, world } from 'ai-ax/chore'
 import * as db from 'ai-ax/server/db'
 import * as ui from 'ai-ax/server/ui'
 import { test } from 'ai-ax/test'
@@ -40,14 +40,17 @@ const numbers = Object.keys(db).filter((key) => typeof (db as any)[key] === 'num
 
 page(join(OUT, 'packages.md'), 'package の木', structure('@ai-ax', join(ROOT, 'packages')))
 
-page(join(OUT, 'machines.md'), 'compiler が executer に渡す命令', [
+page(join(OUT, 'machines.md'), 'compiler が executor に渡す命令', [
         ...machine('core', CORE, {}),
         ...machine('server/db', db.OPS, db.listing()),
         table(numbers, [numbers.map((key) => (db as any)[key])]),
         ...machine('server/ui', (ui as any).OPS ?? [], (ui as any).listing?.() ?? {}),
 ])
 
-page(join(OUT, 'simulates.md'), 'DST の状態空間と不変条件', [
+page(join(OUT, 'simulates.md'), 'DST の世界、状態空間、不変条件', [
+        ...world(REAL),
+        '## 入力の形',
+        ...(await forms(sim)),
         '## 不変条件',
         ...invariants(TOY.listing(), AXES, REGS),
         '## 状態空間',
@@ -65,4 +68,4 @@ page(join(OUT, 'simulates.md'), 'DST の状態空間と不変条件', [
         ...plans(TOY.listing(), REGS),
 ])
 
-page(join(OUT, 'scenarios.md'), 'database の世界で起きたこと', [...world(REAL), '## 手書きの scenario', ...(await handed(join(ROOT, 'projects/test/hand'), /\.ts$/)), '## seed から作った scenario', ...(await seeded(sim, 6))])
+page(join(OUT, 'scenarios.md'), 'database の世界で起きたこと', ['## 手書きの scenario', ...(await handed(join(ROOT, 'projects/test/hand'), /\.ts$/)), '## seed から作った scenario', ...(await seeded(sim, 6))])

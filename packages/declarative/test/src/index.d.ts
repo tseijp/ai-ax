@@ -1,4 +1,4 @@
-import { hashOf } from '@ai-ax/test-executer';
+import { hashOf } from '@ai-ax/test-executor';
 import type { Given } from '@ai-ax/test-node';
 import type { Region, Report, Statement, Step, World } from '@ai-ax/test-share';
 export interface Input {

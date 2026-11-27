@@ -1,0 +1,37 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/test-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/test-executor-judge": [
+                                "./packages/declarative/judge/src/index.tsx"
+                        ],
+                        "@ai-ax/test-executor-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/test-executor-judge-cost": [
+                                "./packages/declarative/judge/packages/procedural/cost/src/index.ts"
+                        ],
+                        "@ai-ax/test-executor-store": [
+                                "./packages/declarative/store/src/index.tsx"
+                        ],
+                        "@ai-ax/test-executor-store-object": [
+                                "./packages/declarative/store/packages/procedural/object/src/index.ts"
+                        ],
+                        "@ai-ax/test-executor-world": [
+                                "./packages/declarative/world/src/index.tsx"
+                        ],
+                        "@ai-ax/test-executor-world-pool": [
+                                "./packages/declarative/world/packages/procedural/pool/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

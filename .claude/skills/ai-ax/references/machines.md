@@ -1,4 +1,4 @@
-# compiler が executer に渡す命令
+# compiler が executor に渡す命令
 
 コードから生成した file。直接は編集しない。
 

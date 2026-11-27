@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/server-ui-drive-executor",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "dependencies": {
+                "@ai-ax/server-ui-drive-share": "workspace:*",
+                "@ai-ax/server-ui-drive-executor-tree": "workspace:*",
+                "@ai-ax/server-ui-drive-executor-text": "workspace:*"
+        }
+}

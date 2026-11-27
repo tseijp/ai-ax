@@ -104,3 +104,5 @@ export const sync = (project: Project): string => {
         }
         return _report(root, found, groups, written, manual, checked)
 }
+
+export { _closure as closure, _entryOf as entryOf, _isOwned as isOwned, _relative as relativeOf, _shareOf as shareOf }

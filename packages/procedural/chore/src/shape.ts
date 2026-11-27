@@ -3,13 +3,13 @@ import { KINDS, packs } from './pack.ts'
 import type { Part } from './md.ts'
 import type { Pack } from './pack.ts'
 
-const ROLES = ['compiler', 'executer', 'other']
+const ROLES = ['compiler', 'executor', 'other']
 
 const LIMITS = { edges: 3, lines: 130, fans: 10 }
 
 const BAR = 25
 
-const LEGEND = '`名前  kind/role  行数  ← 外部の package`。kind は d = declarative、p = procedural。role は c = compiler、e = executer、o = その他。▇ 1 つが 25 行。'
+const LEGEND = '`名前  kind/role  行数  ← 外部の package`。kind は d = declarative、p = procedural。role は c = compiler、e = executor、o = その他。▇ 1 つが 25 行。'
 
 const _isAllowed = (pack: Pack, found: Pack[], spec: string) => {
         const target = found.find((other) => other.name === spec.split('/').slice(0, 2).join('/'))
@@ -48,7 +48,7 @@ export const structure = (scope: string, root: string): Part[] => {
                 fence(tree(found.filter((pack) => !found.some((other) => other.children.includes(pack.name))), kids, label)),
                 '## 行数と分岐',
                 table(['kind', 'role', 'package', '行', '分岐 (if と ?:)'], groups.map(([kind, role, list]) => [kind, role, list.length, sum(list, (pack) => pack.lines), sum(list, (pack) => pack.branches)])),
-                table(['area', 'package', 'declarative の行', 'procedural の行', 'compiler の行', 'executer の行'], areas.map(([area, list]) => [area, list.length, ...KINDS.map((kind) => sum(list.filter((pack) => pack.kind === kind), (pack) => pack.lines)), ...ROLES.slice(0, 2).map((role) => sum(list.filter((pack) => pack.role === role), (pack) => pack.lines))])),
+                table(['area', 'package', 'declarative の行', 'procedural の行', 'compiler の行', 'executor の行'], areas.map(([area, list]) => [area, list.length, ...KINDS.map((kind) => sum(list.filter((pack) => pack.kind === kind), (pack) => pack.lines)), ...ROLES.slice(0, 2).map((role) => sum(list.filter((pack) => pack.role === role), (pack) => pack.lines))])),
                 '## import される本数の上位',
                 table(['package', '本数'], fans.map(([name, count]) => [name, count])),
                 `## 子への import が ${LIMITS.edges} 本を超える package`,

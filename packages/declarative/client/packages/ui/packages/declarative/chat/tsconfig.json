@@ -44,17 +44,17 @@
                         "@ai-ax/client-ui-chat-compiler-plan-turn-talk": [
                                 "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/talk/src/index.ts"
                         ],
-                        "@ai-ax/client-ui-chat-executer": [
-                                "./packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/client-ui-chat-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-chat-executer-dom": [
-                                "./packages/declarative/executer/packages/declarative/dom/src/index.tsx"
+                        "@ai-ax/client-ui-chat-executor-dom": [
+                                "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-chat-executer-voice": [
-                                "./packages/declarative/executer/packages/declarative/voice/src/index.tsx"
+                        "@ai-ax/client-ui-chat-executor-voice": [
+                                "./packages/declarative/executor/packages/declarative/voice/src/index.tsx"
                         ],
-                        "@ai-ax/client-ui-chat-executer-wire": [
-                                "./packages/declarative/executer/packages/declarative/wire/src/index.tsx"
+                        "@ai-ax/client-ui-chat-executor-wire": [
+                                "./packages/declarative/executor/packages/declarative/wire/src/index.tsx"
                         ]
                 }
         },

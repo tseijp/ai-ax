@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/server-ui-drive-executer-text",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.ts",
-        "dependencies": {}
-}

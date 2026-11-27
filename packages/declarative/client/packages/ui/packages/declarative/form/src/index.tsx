@@ -1,7 +1,7 @@
 import { explain } from '@ai-ax/share'
 import { OPS, fire, on, snap } from '@ai-ax/client-ui-share'
 import { compile, types } from '@ai-ax/client-ui-form-compiler'
-import { execute } from '@ai-ax/client-ui-form-executer'
+import { execute } from '@ai-ax/client-ui-form-executor'
 import { AREA } from '@ai-ax/client-ui-form-share'
 import type { Event } from '@ai-ax/client-ui-form-share'
 
@@ -15,4 +15,4 @@ export const form = {
         dispatch: (event: Event) => fire(AREA, event),
 }
 
-export { Form } from '@ai-ax/client-ui-form-executer'
+export { Form } from '@ai-ax/client-ui-form-executor'

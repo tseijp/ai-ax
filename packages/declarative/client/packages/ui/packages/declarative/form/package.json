@@ -6,7 +6,7 @@
         "dependencies": {
                 "@ai-ax/client-ui-share": "workspace:*",
                 "@ai-ax/client-ui-form-compiler": "workspace:*",
-                "@ai-ax/client-ui-form-executer": "workspace:*",
+                "@ai-ax/client-ui-form-executor": "workspace:*",
                 "@ai-ax/client-ui-form-share": "workspace:*"
         }
 }

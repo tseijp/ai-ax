@@ -1,7 +1,7 @@
 import { explain } from '@ai-ax/share'
 import { OPS, fire, on, snap } from '@ai-ax/client-ui-share'
 import { compile, types } from '@ai-ax/client-ui-drive-compiler'
-import { execute } from '@ai-ax/client-ui-drive-executer'
+import { execute } from '@ai-ax/client-ui-drive-executor'
 import { AREA } from '@ai-ax/client-ui-drive-share'
 import type { Event } from '@ai-ax/client-ui-drive-share'
 
@@ -15,7 +15,7 @@ export const drive = {
         dispatch: (event: Event) => fire(AREA, event),
 }
 
-export { Layout, Left, Main, Preview, Tree } from '@ai-ax/client-ui-drive-executer'
+export { Layout, Left, Main, Preview, Tree } from '@ai-ax/client-ui-drive-executor'
 
 export { PAGES, isDrive, localOf } from '@ai-ax/client-ui-drive-share'
 

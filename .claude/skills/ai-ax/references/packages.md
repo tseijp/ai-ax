@@ -4,7 +4,7 @@
 
 ## 木
 
-`名前  kind/role  行数  ← 外部の package`。kind は d = declarative、p = procedural。role は c = compiler、e = executer、o = その他。▇ 1 つが 25 行。
+`名前  kind/role  行数  ← 外部の package`。kind は d = declarative、p = procedural。role は c = compiler、e = executor、o = その他。▇ 1 つが 25 行。
 
 ```text
 ├─ client  d/o  34 ▇▇  ← y-partyserver
@@ -18,7 +18,7 @@
 │  │  │  │  ├─ cursor  p/c  54 ▇▇▇
 │  │  │  │  └─ name  p/c  22 ▇
 │  │  │  └─ share  p/c  27 ▇▇
-│  │  ├─ executer  d/e  34 ▇▇
+│  │  ├─ executor  d/e  34 ▇▇
 │  │  │  ├─ dom  d/e  207 ▇▇▇▇▇▇▇▇▇  ← react
 │  │  │  ├─ state  d/e  61 ▇▇▇
 │  │  │  │  └─ wire  d/e  16 ▇
@@ -37,7 +37,7 @@
 │     │  │     │  ├─ speech  p/c  17 ▇
 │     │  │     │  └─ talk  p/c  35 ▇▇
 │     │  │     └─ share  p/c  18 ▇
-│     │  ├─ executer  d/e  27 ▇▇
+│     │  ├─ executor  d/e  27 ▇▇
 │     │  │  ├─ dom  d/e  170 ▇▇▇▇▇▇▇  ← react
 │     │  │  ├─ voice  d/e  76 ▇▇▇▇
 │     │  │  └─ wire  d/e  25 ▇
@@ -50,7 +50,7 @@
 │     │  │     ├─ file  d/c  32 ▇▇
 │     │  │     ├─ nav  d/c  42 ▇▇
 │     │  │     └─ share  p/c  23 ▇
-│     │  ├─ executer  d/e  21 ▇
+│     │  ├─ executor  d/e  21 ▇
 │     │  │  ├─ dom  d/e  158 ▇▇▇▇▇▇▇  ← react
 │     │  │  │  └─ rows  p/e  100 ▇▇▇▇
 │     │  │  ├─ route  d/e  55 ▇▇▇
@@ -62,7 +62,7 @@
 │     │  │  ├─ parse  d/c  9 ▇
 │     │  │  └─ plan  d/c  22 ▇
 │     │  │     └─ query  p/c  13 ▇
-│     │  ├─ executer  d/e  6 ▇
+│     │  ├─ executor  d/e  6 ▇
 │     │  │  └─ dom  d/e  30 ▇▇
 │     │  └─ share  p/o  7 ▇
 │     ├─ form  d/o  19 ▇
@@ -70,7 +70,7 @@
 │     │  │  ├─ parse  d/c  9 ▇
 │     │  │  └─ plan  d/c  22 ▇
 │     │  │     └─ row  p/c  4 ▇
-│     │  ├─ executer  d/e  16 ▇
+│     │  ├─ executor  d/e  16 ▇
 │     │  │  └─ dom  d/e  24 ▇
 │     │  └─ share  p/o  7 ▇
 │     ├─ plan  d/o  19 ▇
@@ -78,7 +78,7 @@
 │     │  │  ├─ parse  d/c  12 ▇
 │     │  │  └─ plan  d/c  25 ▇
 │     │  │     └─ date  p/c  19 ▇
-│     │  ├─ executer  d/e  6 ▇
+│     │  ├─ executor  d/e  6 ▇
 │     │  │  └─ dom  d/e  37 ▇▇  ← react
 │     │  └─ share  p/o  7 ▇
 │     ├─ slide  d/o  19 ▇
@@ -86,11 +86,11 @@
 │     │  │  ├─ parse  d/c  11 ▇
 │     │  │  └─ plan  d/c  24 ▇
 │     │  │     └─ grid  p/c  23 ▇
-│     │  ├─ executer  d/e  6 ▇
+│     │  ├─ executor  d/e  6 ▇
 │     │  │  └─ dom  d/e  35 ▇▇  ← react
 │     │  └─ share  p/o  7 ▇
 │     └─ share  p/o  245 ▇▇▇▇▇▇▇▇▇▇  ← react
-├─ core  d/o  162 ▇▇▇▇▇▇▇  ← yjs zod
+├─ core  d/o  163 ▇▇▇▇▇▇▇  ← yjs zod
 │  ├─ compiler  d/c  9 ▇
 │  │  ├─ parse  d/c  27 ▇▇
 │  │  │  └─ check  p/c  14 ▇
@@ -98,7 +98,7 @@
 │  │  │  ├─ lock  p/c  24 ▇
 │  │  │  └─ side  p/c  9 ▇
 │  │  └─ share  p/c  2 ▇
-│  ├─ executer  d/e  76 ▇▇▇▇
+│  ├─ executor  d/e  76 ▇▇▇▇
 │  │  ├─ tree  d/e  39 ▇▇
 │  │  │  └─ wire  d/e  51 ▇▇▇
 │  │  ├─ lock  p/e  24 ▇
@@ -110,7 +110,7 @@
 │  │  │  └─ path  p/c  6 ▇
 │  │  ├─ plan  d/c  15 ▇
 │  │  └─ share  p/c  6 ▇
-│  ├─ executer  d/e  64 ▇▇▇  ← hono
+│  ├─ executor  d/e  64 ▇▇▇  ← hono
 │  │  ├─ auth  d/e  61 ▇▇▇  ← @auth/core @hono/auth-js hono
 │  │  ├─ relay  d/e  41 ▇▇  ← @hono/mcp @modelcontextprotocol/sdk hono partyserver
 │  │  └─ share  p/e  4 ▇
@@ -122,7 +122,7 @@
 │  │  │  │  └─ check  p/c  12 ▇
 │  │  │  └─ plan  d/c  29 ▇▇
 │  │  │     └─ body  p/c  15 ▇
-│  │  ├─ executer  d/e  44 ▇▇
+│  │  ├─ executor  d/e  44 ▇▇
 │  │  │  ├─ claude  d/e  38 ▇▇
 │  │  │  │  └─ sse  p/e  56 ▇▇▇
 │  │  │  └─ sandbox  d/e  15 ▇
@@ -138,7 +138,7 @@
 │  │  │  │  │  └─ table  d/c  93 ▇▇▇▇  ← _style drizzle-orm
 │  │  │  │  └─ share  p/c  72 ▇▇▇  ← drizzle-orm
 │  │  │  └─ share  p/c  13 ▇
-│  │  ├─ executer  d/e  97 ▇▇▇▇
+│  │  ├─ executor  d/e  97 ▇▇▇▇
 │  │  │  ├─ sqlite  d/e  52 ▇▇▇  ← wa-sqlite
 │  │  │  │  ├─ page  d/e  110 ▇▇▇▇▇  ← wa-sqlite
 │  │  │  │  │  ├─ store  d/e  105 ▇▇▇▇▇
@@ -157,7 +157,7 @@
 │        │     ├─ file  d/c  103 ▇▇▇▇▇
 │        │     ├─ text  d/c  67 ▇▇▇
 │        │     └─ share  p/c  14 ▇
-│        ├─ executer  d/e  90 ▇▇▇▇
+│        ├─ executor  d/e  90 ▇▇▇▇
 │        │  ├─ tree  d/e  69 ▇▇▇  ← yjs
 │        │  │  ├─ entry  p/e  48 ▇▇
 │        │  │  └─ name  p/e  25 ▇
@@ -180,7 +180,7 @@
 │  │  │  ├─ rule  d/c  114 ▇▇▇▇▇
 │  │  │  └─ share  p/c  44 ▇▇
 │  │  └─ share  p/c  46 ▇▇
-│  ├─ executer  d/e  97 ▇▇▇▇
+│  ├─ executor  d/e  97 ▇▇▇▇
 │  │  ├─ judge  d/e  37 ▇▇
 │  │  │  └─ cost  p/e  44 ▇▇
 │  │  ├─ store  d/e  78 ▇▇▇▇
@@ -192,7 +192,7 @@
 │  │  ├─ host  p/o  176 ▇▇▇▇▇▇▇▇
 │  │  └─ peer  p/o  58 ▇▇▇
 │  └─ share  p/o  207 ▇▇▇▇▇▇▇▇▇
-├─ chore  p/o  559 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← ${dep} ${scope} ,
+├─ chore  p/o  662 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← ${dep} ${scope} ,
                 fence(strays(found)),
                  [^
 └─ share  p/o  564 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
@@ -203,20 +203,20 @@
 | kind | role | package | 行 | 分岐 (if と ?:) |
 | --- | --- | --- | --- | --- |
 | declarative | compiler | 60 | 2320 | 212 |
-| declarative | executer | 39 | 2298 | 218 |
-| declarative | other | 17 | 906 | 45 |
+| declarative | executor | 39 | 2298 | 218 |
+| declarative | other | 17 | 907 | 45 |
 | procedural | compiler | 32 | 879 | 117 |
-| procedural | executer | 19 | 1040 | 168 |
-| procedural | other | 19 | 2759 | 251 |
+| procedural | executor | 19 | 1040 | 168 |
+| procedural | other | 19 | 2862 | 274 |
 
-| area | package | declarative の行 | procedural の行 | compiler の行 | executer の行 |
+| area | package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
 | --- | --- | --- | --- | --- | --- |
 | client | 82 | 1962 | 1303 | 1100 | 1386 |
-| core | 14 | 375 | 125 | 96 | 209 |
+| core | 14 | 376 | 125 | 96 | 209 |
 | hono | 11 | 243 | 68 | 59 | 170 |
 | server | 48 | 1574 | 890 | 942 | 1005 |
 | test | 29 | 1370 | 1169 | 1002 | 568 |
-| chore | 1 | 0 | 559 | 0 | 0 |
+| chore | 1 | 0 | 662 | 0 | 0 |
 | share | 1 | 0 | 564 | 0 | 0 |
 
 ## import される本数の上位
@@ -243,7 +243,7 @@
 ## 130 行を超える file を持つ package
 
 ```text
-@ai-ax/core 132
+@ai-ax/core 133
 @ai-ax/test 140
 @ai-ax/test-compiler-parse-share 132
 @ai-ax/test-node-host 134

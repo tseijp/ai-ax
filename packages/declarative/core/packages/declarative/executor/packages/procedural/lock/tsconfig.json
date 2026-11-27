@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/core-executor-share": [
+                                "../share/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

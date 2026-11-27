@@ -1,7 +1,7 @@
 import { explain } from '@ai-ax/share'
 import { OPS, fire, on, snap } from '@ai-ax/client-ui-share'
 import { compile, types } from '@ai-ax/client-ui-chat-compiler'
-import { execute } from '@ai-ax/client-ui-chat-executer'
+import { execute } from '@ai-ax/client-ui-chat-executor'
 import { AREA } from '@ai-ax/client-ui-chat-share'
 import type { Event } from '@ai-ax/client-ui-chat-share'
 
@@ -23,7 +23,7 @@ export const chat = {
         dispatch: (event: Event) => fire(AREA, event),
 }
 
-export { Chat } from '@ai-ax/client-ui-chat-executer'
+export { Chat } from '@ai-ax/client-ui-chat-executor'
 
 export { MODELS } from '@ai-ax/client-ui-chat-share'
 

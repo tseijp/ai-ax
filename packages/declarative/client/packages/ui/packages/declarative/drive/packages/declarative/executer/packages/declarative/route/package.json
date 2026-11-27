@@ -1,7 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-drive-executer-route",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "dependencies": {}
-}

@@ -30,8 +30,8 @@ const _hand = async (files: string[]) => {
 }
 
 const _docs = async (files: string[]) => {
-        for (const file of files) await _load(file)
-        process.exit(0)
+        for (const file of files.filter((name) => !name.startsWith('-'))) await _load(file)
+        process.exit()
 }
 
 const _one = async (file: string, seed: number, turns: number) => {

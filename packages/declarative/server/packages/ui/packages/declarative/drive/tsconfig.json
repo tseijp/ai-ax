@@ -29,20 +29,20 @@
                         "@ai-ax/server-ui-drive-compiler-plan-text": [
                                 "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/text/src/index.tsx"
                         ],
-                        "@ai-ax/server-ui-drive-executer": [
-                                "./packages/declarative/executer/src/index.tsx"
+                        "@ai-ax/server-ui-drive-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
-                        "@ai-ax/server-ui-drive-executer-tree": [
-                                "./packages/declarative/executer/packages/declarative/tree/src/index.tsx"
+                        "@ai-ax/server-ui-drive-executor-tree": [
+                                "./packages/declarative/executor/packages/declarative/tree/src/index.tsx"
                         ],
-                        "@ai-ax/server-ui-drive-executer-tree-entry": [
-                                "./packages/declarative/executer/packages/declarative/tree/packages/procedural/entry/src/index.ts"
+                        "@ai-ax/server-ui-drive-executor-tree-entry": [
+                                "./packages/declarative/executor/packages/declarative/tree/packages/procedural/entry/src/index.ts"
                         ],
-                        "@ai-ax/server-ui-drive-executer-tree-name": [
-                                "./packages/declarative/executer/packages/declarative/tree/packages/procedural/name/src/index.ts"
+                        "@ai-ax/server-ui-drive-executor-tree-name": [
+                                "./packages/declarative/executor/packages/declarative/tree/packages/procedural/name/src/index.ts"
                         ],
-                        "@ai-ax/server-ui-drive-executer-text": [
-                                "./packages/declarative/executer/packages/procedural/text/src/index.ts"
+                        "@ai-ax/server-ui-drive-executor-text": [
+                                "./packages/declarative/executor/packages/procedural/text/src/index.ts"
                         ]
                 }
         },

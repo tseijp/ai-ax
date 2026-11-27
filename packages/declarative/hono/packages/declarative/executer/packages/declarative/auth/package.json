@@ -1,9 +1,0 @@
-{
-        "name": "@ai-ax/hono-executer-auth",
-        "private": true,
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "dependencies": {
-                "@ai-ax/hono-executer-share": "workspace:*"
-        }
-}

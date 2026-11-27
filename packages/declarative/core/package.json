@@ -18,7 +18,7 @@
         "dependencies": {
                 "@ai-ax/share": "workspace:*",
                 "@ai-ax/core-compiler": "workspace:*",
-                "@ai-ax/core-executer": "workspace:*",
+                "@ai-ax/core-executor": "workspace:*",
                 "@ai-ax/core-share": "workspace:*",
                 "@ai-ax/client": "workspace:*",
                 "@ai-ax/server": "workspace:*",

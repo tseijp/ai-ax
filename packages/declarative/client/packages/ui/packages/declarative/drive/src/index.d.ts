@@ -1,5 +1,5 @@
 import { compile } from '@ai-ax/client-ui-drive-compiler';
-import { execute } from '@ai-ax/client-ui-drive-executer';
+import { execute } from '@ai-ax/client-ui-drive-executor';
 import type { Event } from '@ai-ax/client-ui-drive-share';
 export declare const drive: {
     types: string[];
@@ -8,6 +8,6 @@ export declare const drive: {
     explain: (bytes: Uint8Array) => any[][];
     dispatch: (event: Event) => any;
 };
-export { Layout, Left, Main, Preview, Tree } from '@ai-ax/client-ui-drive-executer';
+export { Layout, Left, Main, Preview, Tree } from '@ai-ax/client-ui-drive-executor';
 export { PAGES, isDrive, localOf } from '@ai-ax/client-ui-drive-share';
 export type { Entry, Event as DriveEvent, Local, Node, Route } from '@ai-ax/client-ui-drive-share';

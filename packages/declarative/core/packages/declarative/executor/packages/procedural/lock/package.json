@@ -1,0 +1,9 @@
+{
+        "name": "@ai-ax/core-executor-lock",
+        "private": true,
+        "type": "module",
+        "exports": "./src/index.ts",
+        "dependencies": {
+                "@ai-ax/core-executor-share": "workspace:*"
+        }
+}
