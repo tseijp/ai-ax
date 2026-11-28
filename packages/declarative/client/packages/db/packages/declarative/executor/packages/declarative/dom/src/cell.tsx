@@ -48,7 +48,7 @@ const _Handle = ({ index, width, className }: { index: number; width: number; cl
                 () =>
                         dragEvent(() => {
                                 if (drag.isDragging) dispatch({ type: 'drag', index, width: width + Math.round(drag.movement[0] / SQUARE) })
-                                if (drag.isDragEnd) dispatch({ type: 'resize', index, width: width + Math.round(drag.movement[0] / SQUARE) })
+                                if (drag.isDragEnd) dispatch({ type: 'resize', index })
                         }),
                 [index, width],
         )
