@@ -29,11 +29,17 @@ export default defineConfig({
                 alwaysBundle: [/^@ai-ax\//],
                 // @MEMO node_modules から bundle してよい依存は無し。外部の依存が bundle に紛れ込むと build が error になる
                 onlyBundle: [],
+                // @MEMO 型だけは @ai-ax/share を bundle せず外部のまま残す。外すと share の型が共有 chunk (index-*.d.ts) に分かれる
+                dts: { alwaysBundle: [/^@ai-ax\/(?!share$)/] },
         },
+        outputOptions: (options) => ({
+                ...options,
+                // @MEMO 外部のまま残した @ai-ax/share を公開名の ai-ax/share に書き換える。対象は .d.ts だけ (js は bundle 済み)
+                paths: { '@ai-ax/share': 'ai-ax/share' },
+        }),
         inputOptions: (options) => ({
                 ...options,
                 // @MEMO entry の export に追加を許し、share の code を share.js に置く。既定だと共有 chunk (src-*.js) に分かれる
-                // @MEMO 型の側の index-*.d.ts はこの設定では消えない。型だけの file なのでそのままにしている
                 preserveEntrySignatures: 'allow-extension',
         }),
         outExtensions: () => ({
