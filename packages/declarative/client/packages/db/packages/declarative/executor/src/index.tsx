@@ -15,6 +15,7 @@ export const createExecutor = (input: Input) => {
                 state: (patch: Partial<State>) => _state.patch(patch),
                 send: ([op, key, value]: [Event, string | null, any]) => _state.send(op, key, value),
                 clip: (text: string) => void globalThis.navigator?.clipboard?.writeText(text),
+                after: (patch: Partial<State>) => void _state.idle().then(() => _state.patch(patch)),
         }
         return {
                 run(bytes: Uint8Array) {

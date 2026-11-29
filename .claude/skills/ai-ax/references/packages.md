@@ -17,8 +17,8 @@
 │  │  │  │  ├─ write  d/c  2 ▇
 │  │  │  │  ├─ cursor  p/c  54 ▇▇▇
 │  │  │  │  └─ name  p/c  22 ▇
-│  │  │  └─ share  p/c  27 ▇▇
-│  │  ├─ executor  d/e  34 ▇▇
+│  │  │  └─ share  p/c  29 ▇▇
+│  │  ├─ executor  d/e  35 ▇▇
 │  │  │  ├─ dom  d/e  207 ▇▇▇▇▇▇▇▇▇  ← react
 │  │  │  ├─ state  d/e  61 ▇▇▇
 │  │  │  │  └─ wire  d/e  16 ▇
@@ -202,16 +202,16 @@
 
 | kind | role | package | 行 | 分岐 (if と ?:) |
 | --- | --- | --- | --- | --- |
-| declarative | compiler | 60 | 2320 | 212 |
-| declarative | executor | 39 | 2305 | 219 |
+| declarative | compiler | 60 | 2320 | 213 |
+| declarative | executor | 39 | 2306 | 219 |
 | declarative | other | 17 | 907 | 45 |
-| procedural | compiler | 32 | 879 | 117 |
+| procedural | compiler | 32 | 881 | 117 |
 | procedural | executor | 19 | 1041 | 168 |
 | procedural | other | 19 | 2862 | 274 |
 
 | area | package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
 | --- | --- | --- | --- | --- | --- |
-| client | 82 | 1962 | 1303 | 1100 | 1386 |
+| client | 82 | 1963 | 1305 | 1102 | 1387 |
 | core | 14 | 376 | 125 | 96 | 209 |
 | hono | 11 | 243 | 68 | 59 | 170 |
 | server | 48 | 1574 | 890 | 942 | 1005 |

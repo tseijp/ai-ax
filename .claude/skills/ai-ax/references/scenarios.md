@@ -6,21 +6,21 @@
 
 ### same.ts: 同じ値を書き直した後の保存は PUT しない
 
-可用 22/22、回数 28/28、再現 9/9、compile 7/7、堅牢 14/14、writer 3/3、検査 7/7、永続 3/3
+available 22/22、count 28/28、replay 9/9、compile 7/7、robust 14/14、writer 3/3、intact 7/7、durable 3/3
 
 費用 (GET 換算): 観測 38.5、丸ごと保存 38.5、保存待ち 37.5、待ちの基準 0
 
 ### smoke.ts: 起動、書き込み、保存、再起動
 
-可用 6/6、回数 10/10、再現 3/3、compile 2/2、堅牢 3/3、writer 1/1、検査 2/2、永続 1/1
+available 6/6、count 10/10、replay 3/3、compile 2/2、robust 3/3、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 12.5、待ちの基準 12.5
 
 ## seed から作った scenario
 
-### seed 0: calm / none / bulk 0 / 日本語
+### seed 0: calm / none / bulk 0 / japanese
 
-可用 17/17、回数 21/21、再現 13/13、compile 11/11、堅牢 13/13、writer 2/2、検査 5/5、永続 2/2
+available 17/17、count 21/21、replay 13/13、compile 11/11、robust 13/13、writer 2/2、intact 5/5、durable 2/2
 
 費用 (GET 換算): 観測 26、丸ごと保存 26、保存待ち 25、待ちの基準 12.5
 
@@ -58,9 +58,9 @@
 | 45 | 0 | boot do1 do |  |  |
 | 46 | 0 | audit do1 |  | do1 |
 
-### seed 1: crowd / none / bulk 0 / 記号
+### seed 1: crowd / none / bulk 0 / symbol
 
-可用 9/9、回数 13/13、再現 2/2、compile 5/5、堅牢 6/6、writer 1/1、検査 3/3、永続 1/1
+available 9/9、count 13/13、replay 2/2、compile 5/5、robust 6/6、writer 1/1、intact 3/3、durable 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 12.5、待ちの基準 12.5
 
@@ -89,9 +89,9 @@
 | 36 | 0 | boot do1 do |  |  |
 | 37 | 0 | audit do1 |  | do1 |
 
-### seed 2: long / none / bulk 0 / 長文
+### seed 2: long / none / bulk 0 / lengthy
 
-可用 8/8、回数 22/22、再現 2/2、compile 1/1、堅牢 1/1
+available 8/8、count 22/22、replay 2/2、compile 1/1、robust 1/1
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 0
 
@@ -132,7 +132,7 @@
 
 ### seed 3: bulk / none / bulk 0 / ascii
 
-可用 10/10、回数 20/20、再現 3/3、compile 2/2、堅牢 4/4、writer 1/1、検査 2/2、永続 1/1
+available 10/10、count 20/20、replay 3/3、compile 2/2、robust 4/4、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 12.5、待ちの基準 0
 
@@ -168,9 +168,9 @@
 | 43 | 0 | boot do1 do |  |  |
 | 44 | 0 | audit do1 |  | do1 |
 
-### seed 4: calm / crash / bulk 0 / 記号
+### seed 4: calm / crash / bulk 0 / symbol
 
-可用 7/7、回数 17/17、再現 3/3、compile 2/2、堅牢 2/2
+available 7/7、count 17/17、replay 3/3、compile 2/2、robust 2/2
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 0
 
@@ -235,9 +235,9 @@
 | 72 | 0 | boot do1 do |  |  |
 | 73 | 0 | audit do1 |  | do1 |
 
-### seed 5: crowd / crash / bulk 0 / 長文
+### seed 5: crowd / crash / bulk 0 / lengthy
 
-可用 7/7、回数 17/17、再現 2/2、compile 2/2、堅牢 2/2
+available 7/7、count 17/17、replay 2/2、compile 2/2、robust 2/2
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 0
 
@@ -289,7 +289,7 @@
 
 ### seed 6: long / crash / bulk 0 / ascii
 
-可用 11/11、回数 31/31、再現 2/2、compile 1/1、堅牢 1/1
+available 11/11、count 31/31、replay 2/2、compile 1/1、robust 1/1
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 0
 
@@ -349,9 +349,9 @@
 | 82 | 81604 | boot do1 do |  |  |
 | 83 | 81604 | audit do1 |  | do1 |
 
-### seed 7: bulk / crash / bulk 0 / 日本語
+### seed 7: bulk / crash / bulk 0 / japanese
 
-可用 7/7、回数 17/17、再現 3/3、compile 2/2、堅牢 2/2
+available 7/7、count 17/17、replay 3/3、compile 2/2、robust 2/2
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 12.5
 
@@ -402,9 +402,9 @@
 | 58 | 0 | boot do1 do |  |  |
 | 59 | 0 | audit do1 |  | do1 |
 
-### seed 8: calm / fault / bulk 0 / 長文
+### seed 8: calm / fault / bulk 0 / lengthy
 
-可用 10/10、回数 19/19、再現 4/4、compile 3/3、堅牢 5/5、writer 2/2、検査 4/4、永続 2/2
+available 10/10、count 19/19、replay 4/4、compile 3/3、robust 5/5、writer 2/2、intact 4/4、durable 2/2
 
 費用 (GET 換算): 観測 28、丸ごと保存 27、保存待ち 25、待ちの基準 12.5
 
@@ -471,9 +471,9 @@
 | 74 | 0 | boot do1 do |  |  |
 | 75 | 0 | audit do1 |  | do1 |
 
-### seed 9: crowd / fault / bulk 0 / 長文
+### seed 9: crowd / fault / bulk 0 / lengthy
 
-可用 10/10、回数 19/19、再現 3/3、compile 3/3、堅牢 5/5、writer 2/2、検査 4/4、永続 2/2
+available 10/10、count 19/19、replay 3/3、compile 3/3、robust 5/5、writer 2/2、intact 4/4、durable 2/2
 
 費用 (GET 換算): 観測 28、丸ごと保存 27、保存待ち 25、待ちの基準 0
 
@@ -537,9 +537,9 @@
 | 71 | 0 | boot do1 do |  |  |
 | 72 | 0 | audit do1 |  | do1 |
 
-### seed 10: long / fault / bulk 0 / 日本語
+### seed 10: long / fault / bulk 0 / japanese
 
-可用 8/8、回数 18/18、再現 2/2、compile 1/1、堅牢 2/2、writer 1/1、検査 2/2、永続 1/1
+available 8/8、count 18/18、replay 2/2、compile 1/1、robust 2/2、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 15.5、丸ごと保存 15.5、保存待ち 25.001、待ちの基準 12.5
 
@@ -609,7 +609,7 @@
 
 ### seed 11: bulk / fault / bulk 0 / ascii
 
-可用 13/13、回数 27/27、再現 4/4、compile 3/3、堅牢 5/5、writer 1/1、検査 2/2、永続 1/1
+available 13/13、count 27/27、replay 4/4、compile 3/3、robust 5/5、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 14.5、丸ごと保存 14.5、保存待ち 12.5、待ちの基準 12.5
 
@@ -676,7 +676,7 @@
 
 ### seed 12: calm / rival / bulk 0 / ascii
 
-可用 13/13、回数 29/29、再現 4/4、compile 3/3、堅牢 4/4、writer 1/1、検査 2/2、永続 1/1
+available 13/13、count 29/29、replay 4/4、compile 3/3、robust 4/4、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 12.5、待ちの基準 12.5
 
@@ -756,9 +756,9 @@
 | 87 | 0 | boot do1 do |  |  |
 | 88 | 0 | audit do1 |  | do1 |
 
-### seed 13: crowd / rival / bulk 0 / 日本語
+### seed 13: crowd / rival / bulk 0 / japanese
 
-可用 14/14、回数 32/32、再現 2/2、compile 2/2、堅牢 4/4、writer 1/1、検査 2/2、永続 1/1
+available 14/14、count 32/32、replay 2/2、compile 2/2、robust 4/4、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 12.5、待ちの基準 0
 
@@ -829,7 +829,7 @@
 
 ### seed 14: long / rival / bulk 0 / ascii
 
-可用 14/14、回数 40/40、再現 2/2、compile 1/1、堅牢 1/1
+available 14/14、count 40/40、replay 2/2、compile 1/1、robust 1/1
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 0
 
@@ -908,9 +908,9 @@
 | 101 | 103338 | boot do1 do |  |  |
 | 102 | 103338 | audit do1 |  | do1 |
 
-### seed 15: bulk / rival / bulk 0 / 記号
+### seed 15: bulk / rival / bulk 0 / symbol
 
-可用 12/12、回数 28/28、再現 3/3、compile 2/2、堅牢 3/3、writer 1/1、検査 2/2、永続 1/1
+available 12/12、count 28/28、replay 3/3、compile 2/2、robust 3/3、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 12.5、待ちの基準 0
 
@@ -976,9 +976,9 @@
 | 73 | 0 | boot do1 do |  |  |
 | 74 | 0 | audit do1 |  | do1 |
 
-### seed 16: calm / restart / bulk 0 / 日本語
+### seed 16: calm / restart / bulk 0 / japanese
 
-可用 7/7、回数 17/17、再現 3/3、compile 2/2、堅牢 2/2
+available 7/7、count 17/17、replay 3/3、compile 2/2、robust 2/2
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 0
 
@@ -1024,9 +1024,9 @@
 | 53 | 0 | boot do1 do |  |  |
 | 54 | 0 | audit do1 |  | do1 |
 
-### seed 17: crowd / restart / bulk 0 / 日本語
+### seed 17: crowd / restart / bulk 0 / japanese
 
-可用 7/7、回数 17/17、再現 2/2、compile 2/2、堅牢 2/2
+available 7/7、count 17/17、replay 2/2、compile 2/2、robust 2/2
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 0
 
@@ -1069,7 +1069,7 @@
 
 ### seed 18: long / restart / bulk 0 / ascii
 
-可用 13/13、回数 31/31、再現 3/3、compile 2/2、堅牢 3/3、writer 1/1、検査 2/2、永続 1/1
+available 13/13、count 31/31、replay 3/3、compile 2/2、robust 3/3、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 25.001、待ちの基準 25
 
@@ -1122,7 +1122,7 @@
 
 ### seed 19: bulk / restart / bulk 0 / ascii
 
-可用 8/8、回数 22/22、再現 2/2、compile 1/1、堅牢 1/1
+available 8/8、count 22/22、replay 2/2、compile 1/1、robust 1/1
 
 費用 (GET 換算): 観測 1、丸ごと保存 1、保存待ち 0、待ちの基準 12.5
 
@@ -1168,9 +1168,9 @@
 | 53 | 0 | boot do1 do |  |  |
 | 54 | 0 | audit do1 |  | do1 |
 
-### seed 20: calm / none / bulk 1 / 日本語
+### seed 20: calm / none / bulk 1 / japanese
 
-可用 55/55、回数 75/75、再現 23/23、compile 21/21、堅牢 37/37、writer 8/8、検査 17/17、永続 8/8
+available 55/55、count 75/75、replay 23/23、compile 21/21、robust 37/37、writer 8/8、intact 17/17、durable 8/8
 
 費用 (GET 換算): 観測 101.621、丸ごと保存 101.621、保存待ち 100、待ちの基準 12.5
 
@@ -1256,9 +1256,9 @@
 | 93 | 0 | boot do1 do |  |  |
 | 94 | 0 | audit do1 |  | do1 |
 
-### seed 40: calm / none / bulk 2 / 日本語
+### seed 40: calm / none / bulk 2 / japanese
 
-可用 96/96、回数 118/118、再現 40/40、compile 38/38、堅牢 66/66、writer 19/19、検査 39/39、永続 19/19
+available 96/96、count 118/118、replay 40/40、compile 38/38、robust 66/66、writer 19/19、intact 39/39、durable 19/19
 
 費用 (GET 換算): 観測 241.03、丸ごと保存 243.281、保存待ち 237.5、待ちの基準 12.5
 
