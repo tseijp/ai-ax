@@ -101,7 +101,7 @@ const Popup = ({ kind }: { kind: string }) => (
 )
 
 const Paper = () => (
-        <grid.Grid className="h-[640px] rounded-xl border border-[#d9d9d9] bg-white" paper="bg-white">
+        <grid.Grid className="min-h-[240px] flex-1 rounded-xl border border-[#d9d9d9] bg-white" paper="bg-white">
                 <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRID, backgroundSize: `${SQUARE}px ${SQUARE}px` }} />
                 <Sheet.Letters className={LABEL} />
                 <Sheet.Heads className={`${CELL} bg-[#f1f1f1] font-medium text-[#5f6368]`} handle="z-10 w-[5px] cursor-col-resize hover:bg-[#4185f4]" />
@@ -120,8 +120,8 @@ const Console = () => {
         const [names = [], ...rows] = snap.result ?? []
         const onKey = (e: KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && grid.dispatch({ type: 'sql', text: e.currentTarget.value })
         return (
-                <div className="flex flex-col gap-2">
-                        <input placeholder="select name from sqlite_master" onKeyDown={onKey} className="h-9 rounded-md border border-[#d9d9d9] px-3 font-mono outline-none focus:border-[#4185f4]" />
+                <div className="flex max-h-[40%] shrink-0 flex-col gap-2 overflow-auto">
+                        <input placeholder="select name from sqlite_master" onKeyDown={onKey} className="h-9 shrink-0 rounded-md border border-[#d9d9d9] px-3 font-mono outline-none focus:border-[#4185f4]" />
                         {snap.note && <div className="text-[#c5221f]">{snap.note}</div>}
                         {snap.result && (
                                 <table className="border-collapse font-mono text-[12px]">
@@ -152,7 +152,7 @@ const Console = () => {
 }
 
 const App = () => (
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-4 p-6 text-[13px] text-[#1f1f21]">
+        <div className="mx-auto flex h-dvh max-w-[1280px] flex-col gap-4 p-6 text-[13px] text-[#1f1f21]">
                 <Band />
                 <Paper />
                 <Console />
