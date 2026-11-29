@@ -9,6 +9,7 @@ export const createState = ({ doc, id, send }: Input) => {
         let _state: State = { page: '', top: 1, skip: 0, left: 0, wide: PAPER, tall: ROWS, sel: null, edit: null, drag: null, menu: null, look: { by: '', desc: false, equal: null, search: '', shown: [] }, asked: null, want: '', got: '', result: null, note: '' }
         let _snap = {} as Snap
         let _seen = {} as Pick<Snap, 'styles' | 'marks' | 'fields' | 'rows' | 'head' | 'last' | 'shown'>
+        let _late: Event[] = []
         const _list = (name: string) => {
                 const rows: any[][] = []
                 for (let slot = 0; _view.has(`${name}/${slot}`); slot++) rows.push(_view.get(`${name}/${slot}`)!)
@@ -26,10 +27,11 @@ export const createState = ({ doc, id, send }: Input) => {
                 const found = _window()
                 const { shown } = _state.look
                 _seen = found.shown === '' && _seen.shown === _state.page ? _seen : found
+                _late = found.shown === '' ? _late : []
                 _snap = {
                         ..._state,
                         id,
-                        open: _wire.open(),
+                        open: [..._late, ..._wire.open()],
                         ..._seen,
                         shown: found.shown,
                         cols: _seen.fields.filter(([name, , kind]) => kind !== HIDDEN && (shown.length === 0 || shown.includes(name))),
@@ -48,7 +50,7 @@ export const createState = ({ doc, id, send }: Input) => {
                 patch,
                 snap: () => _snap,
                 send(op: Event, key: string | null, value: any) {
-                        const done = (result: any) => patch(key ? { [key]: value ?? result } : {})
+                        const done = (result: any) => (_snap.shown === '' && _late.push(op), patch(key ? { [key]: value ?? result } : {}))
                         const fail = (error: any) => patch({ note: String(error?.message ?? error) })
                         void _wire.send(op).then(done, fail)
                 },

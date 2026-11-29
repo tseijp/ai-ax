@@ -22,6 +22,12 @@ available 6/6、count 10/10、replay 3/3、compile 2/2、robust 3/3、writer 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 12.5、待ちの基準 12.5
 
+### wake.ts: server が hibernate から戻った後も、接続したままの client の表示に操作が反映される
+
+expect 7/7
+
+費用 (GET 換算): 観測 0、丸ごと保存 0、保存待ち 0、待ちの基準 0
+
 ## seed から作った scenario
 
 ### seed 0: calm / none / bulk 0 / japanese

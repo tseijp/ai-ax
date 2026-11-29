@@ -20,7 +20,7 @@
 │  │  │  └─ share  p/c  27 ▇▇
 │  │  ├─ executor  d/e  34 ▇▇
 │  │  │  ├─ dom  d/e  207 ▇▇▇▇▇▇▇▇▇  ← react
-│  │  │  ├─ state  d/e  63 ▇▇▇
+│  │  │  ├─ state  d/e  65 ▇▇▇
 │  │  │  │  └─ wire  d/e  19 ▇
 │  │  │  └─ share  p/e  23 ▇
 │  │  └─ share  p/o  126 ▇▇▇▇▇▇  ← yjs
@@ -145,7 +145,7 @@
 │  │  │  │  │  │  └─ codec  p/e  78 ▇▇▇▇
 │  │  │  │  │  └─ frame  p/e  15 ▇
 │  │  │  │  └─ guard  p/e  18 ▇  ← wa-sqlite
-│  │  │  ├─ tree  d/e  60 ▇▇▇  ← yjs
+│  │  │  ├─ tree  d/e  64 ▇▇▇  ← yjs
 │  │  │  └─ share  p/e  22 ▇
 │  │  └─ share  p/o  124 ▇▇▇▇▇  ← yjs
 │  └─ ui  d/o  3 ▇
@@ -203,7 +203,7 @@
 | kind | role | package | 行 | 分岐 (if と ?:) |
 | --- | --- | --- | --- | --- |
 | declarative | compiler | 60 | 2320 | 213 |
-| declarative | executor | 39 | 2310 | 220 |
+| declarative | executor | 39 | 2316 | 222 |
 | declarative | other | 17 | 907 | 45 |
 | procedural | compiler | 32 | 879 | 117 |
 | procedural | executor | 19 | 1041 | 168 |
@@ -211,10 +211,10 @@
 
 | area | package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
 | --- | --- | --- | --- | --- | --- |
-| client | 82 | 1967 | 1306 | 1100 | 1391 |
+| client | 82 | 1969 | 1306 | 1100 | 1393 |
 | core | 14 | 376 | 125 | 96 | 209 |
 | hono | 11 | 243 | 68 | 59 | 170 |
-| server | 48 | 1574 | 890 | 942 | 1005 |
+| server | 48 | 1578 | 890 | 942 | 1009 |
 | test | 29 | 1377 | 1170 | 1002 | 576 |
 | chore | 1 | 0 | 662 | 0 | 0 |
 | share | 1 | 0 | 580 | 0 | 0 |
