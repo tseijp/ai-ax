@@ -2,6 +2,7 @@ import { defineConfig } from 'tsdown/config'
 
 export default defineConfig({
         cwd: process.cwd(),
+        tsconfig: '../../../tsconfig.json',
         entry: {
                 index: 'src/index.tsx',
                 client: '../client/src/index.tsx',
@@ -12,7 +13,7 @@ export default defineConfig({
                 'server/ai': '../server/packages/ai/src/index.ts',
                 'server/db': '../server/packages/db/src/index.ts',
                 'server/ui': '../server/packages/ui/src/index.ts',
-                test: '../test/src/index.ts',
+                test: '../test/src/index.tsx',
                 chore: '../../procedural/chore/src/index.ts',
                 share: '../../procedural/share/src/index.ts',
         },
