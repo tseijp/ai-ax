@@ -18,7 +18,7 @@
 
 | 不変条件 | 観測 |
 | --- | --- |
-| boot stays within the declared limit of GET | a database whose schema pages lie outside the first chunk reads one more chunk on boot |
+| 起動の GET の回数は、宣言した上限を超えない | schema の page が先頭の chunk の外にある database は、起動で chunk を 1 つ多く読む |
 
 ## 入力の形
 
@@ -60,34 +60,34 @@
 
 | axis | step | 不変条件 | 成立の条件 |
 | --- | --- | --- | --- |
-| compile | send | the same input compiles to the same bytes | @ha = @hb |
-| replay | audit | the content equals an instance that was given the same inputs without faults | @sum = @pend |
-| replay | audit | the store holds the same bytes as the store of the twin | @d1 = @d2 |
-| replay | boot | what boots equals an instance that was given the same inputs without the store | @sum = @pure |
-| replay | recv | the same input returns what the fault-free twin returns | @ha = @hb |
-| replay | recv | the store holds the same bytes as the store of the twin | @d1 = @d2 |
-| durable | landing | what boots from a copy of the store after a save equals the content at that save | @sum = memo[$node.pend] |
-| atomic | boot | what boots from the store alone equals the store of the fault-free world or a save in flight | @tmp = true |
-| atomic | boot | what boots equals a confirmed save or a save in flight | @tmp = true |
-| atomic | recv | after an input refused by a fault the content is the state before or the state after | @now = @pend |
-| writer | landing | a PUT by a node that has not read the write of another node does not enter the store | memo[$node.seen] = @ver |
-| intact | audit | the node passes its own check | @fit.error = "" |
-| intact | landing | a copy of the store boots | @probe.error = "" |
-| intact | landing | a copy of the store passes its own check | @fit.error = "" |
-| robust | landing | no internal exception reaches the caller | @bad = false |
-| robust | recv | no internal exception reaches the caller | @bad = false |
-| available | boot | boot resolves when no fault was injected | @out.error = "" |
-| available | landing | a save resolves | @out.error != "pending" |
-| available | landing | a save resolves when no fault was injected and the node has read the latest | @out.error = "" |
-| available | recv | a call resolves | @out.error != "pending" |
-| count | boot | boot does not write to the store | @io.wrote = 0 |
-| count | boot | boot does not read the same range twice | @io.repeat = 0 |
-| count | boot | boot stays within the declared limit of GET | @io.get <= $bootMax |
-| count | landing | a save does not read the same range twice | @io.repeat = 0 |
-| count | landing | one save stays within the declared limit of PUT | @io.put <= $saveMax |
-| count | landing | a save without a change does not PUT | @io.put = 0 |
-| count | landing | a save whose content equals the last save does not PUT | @io.put = 0 |
-| count | recv | an input other than a save stays within the declared limit of PUT | @io.wrote <= $feedMax |
+| compile | send | 同じ入力は、2 回 compile しても同じ binary になる | @ha = @hb |
+| replay | audit | 内容は、障害無しで同じ入力を与えた instance の内容と一致する | @sum = @pend |
+| replay | audit | store の内容は、twin の store と byte 単位で一致する | @d1 = @d2 |
+| replay | boot | 起動した内容は、store を使わずに同じ入力を与えた instance の内容と一致する | @sum = @pure |
+| replay | recv | 同じ入力は、障害の無い twin と同じ結果を返す | @ha = @hb |
+| replay | recv | store の内容は、twin の store と byte 単位で一致する | @d1 = @d2 |
+| durable | landing | 保存後に store の copy から起動した内容は、保存した時点の内容と一致する | @sum = memo[$node.pend] |
+| atomic | boot | store だけから起動した内容は、障害の無い世界の store か、進行中の保存のどちらかと一致する | @tmp = true |
+| atomic | boot | 起動した内容は、確定済みの保存か、進行中の保存のどちらかと一致する | @tmp = true |
+| atomic | recv | 障害で失敗した入力の後の内容は、適用前か適用後のどちらかと一致する | @now = @pend |
+| writer | landing | 他の node の書き込みをまだ読んでいない node の PUT は、store に入らない | memo[$node.seen] = @ver |
+| intact | audit | 動いている node は、verify を通る | @fit.error = "" |
+| intact | landing | 保存後の store の copy から起動できる | @probe.error = "" |
+| intact | landing | 保存後の store の copy から起動した node は、verify を通る | @fit.error = "" |
+| robust | landing | TypeError などの内部の例外が、呼び出し側にそのまま出ない | @bad = false |
+| robust | recv | TypeError などの内部の例外が、呼び出し側にそのまま出ない | @bad = false |
+| available | boot | 障害を入れていなければ、起動は成功する | @out.error = "" |
+| available | landing | 保存は、制限時間内に成功か失敗のどちらかで返る | @out.error != "pending" |
+| available | landing | 障害を入れておらず、node が最新の store を読んでいる時、保存は成功する | @out.error = "" |
+| available | recv | 送った入力は、制限時間内に成功か失敗のどちらかで返る | @out.error != "pending" |
+| count | boot | 起動は store に何も書かない | @io.wrote = 0 |
+| count | boot | 起動は store の同じ範囲を 2 回読まない | @io.repeat = 0 |
+| count | boot | 起動の GET の回数は、宣言した上限を超えない | @io.get <= $bootMax |
+| count | landing | 保存は store の同じ範囲を 2 回読まない | @io.repeat = 0 |
+| count | landing | 保存 1 回の PUT の回数は、宣言した上限を超えない | @io.put <= $saveMax |
+| count | landing | 前の保存から成功した入力が無い時、保存は PUT しない | @io.put = 0 |
+| count | landing | 内容が直前の保存と同じ時、保存は PUT しない | @io.put = 0 |
+| count | recv | 保存以外の入力による PUT の回数は、宣言した上限を超えない | @io.wrote <= $feedMax |
 
 ## 状態空間
 
@@ -400,12 +400,12 @@
 57 hash    [@tmp.ok] ⇒ @pure
 58 differ  [@dump.ok, @tmp.ok] ⇒ @diff
 59 if      [@io.fail, "=", 0] → 61
-60 check   ["available", [@out.error, "=", ""], "boot resolves when no fault was injected", "", @out.error]
+60 check   ["available", [@out.error, "=", ""], "障害を入れていなければ、起動は成功する", "", @out.error]
 61 if      [@out.error, "=", ""] → 79
-62 check   ["count", [@io.wrote, "=", 0], "boot does not write to the store", "", @io]
-63 check   ["count", [@io.repeat, "=", 0], "boot does not read the same range twice", "", @io]
+62 check   ["count", [@io.wrote, "=", 0], "起動は store に何も書かない", "", @io]
+63 check   ["count", [@io.repeat, "=", 0], "起動は store の同じ範囲を 2 回読まない", "", @io]
 64 if      [$bootMax, ">=", 0] → 66
-65 check   ["count", [@io.get, "<=", $bootMax], "boot stays within the declared limit of GET", "", @io]
+65 check   ["count", [@io.get, "<=", $bootMax], "起動の GET の回数は、宣言した上限を超えない", "", @io]
 66 if      [$hasHome, "=", true] → 77
 67 if      [memo[$home.saved], "!=", null] → 77
 68 if      [$isVolatile, "=", true] → 102
@@ -413,12 +413,12 @@
 70 has     [memo[$home.saved], @firm] ⇒ @tmp
 71 if      [@firm, "=", @mate] → 73
 72 say     [true] ⇒ @tmp
-73 check   ["atomic", [@tmp, "=", true], "what boots from the store alone equals the store of the fault-free world or a save in flight", "", [@firm, @mate, memo[$home.saved]]]
+73 check   ["atomic", [@tmp, "=", true], "store だけから起動した内容は、障害の無い世界の store か、進行中の保存のどちらかと一致する", "", [@firm, @mate, memo[$home.saved]]]
 74 jump    → 77
 75 has     [memo[$home.saved], @sum] ⇒ @tmp
-76 check   ["atomic", [@tmp, "=", true], "what boots equals a confirmed save or a save in flight", "", [@sum, memo[$home.saved]]]
+76 check   ["atomic", [@tmp, "=", true], "起動した内容は、確定済みの保存か、進行中の保存のどちらかと一致する", "", [@sum, memo[$home.saved]]]
 77 if      [$hasPure, "=", true] → 79
-78 check   ["replay", [@sum, "=", @pure], "what boots equals an instance that was given the same inputs without the store", "", @diff]
+78 check   ["replay", [@sum, "=", @pure], "起動した内容は、store を使わずに同じ入力を与えた instance の内容と一致する", "", @diff]
 79 bill    ["boot", @io, @ls]
 80 reach   [@io.faults]
 81 set     [[$node, ".flying"], false]
@@ -493,7 +493,7 @@
 11 pause   [$lag]
 12 if      [memo[$node.open], "=", true] → 15
 13 if      [memo[$owner.open], "=", true] → 15
-14 check   ["compile", [@ha, "=", @hb], "the same input compiles to the same bytes", "", [@a, @b]]
+14 check   ["compile", [@ha, "=", @hb], "同じ入力は、2 回 compile しても同じ binary になる", "", [@a, @b]]
 ```
 
 ### recv
@@ -531,10 +531,10 @@
 29 if      [memo[$node.open], "=", true] → 48
 30 if      [memo[$owner.open], "=", true] → 48
 31 if      [@form, "!=", ""] → 48
-32 check   ["available", [@out.error, "!=", "pending"], "a call resolves", "", @form]
-33 check   ["robust", [@bad, "=", false], "no internal exception reaches the caller", "", @out.error]
+32 check   ["available", [@out.error, "!=", "pending"], "送った入力は、制限時間内に成功か失敗のどちらかで返る", "", @form]
+33 check   ["robust", [@bad, "=", false], "TypeError などの内部の例外が、呼び出し側にそのまま出ない", "", @out.error]
 34 if      [$feedMax, ">=", 0] → 36
-35 check   ["count", [@io.wrote, "<=", $feedMax], "an input other than a save stays within the declared limit of PUT", "", @io]
+35 check   ["count", [@io.wrote, "<=", $feedMax], "保存以外の入力による PUT の回数は、宣言した上限を超えない", "", @io]
 36 if      [memo[$owner.sync], "=", true] → 48
 37 if      [@out.error, "!=", "pending"] → 48
 38 if      [@io.fail, "=", 0] → 47
@@ -542,11 +542,11 @@
 40 if      [memo[$node.loose], "=", ""] → 44
 41 hash    [@out] ⇒ @ha
 42 hash    [@twin] ⇒ @hb
-43 check   ["replay", [@ha, "=", @hb], "the same input returns what the fault-free twin returns", "", [@form, @out, @twin]]
+43 check   ["replay", [@ha, "=", @hb], "同じ入力は、障害の無い twin と同じ結果を返す", "", [@form, @out, @twin]]
 44 if      [$hasMirror, "=", true] → 48
-45 check   ["replay", [@d1, "=", @d2], "the store holds the same bytes as the store of the twin", "", [@d1, @d2]]
+45 check   ["replay", [@d1, "=", @d2], "store の内容は、twin の store と byte 単位で一致する", "", [@d1, @d2]]
 46 jump    → 48
-47 check   ["atomic", [@now, "=", @pend], "after an input refused by a fault the content is the state before or the state after", "", [@form, @out.error]]
+47 check   ["atomic", [@now, "=", @pend], "障害で失敗した入力の後の内容は、適用前か適用後のどちらかと一致する", "", [@form, @out.error]]
 48 if      [memo[$node.open], "=", true] → 75
 49 if      [memo[$owner.open], "=", true] → 75
 50 if      [@form, "!=", ""] → 75
@@ -644,28 +644,28 @@
 15 call    [$ref, $vm, "dump", null] ⇒ @tmp
 16 differ  [@dump.ok, @tmp.ok] ⇒ @diff
 17 if      [memo[$node.flying], "=", true] → 40
-18 check   ["available", [@out.error, "!=", "pending"], "a save resolves", "", @out]
-19 check   ["robust", [@bad, "=", false], "no internal exception reaches the caller", "", @out.error]
-20 check   ["count", [@io.repeat, "=", 0], "a save does not read the same range twice", "", @io]
+18 check   ["available", [@out.error, "!=", "pending"], "保存は、制限時間内に成功か失敗のどちらかで返る", "", @out]
+19 check   ["robust", [@bad, "=", false], "TypeError などの内部の例外が、呼び出し側にそのまま出ない", "", @out.error]
+20 check   ["count", [@io.repeat, "=", 0], "保存は store の同じ範囲を 2 回読まない", "", @io]
 21 if      [$saveMax, ">=", 0] → 23
-22 check   ["count", [@io.put, "<=", $saveMax], "one save stays within the declared limit of PUT", "", @io]
+22 check   ["count", [@io.put, "<=", $saveMax], "保存 1 回の PUT の回数は、宣言した上限を超えない", "", @io]
 23 if      [$isVolatile, "=", false] → 27
 24 if      [memo[$owner.wrote], "=", 0] → 27
 25 if      [@out.error, "=", ""] → 27
-26 check   ["count", [@io.put, "=", 0], "a save without a change does not PUT", "", @io]
+26 check   ["count", [@io.put, "=", 0], "前の保存から成功した入力が無い時、保存は PUT しない", "", @io]
 27 if      [memo[$node.same], "=", true] → 31
 28 if      [memo[$owner.sync], "=", true] → 31
 29 if      [@out.error, "=", ""] → 31
-30 check   ["count", [@io.put, "=", 0], "a save whose content equals the last save does not PUT", "", @io]
+30 check   ["count", [@io.put, "=", 0], "内容が直前の保存と同じ時、保存は PUT しない", "", @io]
 31 if      [@io.fail, "=", 0] → 34
 32 if      [memo[$node.seen], "=", @ver] → 34
-33 check   ["available", [@out.error, "=", ""], "a save resolves when no fault was injected and the node has read the latest", "", @out.error]
+33 check   ["available", [@out.error, "=", ""], "障害を入れておらず、node が最新の store を読んでいる時、保存は成功する", "", @out.error]
 34 if      [@io.wrote, ">", 0] → 40
-35 check   ["writer", [memo[$node.seen], "=", @ver], "a PUT by a node that has not read the write of another node does not enter the store", "", [memo[$node.seen], @ver]]
-36 check   ["intact", [@probe.error, "=", ""], "a copy of the store boots", "", @probe.error]
-37 check   ["intact", [@fit.error, "=", ""], "a copy of the store passes its own check", "", @fit]
+35 check   ["writer", [memo[$node.seen], "=", @ver], "他の node の書き込みをまだ読んでいない node の PUT は、store に入らない", "", [memo[$node.seen], @ver]]
+36 check   ["intact", [@probe.error, "=", ""], "保存後の store の copy から起動できる", "", @probe.error]
+37 check   ["intact", [@fit.error, "=", ""], "保存後の store の copy から起動した node は、verify を通る", "", @fit]
 38 if      [memo[$owner.sync], "=", true] → 40
-39 check   ["durable", [@sum, "=", memo[$node.pend]], "what boots from a copy of the store after a save equals the content at that save", "", @diff]
+39 check   ["durable", [@sum, "=", memo[$node.pend]], "保存後に store の copy から起動した内容は、保存した時点の内容と一致する", "", @diff]
 40 if      [memo[$node.flying], "=", true] → 75
 41 set     [[$node, ".flying"], false]
 42 bill    ["flush", @io, @ls]
@@ -723,12 +723,12 @@
 13 digest  [$twinMirror] ⇒ @d2
 14 if      [memo[$node.open], "=", true] → 22
 15 if      [memo[$owner.open], "=", true] → 22
-16 check   ["intact", [@fit.error, "=", ""], "the node passes its own check", "", @fit]
+16 check   ["intact", [@fit.error, "=", ""], "動いている node は、verify を通る", "", @fit]
 17 if      [memo[$owner.sync], "=", true] → 22
 18 if      [$ref, "!=", ""] → 20
-19 check   ["replay", [@sum, "=", @pend], "the content equals an instance that was given the same inputs without faults", "", @diff]
+19 check   ["replay", [@sum, "=", @pend], "内容は、障害無しで同じ入力を与えた instance の内容と一致する", "", @diff]
 20 if      [$hasMirror, "=", true] → 22
-21 check   ["replay", [@d1, "=", @d2], "the store holds the same bytes as the store of the twin", "", [@d1, @d2]]
+21 check   ["replay", [@d1, "=", @d2], "store の内容は、twin の store と byte 単位で一致する", "", [@d1, @d2]]
 ```
 
 ### settle

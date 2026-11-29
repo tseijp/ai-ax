@@ -25,6 +25,11 @@ export const createTree = (doc: Y.Doc) => {
                 if (!(event.transaction.origin instanceof Y.UndoManager)) return
                 event.keysChanged.forEach((key) => _edit.has(key) && _echo.push({ type: 'echo', key, value: _edit.get(key) }))
         })
+        // @NOTE hibernate で作り直された server は _kept を失う。client の同期で届く古い window の view は誰も更新しないので消し、client に window を再要求させる。再現は projects/test/hand/wake.ts (#44)
+        _view.observe((event) => {
+                if (event.transaction.local) return
+                doc.transact(() => event.keysChanged.forEach((key) => _kept.has(key.slice(0, key.lastIndexOf('/'))) || _view.delete(key)))
+        })
         return {
                 view(name: string, rows: any[][]) {
                         doc.transact(() => {
