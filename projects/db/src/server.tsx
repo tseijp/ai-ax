@@ -17,7 +17,6 @@ export class DbServer extends YServer {
         }
         async onSave() {
                 await this.db.run({ type: 'save' })
-                console.log("SAVED") // @TODO REMOVE
         }
         async onRequest(request: Request): Promise<Response> {
                 const op = (await request.json()) as any
