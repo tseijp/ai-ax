@@ -1,4 +1,4 @@
-import { leftsOf, textAt, widthsOf } from '@ai-ax/client-db-share'
+import { heldAt, leftsOf, textAt, widthsOf } from '@ai-ax/client-db-share'
 import type { Snap } from '@ai-ax/client-db-share'
 
 const _clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value))
@@ -22,7 +22,7 @@ export const toText = (snap: Snap): string => {
 
 export const toMarks = (snap: Snap): any[][] => {
         const target = toTarget(snap)
-        return (target && snap.marks[`${target.row}/${target.col}`]) || []
+        return (target && (heldAt(snap, { type: 'cell', row: target.row, col: target.col })?.marks ?? snap.marks[`${target.row}/${target.col}`])) || []
 }
 
 export const toMoved = (snap: Snap, dx: number, dy: number): [slot: number, index: number] | null => {

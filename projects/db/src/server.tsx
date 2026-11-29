@@ -1,6 +1,7 @@
 import { YServer } from 'y-partyserver'
 import wasm from 'wa-sqlite/dist/wa-sqlite-async.wasm'
 import { createDb, r2Store } from 'ai-ax/server/db'
+import { clockOf } from 'ai-ax/share'
 
 const HIDDEN = '.ax'
 
@@ -20,8 +21,8 @@ export class DbServer extends YServer {
         async onRequest(request: Request): Promise<Response> {
                 const op = (await request.json()) as any
                 return this.db.run(op).then(
-                        (value) => Response.json({ value: value ?? null }),
-                        (error) => Response.json({ error: String(error?.message ?? error) }),
+                        (value) => Response.json({ value: value ?? null, at: clockOf(this.document) }),
+                        (error) => Response.json({ error: String(error?.message ?? error), at: clockOf(this.document) }),
                 )
         }
 }

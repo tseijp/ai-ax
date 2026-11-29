@@ -20,10 +20,10 @@
 │  │  │  └─ share  p/c  27 ▇▇
 │  │  ├─ executor  d/e  34 ▇▇
 │  │  │  ├─ dom  d/e  207 ▇▇▇▇▇▇▇▇▇  ← react
-│  │  │  ├─ state  d/e  61 ▇▇▇
-│  │  │  │  └─ wire  d/e  16 ▇
+│  │  │  ├─ state  d/e  63 ▇▇▇
+│  │  │  │  └─ wire  d/e  19 ▇
 │  │  │  └─ share  p/e  23 ▇
-│  │  └─ share  p/o  123 ▇▇▇▇▇  ← yjs
+│  │  └─ share  p/o  126 ▇▇▇▇▇▇  ← yjs
 │  └─ ui  d/o  11 ▇
 │     ├─ chat  d/o  31 ▇▇
 │     │  ├─ compiler  d/c  10 ▇
@@ -195,29 +195,29 @@
 ├─ chore  p/o  662 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← ${dep} ${scope} ,
                 fence(strays(found)),
                  [^
-└─ share  p/o  564 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+└─ share  p/o  580 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← yjs
 ```
 
 ## 行数と分岐
 
 | kind | role | package | 行 | 分岐 (if と ?:) |
 | --- | --- | --- | --- | --- |
-| declarative | compiler | 60 | 2320 | 212 |
-| declarative | executor | 39 | 2305 | 219 |
+| declarative | compiler | 60 | 2320 | 213 |
+| declarative | executor | 39 | 2310 | 220 |
 | declarative | other | 17 | 907 | 45 |
 | procedural | compiler | 32 | 879 | 117 |
 | procedural | executor | 19 | 1041 | 168 |
-| procedural | other | 19 | 2862 | 274 |
+| procedural | other | 19 | 2881 | 274 |
 
 | area | package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
 | --- | --- | --- | --- | --- | --- |
-| client | 82 | 1962 | 1303 | 1100 | 1386 |
+| client | 82 | 1967 | 1306 | 1100 | 1391 |
 | core | 14 | 376 | 125 | 96 | 209 |
 | hono | 11 | 243 | 68 | 59 | 170 |
 | server | 48 | 1574 | 890 | 942 | 1005 |
 | test | 29 | 1377 | 1170 | 1002 | 576 |
 | chore | 1 | 0 | 662 | 0 | 0 |
-| share | 1 | 0 | 564 | 0 | 0 |
+| share | 1 | 0 | 580 | 0 | 0 |
 
 ## import される本数の上位
 

@@ -1,4 +1,4 @@
-import { BATCH, WIDE, textAt } from '@ai-ax/client-db-share'
+import { BATCH, textAt } from '@ai-ax/client-db-share'
 import { IDLE as _IDLE, clip as _clip, send as _send, state as _state } from '@ai-ax/client-db-compiler-share'
 import { toGrid, toLine, toMarks, toTarget, toText, toToggled } from '@ai-ax/client-db-compiler-plan-cursor'
 import { toName, toNames, toNext, toUnique } from '@ai-ax/client-db-compiler-plan-name'
@@ -91,7 +91,7 @@ export const write: Record<string, (event: Event, snap: Snap) => Code[]> = {
                 const cells = toGrid(text ?? '').flatMap((line, dy) => line.map((value, dx): [number | undefined, string | undefined, string] => [snap.rows[slot + dy]?.[0], snap.cols[index + dx]?.[0], value]))
                 return [...cells.filter(([row, col]) => !!row && col !== undefined).map(([row, col, value]) => _cell(snap, row!, col!, value)), _state({ menu: null })]
         },
-        resize: ({ index, width }, snap) => [_state({ drag: null }), ..._style(snap, 0, index, 'width', String(Math.max(1, Math.min(WIDE, width))))],
+        resize: ({ index }, snap) => [...(snap.drag?.[0] === index ? _style(snap, 0, index, 'width', String(snap.drag[1])) : []), _state({ drag: null })],
         kind: ({ index, kind, options }, snap) => [..._style(snap, 0, index, 'kind', kind === 'text' ? null : kind), ...(options === undefined ? [] : _style(snap, 0, index, 'options', options === null ? null : JSON.stringify(options))), _state({ menu: null })],
         fill: ({ value }, snap) => {
                 const target = toTarget(snap)
