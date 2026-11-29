@@ -4,6 +4,12 @@
 
 ## 手書きの scenario
 
+### resize.ts: 操作の返事と view の更新がどちらの順で届いても、列の幅は 1 回で変わる
+
+expect 3/3
+
+費用 (GET 換算): 観測 0、丸ごと保存 0、保存待ち 0、待ちの基準 0
+
 ### same.ts: 同じ値を書き直した後の保存は PUT しない
 
 available 22/22、count 28/28、replay 9/9、compile 7/7、robust 14/14、writer 3/3、intact 7/7、durable 3/3

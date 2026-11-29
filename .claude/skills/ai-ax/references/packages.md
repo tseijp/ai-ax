@@ -195,7 +195,7 @@
 ├─ chore  p/o  662 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← ${dep} ${scope} ,
                 fence(strays(found)),
                  [^
-└─ share  p/o  564 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+└─ share  p/o  580 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← yjs
 ```
 
 ## 行数と分岐
@@ -207,7 +207,7 @@
 | declarative | other | 17 | 907 | 45 |
 | procedural | compiler | 32 | 879 | 117 |
 | procedural | executor | 19 | 1041 | 168 |
-| procedural | other | 19 | 2865 | 274 |
+| procedural | other | 19 | 2881 | 274 |
 
 | area | package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
 | --- | --- | --- | --- | --- | --- |
@@ -217,7 +217,7 @@
 | server | 48 | 1574 | 890 | 942 | 1005 |
 | test | 29 | 1377 | 1170 | 1002 | 576 |
 | chore | 1 | 0 | 662 | 0 | 0 |
-| share | 1 | 0 | 564 | 0 | 0 |
+| share | 1 | 0 | 580 | 0 | 0 |
 
 ## import される本数の上位
 

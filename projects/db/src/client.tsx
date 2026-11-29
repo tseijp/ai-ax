@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client'
 import * as Y from 'yjs'
 import YProvider from 'y-partyserver/provider'
 import { SQUARE, Sheet, createGrid } from 'ai-ax/client/db'
+import { reached } from 'ai-ax/share'
 import './style.css'
 import type { KeyboardEvent, MouseEvent } from 'react'
+import type { Clock } from 'ai-ax/share'
 
 type Event = { type: string; [key: string]: any }
 
@@ -16,8 +18,8 @@ const doc = new Y.Doc()
 
 const send = (op: object) =>
         fetch('/api/op', { method: 'POST', body: JSON.stringify(op) })
-                .then((res) => res.json() as Promise<{ value?: any; error?: string }>)
-                .then((out) => (out.error ? Promise.reject(new Error(out.error)) : out.value))
+                .then((res) => res.json() as Promise<{ value?: any; error?: string; at: Clock }>)
+                .then((out) => reached(doc, out.at).then(() => (out.error ? Promise.reject(new Error(out.error)) : out.value)))
 
 const grid = createGrid({ doc, id: `u${doc.clientID}`, send })
 
