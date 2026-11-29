@@ -145,7 +145,7 @@
 │  │  │  │  │  │  └─ codec  p/e  78 ▇▇▇▇
 │  │  │  │  │  └─ frame  p/e  15 ▇
 │  │  │  │  └─ guard  p/e  18 ▇  ← wa-sqlite
-│  │  │  ├─ tree  d/e  64 ▇▇▇  ← yjs
+│  │  │  ├─ tree  d/e  65 ▇▇▇  ← yjs
 │  │  │  └─ share  p/e  22 ▇
 │  │  └─ share  p/o  124 ▇▇▇▇▇  ← yjs
 │  └─ ui  d/o  3 ▇
@@ -177,7 +177,7 @@
 │  │  │  ├─ book  d/c  83 ▇▇▇▇
 │  │  │  │  ├─ boot  d/c  52 ▇▇▇
 │  │  │  │  └─ land  d/c  58 ▇▇▇
-│  │  │  ├─ rule  d/c  114 ▇▇▇▇▇
+│  │  │  ├─ rule  d/c  116 ▇▇▇▇▇
 │  │  │  └─ share  p/c  44 ▇▇
 │  │  └─ share  p/c  46 ▇▇
 │  ├─ executor  d/e  98 ▇▇▇▇
@@ -202,8 +202,8 @@
 
 | kind | role | package | 行 | 分岐 (if と ?:) |
 | --- | --- | --- | --- | --- |
-| declarative | compiler | 60 | 2320 | 213 |
-| declarative | executor | 39 | 2316 | 222 |
+| declarative | compiler | 60 | 2322 | 213 |
+| declarative | executor | 39 | 2317 | 222 |
 | declarative | other | 17 | 907 | 45 |
 | procedural | compiler | 32 | 879 | 117 |
 | procedural | executor | 19 | 1041 | 168 |
@@ -214,8 +214,8 @@
 | client | 82 | 1969 | 1306 | 1100 | 1393 |
 | core | 14 | 376 | 125 | 96 | 209 |
 | hono | 11 | 243 | 68 | 59 | 170 |
-| server | 48 | 1578 | 890 | 942 | 1009 |
-| test | 29 | 1377 | 1170 | 1002 | 576 |
+| server | 48 | 1579 | 890 | 942 | 1010 |
+| test | 29 | 1379 | 1170 | 1004 | 576 |
 | chore | 1 | 0 | 662 | 0 | 0 |
 | share | 1 | 0 | 580 | 0 | 0 |
 
