@@ -52,6 +52,7 @@ export interface State {
 
 export interface Snap extends State {
         id: string
+        open: Event[]
         pages: string[]
         fields: Col[]
         cols: Col[]

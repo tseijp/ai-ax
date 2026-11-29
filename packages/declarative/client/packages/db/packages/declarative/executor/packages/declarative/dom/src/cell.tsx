@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo } from 'react'
 import { dragEvent } from '@ai-ax/share'
-import { SQUARE, spanOf, textAt } from '@ai-ax/client-db-share'
+import { SQUARE, heldAt, spanOf, textAt } from '@ai-ax/client-db-share'
 import { boxOf, spansOf } from '@ai-ax/client-db-executor-share'
 import type { ReactNode } from 'react'
 import type { Dispatch, Snap } from '@ai-ax/client-db-share'
@@ -33,7 +33,7 @@ const _fieldOf = (snap: Snap, index: number): Field => ({ name: snap.cols[index]
 const _spotOf = (snap: Snap, slot: number, index: number): Spot => {
         const field = _fieldOf(snap, index)
         const row: number = snap.rows[slot][0]
-        return { ...field, row, slot, text: textAt(snap, slot, field.name), marks: snap.marks[`${row}/${field.name}`] ?? [], fill: snap.styles[`${row}/${field.name}/fill`] ?? '', isPicked: snap.sel?.[0] === slot && snap.sel?.[1] === index }
+        return { ...field, row, slot, text: textAt(snap, slot, field.name), marks: heldAt(snap, { type: 'cell', row, col: field.name })?.marks ?? snap.marks[`${row}/${field.name}`] ?? [], fill: snap.styles[`${row}/${field.name}/fill`] ?? '', isPicked: snap.sel?.[0] === slot && snap.sel?.[1] === index }
 }
 
 const _events = (dispatch: Dispatch, kind: string, slot: number, index: number) => ({
@@ -100,5 +100,5 @@ export const Editor = ({ className }: Props) => {
         const { snap, dispatch } = useGrid()
         const onType = (e: any) => void dispatch({ type: 'type', text: e.currentTarget.value, start: e.currentTarget.selectionStart ?? 0, stop: e.currentTarget.selectionEnd ?? 0 })
         if (!snap.sel || !snap.edit || !snap.cols[snap.sel[1]]) return null
-        return <input autoFocus data-part="editor" value={snap.edit.text} onChange={onType} onSelect={onType} onBlur={() => void dispatch({ type: 'commit', dx: 0, dy: 0 })} className={className} style={boxOf(snap, snap.sel[0], snap.sel[1])} />
+        return <input autoFocus data-part="editor" value={snap.edit.text} onChange={onType} onSelect={onType} onBlur={() => void dispatch({ type: 'commit', dx: 0, dy: 0 })} className={className} style={{ ...boxOf(snap, snap.sel[0], snap.sel[1]), background: snap.styles[`${snap.rows[snap.sel[0]]?.[0]}/${snap.cols[snap.sel[1]][0]}/fill`] || undefined }} />
 }

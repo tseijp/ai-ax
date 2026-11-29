@@ -11,8 +11,6 @@ export const send = (op: Event, key: string | null = null, value: any = null): C
 
 export const clip = (text: string): Code => ins(OP.clip, text)
 
-export const after = (patch: Partial<State>): Code => ins(OP.after, patch)
-
 export const wantOf = (snap: Snap): Event | null => {
         const { id, page, look, left, wide, tall, top, skip } = snap
         const isKnown = snap.shown === page

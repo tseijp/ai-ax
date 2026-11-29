@@ -18,6 +18,6 @@ export const FIT = [4, 190]
 
 export const HIDDEN = 'hidden'
 
-export const OPS = ['state', 'send', 'clip', 'after']
+export const OPS = ['state', 'send', 'clip']
 
 export const OP: Record<string, number> = Object.fromEntries(OPS.map((name, at) => [name, at]))

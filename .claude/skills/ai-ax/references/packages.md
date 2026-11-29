@@ -17,13 +17,13 @@
 │  │  │  │  ├─ write  d/c  2 ▇
 │  │  │  │  ├─ cursor  p/c  54 ▇▇▇
 │  │  │  │  └─ name  p/c  22 ▇
-│  │  │  └─ share  p/c  29 ▇▇
-│  │  ├─ executor  d/e  35 ▇▇
+│  │  │  └─ share  p/c  27 ▇▇
+│  │  ├─ executor  d/e  34 ▇▇
 │  │  │  ├─ dom  d/e  207 ▇▇▇▇▇▇▇▇▇  ← react
-│  │  │  ├─ state  d/e  61 ▇▇▇
-│  │  │  │  └─ wire  d/e  16 ▇
+│  │  │  ├─ state  d/e  63 ▇▇▇
+│  │  │  │  └─ wire  d/e  19 ▇
 │  │  │  └─ share  p/e  23 ▇
-│  │  └─ share  p/o  123 ▇▇▇▇▇  ← yjs
+│  │  └─ share  p/o  126 ▇▇▇▇▇▇  ← yjs
 │  └─ ui  d/o  11 ▇
 │     ├─ chat  d/o  31 ▇▇
 │     │  ├─ compiler  d/c  10 ▇
@@ -203,15 +203,15 @@
 | kind | role | package | 行 | 分岐 (if と ?:) |
 | --- | --- | --- | --- | --- |
 | declarative | compiler | 60 | 2320 | 213 |
-| declarative | executor | 39 | 2306 | 219 |
+| declarative | executor | 39 | 2310 | 220 |
 | declarative | other | 17 | 907 | 45 |
-| procedural | compiler | 32 | 881 | 117 |
+| procedural | compiler | 32 | 879 | 117 |
 | procedural | executor | 19 | 1041 | 168 |
-| procedural | other | 19 | 2862 | 274 |
+| procedural | other | 19 | 2865 | 274 |
 
 | area | package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
 | --- | --- | --- | --- | --- | --- |
-| client | 82 | 1963 | 1305 | 1102 | 1387 |
+| client | 82 | 1967 | 1306 | 1100 | 1391 |
 | core | 14 | 376 | 125 | 96 | 209 |
 | hono | 11 | 243 | 68 | 59 | 170 |
 | server | 48 | 1574 | 890 | 942 | 1005 |
