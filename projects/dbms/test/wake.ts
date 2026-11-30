@@ -5,7 +5,7 @@ import { test } from 'ai-ax/test'
 import { textAt, widthsOf } from '@ai-ax/client-db-share'
 import { createHost, envOf, install } from '@ai-ax/test-node-host'
 import { createPeer } from '@ai-ax/test-node-peer'
-import { DbServer } from '../../db/src/server.tsx'
+import { DbServer } from '../src/server.tsx'
 
 const t = test({}).start({ send: () => null, title: 'server が hibernate から戻った後も、接続したままの client の表示に操作が反映される' })
 const pause = (ms: number) => t.pause(ms)
@@ -20,9 +20,20 @@ install()
 t.tame()
 void host.start()
 const { webSocket } = (await host.request(new Request('http://demo/?_pk=me', { headers: { Upgrade: 'websocket' } }))) as any
-webSocket.other.listen((data: any) => host.message(webSocket.other, data), () => undefined)
+webSocket.other.listen(
+        (data: any) => host.message(webSocket.other, data),
+        () => undefined,
+)
 createPeer(Y, near, webSocket, (job: () => any) => job())
-await post({ type: 'import', page: 'p', names: ['a', 'b'], rows: [['1', '2'], ['3', '4']] })
+await post({
+        type: 'import',
+        page: 'p',
+        names: ['a', 'b'],
+        rows: [
+                ['1', '2'],
+                ['3', '4'],
+        ],
+})
 const grid = createGrid({ doc: near, id: 'me', send })
 const look = () => {
         const snap: any = grid.snap()
@@ -47,10 +58,24 @@ await sleep(true)
 await expect(await act(write('x')), 'page p cols 2 rows 2 cell "x" width 4', '同期の後に cell を書くと反映される')
 await expect(await act([{ type: 'add', kind: 'row' }]), 'page p cols 2 rows 3 cell "x" width 4', '行の追加が反映される')
 await expect(await act([{ type: 'add', kind: 'col' }]), 'page p cols 3 rows 3 cell "x" width 4', '列の追加が反映される')
-await expect(await act([{ type: 'drag', index: 0, width: 9 }, { type: 'resize', index: 0 }]), 'page p cols 3 rows 3 cell "x" width 9', '列の幅の変更が反映される')
+await expect(
+        await act([
+                { type: 'drag', index: 0, width: 9 },
+                { type: 'resize', index: 0 },
+        ]),
+        'page p cols 3 rows 3 cell "x" width 9',
+        '列の幅の変更が反映される',
+)
 await sleep(false)
 await expect(await act(write('y')), 'page p cols 3 rows 3 cell "y" width 9', '起こした操作そのものが cell の書き込みでも反映される')
 await sleep(false)
-await expect(await act([{ type: 'pick', slot: 0, index: 2 }, { type: 'remove', kind: 'col' }]), 'page p cols 2 rows 3 cell "y" width 9', '起こした操作そのものが列の削除でも反映される')
+await expect(
+        await act([
+                { type: 'pick', slot: 0, index: 2 },
+                { type: 'remove', kind: 'col' },
+        ]),
+        'page p cols 2 rows 3 cell "y" width 9',
+        '起こした操作そのものが列の削除でも反映される',
+)
 
 export default await t.done()

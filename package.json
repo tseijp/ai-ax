@@ -7,14 +7,16 @@
         "type": "module",
         "sideEffects": false,
         "scripts": {
-                "chore": "pnpx tsx packages/procedural/chore/src/cli.ts",
-                "skill": "pnpx tsx packages/procedural/chore/src/cli.ts docs .claude/skills/ai-ax/scripts/docs.ts",
-                "dev": "cd projects/demo && pnpm run dev",
+                "dev": "pnpm run dev:dbms",
+                "dev:dbms": "cd projects/dbms && pnpm exec vite",
+                "dev:demo": "cd projects/demo && pnpm exec vite",
                 "build": "cd packages/declarative/core && pnpm exec tsdown",
                 "pub": "cd packages/declarative/core && npm publish",
                 "ls": "cd packages/declarative/core && npm publish --dry-run",
                 "mmd": "cd packages/declarative/core && npm run mmd",
-                "pkg": "pnpx tsx packages/procedural/chore/src/cli.ts pkg .claude/skills/ai-ax/scripts/pkg.ts"
+                "chore": "pnpx tsx packages/procedural/chore/src/cli.ts",
+                "pkg": "pnpx tsx packages/procedural/chore/src/cli.ts pkg .claude/skills/ai-ax/scripts/pkg.ts",
+                "skill": "pnpx tsx packages/procedural/chore/src/cli.ts docs .claude/skills/ai-ax/scripts/docs.ts"
         },
         "workspaces": [
                 "packages/*",

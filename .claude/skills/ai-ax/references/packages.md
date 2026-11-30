@@ -55,6 +55,7 @@
 │     │  │  │  └─ rows  p/e  100 ▇▇▇▇
 │     │  │  ├─ route  d/e  55 ▇▇▇
 │     │  │  └─ gesture  p/e  253 ▇▇▇▇▇▇▇▇▇▇▇  ← )
+        return from === null || from.split(
 │     │  └─ share  p/o  76 ▇▇▇▇
 │     ├─ excel  d/o  19 ▇
 │     │  ├─ compiler  d/c  9 ▇
