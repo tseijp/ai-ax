@@ -1,7 +1,6 @@
 {
         "name": "@ai-ax/server-ui-drive-executor-tree-entry",
-        "private": true,
         "type": "module",
         "exports": "./src/index.ts",
-        "dependencies": {}
+        "devDependencies": {}
 }

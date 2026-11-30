@@ -123,7 +123,6 @@ const Console = () => {
         const onKey = (e: KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && grid.dispatch({ type: 'sql', text: e.currentTarget.value })
         return (
                 <div className="flex max-h-[40%] shrink-0 flex-col gap-2 overflow-auto">
-                        <input placeholder="select name from sqlite_master" onKeyDown={onKey} className="h-9 shrink-0 rounded-md border border-[#d9d9d9] px-3 font-mono outline-none focus:border-[#4185f4]" />
                         {snap.note && <div className="text-[#c5221f]">{snap.note}</div>}
                         {snap.result && (
                                 <table className="border-collapse font-mono text-[12px]">
@@ -149,6 +148,7 @@ const Console = () => {
                                         </tbody>
                                 </table>
                         )}
+                        <input placeholder="select name from sqlite_master" onKeyDown={onKey} className="h-9 shrink-0 rounded-md border border-[#d9d9d9] px-3 font-mono outline-none focus:border-[#4185f4]" />
                 </div>
         )
 }

@@ -1,7 +1,6 @@
 {
         "name": "@ai-ax/client-ui-excel-share",
-        "private": true,
         "type": "module",
         "exports": "./src/index.ts",
-        "dependencies": {}
+        "devDependencies": {}
 }

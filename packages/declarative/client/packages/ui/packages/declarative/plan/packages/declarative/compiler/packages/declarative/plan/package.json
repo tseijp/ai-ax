@@ -1,9 +1,8 @@
 {
         "name": "@ai-ax/client-ui-plan-compiler-plan",
-        "private": true,
         "type": "module",
         "exports": "./src/index.tsx",
-        "dependencies": {
+        "devDependencies": {
                 "@ai-ax/client-ui-plan-compiler-plan-date": "workspace:*"
         }
 }
