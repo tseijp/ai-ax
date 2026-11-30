@@ -1,0 +1,119 @@
+{
+        "author": "tseijp",
+        "version": "0.28.1",
+        "license": "MIT",
+        "description": "AI Agent Experience (AI/AX) library for Hono + Cloudflare. One act surface for both human UI/UX and LLM MCP tools, with authentication, authorization, realtime sync and Claude API relay.",
+        "keywords": ["auth", "claude", "dbms", "hono", "llm", "mcp", "replica", "sqlite", "yjs"],
+        "repository": {
+                "type": "git",
+                "url": "https://github.com/tseijp/ai-ax.git",
+                "directory": "packages/declarative/core"
+        },
+        "sideEffects": false,
+        "exports": {
+                ".": {
+                        "types": "./dist/index.d.ts",
+                        "default": "./dist/index.js"
+                },
+                "./client": {
+                        "types": "./dist/client.d.ts",
+                        "default": "./dist/client.js"
+                },
+                "./server": {
+                        "types": "./dist/server.d.ts",
+                        "default": "./dist/server.js"
+                },
+                "./hono": {
+                        "types": "./dist/hono.d.ts",
+                        "default": "./dist/hono.js"
+                },
+                "./client/db": {
+                        "types": "./dist/client/db.d.ts",
+                        "default": "./dist/client/db.js"
+                },
+                "./client/ui": {
+                        "types": "./dist/client/ui.d.ts",
+                        "default": "./dist/client/ui.js"
+                },
+                "./server/ai": {
+                        "types": "./dist/server/ai.d.ts",
+                        "default": "./dist/server/ai.js"
+                },
+                "./server/db": {
+                        "types": "./dist/server/db.d.ts",
+                        "default": "./dist/server/db.js"
+                },
+                "./server/ui": {
+                        "types": "./dist/server/ui.d.ts",
+                        "default": "./dist/server/ui.js"
+                },
+                "./test": {
+                        "types": "./dist/test.d.ts",
+                        "default": "./dist/test.js"
+                },
+                "./share": {
+                        "types": "./dist/share.d.ts",
+                        "default": "./dist/share.js"
+                }
+        },
+        "files": ["dist", "README.md"],
+        "scripts": {
+                "build": "tsdown"
+        },
+        "peerDependencies": {
+                "@auth/core": ">=0.34.0",
+                "@hono/auth-js": ">=1.0.0",
+                "@hono/mcp": ">=0.3.0",
+                "@modelcontextprotocol/sdk": ">=1.0.0",
+                "drizzle-orm": ">=0.44.0",
+                "hono": ">=4.0.0",
+                "markdown-it": ">=14.0.0",
+                "partyserver": ">=0.5.0",
+                "react": ">=18.0.0",
+                "wa-sqlite": ">=1.0.0",
+                "y-partyserver": ">=2.0.0",
+                "yjs": ">=13.0.0",
+                "zod": ">=3.25.0"
+        },
+        "peerDependenciesMeta": {
+                "@auth/core": {
+                        "optional": true
+                },
+                "@hono/auth-js": {
+                        "optional": true
+                },
+                "@hono/mcp": {
+                        "optional": true
+                },
+                "@modelcontextprotocol/sdk": {
+                        "optional": true
+                },
+                "drizzle-orm": {
+                        "optional": true
+                },
+                "hono": {
+                        "optional": true
+                },
+                "markdown-it": {
+                        "optional": true
+                },
+                "partyserver": {
+                        "optional": true
+                },
+                "react": {
+                        "optional": true
+                },
+                "wa-sqlite": {
+                        "optional": true
+                },
+                "y-partyserver": {
+                        "optional": true
+                },
+                "yjs": {
+                        "optional": true
+                },
+                "zod": {
+                        "optional": true
+                }
+        }
+}

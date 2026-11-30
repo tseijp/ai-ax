@@ -1,7 +1,6 @@
 {
         "name": "@ai-ax/client-db-compiler-plan-view",
-        "private": true,
         "type": "module",
         "exports": "./src/index.tsx",
-        "dependencies": {}
+        "devDependencies": {}
 }

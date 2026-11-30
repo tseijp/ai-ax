@@ -16,7 +16,7 @@ interface Found {
         deps: string[]
 }
 
-const OWNED: Record<string, string[]> = { 'package.json': ['name', 'private', 'type', 'exports', 'dependencies'], 'tsconfig.json': ['extends', 'compilerOptions', 'include'] }
+const OWNED: Record<string, string[]> = { 'package.json': ['name', 'private', 'type', 'exports', 'dependencies', 'devDependencies'], 'tsconfig.json': ['extends', 'compilerOptions', 'include'] }
 
 const PLACEHOLDER = /^(import \{\} from '[^']+'\n)*export \{\}\n$/
 
@@ -96,8 +96,11 @@ export const sync = (project: Project): string => {
                 const row = groups.get(group) ?? { impl: 0, stub: 0 }
                 const exports = pkg.name === main ? { '.': _entryOf(pkg.dir), ...Object.fromEntries(subpaths.map((sub) => [`./${sub}`, `./src/${sub}.ts`])) } : _entryOf(pkg.dir)
                 const paths = Object.fromEntries([..._closure(byName, pkg.deps)].map((name) => [name, [_relative(byName.get(name)!.entry, pkg.dir)]]))
+                const source = join(pkg.dir, 'manifest.json')
+                const hasManifest = existsSync(source)
+                const manifest = hasManifest ? JSON.parse(readFileSync(source, 'utf8')) : {}
                 groups.set(group, { impl: row.impl + Number(!isStub), stub: row.stub + Number(isStub) })
-                apply(join(pkg.dir, 'package.json'), _isOwned(join(pkg.dir, 'package.json')), json({ name: pkg.name, private: true, type: 'module', exports, dependencies: Object.fromEntries(pkg.deps.map((dep) => [dep, 'workspace:*'])) }))
+                apply(join(pkg.dir, 'package.json'), hasManifest || _isOwned(join(pkg.dir, 'package.json')), json({ name: pkg.name, type: 'module', exports, devDependencies: Object.fromEntries(pkg.deps.map((dep) => [dep, 'workspace:*'])), ...manifest }))
                 apply(join(pkg.dir, 'tsconfig.json'), _isOwned(join(pkg.dir, 'tsconfig.json')), json({ extends: _relative(join(root, 'tsconfig.json'), pkg.dir), compilerOptions: { types: types.map((type) => (type.startsWith('.') ? _relative(join(root, type), pkg.dir) : type)), paths }, include: ['src'] }))
                 if (isStub) apply(pkg.entry, true, `${pkg.deps.map((dep) => `import {} from '${dep}'\n`).join('')}export {}\n`)
                 if (pkg.name === main) for (const sub of subpaths) apply(join(pkg.dir, `./src/${sub}.ts`), true, `export * from '${scope}/${sub.replaceAll('/', '-')}'\n`)

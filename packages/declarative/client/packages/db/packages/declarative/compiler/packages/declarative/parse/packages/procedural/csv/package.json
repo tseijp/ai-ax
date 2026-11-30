@@ -1,7 +1,6 @@
 {
         "name": "@ai-ax/client-db-compiler-parse-csv",
-        "private": true,
         "type": "module",
         "exports": "./src/index.ts",
-        "dependencies": {}
+        "devDependencies": {}
 }

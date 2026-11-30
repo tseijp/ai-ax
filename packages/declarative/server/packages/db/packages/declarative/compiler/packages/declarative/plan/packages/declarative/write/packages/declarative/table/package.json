@@ -1,7 +1,6 @@
 {
         "name": "@ai-ax/server-db-compiler-plan-write-table",
-        "private": true,
         "type": "module",
         "exports": "./src/index.tsx",
-        "dependencies": {}
+        "devDependencies": {}
 }

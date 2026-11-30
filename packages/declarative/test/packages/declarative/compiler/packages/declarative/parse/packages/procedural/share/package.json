@@ -1,7 +1,6 @@
 {
         "name": "@ai-ax/test-compiler-parse-share",
-        "private": true,
         "type": "module",
         "exports": "./src/index.ts",
-        "dependencies": {}
+        "devDependencies": {}
 }

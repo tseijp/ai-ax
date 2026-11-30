@@ -1,7 +1,6 @@
 {
         "name": "@ai-ax/client-ui-chat-executor-wire",
-        "private": true,
         "type": "module",
         "exports": "./src/index.tsx",
-        "dependencies": {}
+        "devDependencies": {}
 }

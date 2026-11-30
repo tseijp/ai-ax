@@ -1,7 +1,6 @@
 {
         "name": "@ai-ax/client-ui-excel-compiler-plan-query",
-        "private": true,
         "type": "module",
         "exports": "./src/index.ts",
-        "dependencies": {}
+        "devDependencies": {}
 }

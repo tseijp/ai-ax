@@ -10,6 +10,10 @@
                 "lib": ["ESNext", "DOM"],
                 "types": ["vite/client"],
                 "jsx": "react-jsx",
-                "jsxImportSource": "react"
+                "jsxImportSource": "react",
+                "paths": {
+                        "ai-ax": ["./packages/declarative/core/src/index.tsx"],
+                        "ai-ax/*": ["./packages/declarative/core/src/*"]
+                }
         }
 }
