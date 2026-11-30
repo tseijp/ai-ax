@@ -89,6 +89,16 @@ export const write: Record<string, Item[]> = {
                 COMMIT,
                 REFRESH,
         ],
+        absorb: [
+                run(sql`select 1 where (select count(*) from pragma_table_info(${$('page')}) i join json_each(${$('names')}) j on j."value" = i."name" where i."cid" > 0) = json_array_length(${$('names')})`),
+                unless('end'),
+                BEGIN,
+                run(sql`insert into ${id('page')} ("_id"${id('cols')}) select null${id('picks')} from json_each(${$('rows')}) j`, { page: V.page, cols: [V.names, ', #'], picks: [V.names, ', j."value" ->> @'] }),
+                COMMIT,
+                REFRESH,
+                ins(OP.say, true),
+                label('end'),
+        ],
         'echo.cell': [..._CELL, REFRESH],
         'echo.style': [..._STYLE, REFRESH],
         'echo.row': [

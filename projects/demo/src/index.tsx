@@ -1,7 +1,7 @@
 import { authHandler } from '@hono/auth-js'
 import { Hono } from 'hono'
 import { hono } from 'ai-ax/hono'
-import { createAi } from 'ai-ax/server/ai'
+import { createAI } from 'ai-ax/server/ai'
 import { LLM_PATH } from 'ai-ax/share'
 import ai from './prepare'
 import type { Tools } from 'ai-ax/hono'
@@ -14,7 +14,7 @@ get_tree で盤面を観測しながら、place_mark で空いているマスに
 手を置いたら、どこに置いたかと狙いを 1-2 文の日本語で返答してください。
 `.trim()
 
-const llm = createAi()
+const llm = createAI()
 
 const chat = async (c: any, { own, mint, url }: Tools) => {
         const { path = '', prompt, model = '', messages = [] } = await c.req.json()

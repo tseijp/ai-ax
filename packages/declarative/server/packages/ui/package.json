@@ -3,6 +3,9 @@
         "type": "module",
         "exports": "./src/index.ts",
         "devDependencies": {
-                "@ai-ax/server-ui-drive": "workspace:*"
+                "@ai-ax/server-ui-compiler": "workspace:*",
+                "@ai-ax/server-ui-drive": "workspace:*",
+                "@ai-ax/server-ui-executor": "workspace:*",
+                "@ai-ax/server-ui-share": "workspace:*"
         }
 }

@@ -88,6 +88,7 @@ export const sync: Record<string, Item[]> = {
                 view([V.id, '/page'], sql`select ${$('page')}`, _TAGS),
         ],
         verify: [ins(OP.fetch), run(sql`pragma integrity_check`)],
+        publish: [ins(OP.fetch), ins(OP.mirror)],
         sql: [ins(OP.read, V.text, ROWS, BUDGET)],
         exec: [
                 BEGIN,

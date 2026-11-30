@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-excel-compiler-plan-query": [
+                                "./packages/procedural/query/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

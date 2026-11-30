@@ -1,0 +1,28 @@
+{
+        "extends": "../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/server-ui-compiler-plan-item": [
+                                "./packages/declarative/item/src/index.tsx"
+                        ],
+                        "@ai-ax/server-ui-compiler-plan-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/server-ui-compiler-plan-item-move": [
+                                "./packages/declarative/item/packages/declarative/move/src/index.tsx"
+                        ],
+                        "@ai-ax/server-ui-compiler-plan-page": [
+                                "./packages/declarative/page/src/index.tsx"
+                        ],
+                        "@ai-ax/server-ui-compiler-plan-section": [
+                                "./packages/declarative/section/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

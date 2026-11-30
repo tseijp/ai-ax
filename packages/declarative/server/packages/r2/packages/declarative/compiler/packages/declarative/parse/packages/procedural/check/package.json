@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/server-r2-compiler-parse-check",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

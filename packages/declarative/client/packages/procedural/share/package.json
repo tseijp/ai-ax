@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-share",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

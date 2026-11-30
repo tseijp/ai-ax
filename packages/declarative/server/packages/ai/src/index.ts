@@ -6,7 +6,7 @@ import type { Devices, Op } from '@ai-ax/server-ai-share'
 
 export const listing = (): Record<string, any[][]> => Object.fromEntries(Object.keys(prepared).map((type) => [type, explain(prepared[type], OPS)]))
 
-export const createAi = () => {
+export const createAI = () => {
         const _executor = createExecutor()
         return {
                 types,

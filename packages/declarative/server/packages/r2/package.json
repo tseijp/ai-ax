@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/server-r2",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {
+                "@ai-ax/server-r2-compiler": "workspace:*",
+                "@ai-ax/server-r2-executor": "workspace:*",
+                "@ai-ax/server-r2-share": "workspace:*"
+        }
+}

@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/server-r2-executor-tree-name",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

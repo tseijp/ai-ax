@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-db-compiler-plan-write-name",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

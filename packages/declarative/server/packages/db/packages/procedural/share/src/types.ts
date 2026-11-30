@@ -15,6 +15,7 @@ export interface Input {
         wasm: WebAssembly.Module
         store: Store
         doc: Y.Doc
+        mirror?: Store
 }
 
 export interface Op {

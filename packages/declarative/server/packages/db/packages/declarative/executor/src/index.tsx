@@ -5,8 +5,8 @@ import { createTree } from '@ai-ax/server-db-executor-tree'
 import { isBoot, keyOf, paramsOf, tagOf, textOf, toTrace } from '@ai-ax/server-db-executor-share'
 import type { Input, Stat } from '@ai-ax/server-db-share'
 
-export const createExecutor = ({ wasm, store, doc }: Input) => {
-        const _sqlite = createSqlite(wasm, store)
+export const createExecutor = ({ wasm, store, doc, mirror }: Input) => {
+        const _sqlite = createSqlite(wasm, store, mirror)
         const _tree = createTree(doc)
         const _trace: any[][] = []
         let _isOpen = false
@@ -48,6 +48,7 @@ export const createExecutor = ({ wasm, store, doc }: Input) => {
                 push: () => _sqlite.push(),
                 merge: () => _sqlite.merge(),
                 fetch: () => _sqlite.fetch(),
+                mirror: () => _sqlite.mirror(),
                 stat: () => _sqlite.stat(),
                 unless: () => undefined,
                 if: () => undefined,

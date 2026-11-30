@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/server-ui-compiler-plan",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "devDependencies": {
+                "@ai-ax/server-ui-compiler-plan-item": "workspace:*",
+                "@ai-ax/server-ui-compiler-plan-page": "workspace:*",
+                "@ai-ax/server-ui-compiler-plan-section": "workspace:*",
+                "@ai-ax/server-ui-compiler-plan-share": "workspace:*"
+        }
+}

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import * as Y from 'yjs'
 import { createGrid } from 'ai-ax/client/db'
-import { createDb, memStore } from 'ai-ax/server/db'
+import { createDB, memStore } from 'ai-ax/server/db'
 import { clockOf, reached } from 'ai-ax/share'
 import { test } from 'ai-ax/test'
 import { widthsOf } from '@ai-ax/client-db-share'
@@ -19,7 +19,7 @@ const waiting = (doc: Y.Doc, post: (op: object) => Promise<any>) => (op: object)
 
 const widths = async (wrap: typeof waiting, link: number, reply: number) => {
         const [far, near] = [new Y.Doc(), new Y.Doc()]
-        const db = createDb({ wasm, store: memStore(), doc: far })
+        const db = createDB({ wasm, store: memStore(), doc: far })
         const seen: number[] = []
         const post = (op: object) =>
                 db

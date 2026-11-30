@@ -1,0 +1,16 @@
+{
+        "name": "@ai-ax/client-ui",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "devDependencies": {
+                "@ai-ax/client-share": "workspace:*",
+                "@ai-ax/client-ui-chat": "workspace:*",
+                "@ai-ax/client-ui-drive": "workspace:*",
+                "@ai-ax/client-ui-excel": "workspace:*",
+                "@ai-ax/client-ui-form": "workspace:*",
+                "@ai-ax/client-ui-plan": "workspace:*",
+                "@ai-ax/client-ui-slide": "workspace:*",
+                "@ai-ax/client-ui-print": "workspace:*",
+                "@ai-ax/client-ui-share": "workspace:*"
+        }
+}

@@ -1,0 +1,28 @@
+{
+        "extends": "../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-r2-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-r2-executor-dom": [
+                                "./packages/declarative/dom/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-executor-dom-rows": [
+                                "./packages/declarative/dom/packages/procedural/rows/src/index.ts"
+                        ],
+                        "@ai-ax/client-r2-executor-route": [
+                                "./packages/declarative/route/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-executor-gesture": [
+                                "./packages/procedural/gesture/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

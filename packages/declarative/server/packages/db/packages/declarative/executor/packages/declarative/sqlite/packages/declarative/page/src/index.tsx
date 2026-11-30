@@ -6,8 +6,8 @@ import type { Sheet, Store } from '@ai-ax/server-db-share'
 
 const _ZERO = new Uint8Array(PAGE)
 
-export const createPager = (store: Store) => {
-        const _storage = createStorage(store)
+export const createPager = (store: Store, mirror?: Store) => {
+        const _storage = createStorage(store, mirror)
         const _chunks = new Map<number, Uint8Array>()
         const _saved = new Map<number, Uint8Array>()
         const _dirty = new Map<number, Uint8Array>()
@@ -98,6 +98,7 @@ export const createPager = (store: Store) => {
                         _reset([..._chunks].reduce<Uint8Array[]>((found, [index, bytes]) => ((found[index] = bytes), found), []), _kept, _count, sheets)
                 },
                 fetch: _fill,
+                mirror: () => _storage.mirror(_count, Array.from({ length: Math.ceil(_count / CHUNK) }, (_, index) => _whole(index))),
                 async merge() {
                         await _fill()
                         const parts = Array.from({ length: Math.ceil(_count / CHUNK) }, (_, index) => _whole(index))

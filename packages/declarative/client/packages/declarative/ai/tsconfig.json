@@ -1,0 +1,64 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-compiler-parse-items": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/items/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-deck": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-share": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-deck-habit": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/habit/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-deck-history": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/history/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-turn": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-turn-speech": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/speech/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-turn-talk": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/talk/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-executor-dom": [
+                                "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-executor-voice": [
+                                "./packages/declarative/executor/packages/declarative/voice/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-executor-wire": [
+                                "./packages/declarative/executor/packages/declarative/wire/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-ui-slide-executor-gesture",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

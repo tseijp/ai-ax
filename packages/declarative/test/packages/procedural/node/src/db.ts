@@ -47,7 +47,7 @@ export const databaseOf = (test: (given: any) => any, product: any, given: any =
                 const boot = (id: string, name: string) => {
                         const doc = new Y.Doc()
                         doc.clientID = ++serial
-                        const db = product.createDb({ wasm: product.wasm, store: product.r2Store(t.bucket(`main${_suffix(name)}`, id), 'room'), doc })
+                        const db = product.createDB({ wasm: product.wasm, store: product.r2Store(t.bucket(`main${_suffix(name)}`, id), 'room'), doc })
                         return { forms, compile: (payload: any) => sign(db.compile(op(payload))), apply: (payload: any) => db.run(op(payload)), dump: () => tables(db.run, t.hash), verify: () => checked(db.run), explain: (payload: any) => db.explain(db.compile(op(payload))) }
                 }
                 const send = ([verb, id, ...args]: any[]) => {

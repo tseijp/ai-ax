@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-ai-compiler-plan-turn-talk",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}
