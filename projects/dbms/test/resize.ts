@@ -21,7 +21,14 @@ const widths = async (wrap: typeof waiting, link: number, reply: number) => {
         const [far, near] = [new Y.Doc(), new Y.Doc()]
         const db = createDb({ wasm, store: memStore(), doc: far })
         const seen: number[] = []
-        const post = (op: object) => db.run(op as any).then((value: any) => ({ value, at: clockOf(far) }), (error: any) => ({ error: String(error?.message ?? error), at: clockOf(far) })).then((out: any) => pause(reply).then(() => out))
+        const post = (op: object) =>
+                db
+                        .run(op as any)
+                        .then(
+                                (value: any) => ({ value, at: clockOf(far) }),
+                                (error: any) => ({ error: String(error?.message ?? error), at: clockOf(far) }),
+                        )
+                        .then((out: any) => pause(reply).then(() => out))
         let line: Promise<any> = Promise.resolve()
         far.on('update', (update: Uint8Array) => void (line = line.then(() => pause(link)).then(() => Y.applyUpdate(near, update))))
         await db.run({ type: 'open' })
@@ -39,7 +46,10 @@ const widths = async (wrap: typeof waiting, link: number, reply: number) => {
 
 const flicked = await widths(early, 3, 0)
 await t.check('expect', flicked === '4 -> 9 -> 4 -> 9', '返事を受けた時点で決着とする送信は、返事が先に届くと幅が一度戻る', flicked)
-for (const [link, reply] of [[3, 0], [0, 30]]) {
+for (const [link, reply] of [
+        [3, 0],
+        [0, 30],
+]) {
         const seen = await widths(waiting, link, reply)
         await t.check('expect', seen === '4 -> 9', `doc が返事の clock に届くまで待つ送信は、link ${link}ms / 返事 ${reply}ms で幅が戻らない`, seen)
 }

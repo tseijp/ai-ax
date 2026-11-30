@@ -4,12 +4,6 @@
 
 ## 手書きの scenario
 
-### resize.ts: 操作の返事と view の更新がどちらの順で届いても、列の幅は 1 回で変わる
-
-expect 3/3
-
-費用 (GET 換算): 観測 0、丸ごと保存 0、保存待ち 0、待ちの基準 0
-
 ### same.ts: 同じ値を書き直した後の保存は PUT しない
 
 available 22/22、count 28/28、replay 9/9、compile 7/7、robust 14/14、writer 3/3、intact 7/7、durable 3/3
@@ -21,12 +15,6 @@ available 22/22、count 28/28、replay 9/9、compile 7/7、robust 14/14、writer
 available 6/6、count 10/10、replay 3/3、compile 2/2、robust 3/3、writer 1/1、intact 2/2、durable 1/1
 
 費用 (GET 換算): 観測 13.5、丸ごと保存 13.5、保存待ち 12.5、待ちの基準 12.5
-
-### wake.ts: server が hibernate から戻った後も、接続したままの client の表示に操作が反映される
-
-expect 7/7
-
-費用 (GET 換算): 観測 0、丸ごと保存 0、保存待ち 0、待ちの基準 0
 
 ## seed から作った scenario
 
