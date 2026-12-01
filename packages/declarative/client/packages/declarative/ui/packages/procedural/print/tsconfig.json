@@ -4,11 +4,7 @@
                 "types": [
                         "vite/client"
                 ],
-                "paths": {
-                        "@ai-ax/client-ui-share": [
-                                "../share/src/index.ts"
-                        ]
-                }
+                "paths": {}
         },
         "include": [
                 "src"

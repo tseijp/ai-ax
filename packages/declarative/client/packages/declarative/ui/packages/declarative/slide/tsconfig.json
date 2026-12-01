@@ -5,9 +5,6 @@
                         "vite/client"
                 ],
                 "paths": {
-                        "@ai-ax/client-ui-share": [
-                                "../../procedural/share/src/index.ts"
-                        ],
                         "@ai-ax/client-ui-slide-compiler": [
                                 "./packages/declarative/compiler/src/index.tsx"
                         ],

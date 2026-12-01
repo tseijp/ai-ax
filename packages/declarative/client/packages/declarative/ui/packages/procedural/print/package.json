@@ -2,7 +2,5 @@
         "name": "@ai-ax/client-ui-print",
         "type": "module",
         "exports": "./src/index.ts",
-        "devDependencies": {
-                "@ai-ax/client-ui-share": "workspace:*"
-        }
+        "devDependencies": {}
 }

@@ -1,8 +1,0 @@
-{
-        "name": "@ai-ax/server-ui-drive-compiler-plan-text",
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "devDependencies": {
-                "@ai-ax/server-ui-drive-compiler-plan-share": "workspace:*"
-        }
-}

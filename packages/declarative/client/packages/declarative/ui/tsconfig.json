@@ -8,102 +8,6 @@
                         "@ai-ax/client-share": [
                                 "../../procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/client-ui-chat": [
-                                "./packages/declarative/chat/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-share": [
-                                "./packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler": [
-                                "./packages/declarative/chat/packages/declarative/compiler/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-chat-share": [
-                                "./packages/declarative/chat/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-parse": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-parse-items": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/parse/packages/procedural/items/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-plan": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-plan-deck": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-plan-share": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-plan-deck-habit": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/habit/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-plan-deck-history": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/history/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-plan-turn": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-plan-turn-speech": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/speech/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-compiler-plan-turn-talk": [
-                                "./packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/talk/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-chat-executor": [
-                                "./packages/declarative/chat/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-chat-executor-dom": [
-                                "./packages/declarative/chat/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-chat-executor-voice": [
-                                "./packages/declarative/chat/packages/declarative/executor/packages/declarative/voice/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-chat-executor-wire": [
-                                "./packages/declarative/chat/packages/declarative/executor/packages/declarative/wire/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive": [
-                                "./packages/declarative/drive/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-compiler": [
-                                "./packages/declarative/drive/packages/declarative/compiler/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-share": [
-                                "./packages/declarative/drive/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-drive-compiler-parse": [
-                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-compiler-parse-keys": [
-                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/parse/packages/procedural/keys/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-drive-compiler-plan": [
-                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-compiler-plan-file": [
-                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/declarative/file/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-compiler-plan-share": [
-                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-drive-compiler-plan-nav": [
-                                "./packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/declarative/nav/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-executor": [
-                                "./packages/declarative/drive/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-executor-dom": [
-                                "./packages/declarative/drive/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-executor-dom-rows": [
-                                "./packages/declarative/drive/packages/declarative/executor/packages/declarative/dom/packages/procedural/rows/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-drive-executor-route": [
-                                "./packages/declarative/drive/packages/declarative/executor/packages/declarative/route/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-drive-executor-gesture": [
-                                "./packages/declarative/drive/packages/declarative/executor/packages/procedural/gesture/src/index.ts"
-                        ],
                         "@ai-ax/client-ui-excel": [
                                 "./packages/declarative/excel/src/index.tsx"
                         ],
@@ -151,30 +55,6 @@
                         ],
                         "@ai-ax/client-ui-form-executor-dom": [
                                 "./packages/declarative/form/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-plan": [
-                                "./packages/declarative/plan/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-plan-compiler": [
-                                "./packages/declarative/plan/packages/declarative/compiler/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-plan-share": [
-                                "./packages/declarative/plan/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-plan-compiler-parse": [
-                                "./packages/declarative/plan/packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-plan-compiler-plan": [
-                                "./packages/declarative/plan/packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-plan-compiler-plan-date": [
-                                "./packages/declarative/plan/packages/declarative/compiler/packages/declarative/plan/packages/procedural/date/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-plan-executor": [
-                                "./packages/declarative/plan/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-plan-executor-dom": [
-                                "./packages/declarative/plan/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
                         ],
                         "@ai-ax/client-ui-slide": [
                                 "./packages/declarative/slide/src/index.tsx"

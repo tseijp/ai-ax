@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-plan-compiler-parse",
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "devDependencies": {}
-}

@@ -92,6 +92,7 @@ export const Rich = ({ text = '', marks = [], live = false, placeholder = '', ma
         const root = useRef<HTMLDivElement>(null)
         const latest = useRef<Format>(() => {})
         const isComposing = useRef(false)
+        const range = useRef<[number, number]>([0, 0])
         const [edit, setEdit] = useState<Edit | null>(null)
         const held: Edit = edit ?? { text, marks, start: 0, stop: 0, turn: 0 }
         const onInput = () => {
@@ -101,11 +102,10 @@ export const Rich = ({ text = '', marks = [], live = false, placeholder = '', ma
         }
         const onPaste = (e: any) => (e.preventDefault(), void document.execCommand('insertText', false, e.clipboardData.getData('text/plain')))
         const onBlur = () => {
-                aim(null)
                 if (edit && (edit.text !== text || JSON.stringify(edit.marks) !== JSON.stringify(marks))) onCommit?.(edit.text, edit.marks)
         }
         latest.current = (name, value) => {
-                const [start, stop] = _picked(root.current, [held.start, held.stop])
+                const [start, stop] = _picked(root.current, range.current)
                 setEdit({ ...held, marks: _marked(held, start, stop, name, value), start, stop, turn: held.turn + 1 })
         }
         useEffect(() => setEdit(null), [text, JSON.stringify(marks)])
@@ -120,7 +120,7 @@ export const Rich = ({ text = '', marks = [], live = false, placeholder = '', ma
                 found.addRange(range)
         }, [held.turn])
         return (
-                <div key={held.turn} ref={root} data-part="rich" data-empty={held.text === ''} data-placeholder={placeholder} contentEditable={live} suppressContentEditableWarning onInput={onInput} onPaste={onPaste} onBlur={onBlur} onCompositionStart={() => void (isComposing.current = true)} onCompositionEnd={() => ((isComposing.current = false), onInput())} onFocus={(e) => (aim((name, value) => latest.current(name, value)), onFocus?.(e))} style={{ outline: 'none', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }} {...rest}>
+                <div key={held.turn} ref={root} data-part="rich" data-empty={held.text === ''} data-placeholder={placeholder} contentEditable={live} suppressContentEditableWarning onInput={onInput} onPaste={onPaste} onBlur={onBlur} onCompositionStart={() => void (isComposing.current = true)} onCompositionEnd={() => ((isComposing.current = false), onInput())} onKeyUp={() => void (range.current = _picked(root.current, range.current))} onMouseUp={() => void (range.current = _picked(root.current, range.current))} onFocus={(e) => (aim((name, value) => latest.current(name, value)), onFocus?.(e))} style={{ outline: 'none', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }} {...rest}>
                         <Text text={held.text} marks={held.marks} className={mark} line={line} live={live} />
                 </div>
         )
