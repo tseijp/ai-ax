@@ -841,9 +841,18 @@ importers:
       '@ai-ax/client':
         specifier: workspace:*
         version: link:../client
+      '@ai-ax/client-ai':
+        specifier: workspace:*
+        version: link:../client/packages/declarative/ai
       '@ai-ax/client-db':
         specifier: workspace:*
         version: link:../client/packages/declarative/db
+      '@ai-ax/client-r2':
+        specifier: workspace:*
+        version: link:../client/packages/declarative/r2
+      '@ai-ax/client-share':
+        specifier: workspace:*
+        version: link:../client/packages/procedural/share
       '@ai-ax/client-ui':
         specifier: workspace:*
         version: link:../client/packages/declarative/ui
@@ -868,6 +877,9 @@ importers:
       '@ai-ax/server-db':
         specifier: workspace:*
         version: link:../server/packages/db
+      '@ai-ax/server-r2':
+        specifier: workspace:*
+        version: link:../server/packages/r2
       '@ai-ax/server-ui':
         specifier: workspace:*
         version: link:../server/packages/ui

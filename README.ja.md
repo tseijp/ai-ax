@@ -155,9 +155,9 @@ browser はいつも別名の room `main` に接続し、worker がそれを所�
 | `ai-ax/client/db` | `createGrid`, `useGrid`, `Sheet`                         | browser (React)         |
 | `ai-ax/hono`      | `hono`, `userSub`                                        | Worker                  |
 | `ai-ax/server`    | `Server`, `configure`                                    | Durable Object          |
-| `ai-ax/server/db` | `createDb`, `r2Store`, `memStore`                        | Durable Object、Node    |
-| `ai-ax/server/ui` | `createDrive`, `r2Files`, `memFiles`                     | Durable Object          |
-| `ai-ax/server/ai` | `createAi`                                               | Worker、Durable Object  |
+| `ai-ax/server/db` | `createDB`, `r2Store`, `memStore`                        | Durable Object、Node    |
+| `ai-ax/server/ui` | `createR2`, `r2Files`, `memFiles`                     | Durable Object          |
+| `ai-ax/server/ai` | `createAI`                                               | Worker、Durable Object  |
 | `ai-ax/test`      | `test`, `database`, `service`                            | Node                    |
 | `ai-ax/chore`     | `register`, `run`                                        | Node                    |
 | `ai-ax/share`     | 両側が合意する定数 (path、名前)                          | どこでも                |
@@ -226,7 +226,7 @@ worker は、export した class を指す `v1` という名前の Durable Objec
 | salt      | `authjs.mcp-token.` + name           | app ごとの grant を分ける                                            |
 | name, version | `x` に渡した name、`1.0.0`       | MCP server の名前と version                                          |
 
-hook は、app が LLM と話す場所。`tools.mint(path)` は grant を、`tools.url` は公開された MCP の address を返し、その 2 つを MCP server として Claude API に渡す。`ai-ax/server/ai` の `createAi()` がその呼び出しを行い、返答を text として stream で返す。
+hook は、app が LLM と話す場所。`tools.mint(path)` は grant を、`tools.url` は公開された MCP の address を返し、その 2 つを MCP server として Claude API に渡す。`ai-ax/server/ai` の `createAI()` がその呼び出しを行い、返答を text として stream で返す。
 
 ## エッジレプリカ database
 
@@ -249,12 +249,12 @@ hook は、app が LLM と話す場所。`tools.mint(path)` は grant を、`too
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import * as Y from 'yjs'
-import { createDb, memStore } from 'ai-ax/server/db'
+import { createDB, memStore } from 'ai-ax/server/db'
 
 const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite-async.wasm')))
 const store = memStore()
 const open = async () => {
-        const db = createDb({ wasm, store, doc: new Y.Doc() })
+        const db = createDB({ wasm, store, doc: new Y.Doc() })
         await db.run({ type: 'open' })
         return db
 }

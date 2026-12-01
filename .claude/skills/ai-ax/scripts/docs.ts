@@ -6,7 +6,7 @@ import { R } from '@ai-ax/test-compiler-plan-share'
 import { AXES, EVENTS, USES } from '@ai-ax/test-share'
 import { dims, forms, handed, invariants, machine, page, plans, regions, seeded, structure, table, turn, world } from 'ai-ax/chore'
 import * as db from 'ai-ax/server/db'
-import * as ui from 'ai-ax/server/ui'
+import * as ui from 'ai-ax/server/r2'
 import { test } from 'ai-ax/test'
 import { sim, world as found } from '../../../../projects/test/sim.ts'
 

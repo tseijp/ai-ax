@@ -162,9 +162,9 @@ Every request resolves to one room through the single `own` function: given `{ e
 | `ai-ax/client` | `client`, `hydrate`, `leave` | browser |
 | `ai-ax/client/ui` | `connect`, `useSnap`, `useValue`, `atom`, `Chat`, `chat`, `drive`, `Layout`, `excel`, `form`, `plan`, `slide` | browser (React) |
 | `ai-ax/client/db` | `createGrid`, `useGrid`, `Sheet` | browser (React) |
-| `ai-ax/server/db` | `createDb`, `r2Store`, `memStore`, `r2Assets`, `listing` | Durable Object, Node |
-| `ai-ax/server/ui` | `createDrive`, `r2Files`, `memFiles`, `listing` | Durable Object, Node |
-| `ai-ax/server/ai` | `createAi`, `listing` | worker, Durable Object |
+| `ai-ax/server/db` | `createDB`, `r2Store`, `memStore`, `r2Assets`, `listing` | Durable Object, Node |
+| `ai-ax/server/ui` | `createR2`, `r2Files`, `memFiles`, `listing` | Durable Object, Node |
+| `ai-ax/server/ai` | `createAI`, `listing` | worker, Durable Object |
 | `ai-ax/test` | `test`, `database`, `service` | Node |
 | `ai-ax/chore` | `register`, `run`, `sync`, `syncApp`, `structure`, `statements` | Node |
 | `ai-ax/share` | paths and names both sides agree on (`LLM_PATH`, `MCP_PATH`, `STORAGE_PATH`, `ALIAS`, `BINDING`) | everywhere |
@@ -240,7 +240,7 @@ The environment needs `AUTH_SECRET` and, with the default Google provider, `GOOG
 | `salt` | `authjs.mcp-token.<name>` | separates the grants of different services |
 | `maxAge` | `3600` | grant lifetime in seconds |
 
-The chat route is a hook. It receives `mint` and `url`, and passes them to `createAi().stream(...)` from `ai-ax/server/ai` together with the Claude API key, so the agent is sealed inside the one room that was just authorized.
+The chat route is a hook. It receives `mint` and `url`, and passes them to `createAI().stream(...)` from `ai-ax/server/ai` together with the Claude API key, so the agent is sealed inside the one room that was just authorized.
 
 ### The whole stack in one Node process
 
@@ -306,12 +306,12 @@ console.log((await t.done()).axes)
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import * as Y from 'yjs'
-import { createDb, memStore } from 'ai-ax/server/db'
+import { createDB, memStore } from 'ai-ax/server/db'
 
 const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite-async.wasm')))
 const store = memStore()
 const open = async () => {
-        const db = createDb({ wasm, store, doc: new Y.Doc() })
+        const db = createDB({ wasm, store, doc: new Y.Doc() })
         await db.run({ type: 'open' })
         return db
 }

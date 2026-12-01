@@ -1,8 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-drive-executor-dom",
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "devDependencies": {
-                "@ai-ax/client-ui-drive-executor-dom-rows": "workspace:*"
-        }
-}

@@ -1,8 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-drive-compiler-parse",
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "devDependencies": {
-                "@ai-ax/client-ui-drive-compiler-parse-keys": "workspace:*"
-        }
-}

@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-chat-compiler-plan-turn-speech",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

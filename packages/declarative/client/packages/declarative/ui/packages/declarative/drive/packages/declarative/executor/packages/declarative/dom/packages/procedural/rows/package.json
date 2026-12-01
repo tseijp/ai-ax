@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-drive-executor-dom-rows",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}
