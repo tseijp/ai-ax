@@ -50,11 +50,13 @@ export interface Local {
         limit: number
         refuse: string
         isDrawer: boolean
+        isReady: boolean
+        isWaiting: boolean
         checked: string[]
         last: Route
 }
 
-export const EMPTY: Local = { calls: {}, self: '', limit: LIMIT, refuse: '', isDrawer: false, checked: [], last: { mode: '', folder: '', file: '' } }
+export const EMPTY: Local = { calls: {}, self: '', limit: LIMIT, refuse: '', isDrawer: false, isReady: false, isWaiting: false, checked: [], last: { mode: '', folder: '', file: '' } }
 
 export const localOf = (snap: Record<string, any>): Local => ({ ...EMPTY, ...snap[KEY] })
 

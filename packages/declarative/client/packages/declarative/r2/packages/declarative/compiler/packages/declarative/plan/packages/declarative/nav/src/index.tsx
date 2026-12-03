@@ -33,8 +33,10 @@ export const nav: Record<string, (event: Event, snap: Snap) => Code[]> = {
                 if (!found || found.trashed) return []
                 return isFolder(found) ? goto(snap, { folder: id }) : [_shown(found)]
         },
-        entered: ({ result }, snap) => (result?.id ? goto(snap, { folder: result.id }) : []),
-        opened: ({ result }, snap) => {
+        // @MEMO entered / opened は error を alert へ出すこと。result?.id が無い時に [] を返すだけにすると、作成の失敗が画面に出ない (#53)
+        entered: ({ result, error }, snap) => (error ? [emit('alert', error)] : result?.id ? goto(snap, { folder: result.id }) : []),
+        opened: ({ result, error }, snap) => {
+                if (error) return [emit('alert', error)]
                 if (!result?.id) return []
                 return result.kind === localOf(snap).self ? goto(snap, { file: result.id }) : [_shown(result)]
         },
