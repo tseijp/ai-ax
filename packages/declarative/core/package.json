@@ -18,13 +18,25 @@
                         "types": "./dist/hono.d.ts",
                         "default": "./dist/hono.js"
                 },
+                "./client/ai": {
+                        "types": "./dist/client/ai.d.ts",
+                        "default": "./dist/client/ai.js"
+                },
                 "./client/db": {
                         "types": "./dist/client/db.d.ts",
                         "default": "./dist/client/db.js"
                 },
+                "./client/r2": {
+                        "types": "./dist/client/r2.d.ts",
+                        "default": "./dist/client/r2.js"
+                },
                 "./client/ui": {
                         "types": "./dist/client/ui.d.ts",
                         "default": "./dist/client/ui.js"
+                },
+                "./client/share": {
+                        "types": "./dist/client/share.d.ts",
+                        "default": "./dist/client/share.js"
                 },
                 "./server/ai": {
                         "types": "./dist/server/ai.d.ts",
@@ -33,6 +45,10 @@
                 "./server/db": {
                         "types": "./dist/server/db.d.ts",
                         "default": "./dist/server/db.js"
+                },
+                "./server/r2": {
+                        "types": "./dist/server/r2.d.ts",
+                        "default": "./dist/server/r2.js"
                 },
                 "./server/ui": {
                         "types": "./dist/server/ui.d.ts",
@@ -67,7 +83,7 @@
                 "@ai-ax/test": "workspace:*"
         },
         "author": "tseijp",
-        "version": "0.29.0",
+        "version": "0.29.1",
         "license": "MIT",
         "description": "AI Agent Experience (AI/AX) library for Hono + Cloudflare. One act surface for both human UI/UX and LLM MCP tools, with authentication, authorization, realtime sync and Claude API relay.",
         "keywords": [
