@@ -4,8 +4,8 @@ import { createPager } from '@ai-ax/server-db-executor-sqlite-page'
 import { guardOf } from '@ai-ax/server-db-executor-sqlite-guard'
 import type { Store } from '@ai-ax/server-db-share'
 
-export const createSqlite = (wasm: WebAssembly.Module, store: Store) => {
-        const { vfs, ...pager } = createPager(store)
+export const createSqlite = (wasm: WebAssembly.Module, store: Store, mirror?: Store) => {
+        const { vfs, ...pager } = createPager(store, mirror)
         let _api: any = null
         let _db = 0
         const _boot = async () => {

@@ -37,6 +37,24 @@ export const memStore = (seed: Record<number, Part> = {}): Store & { dump(): Rec
         }
 }
 
+export const r2Inbox = (bucket: any, prefix: string) => ({
+        async put(entry: object) {
+                const key = `${prefix}/in/${Date.now().toString(36).padStart(9, '0')}-${crypto.randomUUID()}`
+                await bucket.put(key, JSON.stringify(entry), { onlyIf: new Headers({ 'if-none-match': '*' }) })
+                return key
+        },
+        async take(): Promise<[key: string, entry: any][]> {
+                const found = await bucket.list({ prefix: `${prefix}/in/` })
+                const out: [string, any][] = []
+                for (const { key } of [...found.objects].sort((a: any, b: any) => (a.key < b.key ? -1 : 1))) {
+                        const body = await bucket.get(key)
+                        if (body) out.push([key, await body.json()])
+                }
+                return out
+        },
+        drop: async (keys: string[]) => void (keys.length && (await bucket.delete(keys))),
+})
+
 export const r2Assets = (bucket: any, prefix: string) => ({
         async put(bytes: Uint8Array, type: string) {
                 const id = _hex(await crypto.subtle.digest('SHA-256', bytes as any))

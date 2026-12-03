@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-ai-executor-voice",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "devDependencies": {}
+}

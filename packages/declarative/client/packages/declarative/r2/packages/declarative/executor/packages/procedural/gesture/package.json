@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-r2-executor-gesture",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

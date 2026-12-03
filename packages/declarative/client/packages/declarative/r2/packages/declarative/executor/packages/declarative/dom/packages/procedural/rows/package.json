@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-r2-executor-dom-rows",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/client-r2-executor",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "devDependencies": {
+                "@ai-ax/client-r2-share": "workspace:*",
+                "@ai-ax/client-r2-executor-dom": "workspace:*",
+                "@ai-ax/client-r2-executor-route": "workspace:*",
+                "@ai-ax/client-r2-executor-gesture": "workspace:*"
+        }
+}

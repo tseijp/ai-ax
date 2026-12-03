@@ -8,7 +8,7 @@ interface Image extends Head {
         key: number
 }
 
-export const createStorage = (store: Store) => {
+export const createStorage = (store: Store, mirror?: Store) => {
         let _tags = ['', '']
         let _head = -1
         let _gen = 0
@@ -98,6 +98,15 @@ export const createStorage = (store: Store) => {
                         for (const chunk of chunks) parts.push(await pack(chunk))
                         const { bytes, sum } = encodeImage(_gen + 1, commit, parts)
                         await _commit(bytes, sum, false, { ...readHead(bytes)!, key: 0 })
+                },
+                async mirror(commit: number, chunks: Uint8Array[]) {
+                        const seen = mirror ? await mirror.get(0, 0, HEADER) : null
+                        const parts: Uint8Array[] = []
+                        for (const chunk of chunks) parts.push(await pack(chunk))
+                        const { bytes } = encodeImage((seen ? (readHead(seen.bytes)?.gen ?? 0) : 0) + 1, commit, parts)
+                        if (!mirror) return _fail('no mirror')
+                        if ((await mirror.put(0, bytes, seen?.tag ?? '')) === null) return _fail('store conflict')
+                        return { pages: commit, size: bytes.length }
                 },
                 stat: () => ({ base: _image?.pages ?? 0, gen: _gen, head: _head }),
         }

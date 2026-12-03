@@ -25,19 +25,132 @@ importers:
         version: 0.3.1
 
   packages/declarative/client:
-    dependencies:
+    devDependencies:
+      '@ai-ax/client-ai':
+        specifier: workspace:*
+        version: link:packages/declarative/ai
       '@ai-ax/client-db':
         specifier: workspace:*
-        version: link:packages/db
+        version: link:packages/declarative/db
+      '@ai-ax/client-r2':
+        specifier: workspace:*
+        version: link:packages/declarative/r2
+      '@ai-ax/client-share':
+        specifier: workspace:*
+        version: link:packages/procedural/share
       '@ai-ax/client-ui':
         specifier: workspace:*
-        version: link:packages/ui
+        version: link:packages/declarative/ui
       '@ai-ax/share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/db:
-    dependencies:
+  packages/declarative/client/packages/declarative/ai:
+    devDependencies:
+      '@ai-ax/client-ai-compiler':
+        specifier: workspace:*
+        version: link:packages/declarative/compiler
+      '@ai-ax/client-ai-executor':
+        specifier: workspace:*
+        version: link:packages/declarative/executor
+      '@ai-ax/client-ai-share':
+        specifier: workspace:*
+        version: link:packages/procedural/share
+      '@ai-ax/client-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler:
+    devDependencies:
+      '@ai-ax/client-ai-compiler-parse':
+        specifier: workspace:*
+        version: link:packages/declarative/parse
+      '@ai-ax/client-ai-compiler-plan':
+        specifier: workspace:*
+        version: link:packages/declarative/plan
+      '@ai-ax/client-ai-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/parse:
+    devDependencies:
+      '@ai-ax/client-ai-compiler-parse-items':
+        specifier: workspace:*
+        version: link:packages/procedural/items
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/parse/packages/procedural/items: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/plan:
+    devDependencies:
+      '@ai-ax/client-ai-compiler-plan-deck':
+        specifier: workspace:*
+        version: link:packages/declarative/deck
+      '@ai-ax/client-ai-compiler-plan-share':
+        specifier: workspace:*
+        version: link:packages/procedural/share
+      '@ai-ax/client-ai-compiler-plan-turn':
+        specifier: workspace:*
+        version: link:packages/declarative/turn
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck:
+    devDependencies:
+      '@ai-ax/client-ai-compiler-plan-deck-habit':
+        specifier: workspace:*
+        version: link:packages/procedural/habit
+      '@ai-ax/client-ai-compiler-plan-deck-history':
+        specifier: workspace:*
+        version: link:packages/procedural/history
+      '@ai-ax/client-ai-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/habit: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/history: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn:
+    devDependencies:
+      '@ai-ax/client-ai-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+      '@ai-ax/client-ai-compiler-plan-turn-speech':
+        specifier: workspace:*
+        version: link:packages/procedural/speech
+      '@ai-ax/client-ai-compiler-plan-turn-talk':
+        specifier: workspace:*
+        version: link:packages/procedural/talk
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/speech: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/talk: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/executor:
+    devDependencies:
+      '@ai-ax/client-ai-executor-dom':
+        specifier: workspace:*
+        version: link:packages/declarative/dom
+      '@ai-ax/client-ai-executor-voice':
+        specifier: workspace:*
+        version: link:packages/declarative/voice
+      '@ai-ax/client-ai-executor-wire':
+        specifier: workspace:*
+        version: link:packages/declarative/wire
+      '@ai-ax/client-ai-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/executor/packages/declarative/dom: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/executor/packages/declarative/voice: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/declarative/executor/packages/declarative/wire: {}
+
+  packages/declarative/client/packages/declarative/ai/packages/procedural/share: {}
+
+  packages/declarative/client/packages/declarative/db:
+    devDependencies:
       '@ai-ax/client-db-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
@@ -47,9 +160,12 @@ importers:
       '@ai-ax/client-db-share':
         specifier: workspace:*
         version: link:packages/procedural/share
+      '@ai-ax/client-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
 
-  packages/declarative/client/packages/db/packages/declarative/compiler:
-    dependencies:
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler:
+    devDependencies:
       '@ai-ax/client-db-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -63,8 +179,8 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/db/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler/packages/declarative/parse:
+    devDependencies:
       '@ai-ax/client-db-compiler-parse-csv':
         specifier: workspace:*
         version: link:packages/procedural/csv
@@ -72,16 +188,13 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/db/packages/declarative/compiler/packages/declarative/parse/packages/procedural/csv: {}
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler/packages/declarative/parse/packages/procedural/csv: {}
 
-  packages/declarative/client/packages/db/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/client-db-compiler-plan-cursor':
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler/packages/declarative/plan:
+    devDependencies:
+      '@ai-ax/client-db-compiler-plan-share':
         specifier: workspace:*
-        version: link:packages/procedural/cursor
-      '@ai-ax/client-db-compiler-plan-name':
-        specifier: workspace:*
-        version: link:packages/procedural/name
+        version: link:packages/procedural/share
       '@ai-ax/client-db-compiler-plan-view':
         specifier: workspace:*
         version: link:packages/declarative/view
@@ -92,18 +205,29 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/view: {}
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/view:
+    devDependencies:
+      '@ai-ax/client-db-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
 
-  packages/declarative/client/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/write: {}
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/write:
+    devDependencies:
+      '@ai-ax/client-db-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+      '@ai-ax/client-db-compiler-plan-write-name':
+        specifier: workspace:*
+        version: link:packages/procedural/name
 
-  packages/declarative/client/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/procedural/cursor: {}
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/write/packages/procedural/name: {}
 
-  packages/declarative/client/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/procedural/name: {}
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
 
-  packages/declarative/client/packages/db/packages/declarative/compiler/packages/procedural/share: {}
+  packages/declarative/client/packages/declarative/db/packages/declarative/compiler/packages/procedural/share: {}
 
-  packages/declarative/client/packages/db/packages/declarative/executor:
-    dependencies:
+  packages/declarative/client/packages/declarative/db/packages/declarative/executor:
+    devDependencies:
       '@ai-ax/client-db-executor-dom':
         specifier: workspace:*
         version: link:packages/declarative/dom
@@ -117,14 +241,14 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/db/packages/declarative/executor/packages/declarative/dom:
-    dependencies:
+  packages/declarative/client/packages/declarative/db/packages/declarative/executor/packages/declarative/dom:
+    devDependencies:
       '@ai-ax/client-db-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/db/packages/declarative/executor/packages/declarative/state:
-    dependencies:
+  packages/declarative/client/packages/declarative/db/packages/declarative/executor/packages/declarative/state:
+    devDependencies:
       '@ai-ax/client-db-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -132,232 +256,122 @@ importers:
         specifier: workspace:*
         version: link:packages/declarative/wire
 
-  packages/declarative/client/packages/db/packages/declarative/executor/packages/declarative/state/packages/declarative/wire: {}
+  packages/declarative/client/packages/declarative/db/packages/declarative/executor/packages/declarative/state/packages/declarative/wire: {}
 
-  packages/declarative/client/packages/db/packages/declarative/executor/packages/procedural/share: {}
+  packages/declarative/client/packages/declarative/db/packages/declarative/executor/packages/procedural/share: {}
 
-  packages/declarative/client/packages/db/packages/procedural/share: {}
+  packages/declarative/client/packages/declarative/db/packages/procedural/share: {}
 
-  packages/declarative/client/packages/ui:
-    dependencies:
-      '@ai-ax/client-ui-chat':
+  packages/declarative/client/packages/declarative/r2:
+    devDependencies:
+      '@ai-ax/client-r2-compiler':
         specifier: workspace:*
-        version: link:packages/declarative/chat
-      '@ai-ax/client-ui-drive':
+        version: link:packages/declarative/compiler
+      '@ai-ax/client-r2-executor':
         specifier: workspace:*
-        version: link:packages/declarative/drive
+        version: link:packages/declarative/executor
+      '@ai-ax/client-r2-share':
+        specifier: workspace:*
+        version: link:packages/procedural/share
+      '@ai-ax/client-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/compiler:
+    devDependencies:
+      '@ai-ax/client-r2-compiler-parse':
+        specifier: workspace:*
+        version: link:packages/declarative/parse
+      '@ai-ax/client-r2-compiler-plan':
+        specifier: workspace:*
+        version: link:packages/declarative/plan
+      '@ai-ax/client-r2-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/compiler/packages/declarative/parse:
+    devDependencies:
+      '@ai-ax/client-r2-compiler-parse-keys':
+        specifier: workspace:*
+        version: link:packages/procedural/keys
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/compiler/packages/declarative/parse/packages/procedural/keys: {}
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/compiler/packages/declarative/plan:
+    devDependencies:
+      '@ai-ax/client-r2-compiler-plan-file':
+        specifier: workspace:*
+        version: link:packages/declarative/file
+      '@ai-ax/client-r2-compiler-plan-nav':
+        specifier: workspace:*
+        version: link:packages/declarative/nav
+      '@ai-ax/client-r2-compiler-plan-share':
+        specifier: workspace:*
+        version: link:packages/procedural/share
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/compiler/packages/declarative/plan/packages/declarative/file:
+    devDependencies:
+      '@ai-ax/client-r2-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/compiler/packages/declarative/plan/packages/declarative/nav:
+    devDependencies:
+      '@ai-ax/client-r2-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/executor:
+    devDependencies:
+      '@ai-ax/client-r2-executor-dom':
+        specifier: workspace:*
+        version: link:packages/declarative/dom
+      '@ai-ax/client-r2-executor-gesture':
+        specifier: workspace:*
+        version: link:packages/procedural/gesture
+      '@ai-ax/client-r2-executor-route':
+        specifier: workspace:*
+        version: link:packages/declarative/route
+      '@ai-ax/client-r2-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/executor/packages/declarative/dom:
+    devDependencies:
+      '@ai-ax/client-r2-executor-dom-rows':
+        specifier: workspace:*
+        version: link:packages/procedural/rows
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/executor/packages/declarative/dom/packages/procedural/rows: {}
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/executor/packages/declarative/route: {}
+
+  packages/declarative/client/packages/declarative/r2/packages/declarative/executor/packages/procedural/gesture: {}
+
+  packages/declarative/client/packages/declarative/r2/packages/procedural/share: {}
+
+  packages/declarative/client/packages/declarative/ui:
+    devDependencies:
+      '@ai-ax/client-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
       '@ai-ax/client-ui-excel':
         specifier: workspace:*
         version: link:packages/declarative/excel
       '@ai-ax/client-ui-form':
         specifier: workspace:*
         version: link:packages/declarative/form
-      '@ai-ax/client-ui-plan':
+      '@ai-ax/client-ui-print':
         specifier: workspace:*
-        version: link:packages/declarative/plan
-      '@ai-ax/client-ui-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
+        version: link:packages/procedural/print
       '@ai-ax/client-ui-slide':
         specifier: workspace:*
         version: link:packages/declarative/slide
 
-  packages/declarative/client/packages/ui/packages/declarative/chat:
-    dependencies:
-      '@ai-ax/client-ui-chat-compiler':
-        specifier: workspace:*
-        version: link:packages/declarative/compiler
-      '@ai-ax/client-ui-chat-executor':
-        specifier: workspace:*
-        version: link:packages/declarative/executor
-      '@ai-ax/client-ui-chat-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-      '@ai-ax/client-ui-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler:
-    dependencies:
-      '@ai-ax/client-ui-chat-compiler-parse':
-        specifier: workspace:*
-        version: link:packages/declarative/parse
-      '@ai-ax/client-ui-chat-compiler-plan':
-        specifier: workspace:*
-        version: link:packages/declarative/plan
-      '@ai-ax/client-ui-chat-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
-      '@ai-ax/client-ui-chat-compiler-parse-items':
-        specifier: workspace:*
-        version: link:packages/procedural/items
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/parse/packages/procedural/items: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/client-ui-chat-compiler-plan-deck':
-        specifier: workspace:*
-        version: link:packages/declarative/deck
-      '@ai-ax/client-ui-chat-compiler-plan-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-      '@ai-ax/client-ui-chat-compiler-plan-turn':
-        specifier: workspace:*
-        version: link:packages/declarative/turn
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck:
-    dependencies:
-      '@ai-ax/client-ui-chat-compiler-plan-deck-habit':
-        specifier: workspace:*
-        version: link:packages/procedural/habit
-      '@ai-ax/client-ui-chat-compiler-plan-deck-history':
-        specifier: workspace:*
-        version: link:packages/procedural/history
-      '@ai-ax/client-ui-chat-compiler-plan-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/habit: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/deck/packages/procedural/history: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn:
-    dependencies:
-      '@ai-ax/client-ui-chat-compiler-plan-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-      '@ai-ax/client-ui-chat-compiler-plan-turn-speech':
-        specifier: workspace:*
-        version: link:packages/procedural/speech
-      '@ai-ax/client-ui-chat-compiler-plan-turn-talk':
-        specifier: workspace:*
-        version: link:packages/procedural/talk
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/speech: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/declarative/turn/packages/procedural/talk: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/executor:
-    dependencies:
-      '@ai-ax/client-ui-chat-executor-dom':
-        specifier: workspace:*
-        version: link:packages/declarative/dom
-      '@ai-ax/client-ui-chat-executor-voice':
-        specifier: workspace:*
-        version: link:packages/declarative/voice
-      '@ai-ax/client-ui-chat-executor-wire':
-        specifier: workspace:*
-        version: link:packages/declarative/wire
-      '@ai-ax/client-ui-chat-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/executor/packages/declarative/dom: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/executor/packages/declarative/voice: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/declarative/executor/packages/declarative/wire: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/chat/packages/procedural/share: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/drive:
-    dependencies:
-      '@ai-ax/client-ui-drive-compiler':
-        specifier: workspace:*
-        version: link:packages/declarative/compiler
-      '@ai-ax/client-ui-drive-executor':
-        specifier: workspace:*
-        version: link:packages/declarative/executor
-      '@ai-ax/client-ui-drive-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-      '@ai-ax/client-ui-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/compiler:
-    dependencies:
-      '@ai-ax/client-ui-drive-compiler-parse':
-        specifier: workspace:*
-        version: link:packages/declarative/parse
-      '@ai-ax/client-ui-drive-compiler-plan':
-        specifier: workspace:*
-        version: link:packages/declarative/plan
-      '@ai-ax/client-ui-drive-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
-      '@ai-ax/client-ui-drive-compiler-parse-keys':
-        specifier: workspace:*
-        version: link:packages/procedural/keys
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/parse/packages/procedural/keys: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/client-ui-drive-compiler-plan-file':
-        specifier: workspace:*
-        version: link:packages/declarative/file
-      '@ai-ax/client-ui-drive-compiler-plan-nav':
-        specifier: workspace:*
-        version: link:packages/declarative/nav
-      '@ai-ax/client-ui-drive-compiler-plan-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/declarative/file:
-    dependencies:
-      '@ai-ax/client-ui-drive-compiler-plan-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/declarative/nav:
-    dependencies:
-      '@ai-ax/client-ui-drive-compiler-plan-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/executor:
-    dependencies:
-      '@ai-ax/client-ui-drive-executor-dom':
-        specifier: workspace:*
-        version: link:packages/declarative/dom
-      '@ai-ax/client-ui-drive-executor-gesture':
-        specifier: workspace:*
-        version: link:packages/procedural/gesture
-      '@ai-ax/client-ui-drive-executor-route':
-        specifier: workspace:*
-        version: link:packages/declarative/route
-      '@ai-ax/client-ui-drive-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/executor/packages/declarative/dom:
-    dependencies:
-      '@ai-ax/client-ui-drive-executor-dom-rows':
-        specifier: workspace:*
-        version: link:packages/procedural/rows
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/executor/packages/declarative/dom/packages/procedural/rows: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/executor/packages/declarative/route: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/declarative/executor/packages/procedural/gesture: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/drive/packages/procedural/share: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/excel:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/excel:
+    devDependencies:
       '@ai-ax/client-ui-excel-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
@@ -367,12 +381,9 @@ importers:
       '@ai-ax/client-ui-excel-share':
         specifier: workspace:*
         version: link:packages/procedural/share
-      '@ai-ax/client-ui-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/excel/packages/declarative/compiler:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/excel/packages/declarative/compiler:
+    devDependencies:
       '@ai-ax/client-ui-excel-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -383,18 +394,18 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/excel/packages/declarative/compiler/packages/declarative/parse: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/excel/packages/declarative/compiler/packages/declarative/parse: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/excel/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/excel/packages/declarative/compiler/packages/declarative/plan:
+    devDependencies:
       '@ai-ax/client-ui-excel-compiler-plan-query':
         specifier: workspace:*
         version: link:packages/procedural/query
 
-  packages/declarative/client/packages/ui/packages/declarative/excel/packages/declarative/compiler/packages/declarative/plan/packages/procedural/query: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/excel/packages/declarative/compiler/packages/declarative/plan/packages/procedural/query: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/excel/packages/declarative/executor:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/excel/packages/declarative/executor:
+    devDependencies:
       '@ai-ax/client-ui-excel-executor-dom':
         specifier: workspace:*
         version: link:packages/declarative/dom
@@ -402,12 +413,12 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/excel/packages/declarative/executor/packages/declarative/dom: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/excel/packages/declarative/executor/packages/declarative/dom: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/excel/packages/procedural/share: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/excel/packages/procedural/share: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/form:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/form:
+    devDependencies:
       '@ai-ax/client-ui-form-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
@@ -417,12 +428,9 @@ importers:
       '@ai-ax/client-ui-form-share':
         specifier: workspace:*
         version: link:packages/procedural/share
-      '@ai-ax/client-ui-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/form/packages/declarative/compiler:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/form/packages/declarative/compiler:
+    devDependencies:
       '@ai-ax/client-ui-form-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -433,18 +441,18 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/form/packages/declarative/compiler/packages/declarative/parse: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/form/packages/declarative/compiler/packages/declarative/parse: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/form/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/form/packages/declarative/compiler/packages/declarative/plan:
+    devDependencies:
       '@ai-ax/client-ui-form-compiler-plan-row':
         specifier: workspace:*
         version: link:packages/procedural/row
 
-  packages/declarative/client/packages/ui/packages/declarative/form/packages/declarative/compiler/packages/declarative/plan/packages/procedural/row: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/form/packages/declarative/compiler/packages/declarative/plan/packages/procedural/row: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/form/packages/declarative/executor:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/form/packages/declarative/executor:
+    devDependencies:
       '@ai-ax/client-ui-form-executor-dom':
         specifier: workspace:*
         version: link:packages/declarative/dom
@@ -452,65 +460,12 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/form/packages/declarative/executor/packages/declarative/dom: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/form/packages/declarative/executor/packages/declarative/dom: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/form/packages/procedural/share: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/form/packages/procedural/share: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/client-ui-plan-compiler':
-        specifier: workspace:*
-        version: link:packages/declarative/compiler
-      '@ai-ax/client-ui-plan-executor':
-        specifier: workspace:*
-        version: link:packages/declarative/executor
-      '@ai-ax/client-ui-plan-share':
-        specifier: workspace:*
-        version: link:packages/procedural/share
-      '@ai-ax/client-ui-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/plan/packages/declarative/compiler:
-    dependencies:
-      '@ai-ax/client-ui-plan-compiler-parse':
-        specifier: workspace:*
-        version: link:packages/declarative/parse
-      '@ai-ax/client-ui-plan-compiler-plan':
-        specifier: workspace:*
-        version: link:packages/declarative/plan
-      '@ai-ax/client-ui-plan-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/plan/packages/declarative/compiler/packages/declarative/parse: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/plan/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/client-ui-plan-compiler-plan-date':
-        specifier: workspace:*
-        version: link:packages/procedural/date
-
-  packages/declarative/client/packages/ui/packages/declarative/plan/packages/declarative/compiler/packages/declarative/plan/packages/procedural/date: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/plan/packages/declarative/executor:
-    dependencies:
-      '@ai-ax/client-ui-plan-executor-dom':
-        specifier: workspace:*
-        version: link:packages/declarative/dom
-      '@ai-ax/client-ui-plan-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
-
-  packages/declarative/client/packages/ui/packages/declarative/plan/packages/declarative/executor/packages/declarative/dom: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/plan/packages/procedural/share: {}
-
-  packages/declarative/client/packages/ui/packages/declarative/slide:
-    dependencies:
-      '@ai-ax/client-ui-share':
-        specifier: workspace:*
-        version: link:../../procedural/share
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide:
+    devDependencies:
       '@ai-ax/client-ui-slide-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
@@ -521,8 +476,8 @@ importers:
         specifier: workspace:*
         version: link:packages/procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/slide/packages/declarative/compiler:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/compiler:
+    devDependencies:
       '@ai-ax/client-ui-slide-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -533,42 +488,103 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/slide/packages/declarative/compiler/packages/declarative/parse: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/compiler/packages/declarative/parse: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/slide/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/client-ui-slide-compiler-plan-grid':
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/compiler/packages/declarative/plan:
+    devDependencies:
+      '@ai-ax/client-ui-slide-compiler-plan-size':
         specifier: workspace:*
-        version: link:packages/procedural/grid
+        version: link:packages/procedural/size
+      '@ai-ax/client-ui-slide-compiler-plan-spot':
+        specifier: workspace:*
+        version: link:packages/procedural/spot
 
-  packages/declarative/client/packages/ui/packages/declarative/slide/packages/declarative/compiler/packages/declarative/plan/packages/procedural/grid: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/compiler/packages/declarative/plan/packages/procedural/size: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/slide/packages/declarative/executor:
-    dependencies:
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/compiler/packages/declarative/plan/packages/procedural/spot: {}
+
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor:
+    devDependencies:
       '@ai-ax/client-ui-slide-executor-dom':
         specifier: workspace:*
         version: link:packages/declarative/dom
+      '@ai-ax/client-ui-slide-executor-gesture':
+        specifier: workspace:*
+        version: link:packages/procedural/gesture
       '@ai-ax/client-ui-slide-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom: {}
 
-  packages/declarative/client/packages/ui/packages/declarative/slide/packages/procedural/share: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/procedural/gesture: {}
 
-  packages/declarative/client/packages/ui/packages/procedural/share: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/procedural/share: {}
+
+  packages/declarative/client/packages/declarative/ui/packages/procedural/print: {}
+
+  packages/declarative/client/packages/procedural/share: {}
 
   packages/declarative/core:
     dependencies:
+      '@auth/core':
+        specifier: '>=0.34.0'
+        version: 0.41.2
+      '@hono/auth-js':
+        specifier: '>=1.0.0'
+        version: 1.1.1(@auth/core@0.41.2)(hono@4.12.30)(react@19.3.0)
+      '@hono/mcp':
+        specifier: '>=0.3.0'
+        version: 0.3.1(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(hono-rate-limiter@0.5.4(hono@4.12.30))(hono@4.12.30)(zod@4.4.3)
+      '@modelcontextprotocol/sdk':
+        specifier: '>=1.0.0'
+        version: 1.29.0(zod@4.4.3)
+      drizzle-orm:
+        specifier: '>=0.44.0'
+        version: 0.45.4(@cloudflare/workers-types@4.20260702.1)
+      hono:
+        specifier: '>=4.0.0'
+        version: 4.12.30
+      markdown-it:
+        specifier: '>=14.0.0'
+        version: 15.0.3
+      partyserver:
+        specifier: '>=0.5.0'
+        version: 0.5.8(@cloudflare/workers-types@4.20260702.1)
+      react:
+        specifier: '>=18.0.0'
+        version: 19.3.0
+      wa-sqlite:
+        specifier: '>=1.0.0'
+        version: 1.0.0
+      y-partyserver:
+        specifier: '>=2.0.0'
+        version: 2.2.0(@cloudflare/workers-types@4.20260702.1)(partyserver@0.5.8(@cloudflare/workers-types@4.20260702.1))(yjs@13.6.31)
+      yjs:
+        specifier: '>=13.0.0'
+        version: 13.6.31
+      zod:
+        specifier: '>=3.25.0'
+        version: 4.4.3
+    devDependencies:
       '@ai-ax/client':
         specifier: workspace:*
         version: link:../client
+      '@ai-ax/client-ai':
+        specifier: workspace:*
+        version: link:../client/packages/declarative/ai
       '@ai-ax/client-db':
         specifier: workspace:*
-        version: link:../client/packages/db
+        version: link:../client/packages/declarative/db
+      '@ai-ax/client-r2':
+        specifier: workspace:*
+        version: link:../client/packages/declarative/r2
+      '@ai-ax/client-share':
+        specifier: workspace:*
+        version: link:../client/packages/procedural/share
       '@ai-ax/client-ui':
         specifier: workspace:*
-        version: link:../client/packages/ui
+        version: link:../client/packages/declarative/ui
       '@ai-ax/core-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
@@ -590,6 +606,9 @@ importers:
       '@ai-ax/server-db':
         specifier: workspace:*
         version: link:../server/packages/db
+      '@ai-ax/server-r2':
+        specifier: workspace:*
+        version: link:../server/packages/r2
       '@ai-ax/server-ui':
         specifier: workspace:*
         version: link:../server/packages/ui
@@ -601,7 +620,7 @@ importers:
         version: link:../test
 
   packages/declarative/core/packages/declarative/compiler:
-    dependencies:
+    devDependencies:
       '@ai-ax/core-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -616,7 +635,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/core/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
+    devDependencies:
       '@ai-ax/core-compiler-parse-check':
         specifier: workspace:*
         version: link:packages/procedural/check
@@ -627,7 +646,7 @@ importers:
   packages/declarative/core/packages/declarative/compiler/packages/declarative/parse/packages/procedural/check: {}
 
   packages/declarative/core/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
+    devDependencies:
       '@ai-ax/core-compiler-plan-lock':
         specifier: workspace:*
         version: link:packages/procedural/lock
@@ -645,7 +664,7 @@ importers:
   packages/declarative/core/packages/declarative/compiler/packages/procedural/share: {}
 
   packages/declarative/core/packages/declarative/executor:
-    dependencies:
+    devDependencies:
       '@ai-ax/core-executor-lock':
         specifier: workspace:*
         version: link:packages/procedural/lock
@@ -660,7 +679,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/core/packages/declarative/executor/packages/declarative/tree:
-    dependencies:
+    devDependencies:
       '@ai-ax/core-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -671,7 +690,7 @@ importers:
   packages/declarative/core/packages/declarative/executor/packages/declarative/tree/packages/declarative/wire: {}
 
   packages/declarative/core/packages/declarative/executor/packages/procedural/lock:
-    dependencies:
+    devDependencies:
       '@ai-ax/core-executor-share':
         specifier: workspace:*
         version: link:../share
@@ -681,7 +700,7 @@ importers:
   packages/declarative/core/packages/procedural/share: {}
 
   packages/declarative/hono:
-    dependencies:
+    devDependencies:
       '@ai-ax/hono-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
@@ -696,7 +715,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/hono/packages/declarative/compiler:
-    dependencies:
+    devDependencies:
       '@ai-ax/hono-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -711,7 +730,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/hono/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
+    devDependencies:
       '@ai-ax/hono-compiler-parse-path':
         specifier: workspace:*
         version: link:packages/procedural/path
@@ -722,7 +741,7 @@ importers:
   packages/declarative/hono/packages/declarative/compiler/packages/declarative/parse/packages/procedural/path: {}
 
   packages/declarative/hono/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
+    devDependencies:
       '@ai-ax/hono-compiler-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -730,7 +749,7 @@ importers:
   packages/declarative/hono/packages/declarative/compiler/packages/procedural/share: {}
 
   packages/declarative/hono/packages/declarative/executor:
-    dependencies:
+    devDependencies:
       '@ai-ax/hono-executor-auth':
         specifier: workspace:*
         version: link:packages/declarative/auth
@@ -745,13 +764,13 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/hono/packages/declarative/executor/packages/declarative/auth:
-    dependencies:
+    devDependencies:
       '@ai-ax/hono-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
   packages/declarative/hono/packages/declarative/executor/packages/declarative/relay:
-    dependencies:
+    devDependencies:
       '@ai-ax/hono-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -761,13 +780,16 @@ importers:
   packages/declarative/hono/packages/procedural/share: {}
 
   packages/declarative/server:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-ai':
         specifier: workspace:*
         version: link:packages/ai
       '@ai-ax/server-db':
         specifier: workspace:*
         version: link:packages/db
+      '@ai-ax/server-r2':
+        specifier: workspace:*
+        version: link:packages/r2
       '@ai-ax/server-ui':
         specifier: workspace:*
         version: link:packages/ui
@@ -776,7 +798,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/server/packages/ai:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-ai-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
@@ -788,7 +810,7 @@ importers:
         version: link:packages/procedural/share
 
   packages/declarative/server/packages/ai/packages/declarative/compiler:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-ai-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -800,7 +822,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/server/packages/ai/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-ai-compiler-parse-check':
         specifier: workspace:*
         version: link:packages/procedural/check
@@ -808,7 +830,7 @@ importers:
   packages/declarative/server/packages/ai/packages/declarative/compiler/packages/declarative/parse/packages/procedural/check: {}
 
   packages/declarative/server/packages/ai/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-ai-compiler-plan-body':
         specifier: workspace:*
         version: link:packages/procedural/body
@@ -816,7 +838,7 @@ importers:
   packages/declarative/server/packages/ai/packages/declarative/compiler/packages/declarative/plan/packages/procedural/body: {}
 
   packages/declarative/server/packages/ai/packages/declarative/executor:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-ai-executor-claude':
         specifier: workspace:*
         version: link:packages/declarative/claude
@@ -828,7 +850,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/server/packages/ai/packages/declarative/executor/packages/declarative/claude:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-ai-executor-claude-sse':
         specifier: workspace:*
         version: link:packages/procedural/sse
@@ -836,7 +858,7 @@ importers:
   packages/declarative/server/packages/ai/packages/declarative/executor/packages/declarative/claude/packages/procedural/sse: {}
 
   packages/declarative/server/packages/ai/packages/declarative/executor/packages/declarative/sandbox:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-ai-executor-sandbox-wrap':
         specifier: workspace:*
         version: link:packages/procedural/wrap
@@ -846,7 +868,7 @@ importers:
   packages/declarative/server/packages/ai/packages/procedural/share: {}
 
   packages/declarative/server/packages/db:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
@@ -858,7 +880,7 @@ importers:
         version: link:packages/procedural/share
 
   packages/declarative/server/packages/db/packages/declarative/compiler:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -873,7 +895,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/server/packages/db/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-compiler-parse-check':
         specifier: workspace:*
         version: link:packages/procedural/check
@@ -884,7 +906,7 @@ importers:
   packages/declarative/server/packages/db/packages/declarative/compiler/packages/declarative/parse/packages/procedural/check: {}
 
   packages/declarative/server/packages/db/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-compiler-plan-share':
         specifier: workspace:*
         version: link:packages/procedural/share
@@ -899,13 +921,13 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/server/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/sync:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-compiler-plan-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
   packages/declarative/server/packages/db/packages/declarative/compiler/packages/declarative/plan/packages/declarative/write:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-compiler-plan-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -920,7 +942,7 @@ importers:
   packages/declarative/server/packages/db/packages/declarative/compiler/packages/procedural/share: {}
 
   packages/declarative/server/packages/db/packages/declarative/executor:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-executor-share':
         specifier: workspace:*
         version: link:packages/procedural/share
@@ -935,7 +957,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/server/packages/db/packages/declarative/executor/packages/declarative/sqlite:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -947,7 +969,7 @@ importers:
         version: link:packages/declarative/page
 
   packages/declarative/server/packages/db/packages/declarative/executor/packages/declarative/sqlite/packages/declarative/page:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-executor-sqlite-page-frame':
         specifier: workspace:*
         version: link:packages/procedural/frame
@@ -956,7 +978,7 @@ importers:
         version: link:packages/declarative/store
 
   packages/declarative/server/packages/db/packages/declarative/executor/packages/declarative/sqlite/packages/declarative/page/packages/declarative/store:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-executor-sqlite-page-store-codec':
         specifier: workspace:*
         version: link:packages/procedural/codec
@@ -968,7 +990,7 @@ importers:
   packages/declarative/server/packages/db/packages/declarative/executor/packages/declarative/sqlite/packages/procedural/guard: {}
 
   packages/declarative/server/packages/db/packages/declarative/executor/packages/declarative/tree:
-    dependencies:
+    devDependencies:
       '@ai-ax/server-db-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -977,101 +999,169 @@ importers:
 
   packages/declarative/server/packages/db/packages/procedural/share: {}
 
-  packages/declarative/server/packages/ui:
-    dependencies:
-      '@ai-ax/server-ui-drive':
-        specifier: workspace:*
-        version: link:packages/declarative/drive
-
-  packages/declarative/server/packages/ui/packages/declarative/drive:
-    dependencies:
-      '@ai-ax/server-ui-drive-compiler':
+  packages/declarative/server/packages/r2:
+    devDependencies:
+      '@ai-ax/server-r2-compiler':
         specifier: workspace:*
         version: link:packages/declarative/compiler
-      '@ai-ax/server-ui-drive-executor':
+      '@ai-ax/server-r2-executor':
         specifier: workspace:*
         version: link:packages/declarative/executor
-      '@ai-ax/server-ui-drive-share':
+      '@ai-ax/server-r2-share':
         specifier: workspace:*
         version: link:packages/procedural/share
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/compiler:
-    dependencies:
-      '@ai-ax/server-ui-drive-compiler-parse':
+  packages/declarative/server/packages/r2/packages/declarative/compiler:
+    devDependencies:
+      '@ai-ax/server-r2-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
-      '@ai-ax/server-ui-drive-compiler-plan':
+      '@ai-ax/server-r2-compiler-plan':
         specifier: workspace:*
         version: link:packages/declarative/plan
-      '@ai-ax/server-ui-drive-share':
+      '@ai-ax/server-r2-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
-      '@ai-ax/server-ui-drive-compiler-parse-check':
+  packages/declarative/server/packages/r2/packages/declarative/compiler/packages/declarative/parse:
+    devDependencies:
+      '@ai-ax/server-r2-compiler-parse-check':
         specifier: workspace:*
         version: link:packages/procedural/check
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/parse/packages/procedural/check: {}
+  packages/declarative/server/packages/r2/packages/declarative/compiler/packages/declarative/parse/packages/procedural/check: {}
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
-      '@ai-ax/server-ui-drive-compiler-plan-file':
+  packages/declarative/server/packages/r2/packages/declarative/compiler/packages/declarative/plan:
+    devDependencies:
+      '@ai-ax/server-r2-compiler-plan-file':
         specifier: workspace:*
         version: link:packages/declarative/file
-      '@ai-ax/server-ui-drive-compiler-plan-share':
+      '@ai-ax/server-r2-compiler-plan-share':
         specifier: workspace:*
         version: link:packages/procedural/share
-      '@ai-ax/server-ui-drive-compiler-plan-text':
+      '@ai-ax/server-r2-compiler-plan-text':
         specifier: workspace:*
         version: link:packages/declarative/text
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/declarative/file:
-    dependencies:
-      '@ai-ax/server-ui-drive-compiler-plan-share':
+  packages/declarative/server/packages/r2/packages/declarative/compiler/packages/declarative/plan/packages/declarative/file:
+    devDependencies:
+      '@ai-ax/server-r2-compiler-plan-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/declarative/text:
-    dependencies:
-      '@ai-ax/server-ui-drive-compiler-plan-share':
+  packages/declarative/server/packages/r2/packages/declarative/compiler/packages/declarative/plan/packages/declarative/text:
+    devDependencies:
+      '@ai-ax/server-r2-compiler-plan-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
+  packages/declarative/server/packages/r2/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/executor:
-    dependencies:
-      '@ai-ax/server-ui-drive-executor-text':
+  packages/declarative/server/packages/r2/packages/declarative/executor:
+    devDependencies:
+      '@ai-ax/server-r2-executor-text':
         specifier: workspace:*
         version: link:packages/procedural/text
-      '@ai-ax/server-ui-drive-executor-tree':
+      '@ai-ax/server-r2-executor-tree':
         specifier: workspace:*
         version: link:packages/declarative/tree
-      '@ai-ax/server-ui-drive-share':
+      '@ai-ax/server-r2-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/executor/packages/declarative/tree:
-    dependencies:
-      '@ai-ax/server-ui-drive-executor-tree-entry':
+  packages/declarative/server/packages/r2/packages/declarative/executor/packages/declarative/tree:
+    devDependencies:
+      '@ai-ax/server-r2-executor-tree-entry':
         specifier: workspace:*
         version: link:packages/procedural/entry
-      '@ai-ax/server-ui-drive-executor-tree-name':
+      '@ai-ax/server-r2-executor-tree-name':
         specifier: workspace:*
         version: link:packages/procedural/name
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/executor/packages/declarative/tree/packages/procedural/entry: {}
+  packages/declarative/server/packages/r2/packages/declarative/executor/packages/declarative/tree/packages/procedural/entry: {}
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/executor/packages/declarative/tree/packages/procedural/name: {}
+  packages/declarative/server/packages/r2/packages/declarative/executor/packages/declarative/tree/packages/procedural/name: {}
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/declarative/executor/packages/procedural/text: {}
+  packages/declarative/server/packages/r2/packages/declarative/executor/packages/procedural/text: {}
 
-  packages/declarative/server/packages/ui/packages/declarative/drive/packages/procedural/share: {}
+  packages/declarative/server/packages/r2/packages/procedural/share: {}
+
+  packages/declarative/server/packages/ui:
+    devDependencies:
+      '@ai-ax/server-ui-compiler':
+        specifier: workspace:*
+        version: link:packages/declarative/compiler
+      '@ai-ax/server-ui-executor':
+        specifier: workspace:*
+        version: link:packages/declarative/executor
+      '@ai-ax/server-ui-share':
+        specifier: workspace:*
+        version: link:packages/procedural/share
+
+  packages/declarative/server/packages/ui/packages/declarative/compiler:
+    devDependencies:
+      '@ai-ax/server-ui-compiler-parse':
+        specifier: workspace:*
+        version: link:packages/declarative/parse
+      '@ai-ax/server-ui-compiler-plan':
+        specifier: workspace:*
+        version: link:packages/declarative/plan
+      '@ai-ax/server-ui-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/server/packages/ui/packages/declarative/compiler/packages/declarative/parse: {}
+
+  packages/declarative/server/packages/ui/packages/declarative/compiler/packages/declarative/plan:
+    devDependencies:
+      '@ai-ax/server-ui-compiler-plan-item':
+        specifier: workspace:*
+        version: link:packages/declarative/item
+      '@ai-ax/server-ui-compiler-plan-page':
+        specifier: workspace:*
+        version: link:packages/declarative/page
+      '@ai-ax/server-ui-compiler-plan-section':
+        specifier: workspace:*
+        version: link:packages/declarative/section
+      '@ai-ax/server-ui-compiler-plan-share':
+        specifier: workspace:*
+        version: link:packages/procedural/share
+
+  packages/declarative/server/packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/declarative/item:
+    devDependencies:
+      '@ai-ax/server-ui-compiler-plan-item-move':
+        specifier: workspace:*
+        version: link:packages/declarative/move
+      '@ai-ax/server-ui-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/server/packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/declarative/item/packages/declarative/move: {}
+
+  packages/declarative/server/packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/declarative/page:
+    devDependencies:
+      '@ai-ax/server-ui-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/server/packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/declarative/section:
+    devDependencies:
+      '@ai-ax/server-ui-compiler-plan-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/server/packages/ui/packages/declarative/compiler/packages/declarative/plan/packages/procedural/share: {}
+
+  packages/declarative/server/packages/ui/packages/declarative/executor:
+    devDependencies:
+      '@ai-ax/server-ui-share':
+        specifier: workspace:*
+        version: link:../../procedural/share
+
+  packages/declarative/server/packages/ui/packages/procedural/share: {}
 
   packages/declarative/test:
-    dependencies:
+    devDependencies:
       '@ai-ax/share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -1089,7 +1179,7 @@ importers:
         version: link:packages/procedural/share
 
   packages/declarative/test/packages/declarative/compiler:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-parse':
         specifier: workspace:*
         version: link:packages/declarative/parse
@@ -1104,7 +1194,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/test/packages/declarative/compiler/packages/declarative/parse:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-parse-share':
         specifier: workspace:*
         version: link:packages/procedural/share
@@ -1122,19 +1212,19 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/test/packages/declarative/compiler/packages/declarative/parse/packages/declarative/space:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-parse-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
   packages/declarative/test/packages/declarative/compiler/packages/declarative/parse/packages/declarative/storm:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-parse-share':
         specifier: workspace:*
         version: link:../../procedural/share
 
   packages/declarative/test/packages/declarative/compiler/packages/declarative/parse/packages/declarative/story:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-parse-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -1142,7 +1232,7 @@ importers:
   packages/declarative/test/packages/declarative/compiler/packages/declarative/parse/packages/procedural/share: {}
 
   packages/declarative/test/packages/declarative/compiler/packages/declarative/plan:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-plan-act':
         specifier: workspace:*
         version: link:packages/declarative/act
@@ -1160,7 +1250,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/act:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-plan-act-boot':
         specifier: workspace:*
         version: link:packages/declarative/boot
@@ -1176,7 +1266,7 @@ importers:
   packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/packages/declarative/save: {}
 
   packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/book:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-plan-book-boot':
         specifier: workspace:*
         version: link:packages/declarative/boot
@@ -1192,7 +1282,7 @@ importers:
   packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/packages/declarative/land: {}
 
   packages/declarative/test/packages/declarative/compiler/packages/declarative/plan/packages/declarative/rule:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-compiler-plan-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -1202,7 +1292,7 @@ importers:
   packages/declarative/test/packages/declarative/compiler/packages/procedural/share: {}
 
   packages/declarative/test/packages/declarative/executor:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-executor-judge':
         specifier: workspace:*
         version: link:packages/declarative/judge
@@ -1220,7 +1310,7 @@ importers:
         version: link:../../procedural/share
 
   packages/declarative/test/packages/declarative/executor/packages/declarative/judge:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-executor-judge-cost':
         specifier: workspace:*
         version: link:packages/procedural/cost
@@ -1231,7 +1321,7 @@ importers:
   packages/declarative/test/packages/declarative/executor/packages/declarative/judge/packages/procedural/cost: {}
 
   packages/declarative/test/packages/declarative/executor/packages/declarative/store:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -1242,7 +1332,7 @@ importers:
   packages/declarative/test/packages/declarative/executor/packages/declarative/store/packages/procedural/object: {}
 
   packages/declarative/test/packages/declarative/executor/packages/declarative/world:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
@@ -1255,7 +1345,7 @@ importers:
   packages/declarative/test/packages/declarative/executor/packages/procedural/share: {}
 
   packages/declarative/test/packages/procedural/node:
-    dependencies:
+    devDependencies:
       '@ai-ax/test-node-host':
         specifier: workspace:*
         version: link:packages/procedural/host
@@ -1273,7 +1363,7 @@ importers:
   packages/declarative/test/packages/procedural/share: {}
 
   packages/procedural/chore:
-    dependencies:
+    devDependencies:
       '@ai-ax/share':
         specifier: workspace:*
         version: link:../share
@@ -1302,7 +1392,7 @@ importers:
         version: 1.0.0
       y-partyserver:
         specifier: 2.2.0
-        version: 2.2.0(partyserver@0.5.8)(yjs@13.6.31)
+        version: 2.2.0(@cloudflare/workers-types@4.20260702.1)(partyserver@0.5.8(@cloudflare/workers-types@4.20260702.1))(yjs@13.6.31)
       yjs:
         specifier: 13.6.31
         version: 13.6.31
@@ -1327,7 +1417,7 @@ importers:
         version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
       partyserver:
         specifier: ^0.5.8
-        version: 0.5.8
+        version: 0.5.8(@cloudflare/workers-types@4.20260702.1)
       partysocket:
         specifier: ^1.3.0
         version: 1.3.0(react@19.3.0)
@@ -1363,7 +1453,7 @@ importers:
         version: 4.3.3
       y-partyserver:
         specifier: 2.2.0
-        version: 2.2.0(partyserver@0.5.8)(yjs@13.6.31)
+        version: 2.2.0(@cloudflare/workers-types@4.20260702.1)(partyserver@0.5.8(@cloudflare/workers-types@4.20260702.1))(yjs@13.6.31)
       yjs:
         specifier: 13.6.31
         version: 13.6.31
@@ -1394,7 +1484,7 @@ importers:
         version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
       partyserver:
         specifier: ^0.5.8
-        version: 0.5.8
+        version: 0.5.8(@cloudflare/workers-types@4.20260702.1)
       partysocket:
         specifier: ^1.3.0
         version: 1.3.0(react@19.3.0)
@@ -1470,6 +1560,9 @@ packages:
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
+
+  '@cloudflare/workers-types@4.20260702.1':
+    resolution: {integrity: sha512-mOhf5TUEB1m2vPrxtqoIGfz0fUC9xyxRDx5gWHy5s+OCo6dcV+g7wI1R7gYCMFohhqF/2y2xeKVwMwCJjfn/WA==}
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -2352,6 +2445,9 @@ packages:
     resolution: {integrity: sha512-9k3v7xcHwgdO/DruxGIg4HtjvlAZlcnsX/mzqUb1t3NkYnl9kK2UJ+Gq0io+vQf7iT//BD/HB/NBkUR1LWxoeA==}
     engines: {node: '>=14'}
 
+  argparse@3.0.4:
+    resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
+
   blake3-wasm@2.1.5:
     resolution: {integrity: sha512-F1+K8EbfOZE49dtoPtmxUQrpXaBIl3ICvasLh+nJta0xkz+9kF/7uet9fLnwKqhDrmj6g+6K3Tw9yQPUg2ka5g==}
 
@@ -2430,6 +2526,101 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
+  drizzle-orm@0.45.4:
+    resolution: {integrity: sha512-NiM1YZpJ2UxyeE67DpDDZ+Tsw4YLX3trSlkNT7Tm9eKoUNb1LvaAaQzXgYQsWs+AQ9TUmmwMmBOCXuqqxUWKKQ==}
+    peerDependencies:
+      '@aws-sdk/client-rds-data': '>=3'
+      '@cloudflare/workers-types': '>=4'
+      '@electric-sql/pglite': '>=0.2.0'
+      '@libsql/client': '>=0.10.0'
+      '@libsql/client-wasm': '>=0.10.0'
+      '@neondatabase/serverless': '>=0.10.0'
+      '@netlify/db': '>=0.4.0'
+      '@op-engineering/op-sqlite': '>=2'
+      '@opentelemetry/api': ^1.4.1
+      '@planetscale/database': '>=1.13'
+      '@prisma/client': '*'
+      '@tidbcloud/serverless': '*'
+      '@types/better-sqlite3': '*'
+      '@types/pg': '*'
+      '@types/sql.js': '*'
+      '@upstash/redis': '>=1.34.7'
+      '@vercel/postgres': '>=0.8.0'
+      '@xata.io/client': '*'
+      better-sqlite3: '>=7'
+      bun-types: '*'
+      expo-sqlite: '>=14.0.0'
+      gel: '>=2'
+      knex: '*'
+      kysely: '*'
+      mysql2: '>=2'
+      pg: '>=8'
+      postgres: '>=3'
+      prisma: '*'
+      sql.js: '>=1'
+      sqlite3: '>=5'
+    peerDependenciesMeta:
+      '@aws-sdk/client-rds-data':
+        optional: true
+      '@cloudflare/workers-types':
+        optional: true
+      '@electric-sql/pglite':
+        optional: true
+      '@libsql/client':
+        optional: true
+      '@libsql/client-wasm':
+        optional: true
+      '@neondatabase/serverless':
+        optional: true
+      '@netlify/db':
+        optional: true
+      '@op-engineering/op-sqlite':
+        optional: true
+      '@opentelemetry/api':
+        optional: true
+      '@planetscale/database':
+        optional: true
+      '@prisma/client':
+        optional: true
+      '@tidbcloud/serverless':
+        optional: true
+      '@types/better-sqlite3':
+        optional: true
+      '@types/pg':
+        optional: true
+      '@types/sql.js':
+        optional: true
+      '@upstash/redis':
+        optional: true
+      '@vercel/postgres':
+        optional: true
+      '@xata.io/client':
+        optional: true
+      better-sqlite3:
+        optional: true
+      bun-types:
+        optional: true
+      expo-sqlite:
+        optional: true
+      gel:
+        optional: true
+      knex:
+        optional: true
+      kysely:
+        optional: true
+      mysql2:
+        optional: true
+      pg:
+        optional: true
+      postgres:
+        optional: true
+      prisma:
+        optional: true
+      sql.js:
+        optional: true
+      sqlite3:
+        optional: true
+
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
@@ -2457,6 +2648,10 @@ packages:
   enhanced-resolve@5.26.0:
     resolution: {integrity: sha512-9vhedylFonb2YGogzUKX6+Ja72gOJbN1QHAqdrvqLwhdl/QWbKopzoUC9EbQNVsAns/bx/4uyqalrQAoy1IByw==}
     engines: {node: '>=10.13.0'}
+
+  entities@8.1.0:
+    resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
+    engines: {node: '>=20.19.0'}
 
   error-stack-parser-es@1.0.5:
     resolution: {integrity: sha512-5qucVt2XcuGMcEGgWI7i+yZpmpByQ8J1lHhcL7PwqCwu9FPP3VUXzT4ltHe5i2z9dePwEHcDVOAfSnHsOlCXRA==}
@@ -2778,15 +2973,25 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
+  linkify-it@6.1.0:
+    resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
+
   lodash.debounce@4.0.8:
     resolution: {integrity: sha512-FT1yDzDYEoYWhnSGnpE/4Kj1fLZkDFyqRb7fNt6FdYOSxlUWAtp42Eh6Wb0rGIv/m9Bgo7x4GhQbm5Ys4SG5ow==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
+  markdown-it@15.0.3:
+    resolution: {integrity: sha512-+Az7Ojz3iRGu8KYMvJ6xVhvrxP3eE+vEtJX75Ow88XBpcQNV/0lGX5ZynIIBftREo4DC2jsveAMDaeltmm8QvQ==}
+    hasBin: true
+
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
+
+  mdurl@2.1.0:
+    resolution: {integrity: sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg==}
 
   media-typer@1.1.1:
     resolution: {integrity: sha512-yz3xRaG20c6/BOzvYoDaGtPmGscs7YivItZEEqe6GbwNfHuxu9YNmvnEkMzKldAGY4/80pRcQRZSEnhquk9XuQ==}
@@ -2908,6 +3113,10 @@ packages:
   proxy-addr@2.0.8:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
     engines: {node: '>= 0.10'}
+
+  punycode.js@2.3.1:
+    resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
+    engines: {node: '>=6'}
 
   qs@6.16.0:
     resolution: {integrity: sha512-h6fhOIaRrID2CbEY2fqs+7t+UXZo+MLAnU5gRIq85uFtdiUPCdsApMlHhXogKVM4HM2DVbIjGNTTYH2OcmP1vA==}
@@ -3108,6 +3317,9 @@ packages:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
     engines: {node: '>=16.20.0'}
     hasBin: true
+
+  uc.micro@3.0.0:
+    resolution: {integrity: sha512-U3PppEkleoTnIfi8BozMx3yju3qc/L6SwqWo2Sw+54PX+PX0q9I+r1Um5HCmqD7n9VDX5/v3vQH/AjA6deDdtw==}
 
   unconfig-core@7.5.0:
     resolution: {integrity: sha512-Su3FauozOGP44ZmKdHy2oE6LPjk51M/TRRjHv2HNCWiDvfvCoxC2lno6jevMA91MYAdCdwP05QnWdWpSbncX/w==}
@@ -3314,6 +3526,8 @@ snapshots:
 
   '@cloudflare/workerd-windows-64@1.20261006.1':
     optional: true
+
+  '@cloudflare/workers-types@4.20260702.1': {}
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -3880,6 +4094,8 @@ snapshots:
 
   ansis@4.4.0: {}
 
+  argparse@3.0.4: {}
+
   blake3-wasm@2.1.5: {}
 
   body-parser@2.3.0:
@@ -3945,6 +4161,10 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
+  drizzle-orm@0.45.4(@cloudflare/workers-types@4.20260702.1):
+    optionalDependencies:
+      '@cloudflare/workers-types': 4.20260702.1
+
   dts-resolver@3.0.0: {}
 
   dunder-proto@1.0.1:
@@ -3963,6 +4183,8 @@ snapshots:
     dependencies:
       graceful-fs: 4.2.11
       tapable: 2.3.3
+
+  entities@8.1.0: {}
 
   error-stack-parser-es@1.0.5: {}
 
@@ -4262,13 +4484,28 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
+  linkify-it@6.1.0:
+    dependencies:
+      uc.micro: 3.0.0
+
   lodash.debounce@4.0.8: {}
 
   magic-string@0.30.21:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  markdown-it@15.0.3:
+    dependencies:
+      argparse: 3.0.4
+      entities: 8.1.0
+      linkify-it: 6.1.0
+      mdurl: 2.1.0
+      punycode.js: 2.3.1
+      uc.micro: 3.0.0
+
   math-intrinsics@1.1.0: {}
+
+  mdurl@2.1.0: {}
 
   media-typer@1.1.1: {}
 
@@ -4321,8 +4558,9 @@ snapshots:
 
   parseurl@1.3.3: {}
 
-  partyserver@0.5.8:
+  partyserver@0.5.8(@cloudflare/workers-types@4.20260702.1):
     dependencies:
+      '@cloudflare/workers-types': 4.20260702.1
       nanoid: 5.1.16
 
   partysocket@1.3.0(react@19.3.0):
@@ -4363,6 +4601,8 @@ snapshots:
     dependencies:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
+
+  punycode.js@2.3.1: {}
 
   qs@6.16.0:
     dependencies:
@@ -4623,6 +4863,8 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.0.2
       '@typescript/typescript-win32-x64': 7.0.2
 
+  uc.micro@3.0.0: {}
+
   unconfig-core@7.5.0:
     dependencies:
       '@quansync/fs': 1.1.0
@@ -4695,12 +4937,13 @@ snapshots:
 
   ws@8.21.0: {}
 
-  y-partyserver@2.2.0(partyserver@0.5.8)(yjs@13.6.31):
+  y-partyserver@2.2.0(@cloudflare/workers-types@4.20260702.1)(partyserver@0.5.8(@cloudflare/workers-types@4.20260702.1))(yjs@13.6.31):
     dependencies:
+      '@cloudflare/workers-types': 4.20260702.1
       lib0: 0.2.119
       lodash.debounce: 4.0.8
       nanoid: 5.1.16
-      partyserver: 0.5.8
+      partyserver: 0.5.8(@cloudflare/workers-types@4.20260702.1)
       y-protocols: 1.0.7(yjs@13.6.31)
       yjs: 13.6.31
 

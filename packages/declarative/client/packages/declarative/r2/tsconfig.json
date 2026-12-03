@@ -1,0 +1,55 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-share": [
+                                "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-r2-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-r2-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-compiler-parse-keys": [
+                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/keys/src/index.ts"
+                        ],
+                        "@ai-ax/client-r2-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-compiler-plan-file": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/file/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-compiler-plan-share": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-r2-compiler-plan-nav": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/nav/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-executor-dom": [
+                                "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-executor-dom-rows": [
+                                "./packages/declarative/executor/packages/declarative/dom/packages/procedural/rows/src/index.ts"
+                        ],
+                        "@ai-ax/client-r2-executor-route": [
+                                "./packages/declarative/executor/packages/declarative/route/src/index.tsx"
+                        ],
+                        "@ai-ax/client-r2-executor-gesture": [
+                                "./packages/declarative/executor/packages/procedural/gesture/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

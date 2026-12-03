@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-r2-compiler-parse-keys": [
+                                "./packages/procedural/keys/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

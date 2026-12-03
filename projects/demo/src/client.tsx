@@ -1,9 +1,9 @@
 import './style.css'
 import { createRoot } from 'react-dom/client'
 import { client } from 'ai-ax/client'
-import { Chat, chat, connect, useSnap } from 'ai-ax/client/ui'
+import { Chat, chat, connect, useSnap } from 'ai-ax/client/ai'
 import ai from './prepare'
-import type { Talk } from 'ai-ax/client/ui'
+import type { Talk } from 'ai-ax/client/ai'
 
 const CELLS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 

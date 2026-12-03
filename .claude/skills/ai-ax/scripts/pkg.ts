@@ -4,6 +4,6 @@ import { sync } from 'ai-ax/chore'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..')
 
-const SUBPATHS = ['client', 'server', 'hono', 'client/db', 'client/ui', 'server/ai', 'server/db', 'server/ui', 'test', 'share']
+const SUBPATHS = ['client', 'server', 'hono', 'client/ai', 'client/db', 'client/r2', 'client/ui', 'client/share', 'server/ai', 'server/db', 'server/r2', 'server/ui', 'test', 'share']
 
 process.stdout.write(sync({ root: ROOT, scope: '@ai-ax', main: 'ai-ax', subpaths: SUBPATHS }))

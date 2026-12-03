@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/server-r2-share",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

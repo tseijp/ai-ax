@@ -1,0 +1,11 @@
+{
+        "name": "@ai-ax/client-ai",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "devDependencies": {
+                "@ai-ax/client-share": "workspace:*",
+                "@ai-ax/client-ai-compiler": "workspace:*",
+                "@ai-ax/client-ai-executor": "workspace:*",
+                "@ai-ax/client-ai-share": "workspace:*"
+        }
+}

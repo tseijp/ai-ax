@@ -1,0 +1,34 @@
+{
+        "extends": "../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-form-compiler": [
+                                "./packages/declarative/compiler/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-form-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-form-compiler-parse": [
+                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-form-compiler-plan": [
+                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-form-compiler-plan-row": [
+                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/row/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-form-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-form-executor-dom": [
+                                "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

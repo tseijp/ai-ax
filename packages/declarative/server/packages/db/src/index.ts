@@ -6,7 +6,7 @@ import type { Input, Op } from '@ai-ax/server-db-share'
 
 export const listing = (): Record<string, any[][]> => Object.fromEntries(Object.keys(prepared).map((type) => [type, explain(prepared[type], OPS)]))
 
-export const createDb = (input: Input) => {
+export const createDB = (input: Input) => {
         const _executor = createExecutor(input)
         let _queue: Promise<any> = Promise.resolve()
         const _line = (job: () => Promise<any>) => {
@@ -33,6 +33,6 @@ export const createDb = (input: Input) => {
         }
 }
 
-export { BUDGET, CHUNK, HEAD, LIMIT, OPS, PAGE, ROWS, SWAP, memStore, r2Assets, r2Store } from '@ai-ax/server-db-share'
+export { BUDGET, CHUNK, HEAD, LIMIT, OPS, PAGE, ROWS, SWAP, memStore, r2Assets, r2Inbox, r2Store } from '@ai-ax/server-db-share'
 
 export type { Input, Op, Part, Stat, Store } from '@ai-ax/server-db-share'

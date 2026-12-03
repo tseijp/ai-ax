@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/client-r2-compiler-plan",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "devDependencies": {
+                "@ai-ax/client-r2-compiler-plan-file": "workspace:*",
+                "@ai-ax/client-r2-compiler-plan-nav": "workspace:*",
+                "@ai-ax/client-r2-compiler-plan-share": "workspace:*"
+        }
+}

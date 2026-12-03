@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-drive-executor-gesture",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

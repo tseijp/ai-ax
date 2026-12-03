@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-chat-compiler-plan-deck-history",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

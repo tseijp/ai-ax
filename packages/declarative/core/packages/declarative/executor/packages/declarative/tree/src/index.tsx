@@ -23,7 +23,7 @@ export const createTree = (input: NodeInput) => {
                         input.doc.transact(() => keys.forEach((key) => _map.delete(key)))
                         return keys.length
                 },
-                dump: (heads: string[]) => JSON.stringify(Object.fromEntries([..._map.entries()].filter(([key]) => heads.some((head) => key === head || ((head === '' || head.endsWith('/')) && key.startsWith(head)))))),
+                dump: (heads: string[]) => JSON.stringify(Object.fromEntries([..._map.entries()].filter(([key]) => heads.some((head) => key === head || ((head === '' || head.endsWith('/')) && key.startsWith(head)))).sort(([a], [b]) => (a < b ? -1 : 1)))),
                 load(text: any) {
                         const found: Record<string, any> = typeof text === 'string' ? JSON.parse(text) : {}
                         input.doc.transact(() => Object.keys(found).forEach((key) => _map.set(key, found[key])))

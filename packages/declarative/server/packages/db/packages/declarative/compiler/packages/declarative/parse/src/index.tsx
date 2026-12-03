@@ -7,6 +7,8 @@ const _SHAPES: Record<string, Record<string, Field>> = {
         open: {},
         save: { light: [isFlag, false] },
         verify: {},
+        publish: {},
+        absorb: { page: [isName], names: [isNames], rows: [isRows] },
         'page.add': { page: [isName] },
         'page.del': { page: [isName] },
         'page.name': { page: [isName], name: [isName] },

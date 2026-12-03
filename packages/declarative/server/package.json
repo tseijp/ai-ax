@@ -6,6 +6,7 @@
                 "@ai-ax/share": "workspace:*",
                 "@ai-ax/server-ai": "workspace:*",
                 "@ai-ax/server-db": "workspace:*",
+                "@ai-ax/server-r2": "workspace:*",
                 "@ai-ax/server-ui": "workspace:*"
         }
 }

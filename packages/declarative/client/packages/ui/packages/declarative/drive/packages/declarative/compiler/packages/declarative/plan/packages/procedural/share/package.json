@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-drive-compiler-plan-share",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

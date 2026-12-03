@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-ai-compiler-plan-deck-history",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

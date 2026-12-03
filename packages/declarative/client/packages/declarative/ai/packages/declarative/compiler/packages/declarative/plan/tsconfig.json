@@ -1,0 +1,34 @@
+{
+        "extends": "../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ai-compiler-plan-deck": [
+                                "./packages/declarative/deck/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-share": [
+                                "./packages/procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-deck-habit": [
+                                "./packages/declarative/deck/packages/procedural/habit/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-deck-history": [
+                                "./packages/declarative/deck/packages/procedural/history/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-turn": [
+                                "./packages/declarative/turn/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-turn-speech": [
+                                "./packages/declarative/turn/packages/procedural/speech/src/index.ts"
+                        ],
+                        "@ai-ax/client-ai-compiler-plan-turn-talk": [
+                                "./packages/declarative/turn/packages/procedural/talk/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/client-db-compiler-plan-cursor",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

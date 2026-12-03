@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-ai-compiler-parse-items",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}
