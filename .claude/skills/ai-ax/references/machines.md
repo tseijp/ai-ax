@@ -46,6 +46,7 @@
 21 say
 22 fail
 23 fetch
+24 mirror
 ```
 
 ### server/db open
@@ -107,6 +108,13 @@
 ```text
 00 fetch
 01 sql     ["pragma integrity_check", [], {}]
+```
+
+### server/db publish
+
+```text
+00 fetch
+01 mirror
 ```
 
 ### server/db sql
@@ -358,6 +366,18 @@
 04 refresh
 ```
 
+### server/db absorb
+
+```text
+00 sql     ["select 1 where (select count(*) from pragma_table_info(?) i join json_each(?) j on j.\"value\" = i.\"name\" where i.\"cid\" > 0) = json_array_length(?)", [$page, $names, $names], {}]
+01 unless  → 07
+02 begin
+03 sql     ["insert into \"$page\" (\"_id\"\"$cols\") select null\"$picks\" from json_each(?) j", [$rows], {page: $page, cols: [$names, ", #"], picks: [$names, ", j.\"value\" ->> @"]}]
+04 commit
+05 refresh
+06 say     true
+```
+
 ### server/db echo.cell
 
 ```text
@@ -396,7 +416,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 10000 | 512 | 2097152 | 8192 | 4096 | 100 | 2048 |
 
-## server/ui
+## server/r2
 
 ```text
 00 list
@@ -428,7 +448,7 @@
 26 fail
 ```
 
-### server/ui sync
+### server/r2 sync
 
 ```text
 00 list    [""] ⇒ @1
@@ -436,7 +456,7 @@
 02 usage   [@1]
 ```
 
-### server/ui mirror
+### server/r2 mirror
 
 ```text
 00 if      [$path, "!=", ""] → 03
@@ -444,7 +464,7 @@
 02 mirror  [acc, false]
 ```
 
-### server/ui create
+### server/r2 create
 
 ```text
 00 free    [$base, $parent] ⇒ @1
@@ -463,7 +483,7 @@
 13 say     @2
 ```
 
-### server/ui move
+### server/r2 move
 
 ```text
 00 find    [$id] ⇒ @1
@@ -492,7 +512,7 @@
 23 say     {text: "not found", id: $id}
 ```
 
-### server/ui rename
+### server/r2 rename
 
 ```text
 00 find    [$id] ⇒ @1
@@ -518,7 +538,7 @@
 20 say     {text: "not found", id: $id}
 ```
 
-### server/ui remove
+### server/r2 remove
 
 ```text
 00 find    [$id] ⇒ @1
@@ -545,7 +565,7 @@
 21 say     {text: "not found", id: $id}
 ```
 
-### server/ui restore
+### server/r2 restore
 
 ```text
 00 find    [$id] ⇒ @1
@@ -568,7 +588,7 @@
 17 say     {text: "not found", id: $id}
 ```
 
-### server/ui relocate
+### server/r2 relocate
 
 ```text
 00 find    [$id] ⇒ @1
@@ -589,7 +609,7 @@
 15 say     {text: "not found", id: $id}
 ```
 
-### server/ui empty
+### server/r2 empty
 
 ```text
 00 drop    [".trash"]
@@ -597,7 +617,7 @@
 02 say     {text: "emptied", count: acc}
 ```
 
-### server/ui pin
+### server/r2 pin
 
 ```text
 00 find    [$id] ⇒ @1
@@ -611,7 +631,7 @@
 08 say     {text: "not found", id: $id}
 ```
 
-### server/ui undo
+### server/r2 undo
 
 ```text
 00 pop     ["undo"]
@@ -621,7 +641,7 @@
 04 say     {text: "nothing to undo"}
 ```
 
-### server/ui redo
+### server/r2 redo
 
 ```text
 00 pop     ["redo"]
@@ -631,7 +651,7 @@
 04 say     {text: "nothing to redo"}
 ```
 
-### server/ui read
+### server/r2 read
 
 ```text
 00 if      [$path, "!=", ""] → 09
@@ -648,7 +668,7 @@
 11 say     {error: "not_found", path: $path}
 ```
 
-### server/ui write
+### server/r2 write
 
 ```text
 00 if      [$path, "!=", ""] → 17
@@ -673,7 +693,7 @@
 19 say     {error: "not_found", path: $path}
 ```
 
-### server/ui edit
+### server/r2 edit
 
 ```text
 00 if      [$path, "!=", ""] → 16
@@ -697,14 +717,14 @@
 18 say     {error: "not_found", path: $path}
 ```
 
-### server/ui glob
+### server/r2 glob
 
 ```text
 00 scan    [$source, $hits]
 01 say     {pattern: $pattern, count: acc.count, files: acc.files}
 ```
 
-### server/ui grep
+### server/r2 grep
 
 ```text
 00 grep    [$pattern, $source, $hits, $budget]
@@ -712,4 +732,15 @@
 02 say     {pattern: $pattern, count: acc.count, matches: acc.matches}
 03 jump    → 05
 04 say     {error: "invalid_regex", pattern: $pattern}
+```
+
+## server/ui
+
+```text
+00 set
+01 del
+02 say
+03 fail
+04 undo
+05 redo
 ```

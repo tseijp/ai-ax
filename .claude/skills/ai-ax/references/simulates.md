@@ -30,6 +30,7 @@
 | do/db | save | light: flag | done |
 | do/db | window | isFirst: word、page: word、first: count、cols: words、isSorted: word、id: word、top: count、isAll: word、value: word、find: word、size: count、col: word、by: word、scan: words、desc: flag、num: flag、skip: count | done |
 | do/db | verify | - | done |
+| do/db | publish | - | done |
 | do/db | sql | text: word | done |
 | do/db | exec | text: word | done |
 | do/db | query | text: word、params: words、names: none | done |
@@ -52,6 +53,7 @@
 | do/db | style | row: count、page: word、col: word、name: word、value: word、id: word | done |
 | do/db | meta | value: word、key: word | done |
 | do/db | import | page: word、names: words、rows: table | done |
+| do/db | absorb | page: word、names: words、rows: table | done |
 | do/db | echo.cell | text: word、row: count、page: word、col: word、marks: none | done |
 | do/db | echo.style | value: word、page: word、row: count、col: word、name: word | done |
 | do/db | echo.row | row: skip、page: word、isAlive: word、values: word、names: word | dead |
