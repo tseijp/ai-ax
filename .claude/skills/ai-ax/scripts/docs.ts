@@ -6,7 +6,8 @@ import { R } from '@ai-ax/test-compiler-plan-share'
 import { AXES, EVENTS, USES } from '@ai-ax/test-share'
 import { dims, forms, handed, invariants, machine, page, plans, regions, seeded, structure, table, turn, world } from 'ai-ax/chore'
 import * as db from 'ai-ax/server/db'
-import * as ui from 'ai-ax/server/r2'
+import * as r2 from 'ai-ax/server/r2'
+import * as ui from 'ai-ax/server/ui'
 import { test } from 'ai-ax/test'
 import { sim, world as found } from '../../../../projects/test/sim.ts'
 
@@ -44,7 +45,8 @@ page(join(OUT, 'machines.md'), 'compiler が executor に渡す命令', [
         ...machine('core', CORE, {}),
         ...machine('server/db', db.OPS, db.listing()),
         table(numbers, [numbers.map((key) => (db as any)[key])]),
-        ...machine('server/ui', (ui as any).OPS ?? [], (ui as any).listing?.() ?? {}),
+        ...machine('server/r2', r2.OPS, r2.listing()),
+        ...machine('server/ui', ui.OPS, {}),
 ])
 
 page(join(OUT, 'simulates.md'), 'DST の世界、状態空間、不変条件', [

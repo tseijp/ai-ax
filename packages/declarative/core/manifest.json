@@ -1,6 +1,6 @@
 {
         "author": "tseijp",
-        "version": "0.29.1",
+        "version": "0.30.0",
         "license": "MIT",
         "description": "AI Agent Experience (AI/AX) library for Hono + Cloudflare. One act surface for both human UI/UX and LLM MCP tools, with authentication, authorization, realtime sync and Claude API relay.",
         "keywords": ["auth", "claude", "dbms", "hono", "llm", "mcp", "replica", "sqlite", "yjs"],

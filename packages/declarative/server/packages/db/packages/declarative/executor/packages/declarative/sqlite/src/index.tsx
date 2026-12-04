@@ -10,7 +10,8 @@ export const createSqlite = (wasm: WebAssembly.Module, store: Store, mirror?: St
         let _db = 0
         const _boot = async () => {
                 const instantiateWasm = (imports: WebAssembly.Imports, done: (instance: WebAssembly.Instance) => WebAssembly.Exports) => done(new WebAssembly.Instance(wasm, imports))
-                _api = SQLite.Factory(await SQLiteESMFactory({ instantiateWasm }))
+                // @MEMO locateFile を消さないこと。無いと emscripten が new URL(..., import.meta.url) を実行し、import.meta.url が undefined になる bundle 済みの workerd (deploy 環境) で TypeError になる (#53)
+                _api = SQLite.Factory(await SQLiteESMFactory({ instantiateWasm, locateFile: (file: string) => file }))
                 _api.vfs_register(vfs, true)
         }
         const _query = async (text: string, params: any[], limit: number) => {
