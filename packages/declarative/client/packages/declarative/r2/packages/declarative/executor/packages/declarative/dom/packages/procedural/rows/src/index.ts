@@ -91,8 +91,9 @@ export const optionsOf = (snap: Snap, chip: string): string[] => {
         return [...new Set(chip === 'ext' ? rows.map((entry) => _extOf(entry.name)) : rows.map((entry) => entry.kind))].filter((value) => value !== '' && (chip === 'ext' || value !== 'folder'))
 }
 
-export const crumbsOf = ({ mode = '', folder = '', picked = '' }: Snap, trash: string) => {
-        const names = (mode === '' ? folder : isDrive(mode) ? picked : '').split('/').filter(Boolean)
+// @MEMO mode / folder / picked は null でも落とさないこと。statement の set は 1 つずつ通知されるので、途中の状態 (mode だけ '' で folder が null など) でも描画が走る
+export const crumbsOf = ({ mode, folder, picked }: Snap, trash: string) => {
+        const names: string[] = String(((mode ?? '') === '' ? folder : isDrive(mode) ? picked : '') ?? '').split('/').filter(Boolean)
         return names.map((name: string, at: number) => ({ text: at === 0 && name === TRASH ? trash : name, path: names.slice(0, at + 1).join('/'), isLast: at === names.length - 1 }))
 }
 

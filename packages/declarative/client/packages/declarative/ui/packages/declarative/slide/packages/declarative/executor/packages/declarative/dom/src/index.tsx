@@ -104,19 +104,28 @@ const _Item = ({ children, style, ...rest }: Props) => {
         )
 }
 
+const _clipOf = (node: HTMLElement | null): HTMLElement | null => (!node || getComputedStyle(node).overflow !== 'visible' ? node : _clipOf(node.parentElement))
+
 const _Float = ({ children, gap = 8, style, ...rest }: Props) => {
         const ref = useRef<HTMLDivElement>(null)
-        const [shift, setShift] = useState(0)
+        const [[shift, isBelow, room], setAt] = useState<[number, boolean, number]>([0, false, 0])
         const measure = () => {
-                const rect = ref.current?.getBoundingClientRect()
-                const over = rect ? rect.right + shift - (window.innerWidth - gap) : 0
-                const next = rect ? Math.max(0, Math.min(over, rect.left + shift - gap)) : 0
-                if (next !== shift) setShift(next)
+                const host = ref.current?.parentElement
+                const [rect, box, frame] = [ref.current?.getBoundingClientRect(), host?.getBoundingClientRect(), _clipOf(host?.parentElement ?? null)?.getBoundingClientRect()]
+                const [left, right, top] = [Math.max(0, frame?.left ?? 0) + gap, Math.min(window.innerWidth, frame?.right ?? window.innerWidth) - gap, Math.max(0, frame?.top ?? 0)]
+                if (!rect || !box) return
+                const next: [number, boolean, number] = [Math.max(0, Math.min(box.left + rect.width - right, box.left - left)), box.top - rect.height - gap < top, Math.max(0, right - left)]
+                setAt((prev) => (prev.every((value, order) => value === next[order]) ? prev : next))
         }
         useLayoutEffect(measure)
-        useEffect(() => (window.addEventListener('resize', measure), () => window.removeEventListener('resize', measure)), [shift])
+        useEffect(() => {
+                const seen = new MutationObserver(measure)
+                seen.observe(ref.current!.parentElement!, { attributes: true, attributeFilter: ['style', 'class'] })
+                window.addEventListener('resize', measure)
+                return () => (seen.disconnect(), window.removeEventListener('resize', measure))
+        }, [])
         return (
-                <div ref={ref} data-part="slide-float" data-keep-select="" style={{ position: 'absolute', left: 0, bottom: '100%', zIndex: 20, transform: `translateX(${-shift}px)`, ...style }} onClick={_stop} onPointerDown={_stop} {...rest}>
+                <div ref={ref} data-part="slide-float" data-below={isBelow} data-keep-select="" style={{ position: 'absolute', left: 0, [isBelow ? 'top' : 'bottom']: '100%', [isBelow ? 'marginTop' : 'marginBottom']: gap, zIndex: 20, width: 'max-content', maxWidth: room || undefined, pointerEvents: 'auto', transform: `translateX(${-shift}px)`, ...style }} onClick={_stop} onPointerDown={_stop} {...rest}>
                         {children}
                 </div>
         )

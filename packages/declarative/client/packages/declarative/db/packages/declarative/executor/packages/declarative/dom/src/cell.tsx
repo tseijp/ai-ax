@@ -81,10 +81,15 @@ export const Cells = ({ className, mark, children }: Props & { children?: (spot:
         return <>{snap.rows.slice(0, snap.tall).map((_, slot) => span.map((index) => cell(_spotOf(snap, slot, index))))}</>
 }
 
-export const Select = ({ className }: Props) => {
+export const Select = ({ className, children }: Props) => {
         const { snap } = useGrid()
         const isSeen = !!snap.sel && !!snap.cols[snap.sel[1]] && snap.sel[0] < snap.tall
-        return isSeen ? <div data-part="select" className={className} style={{ ...boxOf(snap, snap.sel![0], snap.sel![1]), pointerEvents: 'none' }} /> : null
+        if (!isSeen) return null
+        return (
+                <div data-part="select" className={className} style={{ ...boxOf(snap, snap.sel![0], snap.sel![1]), pointerEvents: 'none' }}>
+                        {children}
+                </div>
+        )
 }
 
 export const Editor = ({ className }: Props) => {
