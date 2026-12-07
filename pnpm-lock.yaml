@@ -243,9 +243,14 @@ importers:
 
   packages/declarative/client/packages/declarative/db/packages/declarative/executor/packages/declarative/dom:
     devDependencies:
+      '@ai-ax/client-db-executor-dom-touch':
+        specifier: workspace:*
+        version: link:packages/procedural/touch
       '@ai-ax/client-db-executor-share':
         specifier: workspace:*
         version: link:../../procedural/share
+
+  packages/declarative/client/packages/declarative/db/packages/declarative/executor/packages/declarative/dom/packages/procedural/touch: {}
 
   packages/declarative/client/packages/declarative/db/packages/declarative/executor/packages/declarative/state:
     devDependencies:
@@ -515,7 +520,13 @@ importers:
         specifier: workspace:*
         version: link:../../procedural/share
 
-  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom:
+    devDependencies:
+      '@ai-ax/client-ui-slide-executor-dom-side':
+        specifier: workspace:*
+        version: link:packages/procedural/side
+
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/procedural/side: {}
 
   packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/procedural/gesture: {}
 

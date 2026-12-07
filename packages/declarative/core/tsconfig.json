@@ -146,6 +146,9 @@
                         "@ai-ax/client-db-executor-share": [
                                 "../client/packages/declarative/db/packages/declarative/executor/packages/procedural/share/src/index.ts"
                         ],
+                        "@ai-ax/client-db-executor-dom-touch": [
+                                "../client/packages/declarative/db/packages/declarative/executor/packages/declarative/dom/packages/procedural/touch/src/index.ts"
+                        ],
                         "@ai-ax/client-db-executor-state": [
                                 "../client/packages/declarative/db/packages/declarative/executor/packages/declarative/state/src/index.tsx"
                         ],
@@ -271,6 +274,9 @@
                         ],
                         "@ai-ax/client-ui-slide-executor-dom": [
                                 "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-slide-executor-dom-side": [
+                                "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/procedural/side/src/index.ts"
                         ],
                         "@ai-ax/client-ui-slide-executor-gesture": [
                                 "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/procedural/gesture/src/index.ts"

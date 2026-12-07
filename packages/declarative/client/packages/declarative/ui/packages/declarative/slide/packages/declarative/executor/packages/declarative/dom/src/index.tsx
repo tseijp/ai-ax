@@ -1,6 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { TRACKS, fit, floorOf, flow, gapOf, itemsOf, kidsOf, sectionsOf, widthOf } from '@ai-ax/share'
 import { Scope, fire, useScope, useSnap } from '@ai-ax/client-share'
+import { sideOf } from '@ai-ax/client-ui-slide-executor-dom-side'
 import { AREA, localOf } from '@ai-ax/client-ui-slide-share'
 import type { ReactNode } from 'react'
 
@@ -23,13 +25,16 @@ const _useWidth = (margin = 0): [ref: any, width: number] => {
         return [ref, width]
 }
 
-const _Page = ({ page, cols = TRACKS, live = false, children, ...rest }: Props) => (
-        <Scope.Provider value={{ page, cols, isLive: live }}>
-                <div data-part="slide-page" data-page={page} data-live={live} data-cols={cols} {...rest}>
-                        {children}
-                </div>
-        </Scope.Provider>
-)
+const _Page = ({ page, cols = TRACKS, live = false, children, ...rest }: Props) => {
+        const { isRotated = false } = useScope()
+        return (
+                <Scope.Provider value={{ page, cols, isLive: live, isRotated }}>
+                        <div data-part="slide-page" data-page={page} data-live={live} data-cols={cols} {...rest}>
+                                {children}
+                        </div>
+                </Scope.Provider>
+        )
+}
 
 const _Sections = ({ children }: Each) => {
         const scope = useScope()
@@ -46,13 +51,15 @@ const _Sections = ({ children }: Each) => {
 }
 
 const _Section = ({ children, ...rest }: Props) => {
-        const { section, page, isLive } = useScope()
+        const scope = useScope()
+        const { section, page, isLive } = scope
         const snap = useSnap()
+        const [isOver, setOver] = useState(false)
         const isActive = isLive && snap.page === page && snap.active === section.id
         const click = (e: any) => (_stop(e), void fire(AREA, { type: 'active', id: section.id, page }))
         return (
-                <section data-part="slide-section" data-sec={section.id} data-style={section.style} data-active={isActive} data-bare={isActive && !snap.selected} onClick={isLive ? click : undefined} {...rest}>
-                        {children}
+                <section data-part="slide-section" data-sec={section.id} data-style={section.style} data-active={isActive} data-bare={isActive && !snap.selected} onClick={isLive ? click : undefined} onMouseEnter={() => setOver(true)} onMouseLeave={() => setOver(false)} {...rest}>
+                        <Scope.Provider value={{ ...scope, isShown: isOver || isActive }}>{children}</Scope.Provider>
                 </section>
         )
 }
@@ -131,6 +138,31 @@ const _Float = ({ children, gap = 8, style, ...rest }: Props) => {
         )
 }
 
+const _Side = ({ edge = 'right', gap = 4, children, style, ...rest }: Props) => {
+        const { isShown, isRotated } = useScope()
+        const id = useId()
+        const [at, setAt] = useState<number[] | null>(null)
+        const marks = { 'data-part': 'slide-side', 'data-side': id, 'data-keep-select': '', onClick: _stop }
+        useEffect(() => {
+                const tick = { id: 0 }
+                const measure = () => {
+                        const next = sideOf(id, edge, gap)
+                        setAt((prev) => (prev?.[0] === next?.[0] && prev?.[1] === next?.[1] ? prev : next))
+                        tick.id = requestAnimationFrame(measure)
+                }
+                if (isShown && !isRotated) measure()
+                return () => cancelAnimationFrame(tick.id)
+        }, [isShown, isRotated, edge, gap])
+        if (!isShown) return null
+        if (isRotated) return <div {...marks} style={{ position: 'absolute', top: '50%', [edge]: gap, transform: 'translateY(-50%)', zIndex: 20, ...style }} {...rest}>{children}</div>
+        return (
+                <>
+                        <span data-part="slide-side-anchor" data-side-anchor={id} style={{ display: 'none' }} />
+                        {createPortal(<div {...marks} style={{ position: 'fixed', left: at?.[0] ?? 0, top: at?.[1] ?? 0, zIndex: 20, visibility: at ? 'visible' : 'hidden', ...style }} {...rest}>{children}</div>, document.body)}
+                </>
+        )
+}
+
 const _Frame = ({ cols = TRACKS, margin = 0, sheet, children, ...rest }: Props) => {
         const [ref, room] = _useWidth(margin)
         const zoom = room > 0 && room < floorOf(cols) ? room / floorOf(cols) : 1
@@ -156,7 +188,7 @@ const _Zoom = ({ children, style, ...rest }: Props) => {
         useEffect(() => (void fire(AREA, { type: 'lens', isRotated: true }), () => void fire(AREA, { type: 'lens', isRotated: false })), [])
         return (
                 <div data-part="slide-zoom" data-zoom="" style={{ position: 'fixed', left: 0, top: 0, width: '100dvh', height: '100dvw', transformOrigin: 'top left', transform: 'rotate(90deg) translateY(-100%)', overflowY: 'auto', ...style }} {...rest}>
-                        {children}
+                        <Scope.Provider value={{ isRotated: true }}>{children}</Scope.Provider>
                 </div>
         )
 }
@@ -167,4 +199,4 @@ const _Handle = ({ edge, style, ...rest }: Props) => <span data-part="slide-hand
 
 const _Body = (props: Props) => <div data-part="slide-body" data-body="" {...props} />
 
-export const Slide = Object.assign(_Page, { Sections: _Sections, Section: _Section, Grid: _Grid, Group: _Group, Item: _Item, Grip: _mark('slide-grip', { 'data-grip': '' }), Rail: _mark('slide-rail', { 'data-sgrip': '' }), Handle: _Handle, Body: _Body, Float: _Float, Frame: _Frame, Fit: _Fit, Zoom: _Zoom })
+export const Slide = Object.assign(_Page, { Sections: _Sections, Section: _Section, Grid: _Grid, Group: _Group, Item: _Item, Grip: _mark('slide-grip', { 'data-grip': '' }), Rail: _mark('slide-rail', { 'data-sgrip': '' }), Handle: _Handle, Body: _Body, Float: _Float, Side: _Side, Frame: _Frame, Fit: _Fit, Zoom: _Zoom })

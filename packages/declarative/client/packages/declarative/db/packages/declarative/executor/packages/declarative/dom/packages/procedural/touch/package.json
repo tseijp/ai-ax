@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-db-executor-dom-touch",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

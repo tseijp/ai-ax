@@ -4,7 +4,11 @@
                 "types": [
                         "vite/client"
                 ],
-                "paths": {}
+                "paths": {
+                        "@ai-ax/client-ui-slide-executor-dom-side": [
+                                "./packages/procedural/side/src/index.ts"
+                        ]
+                }
         },
         "include": [
                 "src"

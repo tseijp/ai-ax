@@ -33,6 +33,8 @@ const _grabbed = (cell: HTMLElement): HTMLElement => {
         return holder && snap().selected === holder.dataset.key ? holder : cell
 }
 
+const _secOf = (side: HTMLElement | null): HTMLElement | null => ((Array.from(document.querySelectorAll('[data-side-anchor]')) as HTMLElement[]).find((node) => !!side && node.dataset.sideAnchor === side.dataset.side)?.closest('[data-sec]') as HTMLElement | null) ?? null
+
 const _begun = (e: PointerEvent, kind: string, node: HTMLElement, id: string, more: Partial<Drag> = {}) => {
         e.preventDefault()
         _drag = { kind, id, node, page: (node.closest('[data-page]') as HTMLElement | null)?.dataset.page ?? '', from: [e.clientX, e.clientY], edge: 0, isVertical: false, reach: null, tall: node.offsetHeight, isMoved: false, ...more }
@@ -47,7 +49,7 @@ const _down = (e: PointerEvent) => {
         const rail = target.closest?.('[data-sgrip]')
         const body = target.closest?.('[data-body]')
         const cell = _cellOf(target)
-        const sec = target.closest?.('[data-sec]') as HTMLElement | null
+        const sec = (target.closest?.('[data-sec]') as HTMLElement | null) ?? _secOf(target.closest?.('[data-side]') as HTMLElement | null)
         const [edge, isVertical] = _EDGES[handle?.dataset.handle ?? ''] ?? [0, false]
         const isPlain = !!body && !!cell && e.pointerType === 'mouse' && !cell.dataset.locked && !target.closest('button, a, input, [contenteditable=true], [data-frame]')
         if (handle && cell) return _begun(e, 'size', cell, cell.dataset.key!, { edge, isVertical, reach: edge ? reachOf(cell) : null })

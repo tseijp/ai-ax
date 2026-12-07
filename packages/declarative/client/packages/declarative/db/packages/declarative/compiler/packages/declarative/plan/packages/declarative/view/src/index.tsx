@@ -24,6 +24,7 @@ export const view: Record<string, (event: Event, snap: Snap) => Code[]> = {
         sync: () => [_state({ want: '' })],
         page: ({ page }, snap) => [...committed(snap), _state({ page, ..._FRESH })],
         pick: ({ slot, index }, snap) => [...committed(snap), _state({ sel: [slot, index], edit: null, menu: null, note: '' })],
+        leave: (_, snap) => (snap.sel ? [...committed(snap), _state({ sel: null, edit: null, menu: null })] : []),
         edit: ({ text }, snap) => {
                 if (!toTarget(snap)) return []
                 return [_state({ menu: null, edit: { text: text ?? toText(snap), marks: text === undefined ? toMarks(snap) : [], start: 0, stop: 0 } })]

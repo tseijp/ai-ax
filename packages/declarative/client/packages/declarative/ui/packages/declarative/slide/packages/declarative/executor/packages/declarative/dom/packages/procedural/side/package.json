@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/client-ui-slide-executor-dom-side",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

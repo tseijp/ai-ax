@@ -7,6 +7,9 @@
                 "paths": {
                         "@ai-ax/client-db-executor-share": [
                                 "../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-db-executor-dom-touch": [
+                                "./packages/procedural/touch/src/index.ts"
                         ]
                 }
         },

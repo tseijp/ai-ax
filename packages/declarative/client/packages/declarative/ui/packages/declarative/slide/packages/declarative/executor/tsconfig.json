@@ -11,6 +11,9 @@
                         "@ai-ax/client-ui-slide-executor-dom": [
                                 "./packages/declarative/dom/src/index.tsx"
                         ],
+                        "@ai-ax/client-ui-slide-executor-dom-side": [
+                                "./packages/declarative/dom/packages/procedural/side/src/index.ts"
+                        ],
                         "@ai-ax/client-ui-slide-executor-gesture": [
                                 "./packages/procedural/gesture/src/index.ts"
                         ]

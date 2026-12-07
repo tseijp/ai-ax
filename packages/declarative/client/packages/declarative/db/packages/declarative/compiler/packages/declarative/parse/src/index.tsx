@@ -17,6 +17,7 @@ const _key = ({ key, shift, meta, composing }: Event, snap: Snap): Event | null 
         if (meta && Object.hasOwn(_META, lower)) return _META[lower]
         if (meta) return null
         if (snap.menu && key === 'Escape') return { type: 'close' }
+        if (key === 'Escape') return { type: 'leave' }
         if (_ARROWS[key]) return { type: 'move', dx: _ARROWS[key][0], dy: _ARROWS[key][1] }
         if (key === 'Tab') return { type: 'move', dx: shift ? -1 : 1, dy: 0 }
         if (key === 'Enter' || key === 'F2') return { type: 'edit' }
