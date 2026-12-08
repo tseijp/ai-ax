@@ -47,6 +47,9 @@
                         "@ai-ax/client-db-executor-share": [
                                 "./packages/declarative/executor/packages/procedural/share/src/index.ts"
                         ],
+                        "@ai-ax/client-db-executor-dom-touch": [
+                                "./packages/declarative/executor/packages/declarative/dom/packages/procedural/touch/src/index.ts"
+                        ],
                         "@ai-ax/client-db-executor-state": [
                                 "./packages/declarative/executor/packages/declarative/state/src/index.tsx"
                         ],

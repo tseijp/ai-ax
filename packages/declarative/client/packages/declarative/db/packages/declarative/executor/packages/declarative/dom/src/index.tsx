@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { dropEvent } from '@ai-ax/share'
 import { GUTTER, SQUARE } from '@ai-ax/client-db-share'
+import { stepOf } from '@ai-ax/client-db-executor-dom-touch'
 import { colAt, labelBox, letterOf } from '@ai-ax/client-db-executor-share'
 import { Scope, useGrid } from './cell.tsx'
 import { aim } from './rich.tsx'
@@ -26,6 +27,7 @@ type Props = Record<string, any>
 export const View = ({ snap, dispatch, className, paper, children }: ViewProps) => {
         const root = useRef<HTMLDivElement>(null)
         const turn = useRef([0, 0])
+        const touch = useRef<number[] | null>(null)
         const drop = useMemo(
                 () =>
                         dropEvent(() => {
@@ -43,8 +45,20 @@ export const View = ({ snap, dispatch, className, paper, children }: ViewProps) 
                 dispatch({ type: 'wheel', dx: turn.current[0], dy: turn.current[1] })
                 turn.current = [0, 0]
         }
+        const onDown = (e: any) => void (touch.current = e.pointerType === 'touch' ? [e.clientX, e.clientY, 0] : null)
+        const onMove = (e: any) => {
+                const [next, event] = touch.current && e.pointerType === 'touch' ? stepOf(touch.current, e.clientX, e.clientY) : [null, null]
+                if (!next || !event) return
+                touch.current = next
+                dispatch(event as any)
+        }
         const fit = () => void dispatch({ type: 'fit', wide: root.current!.clientWidth / SQUARE - GUTTER, tall: root.current!.clientHeight / SQUARE - 2 })
         useEffect(() => (drop.ref(root.current), () => drop.ref(null)), [])
+        useEffect(() => {
+                const leave = (e: PointerEvent) => void (root.current?.contains(e.target as Node) || dispatch({ type: 'leave' }))
+                window.addEventListener('pointerdown', leave)
+                return () => window.removeEventListener('pointerdown', leave)
+        }, [])
         useEffect(() => void (snap.edit || root.current?.focus({ preventScroll: true })), [!snap.edit])
         useEffect(() => {
                 const box = new ResizeObserver(fit)
@@ -53,9 +67,9 @@ export const View = ({ snap, dispatch, className, paper, children }: ViewProps) 
                 return () => (box.disconnect(), root.current?.removeEventListener('wheel', onWheel))
         }, [])
         return (
-                <div ref={root} tabIndex={0} data-part="grid" onPointerDownCapture={() => aim((name, value) => void dispatch({ type: 'mark', name, value }))} onKeyDown={onKey} onPaste={onPaste} className={className} style={{ overflow: 'hidden', outline: 'none' }}>
+                <div ref={root} tabIndex={0} data-part="grid" onPointerDownCapture={() => aim((name, value) => void dispatch({ type: 'mark', name, value }))} onPointerDown={onDown} onPointerMove={onMove} onKeyDown={onKey} onPaste={onPaste} className={className} style={{ overflow: 'hidden', outline: 'none', touchAction: 'none' }}>
                         <div data-part="paper" className={paper} style={{ position: 'relative', userSelect: 'none', width: (snap.wide + GUTTER) * SQUARE, height: (snap.tall + 2) * SQUARE }}>
-                                <Scope.Provider value={{ snap, dispatch }}>{children}</Scope.Provider>
+                                <Scope.Provider value={{ snap, dispatch, touch }}>{children}</Scope.Provider>
                         </div>
                 </div>
         )
