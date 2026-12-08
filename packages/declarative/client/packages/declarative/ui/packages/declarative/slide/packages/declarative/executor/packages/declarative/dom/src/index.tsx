@@ -1,8 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { TRACKS, fit, floorOf, flow, gapOf, itemsOf, kidsOf, sectionsOf, widthOf } from '@ai-ax/share'
 import { Scope, fire, useScope, useSnap } from '@ai-ax/client-share'
-import { sideOf } from '@ai-ax/client-ui-slide-executor-dom-side'
+import { createFloat } from '@ai-ax/client-ui-slide-executor-dom-float'
+import { createSide } from '@ai-ax/client-ui-slide-executor-dom-side'
 import { AREA, localOf } from '@ai-ax/client-ui-slide-share'
 import type { ReactNode } from 'react'
 
@@ -111,28 +112,15 @@ const _Item = ({ children, style, ...rest }: Props) => {
         )
 }
 
-const _clipOf = (node: HTMLElement | null): HTMLElement | null => (!node || getComputedStyle(node).overflow !== 'visible' ? node : _clipOf(node.parentElement))
-
 const _Float = ({ children, gap = 8, style, ...rest }: Props) => {
+        const id = useId()
         const ref = useRef<HTMLDivElement>(null)
-        const [[shift, isBelow, room], setAt] = useState<[number, boolean, number]>([0, false, 0])
-        const measure = () => {
-                const host = ref.current?.parentElement
-                const [rect, box, frame] = [ref.current?.getBoundingClientRect(), host?.getBoundingClientRect(), _clipOf(host?.parentElement ?? null)?.getBoundingClientRect()]
-                const [left, right, top] = [Math.max(0, frame?.left ?? 0) + gap, Math.min(window.innerWidth, frame?.right ?? window.innerWidth) - gap, Math.max(0, frame?.top ?? 0)]
-                if (!rect || !box) return
-                const next: [number, boolean, number] = [Math.max(0, Math.min(box.left + rect.width - right, box.left - left)), box.top - rect.height - gap < top, Math.max(0, right - left)]
-                setAt((prev) => (prev.every((value, order) => value === next[order]) ? prev : next))
-        }
-        useLayoutEffect(measure)
-        useEffect(() => {
-                const seen = new MutationObserver(measure)
-                seen.observe(ref.current!.parentElement!, { attributes: true, attributeFilter: ['style', 'class'] })
-                window.addEventListener('resize', measure)
-                return () => (seen.disconnect(), window.removeEventListener('resize', measure))
-        }, [])
+        const float = useMemo(() => createFloat(id, gap), [id, gap])
+        const [shift, isBelow, room] = useSyncExternalStore(float.subscribe, float.snap)
+        useLayoutEffect(float.measure)
+        useEffect(() => float.mount(ref.current!.parentElement!), [float])
         return (
-                <div ref={ref} data-part="slide-float" data-below={isBelow} data-keep-select="" style={{ position: 'absolute', left: 0, [isBelow ? 'top' : 'bottom']: '100%', [isBelow ? 'marginTop' : 'marginBottom']: gap, zIndex: 20, width: 'max-content', maxWidth: room || undefined, pointerEvents: 'auto', transform: `translateX(${-shift}px)`, ...style }} onClick={_stop} onPointerDown={_stop} {...rest}>
+                <div ref={ref} data-part="slide-float" data-float={id} data-below={isBelow} data-keep-select="" style={{ position: 'absolute', left: 0, [isBelow ? 'top' : 'bottom']: '100%', [isBelow ? 'marginTop' : 'marginBottom']: gap, zIndex: 20, width: 'max-content', maxWidth: room || undefined, pointerEvents: 'auto', transform: `translateX(${-shift}px)`, ...style }} onClick={_stop} onPointerDown={_stop} {...rest}>
                         {children}
                 </div>
         )
@@ -141,23 +129,20 @@ const _Float = ({ children, gap = 8, style, ...rest }: Props) => {
 const _Side = ({ edge = 'right', gap = 4, children, style, ...rest }: Props) => {
         const { isShown, isRotated } = useScope()
         const id = useId()
-        const [at, setAt] = useState<number[] | null>(null)
+        const anchor = useRef<HTMLSpanElement>(null)
+        const side = useMemo(() => createSide(id, edge, gap), [id, edge, gap])
+        const at = useSyncExternalStore(side.subscribe, side.snap)
         const marks = { 'data-part': 'slide-side', 'data-side': id, 'data-keep-select': '', onClick: _stop }
+        useLayoutEffect(() => side.measure(!!isShown && !isRotated))
         useEffect(() => {
-                const tick = { id: 0 }
-                const measure = () => {
-                        const next = sideOf(id, edge, gap)
-                        setAt((prev) => (prev?.[0] === next?.[0] && prev?.[1] === next?.[1] ? prev : next))
-                        tick.id = requestAnimationFrame(measure)
-                }
-                if (isShown && !isRotated) measure()
-                return () => cancelAnimationFrame(tick.id)
-        }, [isShown, isRotated, edge, gap])
+                const host = anchor.current?.closest('[data-sec]')
+                return host ? side.mount(host) : undefined
+        }, [side, isShown, isRotated])
         if (!isShown) return null
         if (isRotated) return <div {...marks} style={{ position: 'absolute', top: '50%', [edge]: gap, transform: 'translateY(-50%)', zIndex: 20, ...style }} {...rest}>{children}</div>
         return (
                 <>
-                        <span data-part="slide-side-anchor" data-side-anchor={id} style={{ display: 'none' }} />
+                        <span ref={anchor} data-part="slide-side-anchor" data-side-anchor={id} style={{ display: 'none' }} />
                         {createPortal(<div {...marks} style={{ position: 'fixed', left: at?.[0] ?? 0, top: at?.[1] ?? 0, zIndex: 20, visibility: at ? 'visible' : 'hidden', ...style }} {...rest}>{children}</div>, document.body)}
                 </>
         )

@@ -275,8 +275,17 @@
                         "@ai-ax/client-ui-slide-executor-dom": [
                                 "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
                         ],
+                        "@ai-ax/client-ui-slide-executor-dom-float": [
+                                "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/float/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-slide-executor-dom-float-place": [
+                                "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/float/packages/procedural/place/src/index.ts"
+                        ],
                         "@ai-ax/client-ui-slide-executor-dom-side": [
-                                "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/procedural/side/src/index.ts"
+                                "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/side/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-slide-executor-dom-side-place": [
+                                "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/side/packages/procedural/place/src/index.ts"
                         ],
                         "@ai-ax/client-ui-slide-executor-gesture": [
                                 "../client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/procedural/gesture/src/index.ts"

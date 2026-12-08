@@ -5,8 +5,17 @@
                         "vite/client"
                 ],
                 "paths": {
+                        "@ai-ax/client-ui-slide-executor-dom-float": [
+                                "./packages/declarative/float/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-slide-executor-dom-float-place": [
+                                "./packages/declarative/float/packages/procedural/place/src/index.ts"
+                        ],
                         "@ai-ax/client-ui-slide-executor-dom-side": [
-                                "./packages/procedural/side/src/index.ts"
+                                "./packages/declarative/side/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-slide-executor-dom-side-place": [
+                                "./packages/declarative/side/packages/procedural/place/src/index.ts"
                         ]
                 }
         },

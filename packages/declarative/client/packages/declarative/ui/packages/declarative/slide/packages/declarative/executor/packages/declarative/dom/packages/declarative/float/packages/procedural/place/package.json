@@ -1,5 +1,5 @@
 {
-        "name": "@ai-ax/client-ui-slide-executor-dom-side",
+        "name": "@ai-ax/client-ui-slide-executor-dom-float-place",
         "type": "module",
         "exports": "./src/index.ts",
         "devDependencies": {}
