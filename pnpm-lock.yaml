@@ -522,11 +522,28 @@ importers:
 
   packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom:
     devDependencies:
+      '@ai-ax/client-ui-slide-executor-dom-float':
+        specifier: workspace:*
+        version: link:packages/declarative/float
       '@ai-ax/client-ui-slide-executor-dom-side':
         specifier: workspace:*
-        version: link:packages/procedural/side
+        version: link:packages/declarative/side
 
-  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/procedural/side: {}
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/float:
+    devDependencies:
+      '@ai-ax/client-ui-slide-executor-dom-float-place':
+        specifier: workspace:*
+        version: link:packages/procedural/place
+
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/float/packages/procedural/place: {}
+
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/side:
+    devDependencies:
+      '@ai-ax/client-ui-slide-executor-dom-side-place':
+        specifier: workspace:*
+        version: link:packages/procedural/place
+
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/side/packages/procedural/place: {}
 
   packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/procedural/gesture: {}
 

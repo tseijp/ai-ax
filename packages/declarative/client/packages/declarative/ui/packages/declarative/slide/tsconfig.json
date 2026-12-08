@@ -29,8 +29,17 @@
                         "@ai-ax/client-ui-slide-executor-dom": [
                                 "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
                         ],
+                        "@ai-ax/client-ui-slide-executor-dom-float": [
+                                "./packages/declarative/executor/packages/declarative/dom/packages/declarative/float/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-slide-executor-dom-float-place": [
+                                "./packages/declarative/executor/packages/declarative/dom/packages/declarative/float/packages/procedural/place/src/index.ts"
+                        ],
                         "@ai-ax/client-ui-slide-executor-dom-side": [
-                                "./packages/declarative/executor/packages/declarative/dom/packages/procedural/side/src/index.ts"
+                                "./packages/declarative/executor/packages/declarative/dom/packages/declarative/side/src/index.tsx"
+                        ],
+                        "@ai-ax/client-ui-slide-executor-dom-side-place": [
+                                "./packages/declarative/executor/packages/declarative/dom/packages/declarative/side/packages/procedural/place/src/index.ts"
                         ],
                         "@ai-ax/client-ui-slide-executor-gesture": [
                                 "./packages/declarative/executor/packages/procedural/gesture/src/index.ts"

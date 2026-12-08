@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../../../../../../../../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/client-ui-slide-executor-dom-side-place": [
+                                "./packages/procedural/place/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}
