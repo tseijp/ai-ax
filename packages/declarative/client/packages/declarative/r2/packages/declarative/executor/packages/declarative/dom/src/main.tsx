@@ -60,8 +60,8 @@ const _Steps = ({ steps, item, step, children, ...rest }: Props) => (
 )
 
 // @MEMO Tabs の先頭の空の要素 (幅 = 全ての tab を並べたときの幅) を消さないこと。Tabs を flex item の中に置くと、この幅を希望して、足りなければ縮む。利用側はその縮んだ幅を room として渡す (隣の要素の幅を測らずに、入るだけ tab を並べられる)
-const _Tabs = ({ id = 'tabs', names, value, room, pick, tab, more, panel, chip, children, ...rest }: Props) => {
-        const [from, to, isWide, max, ideal] = tabsOf(names, value, room)
+const _Tabs = ({ id = 'tabs', names, value, room, spare = 0, pick, tab, more, panel, chip, after, children, ...rest }: Props) => {
+        const [[from, to, isWide, ideal, wide], widths] = tabsOf(names, value, room, spare)
         const popup = (trigger: ReactNode) => (
                 <Util.Popup id={id} align="left" panel={panel} style={{ position: 'relative', display: 'flex', height: '100%' }}>
                         {trigger}
@@ -71,17 +71,20 @@ const _Tabs = ({ id = 'tabs', names, value, room, pick, tab, more, panel, chip, 
         return (
                 <span data-part="tabs" data-wide={!!isWide} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0 }}>
                         <span style={{ flex: 'none', width: ideal, height: 0 }} />
-                        {!isWide && popup(chip)}
-                        {!!isWide && (
-                                <span data-part="tabs-strip" {...rest}>
-                                        {names.slice(from, to).map((name: string) => (
-                                                <button key={name} data-part="tab" data-on={name === value} title={name} onClick={() => void pick(name)} className={tab} style={{ maxWidth: max }}>
-                                                        {name}
-                                                </button>
-                                        ))}
-                                        {to - from < names.length && popup(<button data-part="tab-more" className={more}>{`+${names.length - (to - from)}`}</button>)}
-                                </span>
-                        )}
+                        <span style={{ display: 'flex', alignItems: 'center' }}>
+                                {!isWide && popup(chip)}
+                                {!!isWide && (
+                                        <span data-part="tabs-strip" {...rest}>
+                                                {names.slice(from, to).map((name: string, order: number) => (
+                                                        <button key={name} data-part="tab" data-on={name === value} title={name} onClick={() => void pick(name)} className={tab} style={{ flex: 'none', width: widths[from + order] }}>
+                                                                {name}
+                                                        </button>
+                                                ))}
+                                                {to - from < names.length && popup(<button data-part="tab-more" className={more} style={{ flex: 'none', width: wide }}>{`+${names.length - (to - from)}`}</button>)}
+                                        </span>
+                                )}
+                                {after}
+                        </span>
                 </span>
         )
 }
