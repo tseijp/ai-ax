@@ -1,6 +1,6 @@
-import { Scope, cx, fire, part, useSnap } from '@ai-ax/client-share'
+import { Scope, Util, cx, fire, part, useSnap } from '@ai-ax/client-share'
 import { AREA, isDrive } from '@ai-ax/client-r2-share'
-import { crumbsOf, listRows, optionsOf, suggestRows } from '@ai-ax/client-r2-executor-dom-rows'
+import { crumbsOf, listRows, optionsOf, suggestRows, tabsOf } from '@ai-ax/client-r2-executor-dom-rows'
 import { Row } from './row.tsx'
 import type { ReactNode } from 'react'
 import type { Node } from '@ai-ax/client-r2-share'
@@ -46,6 +46,46 @@ const _Breadcrumb = ({ trash = '', item, children, ...rest }: Props & Each<Seg>)
         )
 }
 
+const _Steps = ({ steps, item, step, children, ...rest }: Props) => (
+        <div data-part="steps" {...rest}>
+                {steps.map(([label, click]: [string, (() => any)?], at: number) => (
+                        <span key={at} data-part="step" data-last={at === steps.length - 1} className={item}>
+                                <button disabled={at === steps.length - 1} title={label} onClick={() => void click?.()} className={step}>
+                                        {label}
+                                </button>
+                        </span>
+                ))}
+                {children}
+        </div>
+)
+
+// @MEMO Tabs の先頭の空の要素 (幅 = 全ての tab を並べたときの幅) を消さないこと。Tabs を flex item の中に置くと、この幅を希望して、足りなければ縮む。利用側はその縮んだ幅を room として渡す (隣の要素の幅を測らずに、入るだけ tab を並べられる)
+const _Tabs = ({ id = 'tabs', names, value, room, pick, tab, more, panel, chip, children, ...rest }: Props) => {
+        const [from, to, isWide, max, ideal] = tabsOf(names, value, room)
+        const popup = (trigger: ReactNode) => (
+                <Util.Popup id={id} align="left" panel={panel} style={{ position: 'relative', display: 'flex', height: '100%' }}>
+                        {trigger}
+                        {children}
+                </Util.Popup>
+        )
+        return (
+                <span data-part="tabs" data-wide={!!isWide} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0 }}>
+                        <span style={{ flex: 'none', width: ideal, height: 0 }} />
+                        {!isWide && popup(chip)}
+                        {!!isWide && (
+                                <span data-part="tabs-strip" {...rest}>
+                                        {names.slice(from, to).map((name: string) => (
+                                                <button key={name} data-part="tab" data-on={name === value} title={name} onClick={() => void pick(name)} className={tab} style={{ maxWidth: max }}>
+                                                        {name}
+                                                </button>
+                                        ))}
+                                        {to - from < names.length && popup(<button data-part="tab-more" className={more}>{`+${names.length - (to - from)}`}</button>)}
+                                </span>
+                        )}
+                </span>
+        )
+}
+
 const _Pinned = ({ children }: Each<Node>) => <>{_nodes(suggestRows(useSnap(), Date.now()), children)}</>
 
 const _List = ({ children }: Each<Node>) => <>{_nodes(listRows(useSnap(), Date.now()), children)}</>
@@ -68,6 +108,6 @@ const _Search = (props: Props) => <input data-part="search" value={useSnap().que
 
 const _Preview = ({ children, className, ...rest }: Props) => (useSnap().preview ? <div data-part="preview" className={cx(className)} {...rest}>{children}</div> : null)
 
-export const Main = Object.assign(_Main, { Head: part('main-head'), Breadcrumb: _Breadcrumb, Band: part('main-band', 'section'), Pinned: _Pinned, Options: _Options, Search: _Search, List: _List, Item: Row, CheckAll: _CheckAll, Empty: _Empty, Canvas: part('main-canvas') })
+export const Main = Object.assign(_Main, { Head: part('main-head'), Breadcrumb: _Breadcrumb, Steps: _Steps, Tabs: _Tabs, Band: part('main-band', 'section'), Pinned: _Pinned, Options: _Options, Search: _Search, List: _List, Item: Row, CheckAll: _CheckAll, Empty: _Empty, Canvas: part('main-canvas') })
 
 export const Preview = Object.assign(_Preview, { Head: part('preview-head') })

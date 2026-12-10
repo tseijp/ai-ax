@@ -98,3 +98,25 @@ export const crumbsOf = ({ mode, folder, picked }: Snap, trash: string) => {
 }
 
 export const usageOf = ({ used = 0, total = 1 } = {}) => ({ percent: Math.min(100, (used / total) * 100), used: used >= 1073741824 ? `${(used / 1073741824).toFixed(2)} GB` : `${Math.round(used / 1048576)} MB`, total: `${Math.round(total / 1073741824)} GB` })
+
+const _TAB_MAX = 136
+
+const _TAB_PAD = 26
+
+const _TAB_MORE = 40
+
+const _tabOf = (name: string) => Math.min(_TAB_MAX, _TAB_PAD + [...name].reduce((sum, letter) => sum + (letter.charCodeAt(0) > 255 ? 12 : 7), 0))
+
+const _spread = (names: string[], at: number, room: number, from: number, to: number): [from: number, to: number] => {
+        const [left, right] = [names[from - 1], names[to]]
+        const isRight = right !== undefined && _tabOf(right) <= room && (left === undefined || _tabOf(left) > room || to - at <= at - from + 1)
+        const next = isRight ? right : left
+        if (next === undefined || _tabOf(next) > room) return [from, to]
+        return _spread(names, at, room - _tabOf(next), isRight ? from : from - 1, isRight ? to + 1 : to)
+}
+
+export const tabsOf = (names: string[], value: string, room: number): number[] => {
+        const at = Math.max(0, names.indexOf(value))
+        const [from, to] = _spread(names, at, room - _tabOf(names[at] ?? '') - _TAB_MORE, at, at + 1)
+        return [from, to, Number(to - from >= Math.min(3, names.length)), _TAB_MAX, names.reduce((sum, name) => sum + _tabOf(name), _TAB_MORE)]
+}

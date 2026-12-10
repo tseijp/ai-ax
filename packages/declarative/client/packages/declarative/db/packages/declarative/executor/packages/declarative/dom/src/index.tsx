@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { dropEvent } from '@ai-ax/share'
 import { GUTTER, SQUARE } from '@ai-ax/client-db-share'
-import { stepOf } from '@ai-ax/client-db-executor-dom-touch'
+import { rectOf, stepOf } from '@ai-ax/client-db-executor-dom-touch'
 import { colAt, labelBox, letterOf } from '@ai-ax/client-db-executor-share'
 import { Scope, useGrid } from './cell.tsx'
 import { aim } from './rich.tsx'
@@ -45,7 +45,10 @@ export const View = ({ snap, dispatch, className, paper, children }: ViewProps) 
                 dispatch({ type: 'wheel', dx: turn.current[0], dy: turn.current[1] })
                 turn.current = [0, 0]
         }
-        const onDown = (e: any) => void (touch.current = e.pointerType === 'touch' ? [e.clientX, e.clientY, 0] : null)
+        const onDown = (e: any) => {
+                touch.current = e.pointerType === 'touch' ? [e.clientX, e.clientY, 0] : null
+                dispatch({ type: 'press', isCell: !!e.target.closest('[data-part="cell"], [data-part="editor"]') })
+        }
         const onMove = (e: any) => {
                 const [next, event] = touch.current && e.pointerType === 'touch' ? stepOf(touch.current, e.clientX, e.clientY) : [null, null]
                 if (!next || !event) return
@@ -90,12 +93,13 @@ export const Letters = ({ className }: Props) => {
 }
 
 export const Numbers = ({ className }: Props) => {
-        const { snap, dispatch } = useGrid()
+        const { snap, dispatch, touch } = useGrid()
+        const tap = (slot: number) => (e: any) => void dispatch({ type: 'tap', kind: 'row', slot, index: -1, box: rectOf(e.currentTarget), moved: touch.current?.[2] ?? 0 })
         const context = (slot: number) => (e: any) => (e.preventDefault(), void (slot >= 0 && dispatch({ type: 'menu', kind: 'row', slot, index: -1, x: e.clientX, y: e.clientY })))
         return (
                 <>
                         {Array.from({ length: snap.tall + 2 }, (_, at) => (
-                                <div key={at} data-part="number" className={className} style={{ ...labelBox(0, at, GUTTER), zIndex: 2 }} onContextMenu={context(at - 2)}>
+                                <div key={at} data-part="number" className={className} style={{ ...labelBox(0, at, GUTTER), zIndex: 2 }} onClick={tap(at - 2)} onContextMenu={context(at - 2)}>
                                         {at < 2 ? '' : snap.rows[at - 2]?.[0]}
                                 </div>
                         ))}

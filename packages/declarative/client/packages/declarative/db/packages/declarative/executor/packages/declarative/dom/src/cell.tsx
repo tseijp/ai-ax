@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo } from 'react'
 import { dragEvent } from '@ai-ax/share'
 import { SQUARE, heldAt, spanOf, textAt } from '@ai-ax/client-db-share'
+import { rectOf } from '@ai-ax/client-db-executor-dom-touch'
 import { boxOf } from '@ai-ax/client-db-executor-share'
 import { Text } from './rich.tsx'
 import type { ReactNode } from 'react'
@@ -44,6 +45,13 @@ const _events = ({ dispatch, touch }: { dispatch: Dispatch; touch: { current: nu
         onContextMenu: (e: any) => (e.preventDefault(), void dispatch({ type: 'menu', kind, slot, index, x: e.clientX, y: e.clientY })),
 })
 
+// @MEMO table head の click で pick を送らないこと。head を選択すると装飾 toolbar が head に出る。click は tap として送り、popup にするかは compiler (parse) が決める
+const _heads = ({ dispatch, touch }: { dispatch: Dispatch; touch: { current: number[] | null } }, index: number) => ({
+        onClick: (e: any) => void dispatch({ type: 'tap', kind: 'head', slot: -1, index, box: rectOf(e.currentTarget), moved: touch.current?.[2] ?? 0 }),
+        onDoubleClick: () => void dispatch({ type: 'edit' }),
+        onContextMenu: (e: any) => (e.preventDefault(), void dispatch({ type: 'menu', kind: 'head', slot: -1, index, x: e.clientX, y: e.clientY })),
+})
+
 const _Handle = ({ index, width, className }: { index: number; width: number; className?: string }) => {
         const { dispatch } = useGrid()
         const drag = useMemo(
@@ -54,7 +62,7 @@ const _Handle = ({ index, width, className }: { index: number; width: number; cl
                         }),
                 [index, width],
         )
-        return <div ref={drag.ref} data-part="handle" className={className} onPointerDown={(e) => e.stopPropagation()} style={{ position: 'absolute', right: 0, top: 0, height: '100%', touchAction: 'none' }} />
+        return <div ref={drag.ref} data-part="handle" className={className} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} style={{ position: 'absolute', right: 0, top: 0, height: '100%', touchAction: 'none' }} />
 }
 
 export const Heads = ({ className, handle, children }: Props & { children?: (field: Field) => ReactNode }) => {
@@ -63,7 +71,7 @@ export const Heads = ({ className, handle, children }: Props & { children?: (fie
         return (
                 <>
                         {spanOf(snap, snap.left, snap.wide).map((index) => (
-                                <div key={snap.cols[index][0]} data-part="head" data-kind={snap.cols[index][2]} className={className} style={boxOf(snap, -1, index)} {..._events(grid, 'head', -1, index)}>
+                                <div key={snap.cols[index][0]} data-part="head" data-kind={snap.cols[index][2]} className={className} style={boxOf(snap, -1, index)} {..._heads(grid, index)}>
                                         {children ? children(_fieldOf(snap, index)) : _fieldOf(snap, index).label}
                                         <_Handle index={index} width={snap.cols[index][1]} className={handle} />
                                 </div>
@@ -90,7 +98,7 @@ export const Select = ({ className, children }: Props) => {
         if (!isSeen) return null
         return (
                 <div data-part="select" className={className} style={{ ...boxOf(snap, snap.sel![0], snap.sel![1]), pointerEvents: 'none' }}>
-                        {children}
+                        {typeof children === 'function' ? children({ slot: snap.sel![0], index: snap.sel![1] }) : children}
                 </div>
         )
 }
