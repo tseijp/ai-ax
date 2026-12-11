@@ -12,6 +12,19 @@ const _isFlat = (snap: Snap) => !snap.look.by && !snap.look.desc
 
 const _seen = (snap: Snap, sel: Snap['sel']): Code => _state({ sel, left: sel ? toLeft(snap, sel[1]) : snap.left })
 
+// @MEMO wheel / touch の scroll と slide は、窓が実際に動いたときだけ選択 (sel) を外すこと (選択は画面上の位置で持つので、残すと別の cell に装飾 toolbar が出る。動いていないのに外すと SP で触れただけで選択が消える)。keyboard の move では選択を外さないこと
+const _rolled = (dy: number, snap: Snap): Record<string, number> | null => {
+        const next = snap.rows[dy]?.[0]
+        const isEnd = dy > 0 && next === undefined
+        const top = dy > 0 ? (next ?? snap.top) : Math.max(1, snap.top + dy)
+        const skip = Math.max(0, snap.skip + dy)
+        if (isEnd || !snap.page) return null
+        if (_isFlat(snap)) return top === snap.top ? null : { top }
+        return skip === snap.skip ? null : { skip }
+}
+
+const _FREE = { sel: null, edit: null, menu: null }
+
 export const view: Record<string, (event: Event, snap: Snap) => Code[]> = {
         boot: (_, snap) => {
                 const wanted = wantOf(snap)
@@ -24,7 +37,7 @@ export const view: Record<string, (event: Event, snap: Snap) => Code[]> = {
         sync: () => [_state({ want: '' })],
         page: ({ page }, snap) => [...committed(snap), _state({ page, ..._FRESH })],
         pick: ({ slot, index }, snap) => [...committed(snap), _state({ sel: [slot, index], edit: null, menu: null, note: '' })],
-        leave: (_, snap) => (snap.sel ? [...committed(snap), _state({ sel: null, edit: null, menu: null })] : []),
+        leave: (_, snap) => (snap.sel ? [...committed(snap), _state(_FREE)] : []),
         edit: ({ text }, snap) => {
                 if (!toTarget(snap)) return []
                 return [_state({ menu: null, edit: { text: text ?? toText(snap), marks: text === undefined ? toMarks(snap) : [], start: 0, stop: 0 } })]
@@ -36,20 +49,17 @@ export const view: Record<string, (event: Event, snap: Snap) => Code[]> = {
                 const slot = snap.sel?.[0] ?? 0
                 const isDown = dy > 0 && slot >= snap.tall - 1
                 const isUp = dy < 0 && slot === 0 && (snap.top > 1 || snap.skip > 0)
-                if (isDown || isUp) return view.scroll({ type: 'scroll', dy }, snap)
+                const rolled = isDown || isUp ? _rolled(dy, snap) : null
+                if (isDown || isUp) return rolled ? [_state(rolled)] : []
                 return [_seen(snap, toMoved(snap, dx, dy))]
         },
         scroll: ({ dy }, snap) => {
-                const next = snap.rows[dy]?.[0]
-                const isEnd = dy > 0 && next === undefined
-                const top = dy > 0 ? (next ?? snap.top) : Math.max(1, snap.top + dy)
-                if (isEnd || !snap.page) return []
-                if (_isFlat(snap)) return top === snap.top ? [] : [_state({ top })]
-                return [_state({ skip: Math.max(0, snap.skip + dy) })]
+                const rolled = _rolled(dy, snap)
+                return rolled ? [...committed(snap), _state({ ...rolled, ..._FREE })] : []
         },
         slide: ({ dx }, snap) => {
                 const left = _clamp(snap.left + dx, 0, toEdge(snap))
-                return left === snap.left ? [] : [_state({ left })]
+                return left === snap.left ? [] : [...committed(snap), _state({ left, ..._FREE })]
         },
         fit: ({ wide, tall }, snap) => {
                 const next = { wide: _clamp(wide, FIT[0], FIT[1]), tall: _clamp(tall, FIT[0], FIT[1]) }

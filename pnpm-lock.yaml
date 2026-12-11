@@ -525,6 +525,9 @@ importers:
       '@ai-ax/client-ui-slide-executor-dom-float':
         specifier: workspace:*
         version: link:packages/declarative/float
+      '@ai-ax/client-ui-slide-executor-dom-frame':
+        specifier: workspace:*
+        version: link:packages/procedural/frame
       '@ai-ax/client-ui-slide-executor-dom-side':
         specifier: workspace:*
         version: link:packages/declarative/side
@@ -544,6 +547,8 @@ importers:
         version: link:packages/procedural/place
 
   packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/side/packages/procedural/place: {}
+
+  packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/procedural/frame: {}
 
   packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/procedural/gesture: {}
 

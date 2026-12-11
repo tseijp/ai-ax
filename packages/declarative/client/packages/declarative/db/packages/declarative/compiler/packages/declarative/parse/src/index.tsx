@@ -28,12 +28,21 @@ const _key = ({ key, shift, meta, composing }: Event, snap: Snap): Event | null 
 
 const _wheel = ({ dx = 0, dy = 0 }: Event): Event => (Math.abs(dx) > Math.abs(dy) ? { type: 'slide', dx: Math.sign(dx) * 3 } : { type: 'scroll', dy: Math.sign(dy) * 3 })
 
+const _press = ({ isCell }: Event): Event | null => (isCell ? null : { type: 'leave' })
+
+// @MEMO tap の moved (指で scroll した後) を無視しないこと。外すと SP で table を scroll し終えた指を離したときに popup が開く
+const _tap = ({ kind, slot, index, box, moved }: Event, snap: Snap): Event | null => {
+        const isRow = kind === 'row'
+        if (moved || (isRow && !snap.rows[slot])) return null
+        return { type: 'menu', kind, slot, index, x: isRow ? box[2] : box[0], y: isRow ? box[1] : box[3] }
+}
+
 const _file = ({ name, text }: Event): Event => {
         const [names = [], ...rows] = toRows(text)
         return { type: 'load', name: name.replace(/\.[^.]+$/, ''), names, rows }
 }
 
-const _PARSERS: Record<string, (event: Event, snap: Snap) => Event | null> = { key: _key, wheel: _wheel, file: _file, bold: () => ({ type: 'mark', name: 'bold' }), fill: ({ value }) => ({ type: 'paint', name: 'fill', value }) }
+const _PARSERS: Record<string, (event: Event, snap: Snap) => Event | null> = { key: _key, wheel: _wheel, press: _press, tap: _tap, file: _file, bold: () => ({ type: 'mark', name: 'bold' }), fill: ({ value }) => ({ type: 'paint', name: 'fill', value }) }
 
 export const parse = (event: Event, snap: Snap): Event | null => {
         if (!Object.hasOwn(_PARSERS, event.type)) return event

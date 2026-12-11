@@ -1,8 +1,9 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { TRACKS, fit, floorOf, flow, gapOf, itemsOf, kidsOf, sectionsOf, widthOf } from '@ai-ax/share'
+import { TRACKS, fit, flow, gapOf, itemsOf, kidsOf, sectionsOf } from '@ai-ax/share'
 import { Scope, fire, useScope, useSnap } from '@ai-ax/client-share'
 import { createFloat } from '@ai-ax/client-ui-slide-executor-dom-float'
+import { lanesOf, sheetOf } from '@ai-ax/client-ui-slide-executor-dom-frame'
 import { createSide } from '@ai-ax/client-ui-slide-executor-dom-side'
 import { AREA, localOf } from '@ai-ax/client-ui-slide-share'
 import type { ReactNode } from 'react'
@@ -112,17 +113,25 @@ const _Item = ({ children, style, ...rest }: Props) => {
         )
 }
 
+// @MEMO Float を zoom する要素の中に描かないこと (body へ portal で描く)。中に描くと page の縮小で toolbar も小さくなり操作できない。90 度回転した拡大表示 (isRotated) の間だけは portal にしない (画面の座標と回転した座標がずれる)
 const _Float = ({ children, gap = 8, style, ...rest }: Props) => {
+        const { isRotated } = useScope()
         const id = useId()
-        const ref = useRef<HTMLDivElement>(null)
+        const anchor = useRef<HTMLSpanElement>(null)
         const float = useMemo(() => createFloat(id, gap), [id, gap])
-        const [shift, isBelow, room] = useSyncExternalStore(float.subscribe, float.snap)
+        const at = useSyncExternalStore(float.subscribe, float.snap)
+        const marks = { 'data-part': 'slide-float', 'data-float': id, 'data-keep-select': '', onClick: _stop, onPointerDown: _stop }
         useLayoutEffect(float.measure)
-        useEffect(() => float.mount(ref.current!.parentElement!), [float])
+        useEffect(() => {
+                const host = anchor.current?.parentElement
+                return host ? float.mount(host) : undefined
+        }, [float, isRotated])
+        if (isRotated) return <div {...marks} style={{ position: 'absolute', left: 0, bottom: '100%', marginBottom: gap, zIndex: 20, width: 'max-content', maxWidth: '92dvh', pointerEvents: 'auto', ...style }} {...rest}>{children}</div>
         return (
-                <div ref={ref} data-part="slide-float" data-float={id} data-below={isBelow} data-keep-select="" style={{ position: 'absolute', left: 0, [isBelow ? 'top' : 'bottom']: '100%', [isBelow ? 'marginTop' : 'marginBottom']: gap, zIndex: 20, width: 'max-content', maxWidth: room || undefined, pointerEvents: 'auto', transform: `translateX(${-shift}px)`, ...style }} onClick={_stop} onPointerDown={_stop} {...rest}>
-                        {children}
-                </div>
+                <>
+                        <span ref={anchor} data-part="slide-float-anchor" data-float-anchor={id} style={{ display: 'none' }} />
+                        {createPortal(<div {...marks} data-below={!!at?.[2]} style={{ position: 'fixed', left: at?.[0] ?? 0, top: at?.[1] ?? 0, zIndex: 20, width: 'max-content', maxWidth: at?.[3] || undefined, visibility: at ? 'visible' : 'hidden', ...style }} {...rest}>{children}</div>, document.body)}
+                </>
         )
 }
 
@@ -148,12 +157,12 @@ const _Side = ({ edge = 'right', gap = 4, children, style, ...rest }: Props) => 
         )
 }
 
-const _Frame = ({ cols = TRACKS, margin = 0, sheet, children, ...rest }: Props) => {
+const _Frame = ({ cols = TRACKS, margin = 0, isFixed = false, sheet, children, ...rest }: Props) => {
         const [ref, room] = _useWidth(margin)
-        const zoom = room > 0 && room < floorOf(cols) ? room / floorOf(cols) : 1
+        const [wide, zoom] = sheetOf(cols, room, isFixed)
         return (
                 <div ref={ref} data-part="slide-frame" {...rest}>
-                        <div data-part="slide-sheet" className={sheet} style={{ width: room > 0 ? widthOf(cols, room) : undefined, zoom, marginLeft: 'auto', marginRight: 'auto' }}>
+                        <div data-part="slide-sheet" className={sheet} style={{ width: room > 0 ? wide : undefined, zoom, marginLeft: 'auto', marginRight: 'auto' }}>
                                 {children}
                         </div>
                 </div>
@@ -165,6 +174,22 @@ const _Fit = ({ children, ...rest }: Props & { children: (width: number) => Reac
         return (
                 <div ref={ref} data-part="slide-fit" {...rest}>
                         {children(width)}
+                </div>
+        )
+}
+
+const _Masonry = ({ count, min = 0, gap = 16, children, ...rest }: Props & { children: (at: number, wide: number) => ReactNode }) => {
+        const [ref, width] = _useWidth()
+        const [lanes, wide] = lanesOf(count, width, min, gap)
+        return (
+                <div ref={ref} data-part="slide-masonry" {...rest}>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap }}>
+                                {Array.from({ length: lanes }, (_, lane) => (
+                                        <div key={lane} style={{ display: 'flex', flex: '1 1 0', flexDirection: 'column', gap, minWidth: 0 }}>
+                                                {Array.from({ length: Math.ceil((count - lane) / lanes) }, (_, order) => children(lane + order * lanes, wide))}
+                                        </div>
+                                ))}
+                        </div>
                 </div>
         )
 }
@@ -184,4 +209,4 @@ const _Handle = ({ edge, style, ...rest }: Props) => <span data-part="slide-hand
 
 const _Body = (props: Props) => <div data-part="slide-body" data-body="" {...props} />
 
-export const Slide = Object.assign(_Page, { Sections: _Sections, Section: _Section, Grid: _Grid, Group: _Group, Item: _Item, Grip: _mark('slide-grip', { 'data-grip': '' }), Rail: _mark('slide-rail', { 'data-sgrip': '' }), Handle: _Handle, Body: _Body, Float: _Float, Side: _Side, Frame: _Frame, Fit: _Fit, Zoom: _Zoom })
+export const Slide = Object.assign(_Page, { Sections: _Sections, Section: _Section, Grid: _Grid, Group: _Group, Item: _Item, Grip: _mark('slide-grip', { 'data-grip': '' }), Rail: _mark('slide-rail', { 'data-sgrip': '' }), Handle: _Handle, Body: _Body, Float: _Float, Side: _Side, Frame: _Frame, Fit: _Fit, Masonry: _Masonry, Zoom: _Zoom })

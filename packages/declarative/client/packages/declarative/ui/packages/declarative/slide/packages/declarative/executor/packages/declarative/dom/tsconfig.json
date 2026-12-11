@@ -16,6 +16,9 @@
                         ],
                         "@ai-ax/client-ui-slide-executor-dom-side-place": [
                                 "./packages/declarative/side/packages/procedural/place/src/index.ts"
+                        ],
+                        "@ai-ax/client-ui-slide-executor-dom-frame": [
+                                "./packages/procedural/frame/src/index.ts"
                         ]
                 }
         },

@@ -4,6 +4,7 @@
         "exports": "./src/index.tsx",
         "devDependencies": {
                 "@ai-ax/client-ui-slide-executor-dom-float": "workspace:*",
-                "@ai-ax/client-ui-slide-executor-dom-side": "workspace:*"
+                "@ai-ax/client-ui-slide-executor-dom-side": "workspace:*",
+                "@ai-ax/client-ui-slide-executor-dom-frame": "workspace:*"
         }
 }

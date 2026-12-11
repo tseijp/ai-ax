@@ -41,6 +41,9 @@
                         "@ai-ax/client-ui-slide-executor-dom-side-place": [
                                 "./packages/declarative/executor/packages/declarative/dom/packages/declarative/side/packages/procedural/place/src/index.ts"
                         ],
+                        "@ai-ax/client-ui-slide-executor-dom-frame": [
+                                "./packages/declarative/executor/packages/declarative/dom/packages/procedural/frame/src/index.ts"
+                        ],
                         "@ai-ax/client-ui-slide-executor-gesture": [
                                 "./packages/declarative/executor/packages/procedural/gesture/src/index.ts"
                         ]
