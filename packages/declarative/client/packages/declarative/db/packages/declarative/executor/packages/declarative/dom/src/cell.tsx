@@ -52,7 +52,8 @@ const _heads = ({ dispatch, touch }: { dispatch: Dispatch; touch: { current: num
         onContextMenu: (e: any) => (e.preventDefault(), void dispatch({ type: 'menu', kind: 'head', slot: -1, index, x: e.clientX, y: e.clientY })),
 })
 
-const _Handle = ({ index, width, className }: { index: number; width: number; className?: string }) => {
+// @MEMO handle は列の境界の左右 half px (最大 12px、隣り合う列の幅の 1/4 まで) を掴める範囲にする。1/4 を超えて広げないこと (列を 1 マスまで狭めたとき、head の click で popup を開ける場所が無くなる)。head は overflow を切るので、handle は head の中ではなく隣に置く
+const _Handle = ({ index, width, at, half, tall, isOn, className }: { index: number; width: number; at: number; half: number; tall: number; isOn: boolean; className?: string }) => {
         const { dispatch } = useGrid()
         const drag = useMemo(
                 () =>
@@ -62,7 +63,11 @@ const _Handle = ({ index, width, className }: { index: number; width: number; cl
                         }),
                 [index, width],
         )
-        return <div ref={drag.ref} data-part="handle" className={className} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} style={{ position: 'absolute', right: 0, top: 0, height: '100%', touchAction: 'none' }} />
+        return (
+                <div ref={drag.ref} data-part="handle" data-on={isOn} className={className} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} style={{ position: 'absolute', left: at - half, top: SQUARE, width: half * 2, height: isOn ? tall : SQUARE, zIndex: 3, display: 'flex', justifyContent: 'center', cursor: 'col-resize', touchAction: 'none' }}>
+                        <span style={{ height: '100%' }} />
+                </div>
+        )
 }
 
 export const Heads = ({ className, handle, children }: Props & { children?: (field: Field) => ReactNode }) => {
@@ -70,12 +75,15 @@ export const Heads = ({ className, handle, children }: Props & { children?: (fie
         const { snap } = grid
         return (
                 <>
-                        {spanOf(snap, snap.left, snap.wide).map((index) => (
-                                <div key={snap.cols[index][0]} data-part="head" data-kind={snap.cols[index][2]} className={className} style={boxOf(snap, -1, index)} {..._heads(grid, index)}>
-                                        {children ? children(_fieldOf(snap, index)) : _fieldOf(snap, index).label}
-                                        <_Handle index={index} width={snap.cols[index][1]} className={handle} />
-                                </div>
-                        ))}
+                        {spanOf(snap, snap.left, snap.wide).map((index) => {
+                                const [box, next] = [boxOf(snap, -1, index), snap.cols[index + 1] ? boxOf(snap, -1, index + 1).width : SQUARE * 2]
+                                return [
+                                        <div key={snap.cols[index][0]} data-part="head" data-kind={snap.cols[index][2]} className={className} style={box} {..._heads(grid, index)}>
+                                                {children ? children(_fieldOf(snap, index)) : _fieldOf(snap, index).label}
+                                        </div>,
+                                        <_Handle key={`handle:${snap.cols[index][0]}`} index={index} width={snap.cols[index][1]} at={box.left + box.width} half={Math.min(12, box.width / 4, next / 4)} tall={(snap.tall + 1) * SQUARE} isOn={snap.drag?.[0] === index} className={handle} />,
+                                ]
+                        })}
                 </>
         )
 }
@@ -103,9 +111,10 @@ export const Select = ({ className, children }: Props) => {
         )
 }
 
-export const Editor = ({ className }: Props) => {
+// @MEMO Editor の font-size は利用側で 16px 以上にし、小さく見せるときは scale を渡すこと (16px 未満の input は iOS が focus 時に画面を拡大する。zoom や小さい font-size で縮めない)
+export const Editor = ({ className, scale = 1 }: Props) => {
         const { snap, dispatch } = useGrid()
         const onType = (e: any) => void dispatch({ type: 'type', text: e.currentTarget.value, start: e.currentTarget.selectionStart ?? 0, stop: e.currentTarget.selectionEnd ?? 0 })
         if (!snap.sel || !snap.edit || !snap.cols[snap.sel[1]]) return null
-        return <input autoFocus data-part="editor" value={snap.edit.text} onChange={onType} onSelect={onType} onBlur={() => void dispatch({ type: 'commit', dx: 0, dy: 0 })} className={className} style={{ ...boxOf(snap, snap.sel[0], snap.sel[1]), background: snap.styles[`${snap.rows[snap.sel[0]]?.[0]}/${snap.cols[snap.sel[1]][0]}/fill`] || undefined }} />
+        return <input autoFocus data-part="editor" value={snap.edit.text} onChange={onType} onSelect={onType} onBlur={() => void dispatch({ type: 'commit', dx: 0, dy: 0 })} className={className} style={{ ...boxOf(snap, snap.sel[0], snap.sel[1]), width: boxOf(snap, snap.sel[0], snap.sel[1]).width / scale, height: SQUARE / scale, transform: `scale(${scale})`, transformOrigin: 'top left', background: snap.styles[`${snap.rows[snap.sel[0]]?.[0]}/${snap.cols[snap.sel[1]][0]}/fill`] || undefined }} />
 }

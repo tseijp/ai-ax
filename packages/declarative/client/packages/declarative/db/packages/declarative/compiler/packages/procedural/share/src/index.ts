@@ -19,7 +19,7 @@ export const wantOf = (snap: Snap): Event | null => {
         const cols = !isKnown ? null : isCovered ? snap.asked : namesOf(snap.cols, spanOf(snap, left - SPARE, wide + SPARE * 2))
         const scan = isKnown ? snap.fields.filter(([, , kind]) => kind !== HIDDEN).map(([name]) => name) : []
         const by = isKnown && snap.fields.some(([name]) => name === look.by) ? look.by : '_id'
-        const equal = isKnown && look.equal && snap.fields.some(([name]) => name === look.equal![0]) ? look.equal : null
+        const equal = isKnown && look.equal && (look.equal[0] === '_id' || snap.fields.some(([name]) => name === look.equal![0])) ? look.equal : null
         const num = snap.fields.find(([name]) => name === by)?.[2] === 'number'
         if (!page) return null
         return { type: 'window', id, page, top, skip, size: Math.min(200, tall + BUFFER), first: Math.min(200, wide + SPARE), cols, scan, by, desc: look.desc, num, equal, search: look.search }

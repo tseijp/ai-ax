@@ -34,7 +34,8 @@ export const isPicks = (value: any) => value === null || isList(value)
 
 export const isNames = (value: any) => isList(value) && value.length > 0 && new Set(value.map((name: string) => name.toLowerCase())).size === value.length
 
-export const isEqual = (value: any) => value === null || (Array.isArray(value) && value.length === 2 && isName(value[0]) && isText(value[1]))
+// @MEMO equal の列は _id (行の番号) も通すこと。client は選択した 1 行だけを table に出すとき equal: ['_id', 行の番号] を送る (外すと行を選んで table 表示にしたとき 0 行になる)
+export const isEqual = (value: any) => value === null || (Array.isArray(value) && value.length === 2 && (value[0] === '_id' || isName(value[0])) && isText(value[1]))
 
 export const isMarks = (value: any) => Array.isArray(value) && value.every((mark) => Array.isArray(mark) && mark.length === 4 && isCount(mark[0]) && isCount(mark[1]) && isWord(mark[2]) && typeof mark[3] === 'string')
 

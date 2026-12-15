@@ -157,13 +157,30 @@ const _Side = ({ edge = 'right', gap = 4, children, style, ...rest }: Props) => 
         )
 }
 
-const _Frame = ({ cols = TRACKS, margin = 0, isFixed = false, sheet, children, ...rest }: Props) => {
+const _useTall = (): [ref: any, tall: number] => {
+        const ref = useRef<HTMLDivElement>(null)
+        const [tall, setTall] = useState(0)
+        useEffect(() => {
+                const box = new ResizeObserver(() => setTall(ref.current?.offsetHeight ?? 0))
+                box.observe(ref.current!)
+                return () => box.disconnect()
+        }, [])
+        return [ref, tall]
+}
+
+// @MEMO Frame は page を zoom ではなく transform: scale で縮小 / 拡大すること。zoom は中の input の font-size を 16px 未満にし、iOS が focus 時に画面を拡大する。transform は layout の大きさを変えないので、外側の holder に縮尺後の幅と高さ (sheet の高さを測った値) を持たせる
+const _Frame = ({ cols = TRACKS, margin = 0, isFixed = false, scale, sheet, children, ...rest }: Props) => {
         const [ref, room] = _useWidth(margin)
-        const [wide, zoom] = sheetOf(cols, room, isFixed)
+        const [inner, tall] = _useTall()
+        const [wide, fit] = sheetOf(cols, room, isFixed)
+        const zoom: number = scale ?? fit
+        const isSized = room > 0 || scale !== undefined
         return (
                 <div ref={ref} data-part="slide-frame" {...rest}>
-                        <div data-part="slide-sheet" className={sheet} style={{ width: room > 0 ? wide : undefined, zoom, marginLeft: 'auto', marginRight: 'auto' }}>
-                                {children}
+                        <div data-part="slide-holder" style={{ width: isSized ? wide * zoom : undefined, height: tall > 0 ? tall * zoom : undefined, marginLeft: 'auto', marginRight: 'auto' }}>
+                                <div ref={inner} data-part="slide-sheet" className={sheet} style={{ width: isSized ? wide : undefined, transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
+                                        {children}
+                                </div>
                         </div>
                 </div>
         )
