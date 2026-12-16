@@ -10,6 +10,7 @@
                 "dev": "pnpm run dev:dbms",
                 "dev:dbms": "cd projects/dbms && pnpm exec vite",
                 "dev:demo": "cd projects/demo && pnpm exec vite",
+                "dev:docs": "cd projects/docs && pnpm run start",
                 "build": "cd packages/declarative/core && pnpm exec tsdown",
                 "pub": "cd packages/declarative/core && npm publish",
                 "ls": "cd packages/declarative/core && npm publish --dry-run",
