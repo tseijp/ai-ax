@@ -1,5 +1,5 @@
 {
-        "name": "ai-ax/projects/docs",
+        "name": "ai-ax-docs",
         "compatibility_date": "2026-12-16",
         "assets": {
                 "directory": "./build",
