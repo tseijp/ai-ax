@@ -1,0 +1,195 @@
+.ax-page {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1112px;
+        margin: 0 auto;
+        padding: 132px 36px 220px;
+        color: var(--ax-ink);
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.9;
+        line-break: strict;
+}
+
+.ax-page h1,
+.ax-page h2,
+.ax-page h3 {
+        margin: 0;
+        font-weight: 700;
+        font-feature-settings: 'palt';
+        letter-spacing: 0.02em;
+        text-wrap: balance;
+        word-break: auto-phrase;
+}
+
+.ax-page p {
+        margin: 0;
+}
+
+.ax-page .hash-link {
+        display: none;
+}
+
+.ax-hero,
+.ax-copy {
+        text-align: center;
+        word-break: auto-phrase;
+}
+
+.ax-hero h1 {
+        font-size: clamp(32px, 4.6vw, 64px);
+        line-height: 1.35;
+}
+
+.ax-hero h2 {
+        font-size: clamp(28px, 3.6vw, 52px);
+        line-height: 1.4;
+}
+
+.ax-hero p {
+        max-width: 36em;
+        margin: 28px auto 0;
+        font-size: clamp(16px, 1.4vw, 19px);
+}
+
+.ax-go {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin-top: 40px;
+}
+
+.ax-pill {
+        display: inline-flex;
+        align-items: center;
+        height: 52px;
+        padding: 0 30px;
+        border-radius: 9999px;
+        background: var(--ax-ink);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+}
+
+.ax-pill:hover {
+        background: #000;
+        color: #fff;
+        text-decoration: none;
+}
+
+.ax-note {
+        color: var(--ax-mute);
+        font-size: 14px;
+        font-weight: 500;
+}
+
+.ax-shot {
+        position: relative;
+        margin: 56px 0 0;
+}
+
+.ax-hero + .ax-shot {
+        margin-top: 80px;
+}
+
+.ax-shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+}
+
+.ax-shot .ax-over {
+        position: absolute;
+        inset: 0;
+}
+
+.ax-part,
+.ax-cols,
+.ax-shot ~ .ax-hero,
+.ax-cols ~ .ax-hero {
+        margin-top: 176px;
+}
+
+.ax-copy {
+        max-width: 40em;
+        margin: 0 auto;
+}
+
+.ax-page .ax-label {
+        margin-bottom: 14px;
+        color: var(--ax-mute);
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+}
+
+.ax-copy h2 {
+        font-size: clamp(26px, 3vw, 42px);
+        line-height: 1.45;
+}
+
+.ax-copy h2 ~ p {
+        margin-top: 22px;
+}
+
+.ax-copy a {
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+}
+
+.ax-cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 56px 48px;
+}
+
+.ax-item h3 {
+        font-size: 20px;
+        line-height: 1.5;
+}
+
+.ax-text {
+        margin-top: 10px;
+        font-size: 16px;
+        line-height: 1.85;
+}
+
+[data-print='wait'] {
+        visibility: hidden;
+}
+
+@keyframes ax-show {
+        to {
+                visibility: visible;
+        }
+}
+
+html[data-paper='wait'] .ax-page {
+        animation: ax-show 0s 5s forwards;
+}
+
+@media (max-width: 996px) {
+        .ax-page {
+                padding: 104px 20px 160px;
+                font-size: 16px;
+        }
+
+        .ax-part,
+        .ax-cols,
+        .ax-shot ~ .ax-hero,
+        .ax-cols ~ .ax-hero {
+                margin-top: 120px;
+        }
+
+        .ax-hero p,
+        .ax-copy h2 ~ p {
+                text-align: left;
+        }
+
+        .ax-cols {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 40px;
+        }
+}

@@ -1,0 +1,38 @@
+{
+        "folder": {
+                "isPair": true
+        },
+        "folder2": {
+                "isPair": true
+        },
+        "designer": {
+                "isPair": true
+        },
+        "designer2": {
+                "isPair": true
+        },
+        "planner": {
+                "isPair": true
+        },
+        "planner2": {
+                "isPair": true
+        },
+        "player": {
+                "isPair": true
+        },
+        "player2": {
+                "isPair": true
+        },
+        "recorder": {
+                "isPair": true
+        },
+        "recorder2": {
+                "isPair": true
+        },
+        "reporter": {
+                "isPair": true
+        },
+        "reporter2": {
+                "isPair": true
+        }
+}

@@ -1,9 +1,8 @@
 import MDXComponents from '@theme-original/MDXComponents'
-import { Doors } from '@site/src/tag/doors'
-import { Go, Lead, Scene, Start } from '@site/src/tag/page'
-import { Paper } from '@site/src/tag/paper'
-import { Replay, Reply, Say } from '@site/src/tag/replay'
+import { Cols, Item } from '../tag/cols'
+import { Hero } from '../tag/hero'
+import { Login } from '../tag/login'
+import { Part } from '../tag/part'
+import { Shot } from '../tag/shot'
 
-const components = { ...MDXComponents, wrapper: Paper, Doors, Go, Lead, Replay, Reply, Say, Scene, Start }
-
-export default components
+export default { ...MDXComponents, Cols, Item, Hero, Login, Part, Shot }

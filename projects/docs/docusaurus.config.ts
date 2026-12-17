@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic'
 
 const config: Config = {
         title: 'ai-ax',
-        tagline: '書くのは AI。乾かすのは、あなた。',
+        tagline: 'ファイル、ページ、予定、記録、報告、音楽をひとつの場所で扱うワークスペース',
         favicon: 'img/favicon.svg',
 
         // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -35,10 +35,13 @@ const config: Config = {
                 locales: ['ja'],
         },
 
-        stylesheets: ['https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap'],
+        stylesheets: ['https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap'],
+
+        headTags: [{ tagName: 'script', attributes: {}, innerHTML: "document.documentElement.dataset.paper='wait'" }],
 
         customFields: {
                 login: 'https://folder.glre.dev',
+                storage: '1000 MB まで無料',
         },
 
         presets: [
@@ -52,7 +55,7 @@ const config: Config = {
                                 },
                                 blog: false,
                                 theme: {
-                                        customCss: ['./src/css/token.css', './src/css/base.css', './src/css/tag.css'],
+                                        customCss: ['./src/css/token.css', './src/css/base.css', './src/css/shell.css', './src/css/page.css'],
                                 },
                         } satisfies Preset.Options,
                 ],
@@ -67,12 +70,19 @@ const config: Config = {
                         respectPrefersColorScheme: false,
                 },
                 navbar: {
-                        title: 'ai-ax',
+                        title: 'Folder',
+                        logo: {
+                                alt: '',
+                                src: 'img/icon/folder.svg',
+                                width: 24,
+                                height: 24,
+                        },
                         items: [
                                 {
                                         href: 'https://folder.glre.dev',
                                         label: 'ログイン',
                                         position: 'right',
+                                        target: '_self',
                                         className: 'ax-login',
                                 },
                         ],

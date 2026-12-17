@@ -1,0 +1,14 @@
+export const CYAN = 0x00aeef
+export const MAGENTA = 0xec008c
+export const YELLOW = 0xfff200
+export const BLACK = 0x1f1f21
+export const ANGLE = [15, 75, 0, 45]
+export const RULING = 423
+export const LIMIT = [0.3, 0.45]
+export const DETAIL = [0.02, 0.15]
+export const KEY = [0.2, 0.7]
+export const SPREAD = 32
+export const HOLD = 0.15
+export const SWATH = 12700
+export const GAP = 4233
+export const DRY = 1.5

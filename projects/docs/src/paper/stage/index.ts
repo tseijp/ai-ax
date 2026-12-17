@@ -1,0 +1,87 @@
+import { uniform } from 'three/tsl'
+import { SEED } from '../const'
+import { createBlend } from './blend'
+import { createDefer } from './defer'
+import { createLoop } from './loop'
+import { createView } from './view'
+import type { Paper, Shared } from '../types'
+import type { Live, Parts, StageOptions } from './types'
+
+export const createStage = (options: StageOptions, parts: Parts): Paper => {
+        const defer = createDefer()
+        const size = { width: 1, height: 1, ratio: 1 }
+        let live = null as Live | null
+        let isDead = false
+        let isOpen = false
+        let top = 0
+        let open = () => {}
+        const tick = (dt: number, now: number) => {
+                if (!live || !isOpen) return false
+                shared.time.value = now
+                const isWet = live.ink.step(dt)
+                const isBusy = live.print.step(dt)
+                live.blend.render()
+                open()
+                return isWet || isBusy
+        }
+        const loop = createLoop(tick)
+        const clean = () => {
+                if (isDead) return
+                isDead = true
+                loop.stop()
+                if (live) live.print.host(null)
+                if (live) [live.blend, live.print, live.ink, live.sheet].forEach((part) => part.clean())
+                live = null
+                view.clean()
+        }
+        const lose = (why: string) => {
+                if (isDead) return
+                clean()
+                open()
+                if (options.onLost) options.onLost(why)
+        }
+        const view = createView(options, (why) => setTimeout(lose, 0, why))
+        const shared: Shared = { renderer: view.renderer, size, scroll: uniform(0), time: uniform(0), wake: loop.wake }
+        const prove = () => (live ? live.blend.prove() : false)
+        const show = (isGood: boolean) => {
+                if (isDead) return
+                if (!isGood) return lose('proof')
+                isOpen = true
+                loop.wake()
+        }
+        const start = () => {
+                if (isDead) return
+                view.fit(size)
+                const sheet = parts.createSheet(shared, options.seed ?? SEED)
+                const ink = parts.createInk(shared, sheet)
+                const print = parts.createPrint(shared, sheet, options.root)
+                live = { sheet, ink, print, blend: createBlend(shared, sheet, ink, print) }
+                shared.scroll.value = Math.round(top * size.ratio)
+                defer.bind(print)
+                sheet.ready.then(prove).then(show)
+        }
+        const scroll = (y: number) => {
+                const next = Math.round(y * size.ratio)
+                const dy = next - shared.scroll.value
+                top = y
+                if (!live || !dy) return
+                shared.scroll.value = next
+                live.ink.shift(dy)
+                live.print.shift(dy)
+                loop.wake()
+        }
+        const resize = () => {
+                if (!live) return
+                view.fit(size)
+                shared.scroll.value = Math.round(top * size.ratio)
+                live.ink.reset()
+                live.print.reset()
+                loop.wake()
+        }
+        const ready = new Promise<void>((resolve) => {
+                open = resolve
+                view.renderer.init().then(start, () => lose('start'))
+        })
+        const { host, job } = defer
+        return { ready, host, job, scroll, resize, clean, get isLive() { return !!live && live.print.isLive } }
+}

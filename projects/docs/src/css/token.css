@@ -6,46 +6,80 @@
         --ax-pale: #fafafa;
         --ax-band: #f1f1f1;
         --ax-fill: #202020;
-        --ax-top: 3.75rem;
-        --ax-pad: clamp(1.25rem, 5vw, 4.5rem);
-        --ax-font: 'Noto Sans JP', 'Noto Sans', 'Hiragino Sans', 'Yu Gothic UI', system-ui, sans-serif;
+        --ax-paper: #fbfaf7;
+        --ax-bar: 233px;
+        --ax-font: Inter, 'Noto Sans JP', system-ui, sans-serif;
+        --doc-sidebar-width: 233px !important;
+        --doc-sidebar-hidden-width: 0px !important;
         --ifm-font-family-base: var(--ax-font);
         --ifm-heading-font-family: var(--ax-font);
-        --ifm-heading-font-weight: 700;
-        --ifm-line-height-base: 1.9;
         --ifm-font-color-base: var(--ax-ink);
         --ifm-heading-color: var(--ax-ink);
-        --ifm-background-color: transparent;
-        --ifm-background-surface-color: var(--ax-pale);
+        --ifm-background-color: var(--ax-paper);
         --ifm-color-primary: #1f1f21;
         --ifm-color-primary-dark: #1c1c1e;
         --ifm-color-primary-darker: #1a1a1c;
         --ifm-color-primary-darkest: #161617;
         --ifm-color-primary-light: #222224;
         --ifm-color-primary-lighter: #242426;
-        --ifm-color-primary-lightest: #29292b;
+        --ifm-color-primary-lightest: #28282b;
         --ifm-link-color: var(--ax-ink);
         --ifm-link-hover-color: var(--ax-ink);
-        --ifm-navbar-height: 3.75rem;
+        --ifm-navbar-height: 60px;
         --ifm-navbar-background-color: transparent;
         --ifm-navbar-shadow: none;
         --ifm-navbar-link-color: var(--ax-ink);
         --ifm-navbar-link-hover-color: var(--ax-ink);
+        --ifm-navbar-sidebar-width: min(83vw, 320px);
         --ifm-menu-color: var(--ax-mute);
         --ifm-menu-color-active: var(--ax-ink);
         --ifm-menu-color-background-active: var(--ax-band);
         --ifm-menu-color-background-hover: var(--ax-band);
         --ifm-toc-border-color: var(--ax-line);
-        --ifm-table-border-color: var(--ax-line);
-        --ifm-table-stripe-background: transparent;
-        --ifm-table-head-background: transparent;
-        --ifm-pagination-nav-border-radius: 1rem;
-        --ifm-pagination-nav-color-hover: var(--ax-ink);
-        --doc-sidebar-width: 15rem;
+        --ax-icon-folder: url('/img/icon/folder.svg');
+        --ax-icon-web: url('/img/icon/web.svg');
+        --ax-icon-check: url('/img/icon/check_circle.svg');
+        --ax-icon-audio: url('/img/icon/audio_file.svg');
+        --ax-icon-bulb: url('/img/icon/lightbulb.svg');
+        --ax-icon-cloud: url('/img/icon/cloud.svg');
+        --ax-icon-shut: url('/img/icon/left_panel_close.svg');
+        --ax-icon-open: url('/img/icon/left_panel_open.svg');
 }
 
-@media (min-width: 997px) {
+.ax-icon-folder {
+        --ax-icon: var(--ax-icon-folder);
+}
+
+.ax-icon-web {
+        --ax-icon: var(--ax-icon-web);
+}
+
+.ax-icon-check {
+        --ax-icon: var(--ax-icon-check);
+}
+
+.ax-icon-audio {
+        --ax-icon: var(--ax-icon-audio);
+}
+
+.ax-icon-bulb {
+        --ax-icon: var(--ax-icon-bulb);
+}
+
+.ax-icon-cloud {
+        --ax-icon: var(--ax-icon-cloud);
+}
+
+.ax-icon-shut {
+        --ax-icon: var(--ax-icon-shut);
+}
+
+.ax-icon-open {
+        --ax-icon: var(--ax-icon-open);
+}
+
+@media (max-width: 996px) {
         :root {
-                --ax-pad: max(clamp(1.25rem, 5vw, 4.5rem), calc((100vw - var(--doc-sidebar-width) - 76rem) / 2));
+                --ifm-navbar-height: 56px;
         }
 }
