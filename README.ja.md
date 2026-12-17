@@ -1,5 +1,7 @@
 # ai-ax
 
+<!--20261217-->
+
 人と AI agent が同じ user として操作する web app を、Hono と Cloudflare の上に作るための library。
 
 3 つの言葉がこの library を支えている。**statement** は 1 度だけ宣言する操作で、同じ宣言が browser の click handler にも、LLM が呼ぶ MCP tool にもなる。**tree** は両者が読み書きする、ただ 1 つの realtime な状態。**machine** は server か browser のどちらか片側に住む、名前の付いた executor。statement は小さな program に compile され、それぞれの命令は、その machine が住む側で実行される。
