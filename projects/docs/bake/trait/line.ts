@@ -17,13 +17,6 @@ export const curve = (soft: Float32Array, n: number, sigma: number) => {
 
 export const line = {
         size: 6,
-        fill: (c: { half: Float32Array; bend: Float32Array }, ids: number[]) => [
-                sum(ids, (i) => (c.bend[i] - c.half[i] > WEAK ? 1 : 0)),
-                sum(ids, (i) => (c.bend[i] + c.half[i] > WEAK ? 1 : 0)),
-                sum(ids, (i) => (c.half[i] - c.bend[i] > WEAK * 0.5 ? 1 : 0)),
-                sum(ids, (i) => (c.bend[i] - c.half[i] > HARD ? 1 : 0)),
-                sum(ids, (i) => (c.bend[i] + c.half[i] > HARD ? 1 : 0)),
-                ids.length,
-        ],
+        fill: (c: { half: Float32Array; bend: Float32Array }, ids: number[]) => [sum(ids, (i) => (c.bend[i] - c.half[i] > WEAK ? 1 : 0)), sum(ids, (i) => (c.bend[i] + c.half[i] > WEAK ? 1 : 0)), sum(ids, (i) => (c.half[i] - c.bend[i] > WEAK * 0.5 ? 1 : 0)), sum(ids, (i) => (c.bend[i] - c.half[i] > HARD ? 1 : 0)), sum(ids, (i) => (c.bend[i] + c.half[i] > HARD ? 1 : 0)), ids.length],
         read: (t: number[]) => [t[0] / t[5], t[1] / t[5], t[2] / t[5], t[3] / t[5], t[4] / t[5]],
 }

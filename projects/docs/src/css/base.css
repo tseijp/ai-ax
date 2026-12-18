@@ -39,12 +39,8 @@ body {
         padding-left: 0;
 }
 
-html[data-paper='flat'] .ax-window {
+html:not([data-paper='live']) .ax-window {
         mix-blend-mode: multiply;
-}
-
-html[data-paper='wait'] .ax-page {
-        visibility: hidden;
 }
 
 .ax-icon {

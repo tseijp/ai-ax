@@ -6,15 +6,9 @@ const AXES = [
         [1, 0],
         [1, 2],
         [1, -1],
-        [3, 1],
         [0, 1],
         [2, -1],
         [1, 1],
-        [1, -3],
-        [2, 1],
-        [1, -2],
-        [1, 3],
-        [3, -1],
 ]
 
 const createRandom = (seed: number) => {
@@ -31,12 +25,10 @@ const random = createRandom(SEED)
 
 const createLayer = ([m, n]: number[], index: number): Layer => {
         const norm = Math.hypot(m, n)
-        const cells = snap((30 + 16 * random()) * UNIT * norm)
+        const cells = snap((52 + 18 * random()) * UNIT * norm)
         const reach = snap((2000 + 1800 * random()) * UNIT * norm)
+        const waves = [snap((520 + 300 * random()) * UNIT * norm), snap((150 + 60 * random()) * UNIT * norm)]
         const pitch = cells / UNIT / norm
-        const count = SPAN / cells
-        const blend = [random() - 0.5, random() - 0.5, random() - 0.5]
-        const size = Math.hypot(blend[0], blend[1], blend[2])
         return {
                 index,
                 m,
@@ -44,16 +36,20 @@ const createLayer = ([m, n]: number[], index: number): Layer => {
                 norm,
                 pitch,
                 cells,
-                count,
+                count: SPAN / cells,
                 reach,
                 turns: SPAN / reach,
-                skew: Math.round(count * 0.61803),
+                skew: Math.round((SPAN / cells) * 0.61803),
                 salt: Math.floor(random() * 4294967296),
-                blend: blend.map((b) => b / size),
-                fill: 0.55 + 0.2 * random(),
-                thin: 10,
-                wide: Math.min(pitch * 0.96, 44),
+                waves,
+                bands: [snap(1300 * UNIT * norm), snap(420 * UNIT * norm)],
+                sways: [(0.9 * waves[0]) / UNIT / norm, (0.12 * waves[1]) / UNIT / norm],
+                fill: 0.75 + 0.2 * random(),
+                thin: 8,
+                wide: Math.min(pitch * 0.75, 46),
         }
 }
 
 export const LAYERS = AXES.map(createLayer)
+
+export const DEEP: Layer = { ...createLayer([2, 1], 6), fill: 1, thin: 30 }

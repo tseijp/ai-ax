@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { press } from '../press'
+import { Back } from '../tag/back'
 import type { ReactNode } from 'react'
 
 interface RootProps {
@@ -11,8 +12,9 @@ const Root = ({ children }: RootProps) => {
         useEffect(() => press.boot(ref.current!), [])
         return (
                 <>
-                        <div className="ax-stage" ref={ref} aria-hidden="true" />
                         {children}
+                        <div className="ax-stage" ref={ref} />
+                        <Back />
                 </>
         )
 }

@@ -1,6 +1,8 @@
 export { dragEvent } from './drag'
 export { dropEvent } from './drop'
+export { pinchEvent } from './pinch'
 export { addV, cpV, subV, vec2 } from './utils'
 export type { DragState } from './drag'
 export type { DropState } from './drop'
+export type { PinchState } from './pinch'
 export type { Vec2 } from './utils'

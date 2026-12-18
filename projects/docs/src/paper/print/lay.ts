@@ -1,6 +1,6 @@
 import { If, Loop, mix, step, vec4 } from 'three/tsl'
 import { JOBS } from '../const'
-import { gap, swath } from './head'
+import { gap, slack, swath } from './head'
 import type { Jobs } from './types'
 
 const FORTH = vec4(2, 1, 0, 3)
@@ -28,11 +28,11 @@ const find = (jobs: Jobs, paper: any) => {
 
 export const lay = (jobs: Jobs, unit: any, paper: any) => {
         const { rect, state } = find(jobs, paper)
-        const size = rect.zw.sub(rect.xy)
-        const local = paper.sub(rect.xy)
+        const size = rect.zw.sub(rect.xy).sub(2)
+        const local = paper.sub(rect.xy).sub(1)
         const band = unit.mul(swath)
-        const rows = size.y.div(band).ceil().max(1)
-        const row = local.y.div(band).floor()
+        const rows = size.y.div(band).sub(slack).ceil().max(1)
+        const row = local.y.div(band).floor().clamp(0, rows.sub(1))
         const back = row.mod(2)
         const run = size.x.add(unit.mul(3 * gap + 1))
         const x = mix(local.x, size.x.sub(local.x), back)

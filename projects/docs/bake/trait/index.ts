@@ -34,18 +34,12 @@ export const tally = (gray: ArrayLike<number>, n: number) => {
         const wide = tensor(soft[1], n, 6)
         const curves = [curve(soft[0], n, 1), curve(soft[1], n, 2)]
         const pores = pore.fill(soft[0], raw, n, mid)
-        const busy = blur(bands[0].map((v) => v * v), n, 4).map((v) => Math.sqrt(Math.max(v, 0)))
-        const one = (ids: number[], k: number) => [
-                ...tone.fill(soft[0], raw, ids, mid),
-                ...depth.fill(soft[2], busy, ids),
-                ...pores[k],
-                ...reach.fill(soft[0], n, wide, ids, mean),
-                ...grain.fill(raw, n, ids, mean),
-                ...bands.flatMap((b) => band.fill(b, ids)),
-                ...fields.flatMap((f) => flow.fill(f, ids)),
-                ...herd.fill(wide, ids),
-                ...curves.flatMap((c) => line.fill(c, ids)),
-        ]
+        const busy = blur(
+                bands[0].map((v) => v * v),
+                n,
+                4,
+        ).map((v) => Math.sqrt(Math.max(v, 0)))
+        const one = (ids: number[], k: number) => [...tone.fill(soft[0], raw, ids, mid), ...depth.fill(soft[2], busy, ids), ...pores[k], ...reach.fill(soft[0], n, wide, ids, mean), ...grain.fill(raw, n, ids, mean), ...bands.flatMap((b) => band.fill(b, ids)), ...fields.flatMap((f) => flow.fill(f, ids)), ...herd.fill(wide, ids), ...curves.flatMap((c) => line.fill(c, ids))]
         return cut(n).map(one)
 }
 

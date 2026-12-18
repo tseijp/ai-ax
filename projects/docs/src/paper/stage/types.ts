@@ -1,9 +1,14 @@
-import type { Ink, PaperOptions, Print, Shared, Sheet } from '../types'
+import type { Ink, Paper, PaperOptions, Print, Shared, Sheet } from '../types'
 import type { Fold } from '../sheet/types'
 
 export interface StageOptions extends PaperOptions {
         forceWebGL?: boolean
         onLost?: (why: string) => void
+}
+
+export interface Stage extends Paper {
+        zoom: (scale: number, x: number, y: number) => number
+        pan: (dx: number, dy: number) => void
 }
 
 export interface Parts {
@@ -13,7 +18,7 @@ export interface Parts {
 }
 
 export interface Blend {
-        render: () => void
+        render: (isClose: boolean) => void
         prove: () => Promise<boolean>
         clean: () => void
 }

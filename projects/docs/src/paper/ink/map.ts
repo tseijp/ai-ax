@@ -1,5 +1,6 @@
-import { Fn, fwidth, length, log, max, normalize, saturate, screenCoordinate, select, smoothstep, sqrt } from 'three/tsl'
-import { step, texture, vec2, vec3, vec4 } from 'three/tsl'
+import { Fn, fwidth, length, log, max, normalize, saturate, select } from 'three/tsl'
+import { smoothstep, sqrt, step, texture, vec2, vec3, vec4 } from 'three/tsl'
+import { lens } from '../stage/lens'
 import { DYE, ENTRY, FEATHER, FLOOR, GLOSS, PIGMENT, RAGGED, SOFT } from './const'
 import type { Shared, Sheet } from '../types'
 import type { Gear } from './types'
@@ -29,11 +30,11 @@ const tone = (load: any, floor: any) => {
 }
 
 const paint = (shared: Shared, sheet: Sheet, gear: Gear) => {
-        const spot = screenCoordinate.add(vec2(0, shared.scroll)).div(gear.tile)
+        const spot = lens.add(vec2(0, shared.scroll)).div(gear.tile)
         const fibre = axis(texture(sheet.grain, spot).rg)
         const draw = texture(sheet.relief, spot).b
         const wick = fibre.mul(draw.sub(0.5)).mul(2 * FEATHER).div(gear.micron)
-        const cell = screenCoordinate.add(vec2(0, gear.slip)).div(gear.pitch).add(wick)
+        const cell = lens.add(vec2(0, gear.slip)).div(gear.pitch).add(wick)
         const ink = fetch(gear, cell).toVar()
         const core = cover(ink.y, draw).toVar()
         const bleed = max(ink.z.mul(draw).mul(2).sub(ENTRY[1]), 0)

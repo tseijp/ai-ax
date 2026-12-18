@@ -7,6 +7,8 @@ export interface Look {
         bias: number
         gain: number
         noise: number
+        soft: number
+        well: number
 }
 
 export interface Shot {
@@ -22,6 +24,7 @@ export interface Job {
         size: number
         look: Look
         mode?: number
+        lane?: number
         isWebGL?: boolean
 }
 

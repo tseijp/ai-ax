@@ -18,7 +18,12 @@ const round = (v: number) => Math.round(v * 1000) / 1000
 export const createYard = (rows: number[][], micron: number): Yard => {
         const n = rows.length
         const mean = derive(rows, micron)
-        const drops = rows.map((_, k) => derive(rows.filter((_, i) => i !== k), micron))
+        const drops = rows.map((_, k) =>
+                derive(
+                        rows.filter((_, i) => i !== k),
+                        micron,
+                ),
+        )
         const centre = mean.map((_, i) => drops.reduce((a, d) => a + d[i], 0) / n)
         const error = mean.map((_, i) => Math.sqrt(((n - 1) / n) * drops.reduce((a, d) => a + (d[i] - centre[i]) ** 2, 0)))
         return { mean, error }

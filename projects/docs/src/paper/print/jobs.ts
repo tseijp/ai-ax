@@ -34,8 +34,9 @@ export const createJobs = (shared: Shared, isLive: boolean, ask: () => void): Jo
                 const end = top + shared.size.height * shared.size.ratio
                 return Math.max(entry.box[1] - end, top - entry.box[3], 0)
         }
+        const order = (a: Entry, b: Entry) => Number(a.now === 0) - Number(b.now === 0) || far(a) - far(b)
         const pack = () => {
-                const near = list.filter(isOpen).sort((a, b) => far(a) - far(b))
+                const near = list.filter(isOpen).sort(order)
                 const live = near.slice(0, JOBS).sort(rank)
                 rects.forEach((slot, i) => slot.fromArray(live[i] ? live[i].box : [0, 0, 0, 0]))
                 states.forEach((slot, i) => {

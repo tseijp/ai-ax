@@ -9,9 +9,21 @@ export interface Tensor {
 
 export const tensor = (soft: Float32Array, n: number, sigma: number): Tensor => {
         const { dx, dy } = slope(soft, n)
-        const xx = blur(dx.map((v) => v * v), n, sigma)
-        const yy = blur(dy.map((v) => v * v), n, sigma)
-        const xy = blur(dx.map((v, i) => v * dy[i]), n, sigma)
+        const xx = blur(
+                dx.map((v) => v * v),
+                n,
+                sigma,
+        )
+        const yy = blur(
+                dy.map((v) => v * v),
+                n,
+                sigma,
+        )
+        const xy = blur(
+                dx.map((v, i) => v * dy[i]),
+                n,
+                sigma,
+        )
         return { xx, yy, xy }
 }
 

@@ -1,8 +1,10 @@
-import { Fn, If, mix, screenCoordinate, smoothstep, step, texture, uniform, vec2, vec3, vec4 } from 'three/tsl'
+import { Fn, If, mix, smoothstep, step, texture, uniform, vec2, vec3, vec4 } from 'three/tsl'
 import { MICRON } from '../const'
+import { lens } from '../stage/lens'
 import { DETAIL, HOLD, RULING, SPREAD } from './const'
 import { lay } from './lay'
 import { pass, separate } from './tone'
+import { support } from './under'
 import type { Shared, Sheet } from '../types'
 import type { Host, Jobs, Screen } from './types'
 
@@ -20,7 +22,7 @@ export const createMap = (shared: Shared, sheet: Sheet, host: Host, jobs: Jobs, 
                 unit.value = shared.size.ratio
         }
         const node = Fn(() => {
-                const spot = screenCoordinate.xy
+                const spot = lens
                 const paper = spot.add(vec2(0, shared.scroll)).toVar()
                 const at = spot.add(vec2(0, shared.scroll.sub(host.lock).add(0.5).floor())).toVar()
                 const here = read(host, at)
@@ -30,7 +32,7 @@ export const createMap = (shared: Shared, sheet: Sheet, host: Host, jobs: Jobs, 
                 const north = read(host, at.sub(vec2(0, 1)))
                 const side = vec4(tone(east), tone(west), tone(south), tone(north)).toVar()
                 const rise = side.sub(tone(here)).abs()
-                const jump = rise.x.max(rise.y).max(rise.z).max(rise.w).mul(screen.period)
+                const jump = rise.x.max(rise.y).max(rise.z).max(rise.w).mul(screen.period).toVar()
                 const detail = smoothstep(DETAIL[0], DETAIL[1], jump).toVar()
                 const slope = vec2(side.x.sub(side.y), side.z.sub(side.w))
                 const way = slope.div(slope.length().max(0.0001)).toVar()
@@ -47,12 +49,13 @@ export const createMap = (shared: Shared, sheet: Sheet, host: Host, jobs: Jobs, 
                 const isPage = step(0, at.y).mul(step(at.y, host.span.y))
                 const aim = mix(vec3(1), here.add(aimX).add(aimY).clamp(0, 1), isPage).toVar()
                 const out = vec4(0).toVar()
-                If(aim.r.min(aim.g).min(aim.b).lessThan(0.998), () => {
+                If(aim.r.min(aim.g).min(aim.b).lessThan(0.998).or(jump.greaterThan(0.001)), () => {
                         const ink = separate(aim, detail)
                         const edge = ink.min(ink.oneMinus()).mul(Math.PI).sqrt().mul(2)
                         const area = ink.add(edge.mul(sink).mul(SPREAD / RULING)).min(1)
                         const cover = screen.dots(paper, area, detail.oneMinus()).mul(laid)
-                        const through = pass(cover).toVar()
+                        const under = support([here, east, west, south, north], unit, laid)
+                        const through = pass(vec4(cover.xyz.add(under).min(1), cover.w)).toVar()
                         const density = through.max(0.0001).log().negate().mul(sink.mul(HOLD).oneMinus())
                         out.assign(vec4(density, wet.mul(through.dot(LUMA).oneMinus())))
                 })

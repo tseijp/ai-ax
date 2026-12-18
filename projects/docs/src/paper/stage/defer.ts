@@ -34,5 +34,9 @@ export const createDefer = () => {
                 waits.forEach((wait) => start(wait, next))
                 waits.length = 0
         }
-        return { host, job, bind }
+        const stop = () => {
+                print = null
+                waits.length = 0
+        }
+        return { host, job, bind, stop }
 }

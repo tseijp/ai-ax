@@ -2,14 +2,7 @@ import { sum } from './part'
 
 export const depth = {
         size: 6,
-        fill: (a: Float32Array, b: Float32Array, ids: number[]) => [
-                sum(ids, (i) => a[i]),
-                sum(ids, (i) => b[i]),
-                sum(ids, (i) => a[i] * b[i]),
-                sum(ids, (i) => a[i] * a[i]),
-                sum(ids, (i) => b[i] * b[i]),
-                ids.length,
-        ],
+        fill: (a: Float32Array, b: Float32Array, ids: number[]) => [sum(ids, (i) => a[i]), sum(ids, (i) => b[i]), sum(ids, (i) => a[i] * b[i]), sum(ids, (i) => a[i] * a[i]), sum(ids, (i) => b[i] * b[i]), ids.length],
         read: (t: number[]) => {
                 const [a, b] = [t[0] / t[5], t[1] / t[5]]
                 const cross = t[2] / t[5] - a * b

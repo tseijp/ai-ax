@@ -13,14 +13,17 @@ export const createHost = (shared: Shared, root: HTMLElement, onTake: Take): Hos
         const span = uniform(new Vector2(1, 1))
         let page: HTMLElement | null = null
         let home: Home | null = null
+        const wipe = () => {
+                context.fillStyle = '#fff'
+                context.fillRect(0, 0, canvas.width, canvas.height)
+                map.needsUpdate = true
+        }
         const take = () => {
                 if (!page) return
                 const box = canvas.getBoundingClientRect()
-                context.fillStyle = '#fff'
-                context.fillRect(0, 0, canvas.width, canvas.height)
+                wipe()
                 context.drawElementImage(page, 0, 0, canvas.width, canvas.height)
                 lock.value = page.scrollTop * shared.size.ratio
-                map.needsUpdate = true
                 onTake(lock.value, box.left, box.top)
                 shared.wake()
         }
@@ -29,6 +32,7 @@ export const createHost = (shared: Shared, root: HTMLElement, onTake: Take): Hos
                 canvas.height = Math.floor(shared.size.height * shared.size.ratio)
                 span.value.set(canvas.width, canvas.height)
                 map.dispose()
+                wipe()
                 canvas.requestPaint()
         }
         const ask = () => canvas.requestPaint()
@@ -43,6 +47,8 @@ export const createHost = (shared: Shared, root: HTMLElement, onTake: Take): Hos
                 page.scrollTop = top
                 page = null
                 home = null
+                wipe()
+                shared.wake()
         }
         const adopt = (el: HTMLElement | null) => {
                 if (el === page) return

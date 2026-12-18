@@ -1,0 +1,19 @@
+.ax-shot {
+        position: relative;
+        margin: 56px 0 0;
+}
+
+.ax-hero + .ax-shot {
+        margin-top: 80px;
+}
+
+.ax-piece {
+        position: absolute;
+        overflow: hidden;
+}
+
+.ax-piece img {
+        position: absolute;
+        display: block;
+        max-width: none;
+}

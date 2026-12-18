@@ -2,19 +2,25 @@ import { TEXEL, TILE } from '../const'
 
 export const DEPTH = 40
 
+export const PLANE = 30
+
+export const EDGE = 0.6
+
+export const POOL = 12
+
 export const UNIT = 10
 
 export const SPAN = Math.round(TILE * TEXEL * UNIT)
 
-export const THIN = 3.5
+export const THIN = 3
 
-export const THICK = 7
+export const THICK = 6
 
-export const SOFT = 9
+export const SOFT = 36
 
-export const SAG = 0.4
+export const SAG = 0.3
 
-export const FINES = 14
+export const FINES = 17
 
 export const FAR = 130
 

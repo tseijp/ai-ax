@@ -1,7 +1,14 @@
-import { Fn, Loop, int, outputStruct, property, screenCoordinate, vec2, vec4 } from 'three/tsl'
+import { Fn, Loop, int, outputStruct, property, screenCoordinate, texture, vec2, vec4 } from 'three/tsl'
 import { TEXEL } from '../const'
-import { DEPTH, micro } from '../micro'
-import { PORE } from './const'
+import { BAND, PORE, SPAN } from './const'
+import type { Texture } from 'three/webgpu'
+
+const QUAD = [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+]
 
 const readAbsorb = (solid: any, edge: any) => {
         const open = solid.oneMinus()
@@ -9,34 +16,29 @@ const readAbsorb = (solid: any, edge: any) => {
         return open.mul(pore.div(PORE).sqrt())
 }
 
-export const fold = (top: any, sub: any) => {
-        const gap = sub.reciprocal().mul(TEXEL)
-        const half = int(sub.div(2))
+export const fold = (shot: Texture, sub: any) => {
+        const rate = sub.mul(0.5 / TEXEL)
+        const size = vec2(SPAN, BAND).mul(sub)
         const relief = property('vec4')
         const grain = property('vec4')
         const run = Fn(() => {
-                const base = screenCoordinate.floor().add(vec2(0, top)).mul(TEXEL)
+                const base = screenCoordinate.floor().mul(sub).add(0.5)
+                const read = (at: any) => texture(shot, at.div(size)).level(0).toVar()
                 const sum = vec4(0).toVar()
-                const axis = vec4(0).toVar()
-                Loop(half, half, ({ i, j }: any) => {
-                        const at = base.add(vec2(i, j).mul(2).add(0.5).mul(gap))
-                        const a = micro(at, gap).toVar()
-                        const b = micro(at.add(vec2(gap, 0)), gap).toVar()
-                        const c = micro(at.add(vec2(0, gap)), gap).toVar()
-                        const d = micro(at.add(vec2(gap, gap)), gap).toVar()
+                const axis = vec2(0).toVar()
+                Loop(int(sub.div(2)), int(sub.div(2)), ({ i, j }: any) => {
+                        const at = base.add(vec2(i, j).mul(2))
+                        const [a, b, c, d] = QUAD.map(([x, y]) => read(at.add(vec2(x, y))))
                         const all = a.add(b).add(c).add(d)
-                        const dx = b.add(d).sub(a).sub(c).xy.div(gap.mul(2))
-                        const dy = c.add(d).sub(a).sub(b).xy.div(gap.mul(2))
+                        const edge = vec2(b.y.add(d.y).sub(a.y).sub(c.y), c.y.add(d.y).sub(a.y).sub(b.y)).mul(rate)
                         const square = a.x.mul(a.x).add(b.x.mul(b.x)).add(c.x.mul(c.x)).add(d.x.mul(d.x))
-                        const edge = vec2(dx.y, dy.y).length().mul(4)
-                        const tilt = vec2(dx.x, dy.x).mul(DEPTH).lengthSq().mul(4)
-                        sum.addAssign(vec4(all.x, square, all.y, edge))
-                        axis.addAssign(vec4(all.zw, tilt, 0))
+                        sum.addAssign(vec4(all.x, square, all.y, edge.length().mul(4)))
+                        axis.addAssign(all.zw)
                 })
                 const mean = sum.div(sub.mul(sub))
                 const rough = mean.y.sub(mean.x.mul(mean.x)).max(0).sqrt()
                 relief.assign(vec4(mean.x, mean.z, readAbsorb(mean.z, mean.w), rough))
-                grain.assign(axis.div(sub.mul(sub)))
+                grain.assign(vec4(axis.div(sub.mul(sub)), 0, 0))
                 return relief
         })
         return { color: run(), output: outputStruct(relief, grain) }

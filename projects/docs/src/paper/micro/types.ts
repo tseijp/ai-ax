@@ -10,7 +10,9 @@ export interface Layer {
         turns: number
         skew: number
         salt: number
-        blend: number[]
+        waves: number[]
+        bands: number[]
+        sways: number[]
         fill: number
         thin: number
         wide: number
@@ -24,12 +26,6 @@ export interface Site {
         lod: any
 }
 
-export interface Bend {
-        shift: any
-        along: any
-        across: any
-}
-
 export interface Strand {
         cover: any
         soft: any
@@ -38,14 +34,8 @@ export interface Strand {
         run: any
         half: any
         thick: any
+        tube: any
         time: any
         seed: any
         lean: any
-}
-
-export interface Sheet {
-        cover: any
-        top: any
-        gap: any
-        edge: any
 }

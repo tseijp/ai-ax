@@ -1,26 +1,30 @@
 import { uniform, vec4 } from 'three/tsl'
 import { HalfFloatType, NodeMaterial, QuadMesh, RenderTarget, Vector2 } from 'three/webgpu'
 import { TILE } from '../const'
-import { BAND, SPARE } from './const'
+import { BAND, SPAN, SPARE } from './const'
 import type { WebGPURenderer } from 'three/webgpu'
 import type { Pass } from './types'
 
+const COLS = TILE / SPAN
+const BLOCKS = Array.from({ length: (COLS * TILE) / BAND }, (_, i) => [(i % COLS) * SPAN, Math.floor(i / COLS) * BAND])
+
 export const createPass = (pass: Pass) => {
         const material = new NodeMaterial()
-        material.colorNode = pass.color
-        material.outputNode = pass.output
+        if (!pass.output) material.fragmentNode = pass.color
+        if (pass.output) material.colorNode = pass.color
+        if (pass.output) material.outputNode = pass.output
         return material
 }
 
 export const createPace = (renderer: WebGPURenderer) => {
-        const band = new RenderTarget(TILE, BAND, { count: 2, type: HalfFloatType, depthBuffer: false })
+        const cell = new RenderTarget(SPAN, BAND, { count: 2, type: HalfFloatType, depthBuffer: false })
         const beat = new RenderTarget(1, 1, { depthBuffer: false })
         const blank = createPass({ color: vec4(0), output: null })
         const quad = new QuadMesh()
         const spot = new Vector2()
-        const top = uniform(0)
+        const from = uniform(new Vector2())
         const isFlip = (renderer.backend as any).isWebGLBackend === true
-        let bands = 1
+        let count = 1
         let floor = Infinity
         let flying = 0
         let isDead = false
@@ -31,16 +35,16 @@ export const createPace = (renderer: WebGPURenderer) => {
                 quad.render(renderer)
                 renderer.setRenderTarget(null)
         }
-        const move = (material: NodeMaterial, target: RenderTarget, row: number) => {
-                top.value = row
-                draw(material, band)
-                spot.set(0, isFlip ? TILE - row - BAND : row)
-                band.textures.forEach((map, i) => renderer.copyTextureToTexture(map, target.textures[i], null, spot))
+        const move = (material: NodeMaterial, target: RenderTarget) => {
+                if (isDead) return
+                draw(material, cell)
+                spot.set(from.value.x, isFlip ? TILE - from.value.y - BAND : from.value.y)
+                cell.textures.forEach((map, i) => renderer.copyTextureToTexture(map, target.textures[i], null, spot))
         }
         const tune = (ms: number) => {
                 floor = Math.min(floor, ms)
-                if (ms - floor < SPARE) bands *= 2
-                if (ms - floor > SPARE * 3) bands = Math.max(bands / 2, 1)
+                if (ms - floor < SPARE) count *= 2
+                if (ms - floor > SPARE * 3) count = Math.max(count / 2, 1)
         }
         const land = (start: number) => {
                 flying--
@@ -56,23 +60,27 @@ export const createPace = (renderer: WebGPURenderer) => {
                 draw(blank, beat)
                 return renderer.readRenderTargetPixelsAsync(beat, 0, 0, 1, 1).then(() => land(start), drop)
         }
-        const sweep = async (material: NodeMaterial, target: RenderTarget, mark = () => {}) => {
+        const visit = (work: () => void, [x, y]: number[]) => {
+                from.value.set(x, y)
+                work()
+        }
+        const sweep = async (work: () => void, mark = () => {}) => {
                 const acks: Promise<void>[] = []
-                let row = 0
-                while (row < TILE && !isDead) {
+                let next = 0
+                while (next < BLOCKS.length && !isDead) {
                         await new Promise(requestAnimationFrame)
                         if (flying > 1 || isDead) continue
-                        const rows = Array.from({ length: Math.min(bands, (TILE - row) / BAND) }, (_, i) => row + i * BAND)
-                        rows.forEach((at) => move(material, target, at))
+                        const batch = BLOCKS.slice(next, next + count)
+                        batch.forEach((block) => visit(work, block))
                         acks.push(sync().then(mark))
-                        row += rows.length * BAND
+                        next += batch.length
                 }
                 await Promise.all(acks)
         }
         const clean = () => {
-                const temps = [band, beat, blank]
+                const temps = [cell, beat, blank]
                 isDead = true
                 temps.forEach((temp) => temp.dispose())
         }
-        return { top, draw, sweep, clean }
+        return { from, draw, move, sweep, clean }
 }

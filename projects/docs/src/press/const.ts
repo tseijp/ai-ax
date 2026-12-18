@@ -6,6 +6,8 @@ export const SHORT = 0.25
 
 export const LONG = 1.5
 
-export const PAUSE = 0.35
+export const END = Number.MAX_VALUE
 
-export const LATE = 5000
+export const CALM = '(prefers-reduced-motion: reduce)'
+
+export const INPUTS = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']

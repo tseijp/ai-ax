@@ -1,6 +1,7 @@
 import { FloatType, HalfFloatType, LinearFilter, NearestFilter, NodeMaterial, QuadMesh, RenderTarget, Vector2, Vector4, WebGPURenderer } from 'three/webgpu'
-import { floor, ivec2, texture, uniform, uv, vec2, vec4 } from 'three/tsl'
+import { floor, ivec2, texture, uniform, uv, vec4 } from 'three/tsl'
 import { cost, expose, field, scope } from '../../src/paper/micro'
+import { TOP } from './const'
 import type { Job } from './types'
 
 const PAD = 32
@@ -26,16 +27,24 @@ const createBench = async (size: number, isWebGL: boolean) => {
         const shade = new RenderTarget(size * OVER, size * OVER, { type: HalfFloatType, ...near })
         const view = new RenderTarget(size, size, { depthBuffer: false })
         const [origin, corner] = [uniform(new Vector2()), uniform(new Vector2())]
-        const [pitch, mode] = [uniform(1), uniform(0)]
+        const [pitch, mode, lane] = [uniform(1), uniform(0), uniform(0)]
         const [look, tone] = [uniform(new Vector4()), uniform(new Vector4())]
+        const lens = uniform(new Vector4(0.6, size * OVER - 1, 0, TOP))
         const mats = [0, 1, 2, 3, 4].map(() => new NodeMaterial())
         const cell = ivec2(floor(uv().mul(size * OVER)))
         const spot = uv().sub(0.5).div(WIDE).add(0.5)
         mats[0].fragmentNode = vec4(uv().y)
-        mats[1].fragmentNode = field(origin, uv().mul(full).mul(pitch).div(OVER), pitch.div(OVER))
-        mats[2].fragmentNode = field(corner, uv().mul(size * WIDE).mul(pitch), pitch.mul((size * WIDE) / FAR))
+        const land = field(origin, uv().mul(full).mul(pitch).div(OVER), pitch.div(OVER))
+        mats[1].fragmentNode = lane.greaterThan(0.5).select(land.yxzw, land)
+        mats[2].fragmentNode = field(
+                corner,
+                uv()
+                        .mul(size * WIDE)
+                        .mul(pitch),
+                pitch.mul((size * WIDE) / FAR),
+        )
         mats[3].fragmentNode = scope(texture(fine.texture), texture(coarse.texture), cell.add(PAD * OVER), spot, pitch.div(OVER), size * OVER * WIDE)
-        mats[4].fragmentNode = expose(texture(shade.texture), ivec2(floor(uv().mul(size))), OVER, look, tone, mode)
+        mats[4].fragmentNode = expose(texture(shade.texture), ivec2(floor(uv().mul(size))), look, tone, mode, lens)
         const quads = mats.map((m) => new QuadMesh(m))
         const pass = (index: number, target: RenderTarget) => {
                 renderer.setRenderTarget(target)
@@ -51,6 +60,8 @@ const createBench = async (size: number, isWebGL: boolean) => {
         const probe = await read()
         const isUp = probe[0] > probe[size * (size - 1)]
         const row = (y: number) => (isUp ? size - 1 - y : y) * size
+        const sweep = () => [1, 2, 3].forEach((index) => pass(index, [fine, coarse, shade][index - 1]))
+        let last = ''
         const shoot = async (job: Job) => {
                 const step = job.field / size
                 origin.value.set(job.x - step * (size / 2 + PAD), job.y - step * (size / 2 + PAD))
@@ -59,9 +70,12 @@ const createBench = async (size: number, isWebGL: boolean) => {
                 mode.value = job.mode ?? 0
                 look.value.set(job.look.base, job.look.tilt, job.look.edge, job.look.pit)
                 tone.value.set(job.look.sky, job.look.bias, job.look.gain, job.look.noise)
-                pass(1, fine)
-                pass(2, coarse)
-                pass(3, shade)
+                lens.value.x = Math.max(job.look.soft * OVER, 0.6)
+                lens.value.z = job.look.well
+                lane.value = job.lane ?? 0
+                const key = [job.x, job.y, job.field, job.lane].join()
+                if (key !== last) sweep()
+                last = key
                 pass(4, view)
                 const gray = await read()
                 return encode(Uint8Array.from({ length: size * size }, (_, i) => gray[row(Math.floor(i / size)) + (i % size)]))

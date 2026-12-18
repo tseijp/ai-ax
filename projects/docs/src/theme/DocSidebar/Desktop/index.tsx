@@ -15,6 +15,7 @@ const DocSidebarDesktop = ({ path, sidebar, onCollapse, isHidden }: Props) => {
         const { siteConfig } = useDocusaurusContext()
         const { storage } = siteConfig.customFields as unknown as Fields
         const { title } = siteConfig.themeConfig.navbar as Navbar
+        const label = isHidden ? 'メニューを開く' : 'メニューを閉じる'
         return (
                 <>
                         <div className="ax-head">
@@ -22,7 +23,7 @@ const DocSidebarDesktop = ({ path, sidebar, onCollapse, isHidden }: Props) => {
                                         <span className="ax-icon ax-icon-folder" />
                                         <span>{title}</span>
                                 </Link>
-                                <button className="ax-round" type="button" onClick={onCollapse} aria-label={isHidden ? 'メニューを開く' : 'メニューを閉じる'}>
+                                <button className="ax-round" type="button" onClick={onCollapse} aria-label={label}>
                                         <span className={isHidden ? 'ax-icon ax-icon-open' : 'ax-icon ax-icon-shut'} />
                                 </button>
                         </div>

@@ -2,6 +2,8 @@ import { createInk } from './ink'
 import { createPrint } from './print'
 import { createSheet } from './sheet'
 import { createStage } from './stage'
-import type { Paper, PaperOptions } from './types'
+import type { Stage, StageOptions } from './stage/types'
 
-export const createPaper = (options: PaperOptions): Paper => createStage(options, { createSheet, createInk, createPrint })
+const PARTS = { createSheet, createInk, createPrint }
+
+export const createPaper = (options: StageOptions): Stage => createStage(options, PARTS)

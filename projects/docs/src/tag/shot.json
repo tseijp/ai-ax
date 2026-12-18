@@ -1,38 +1,14 @@
 {
-        "folder": {
-                "isPair": true
-        },
-        "folder2": {
-                "isPair": true
-        },
-        "designer": {
-                "isPair": true
-        },
-        "designer2": {
-                "isPair": true
-        },
-        "planner": {
-                "isPair": true
-        },
-        "planner2": {
-                "isPair": true
-        },
-        "player": {
-                "isPair": true
-        },
-        "player2": {
-                "isPair": true
-        },
-        "recorder": {
-                "isPair": true
-        },
-        "recorder2": {
-                "isPair": true
-        },
-        "reporter": {
-                "isPair": true
-        },
-        "reporter2": {
-                "isPair": true
-        }
+        "folder": { "src": "folder.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 135], [233, 286, 1047, 514]] },
+        "folder2": { "src": "folder2.webp", "width": 1280, "height": 800, "parts": [[20, 100, 360, 93], [20, 193, 360, 68], [20, 261, 360, 110], [20, 371, 360, 124]] },
+        "designer": { "src": "designer.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 139], [233, 290, 1047, 510]] },
+        "designer2": { "src": "designer2.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 139], [233, 290, 1047, 510]] },
+        "planner": { "src": "planner.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 148], [233, 299, 1047, 501]] },
+        "planner2": { "src": "planner2.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 148], [233, 299, 1047, 501]] },
+        "player": { "src": "player.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 242], [233, 393, 1047, 407]] },
+        "player2": { "src": "player2.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 386], [233, 537, 1047, 263]] },
+        "recorder": { "src": "recorder.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 169], [233, 320, 1047, 480]] },
+        "recorder2": { "src": "recorder2.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 169], [233, 320, 1047, 480]] },
+        "reporter": { "src": "reporter.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 223], [233, 374, 1047, 426]] },
+        "reporter2": { "src": "reporter2.webp", "width": 1280, "height": 800, "parts": [[233, 0, 1047, 151], [233, 151, 1047, 223], [233, 374, 1047, 426]] }
 }

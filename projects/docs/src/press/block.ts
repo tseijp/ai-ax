@@ -1,16 +1,13 @@
-import gsap from 'gsap'
-import { LONG, PAUSE, SHORT, SPEED } from './const'
 import type { Job, Paper } from '../paper/types'
-import type { Block } from './types'
+import type { Block, Slot } from './types'
 
-export const createBlock = (el: HTMLElement, base: Block | null): Block => {
-        const own = { progress: 0 }
+export const createBlock = (el: HTMLElement, slot: Slot | null): Block => {
         let paper: Paper | null = null
         let job: Job | null = null
-        let top = 0
+        let top = Infinity
+        let seen = Infinity
         let height = 1
         let isOver = false
-        let isBusy = false
 
         const start = () => {
                 job = paper!.job(el)
@@ -18,7 +15,7 @@ export const createBlock = (el: HTMLElement, base: Block | null): Block => {
                 el.dataset.print = 'live'
         }
 
-        const end = () => {
+        const finish = () => {
                 job?.set(1)
                 job?.drop()
                 job = null
@@ -28,47 +25,41 @@ export const createBlock = (el: HTMLElement, base: Block | null): Block => {
 
         const put = (progress: number) => {
                 if (!paper || isOver || progress <= 0) return
-                if (progress >= 1) return end()
+                if (progress >= 1) return finish()
                 if (!job) start()
                 job!.set(progress)
         }
 
-        const follow = () => {
-                if (isBusy || !base!.isDone()) return
-                const duration = Math.min(LONG, Math.max(SHORT, height / SPEED))
-                isBusy = true
-                gsap.to(own, { progress: 1, delay: PAUSE, duration, ease: 'none', onUpdate: () => put(own.progress) })
-        }
-
         const arm = (next: Paper) => {
-                gsap.killTweensOf(own)
-                own.progress = 0
                 paper = next
                 job = null
-                isOver = isBusy = false
+                isOver = false
                 el.dataset.print = 'wait'
         }
 
         const measure = (origin: number) => {
                 const rect = el.getBoundingClientRect()
-                top = rect.top - origin
-                height = Math.max(1, rect.height)
+                const span = slot ? slot.frame.getBoundingClientRect() : rect
+                const share = slot ? 1 / slot.count : 1
+                const index = slot ? slot.index : 0
+                seen = rect.top - origin
+                height = Math.max(1, span.height * share)
+                top = span.top - origin + height * index
         }
 
-        const move = (front: number) => {
-                if (!paper || isOver) return
-                if (base) return follow()
-                put((front - top) / height)
+        const move = (line: number) => put((line - top) / height)
+
+        const pass = (line: number) => {
+                if (paper && !isOver && seen < line) finish()
         }
 
-        const isDone = () => isOver
+        const getBottom = () => (top === Infinity ? 0 : top + height)
 
         const clean = () => {
-                gsap.killTweensOf(own)
                 job?.drop()
                 paper = job = null
                 delete el.dataset.print
         }
 
-        return { el, arm, measure, move, isDone, clean }
+        return { el, arm, measure, move, pass, getBottom, clean }
 }

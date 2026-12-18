@@ -12,3 +12,6 @@ export const HOLD = 0.15
 export const SWATH = 12700
 export const GAP = 4233
 export const DRY = 1.5
+export const UNDER = 0.8
+export const SLIP = 100
+export const LAND = [30, 150, 270]
