@@ -4,9 +4,26 @@ import type * as Preset from '@docusaurus/preset-classic'
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const FAMILY = 'family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700'
+
+const FONT = `https://fonts.googleapis.com/css2?${FAMILY}&display=swap`
+
+const LOAD = `addEventListener('load',()=>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'${FONT}'})))`
+
+const HEAD = [
+        { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
+        { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' } },
+        { tagName: 'script', attributes: {}, innerHTML: LOAD },
+        { tagName: 'noscript', attributes: {}, innerHTML: `<link rel="stylesheet" href="${FONT}">` },
+]
+
+const LOGIN = 'https://folder.glre.dev/api/auth/signin?callbackUrl=https%3A%2F%2Ffolder.glre.dev%2F'
+
+const SHEETS = ['token', 'base', 'bar', 'menu', 'foot', 'head', 'page', 'shot', 'part', 'print', 'zoom']
+
 const config: Config = {
         title: 'ai-ax',
-        tagline: '書くのは AI。乾かすのは、あなた。',
+        tagline: 'ファイル、ページ、予定、記録、報告、音楽をひとつの場所で扱うワークスペース',
         favicon: 'img/favicon.svg',
 
         // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -38,10 +55,11 @@ const config: Config = {
                 locales: ['ja'],
         },
 
-        stylesheets: ['https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap'],
+        headTags: HEAD,
 
         customFields: {
-                login: 'https://folder.glre.dev',
+                login: LOGIN,
+                storage: '1000 MB まで無料',
         },
 
         presets: [
@@ -55,7 +73,7 @@ const config: Config = {
                                 },
                                 blog: false,
                                 theme: {
-                                        customCss: ['./src/css/token.css', './src/css/base.css', './src/css/tag.css'],
+                                        customCss: SHEETS.map((name) => `./src/css/${name}.css`),
                                 },
                         } satisfies Preset.Options,
                 ],
@@ -70,12 +88,19 @@ const config: Config = {
                         respectPrefersColorScheme: false,
                 },
                 navbar: {
-                        title: 'ai-ax',
+                        title: 'Folder',
+                        logo: {
+                                alt: '',
+                                src: 'img/icon/folder.svg',
+                                width: 24,
+                                height: 24,
+                        },
                         items: [
                                 {
-                                        href: 'https://folder.glre.dev',
+                                        href: LOGIN,
                                         label: 'ログイン',
                                         position: 'right',
+                                        target: '_self',
                                         className: 'ax-login',
                                 },
                         ],

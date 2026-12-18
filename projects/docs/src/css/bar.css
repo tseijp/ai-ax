@@ -1,0 +1,71 @@
+.ax-bar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        width: var(--ax-bar);
+        border-right: 1px solid var(--ax-line);
+        background: var(--ax-pale);
+        color: var(--ax-ink);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        mix-blend-mode: multiply;
+}
+
+.ax-bar[data-shut='true'] {
+        bottom: auto;
+        width: auto;
+        border-color: transparent;
+        background: none;
+}
+
+.ax-bar[data-shut='true'] .ax-rows,
+.ax-bar[data-shut='true'] .ax-foot {
+        display: none;
+}
+
+.ax-head {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 4px;
+        height: 32px;
+        margin: 12px 0 10px;
+        padding: 0 8px 0 22px;
+}
+
+.ax-name {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        color: var(--ax-ink);
+        font-weight: 600;
+}
+
+.ax-name:hover {
+        color: var(--ax-ink);
+        text-decoration: none;
+}
+
+.ax-name .ax-icon {
+        --ax-size: 24px;
+}
+
+.ax-bar .ax-rows {
+        flex: 1;
+        min-height: 0;
+        padding: 0 8px 16px;
+        overflow-y: auto;
+        font-weight: 500;
+}
+
+@media (max-width: 996px) {
+        .ax-bar {
+                display: none;
+        }
+}

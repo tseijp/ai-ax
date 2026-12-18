@@ -1,0 +1,42 @@
+.menu__list .menu__list-item {
+        margin: 0;
+}
+
+.menu__list .menu__link {
+        display: flex;
+        align-items: center;
+        height: 36px;
+        padding: 0 8px 0 20px;
+        border-radius: 8px;
+        color: var(--ax-mute);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+}
+
+.menu__list .menu__link::before {
+        content: '';
+        flex: none;
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+        background: var(--ax-mute);
+        mask: var(--ax-icon) center / contain no-repeat;
+        -webkit-mask: var(--ax-icon) center / contain no-repeat;
+}
+
+.menu__list .menu__link:hover {
+        background: var(--ax-band);
+        color: var(--ax-mute);
+        text-decoration: none;
+}
+
+.menu__list .menu__link--active,
+.menu__list .menu__link--active:hover {
+        background: var(--ax-band);
+        color: var(--ax-ink);
+}
+
+.menu__list .ax-brand {
+        display: none;
+}

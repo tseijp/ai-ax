@@ -1,151 +1,80 @@
-html {
-        background: #fff;
-}
-
-.navbar {
-        border-bottom: 1px solid var(--ax-line);
-}
-
-.navbar-sidebar {
-        background: #fff;
-}
-
-.navbar__title {
-        font-weight: 700;
-        letter-spacing: 0.02em;
-}
-
-.navbar__link.ax-login {
-        padding: 0.3rem 1.1rem;
-        border-radius: 999px;
-        background: var(--ax-fill);
-        color: var(--ax-pale);
-        font-weight: 700;
-        font-size: 0.875rem;
-}
-
-.navbar__link.ax-login svg {
-        display: none;
-}
-
-.menu {
-        font-size: 0.92rem;
-        font-weight: 500;
-}
-
-.menu__link {
-        border-radius: 0.6rem;
-}
-
-.menu__link--active:not(.menu__link--sublist) {
-        font-weight: 700;
-}
-
-.menu__list-item.ax-service {
-        padding-left: var(--ifm-menu-link-padding-horizontal);
-}
-
-main[class*='docMainContainer'] > .container {
-        max-width: none;
-        padding: 0;
-}
-
-main[class*='docMainContainer'] .row {
-        margin: 0;
-}
-
-main[class*='docMainContainer'] .col {
-        padding: 0;
-}
-
-.theme-doc-markdown h1 {
-        margin: 0 0 1.5rem;
-        font-size: clamp(2.2rem, 6vw, 4.8rem);
-        line-height: 1.22;
-        letter-spacing: 0.01em;
-}
-
-.theme-doc-markdown h2 {
-        margin: 0 0 1rem;
-        font-size: clamp(1.5rem, 3.2vw, 2.5rem);
-        line-height: 1.35;
-}
-
-.theme-doc-markdown h3 {
-        margin: 2.2rem 0 0.3rem;
-        font-size: 1.05rem;
-}
-
-.theme-doc-markdown > h2 {
-        margin: 7rem var(--ax-pad) 1rem;
-}
-
-.theme-doc-markdown > p,
-.theme-doc-markdown > blockquote {
-        max-width: 36em;
-        margin: 0 var(--ax-pad) 1rem;
-}
-
-.theme-doc-markdown blockquote {
-        border-left: 2px solid var(--ax-ink);
+html,
+body {
+        height: 100%;
+        overflow: hidden;
+        background: var(--ax-paper);
         color: var(--ax-ink);
+        font-family: var(--ax-font);
         font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
 }
 
-.theme-doc-markdown table {
-        display: table;
-        width: 100%;
-        max-width: 60rem;
-        margin: 2rem 0;
-        font-size: 0.95rem;
-        line-height: 1.7;
+#__docusaurus {
+        height: 100%;
 }
 
-.theme-doc-markdown > table {
-        width: calc(100% - var(--ax-pad) * 2);
-        margin: 2rem var(--ax-pad);
+.ax-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
 }
 
-.theme-doc-markdown table tr {
-        border: 0;
-        background: transparent;
+.ax-window {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        padding-left: var(--ax-bar);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+        scrollbar-color: var(--ax-edge) transparent;
+        outline: none;
+        transition: padding-left 0.2s ease;
 }
 
-.theme-doc-markdown table th,
-.theme-doc-markdown table td {
-        padding: 0.9rem 1.2rem 0.9rem 0;
-        border: 0;
-        border-bottom: 1px solid var(--ax-edge);
-        text-align: left;
-        vertical-align: top;
+.ax-window.ax-wide {
+        padding-left: 0;
 }
 
-.theme-doc-markdown table th {
-        color: var(--ax-mute);
-        font-size: 0.78rem;
-        font-weight: 500;
-        letter-spacing: 0.1em;
-}
-
-.pagination-nav {
-        display: none;
-}
-
-.theme-doc-sidebar-container {
+html:not([data-paper='live']) .ax-window {
         mix-blend-mode: multiply;
 }
 
-@media (max-width: 996px) {
-        .navbar__item.ax-login {
-                display: inline-block;
-        }
-
-        .navbar-sidebar__back {
-                display: none;
-        }
+.ax-icon {
+        display: inline-block;
+        flex: none;
+        width: var(--ax-size, 20px);
+        height: var(--ax-size, 20px);
+        background: currentColor;
+        mask: var(--ax-icon) center / contain no-repeat;
+        -webkit-mask: var(--ax-icon) center / contain no-repeat;
 }
 
-.theme-doc-sidebar-container {
-        position: relative;
-        z-index: 2;
+.ax-round {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 9999px;
+        background: none;
+        color: var(--ax-mute);
+        cursor: pointer;
+}
+
+.ax-round:hover {
+        background: var(--ax-band);
+        color: var(--ax-ink);
+}
+
+@media (max-width: 996px) {
+        .ax-window {
+                padding-left: 0;
+        }
 }

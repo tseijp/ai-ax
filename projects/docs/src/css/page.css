@@ -1,0 +1,96 @@
+.ax-page {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1112px;
+        margin: 0 auto;
+        padding: 132px 36px 220px;
+        color: var(--ax-ink);
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.9;
+        line-break: strict;
+}
+
+.ax-page h1,
+.ax-page h2,
+.ax-page h3 {
+        margin: 0;
+        font-weight: 700;
+        font-feature-settings: 'palt';
+        letter-spacing: 0.02em;
+        text-wrap: balance;
+        word-break: auto-phrase;
+}
+
+.ax-page p {
+        margin: 0;
+}
+
+.ax-page .hash-link {
+        display: none;
+}
+
+.ax-hero,
+.ax-copy {
+        text-align: center;
+        word-break: auto-phrase;
+}
+
+.ax-hero h1 {
+        font-size: clamp(32px, 4.6vw, 64px);
+        line-height: 1.35;
+}
+
+.ax-hero h2 {
+        font-size: clamp(28px, 3.6vw, 52px);
+        line-height: 1.4;
+}
+
+.ax-hero p {
+        max-width: 36em;
+        margin: 28px auto 0;
+        font-size: clamp(16px, 1.4vw, 19px);
+}
+
+.ax-go {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin-top: 40px;
+}
+
+.ax-pill {
+        display: inline-flex;
+        align-items: center;
+        height: 52px;
+        padding: 0 30px;
+        border-radius: 9999px;
+        background: var(--ax-ink);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+}
+
+.ax-pill:hover {
+        background: #000;
+        color: #fff;
+        text-decoration: none;
+}
+
+.ax-note {
+        color: var(--ax-mute);
+        font-size: 14px;
+        font-weight: 500;
+}
+
+@media (max-width: 996px) {
+        .ax-page {
+                padding: 104px 20px 160px;
+                font-size: 16px;
+        }
+
+        .ax-hero p {
+                text-align: left;
+        }
+}

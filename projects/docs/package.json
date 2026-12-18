@@ -14,13 +14,11 @@
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
     "bake": "tsx bake/index.ts",
-    "pair": "tsx bake/pair.ts",
-    "zoom": "tsx bake/score.ts",
-    "score": "tsx bake/score.ts --all",
-    "fit": "tsx bake/score.ts --fit",
-    "light": "tsx bake/light.ts"
+    "zoom": "tsx bake/zoom.ts",
+    "score": "tsx bake/score.ts"
   },
   "dependencies": {
+    "@ai-ax/share": "workspace:*",
     "@docusaurus/core": "3.10.2",
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",

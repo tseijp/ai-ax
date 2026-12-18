@@ -1,0 +1,13 @@
+export const LINE = 0.72
+
+export const SPEED = 760
+
+export const SHORT = 0.25
+
+export const LONG = 1.5
+
+export const END = Number.MAX_VALUE
+
+export const CALM = '(prefers-reduced-motion: reduce)'
+
+export const INPUTS = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']
