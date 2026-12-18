@@ -21,8 +21,14 @@ export interface Sheet {
         depth: number
 }
 
+export interface Ground {
+        fibre: any
+        draw: any
+}
+
 export interface Layer {
         map: any
+        near: (ground: Ground) => any
         step: (dt: number) => boolean
         shift: (dy: number) => void
         reset: () => void
@@ -39,6 +45,7 @@ export interface Ink extends Layer {}
 export interface Print extends Layer {
         isLive: boolean
         host: (el: HTMLElement | null) => void
+        settle: () => Promise<void>
         job: (el: Element) => Job
 }
 

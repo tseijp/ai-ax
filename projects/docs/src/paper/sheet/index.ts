@@ -1,8 +1,7 @@
-import { uniform } from 'three/tsl'
 import { HalfFloatType, NearestFilter, RenderTarget, RepeatWrapping } from 'three/webgpu'
 import { RATIO, TILE } from '../const'
 import { DEPTH } from '../micro'
-import { BAND, SPAN, SUBS } from './const'
+import { BAND, SPAN, SUB } from './const'
 import { fold } from './fold'
 import { mean } from './mean'
 import { createPace, createPass } from './pace'
@@ -18,7 +17,7 @@ const createTarget = (size: number, count: number) => {
 
 const createShot = () => {
         const near = { minFilter: NearestFilter, magFilter: NearestFilter }
-        return new RenderTarget(SPAN, BAND, { type: HalfFloatType, depthBuffer: false, ...near })
+        return new RenderTarget(SPAN * SUB, BAND * SUB, { type: HalfFloatType, depthBuffer: false, ...near })
 }
 
 export const createSheet = (shared: Shared, seed: number): Fold => {
@@ -28,10 +27,9 @@ export const createSheet = (shared: Shared, seed: number): Fold => {
         const last = createTarget(TILE, 2)
         const part = createTarget(16, 1)
         const total = createTarget(1, 1)
-        const sub = uniform(1)
         const passes = {
-                sample: createPass(sample(pace.from, sub)),
-                fold: createPass(fold(shot.texture, sub)),
+                sample: createPass(sample(pace.from)),
+                fold: createPass(fold(shot.texture)),
                 part: createPass(mean(first.textures[0], 12)),
                 total: createPass(mean(part.texture, 8)),
                 spread: createPass(spread(pace.from, first.textures, total.texture)),
@@ -46,9 +44,7 @@ export const createSheet = (shared: Shared, seed: number): Fold => {
                 pace.move(passes.fold, first)
         }
         const settle = () => pace.move(passes.spread, last)
-        const refine = async (count: number) => {
-                sub.value = count
-                shot.setSize(SPAN * count, BAND * count)
+        const refine = async () => {
                 await pace.sweep(gather)
                 pace.draw(passes.part, part)
                 pace.draw(passes.total, total)
@@ -58,10 +54,27 @@ export const createSheet = (shared: Shared, seed: number): Fold => {
                 free()
                 last.dispose()
         }
-        const ready = refine(SUBS[0])
+        const warm = () =>
+                pace.warm([
+                        [passes.sample, shot],
+                        [passes.fold, null],
+                        [passes.part, part],
+                        [passes.total, total],
+                        [passes.spread, null],
+                ])
+        const ready = warm().then(refine)
         const [relief, grain] = last.textures
         shared.renderer.initRenderTarget(first)
         shared.renderer.initRenderTarget(last)
-        ready.then(() => refine(SUBS[1])).then(free)
-        return { relief, grain, depth: DEPTH, ready, clean, get tile() { return (TILE * shared.size.ratio) / RATIO } }
+        ready.then(free, free)
+        return {
+                relief,
+                grain,
+                depth: DEPTH,
+                ready,
+                clean,
+                get tile() {
+                        return (TILE * shared.size.ratio) / RATIO
+                },
+        }
 }

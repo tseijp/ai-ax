@@ -1,6 +1,7 @@
 import { uniform, vec4 } from 'three/tsl'
-import { HalfFloatType, NodeMaterial, QuadMesh, RenderTarget, Vector2 } from 'three/webgpu'
+import { HalfFloatType, NodeMaterial, RenderTarget, Vector2 } from 'three/webgpu'
 import { TILE } from '../const'
+import { createQuad } from '../quad'
 import { BAND, SPAN, SPARE } from './const'
 import type { WebGPURenderer } from 'three/webgpu'
 import type { Pass } from './types'
@@ -20,7 +21,7 @@ export const createPace = (renderer: WebGPURenderer) => {
         const cell = new RenderTarget(SPAN, BAND, { count: 2, type: HalfFloatType, depthBuffer: false })
         const beat = new RenderTarget(1, 1, { depthBuffer: false })
         const blank = createPass({ color: vec4(0), output: null })
-        const quad = new QuadMesh()
+        const quad = createQuad(renderer)
         const spot = new Vector2()
         const from = uniform(new Vector2())
         const isFlip = (renderer.backend as any).isWebGLBackend === true
@@ -30,10 +31,12 @@ export const createPace = (renderer: WebGPURenderer) => {
         let isDead = false
         const draw = (material: NodeMaterial, target: RenderTarget) => {
                 if (isDead) return
-                renderer.setRenderTarget(target)
-                quad.material = material
-                quad.render(renderer)
+                quad.draw(material, target)
                 renderer.setRenderTarget(null)
+        }
+        const warm = (list: [NodeMaterial, RenderTarget | null][]) => {
+                const all = [[blank, beat], ...list] as [NodeMaterial, RenderTarget | null][]
+                return Promise.all(all.map(([material, target]) => quad.warm(material, target || cell)))
         }
         const move = (material: NodeMaterial, target: RenderTarget) => {
                 if (isDead) return
@@ -82,5 +85,5 @@ export const createPace = (renderer: WebGPURenderer) => {
                 isDead = true
                 temps.forEach((temp) => temp.dispose())
         }
-        return { from, draw, move, sweep, clean }
+        return { from, draw, move, sweep, warm, clean }
 }

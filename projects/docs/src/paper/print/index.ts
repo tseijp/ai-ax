@@ -10,7 +10,8 @@ const createStill = (shared: Shared): Print => {
         const idle = () => {}
         const jobs = createJobs(shared, false, idle)
         const { add: job, step, clean } = jobs
-        return { isLive: false, map: vec4(0), host: idle, job, step, shift: idle, reset: idle, clean }
+        const settle = () => Promise.resolve()
+        return { isLive: false, map: vec4(0), near: () => vec4(0), host: idle, settle, job, step, shift: idle, reset: idle, clean }
 }
 
 const createLive = (shared: Shared, sheet: Sheet, root: HTMLElement): Print => {
@@ -28,7 +29,7 @@ const createLive = (shared: Shared, sheet: Sheet, root: HTMLElement): Print => {
                 host.clean()
         }
         const { add: job, step } = jobs
-        return { isLive: true, map: map.node, host: host.adopt, job, step, shift: shared.wake, reset, clean }
+        return { isLive: true, map: map.node, near: map.near, host: host.adopt, settle: host.settle, job, step, shift: shared.wake, reset, clean }
 }
 
 export const createPrint = (shared: Shared, sheet: Sheet, root: HTMLElement): Print => {

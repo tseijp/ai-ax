@@ -1,30 +1,29 @@
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { Watch, WatchEvents } from './types'
+
+const OPTIONS = { passive: true }
 
 export const createWatch = ({ onScroll, onFit, onFocus }: WatchEvents): Watch => {
         const els = new Set<HTMLElement>()
         let win: HTMLElement | null = null
-        let trigger: ScrollTrigger | null = null
         let observer: ResizeObserver | null = null
 
-        const scroll = (self: ScrollTrigger) => onScroll(self.scroll())
+        const scroll = () => onScroll(win!.scrollTop)
 
         const focus = (event: FocusEvent) => onFocus(event.target as Node)
 
         const host = (el: HTMLElement | null) => {
-                trigger?.kill()
                 observer?.disconnect()
+                win?.removeEventListener('scroll', scroll)
                 win?.removeEventListener('focusin', focus)
-                trigger = observer = null
+                observer = null
                 win = el
                 if (!el) return
-                gsap.registerPlugin(ScrollTrigger)
-                trigger = ScrollTrigger.create({ scroller: el, start: 0, end: 'max', onUpdate: scroll })
                 observer = new ResizeObserver(onFit)
                 observer.observe(el)
                 els.forEach((item) => observer!.observe(item))
+                el.addEventListener('scroll', scroll, OPTIONS)
                 el.addEventListener('focusin', focus)
+                scroll()
         }
 
         const add = (el: HTMLElement) => {
@@ -37,7 +36,5 @@ export const createWatch = ({ onScroll, onFit, onFocus }: WatchEvents): Watch =>
                 observer?.unobserve(el)
         }
 
-        const refresh = () => trigger?.refresh()
-
-        return { host, add, drop, refresh }
+        return { host, add, drop }
 }

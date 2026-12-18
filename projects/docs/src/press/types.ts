@@ -35,7 +35,6 @@ export interface Watch {
         host: (el: HTMLElement | null) => void
         add: (el: HTMLElement) => void
         drop: (el: HTMLElement) => void
-        refresh: () => void
 }
 
 export interface EngineEvents {
@@ -48,6 +47,12 @@ export interface Engine {
         host: (el: HTMLElement | null) => void
         scroll: (top: number) => void
         resize: () => void
+}
+
+export interface Guard {
+        isNear: () => boolean
+        mount: (el: HTMLElement) => void
+        clean: () => void
 }
 
 export interface Zoom {

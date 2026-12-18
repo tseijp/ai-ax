@@ -7,7 +7,7 @@ const STYLE = { position: 'absolute', inset: '0', width: '100%', height: '100%',
 
 export const createView = (options: StageOptions, fail: (why: string) => void) => {
         const canvas = document.createElement('canvas')
-        const renderer = new WebGPURenderer({ canvas, antialias: false, alpha: true, forceWebGL: options.forceWebGL })
+        const renderer = new WebGPURenderer({ canvas, antialias: false, alpha: true, depth: false, forceWebGL: options.forceWebGL })
         let isUp = false
         const mark = () => {
                 isUp = true

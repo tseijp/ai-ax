@@ -11,6 +11,7 @@ export const createHost = (shared: Shared, root: HTMLElement, onTake: Take): Hos
         const map = new CanvasTexture(canvas)
         const lock = uniform(0)
         const span = uniform(new Vector2(1, 1))
+        const waits: (() => void)[] = []
         let page: HTMLElement | null = null
         let home: Home | null = null
         const wipe = () => {
@@ -25,8 +26,10 @@ export const createHost = (shared: Shared, root: HTMLElement, onTake: Take): Hos
                 context.drawElementImage(page, 0, 0, canvas.width, canvas.height)
                 lock.value = page.scrollTop * shared.size.ratio
                 onTake(lock.value, box.left, box.top)
+                waits.splice(0).forEach((done) => done())
                 shared.wake()
         }
+        const settle = () => new Promise<void>((done) => (page ? waits.push(done) : done()))
         const fit = () => {
                 canvas.width = Math.floor(shared.size.width * shared.size.ratio)
                 canvas.height = Math.floor(shared.size.height * shared.size.ratio)
@@ -48,6 +51,7 @@ export const createHost = (shared: Shared, root: HTMLElement, onTake: Take): Hos
                 page = null
                 home = null
                 wipe()
+                waits.splice(0).forEach((done) => done())
                 shared.wake()
         }
         const adopt = (el: HTMLElement | null) => {
@@ -81,5 +85,5 @@ export const createHost = (shared: Shared, root: HTMLElement, onTake: Take): Hos
         map.generateMipmaps = false
         map.flipY = false
         fit()
-        return { map, lock, span, adopt, ask, fit, clean }
+        return { map, lock, span, adopt, settle, ask, fit, clean }
 }

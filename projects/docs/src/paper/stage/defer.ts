@@ -4,10 +4,11 @@ import type { Wait } from './types'
 export const createDefer = () => {
         let print = null as Print | null
         let held = null as HTMLElement | null
+        let isOpen = false
         const waits: Wait[] = []
         const host = (el: HTMLElement | null) => {
                 held = el
-                if (print) print.host(el)
+                if (print && isOpen) print.host(el)
         }
         const job = (el: Element): Job => {
                 if (print) return print.job(el)
@@ -30,13 +31,19 @@ export const createDefer = () => {
         }
         const bind = (next: Print) => {
                 print = next
-                if (held) next.host(held)
                 waits.forEach((wait) => start(wait, next))
                 waits.length = 0
         }
+        const open = () => {
+                isOpen = true
+                if (!print) return
+                print.host(held)
+                return print.settle()
+        }
         const stop = () => {
                 print = null
+                isOpen = false
                 waits.length = 0
         }
-        return { host, job, bind, stop }
+        return { host, job, bind, open, stop }
 }

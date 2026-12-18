@@ -1,6 +1,6 @@
 import { TEXEL } from '../const'
 
-export const SUBS = [2, 4]
+export const SUB = 2
 export const SPAN = 256
 export const BAND = 32
 export const SPARE = 8

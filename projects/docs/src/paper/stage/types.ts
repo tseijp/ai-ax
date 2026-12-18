@@ -19,6 +19,8 @@ export interface Parts {
 
 export interface Blend {
         render: (isClose: boolean) => void
+        warm: () => Promise<unknown>
+        prime: () => Promise<void>
         prove: () => Promise<boolean>
         clean: () => void
 }

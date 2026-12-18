@@ -1,6 +1,7 @@
-import { HalfFloatType, NodeMaterial, QuadMesh, RenderTarget, Vector2, Vector4 } from 'three/webgpu'
+import { HalfFloatType, NodeMaterial, RenderTarget, Vector2, Vector4 } from 'three/webgpu'
 import { texture, uniform, uniformArray } from 'three/tsl'
 import { MICRON } from '../const'
+import { createQuad } from '../quad'
 import { COURANT, DIFFUSION, FRAME, GRID, JOINTS, SORB, SPAN } from './const'
 import { createDarcy } from './darcy'
 import type { Shared, Sheet } from '../types'
@@ -37,7 +38,7 @@ export const createFlow = (shared: Shared, sheet: Sheet): Flow => {
         const targets = [0, 1].map(() => new RenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false }))
         const gear = createGear(targets[0])
         const material = new NodeMaterial()
-        const quad = new QuadMesh(material)
+        const quad = createQuad(shared.renderer)
         const queue: number[][] = []
         let travel = 0
         let base = 0
@@ -47,8 +48,7 @@ export const createFlow = (shared: Shared, sheet: Sheet): Flow => {
                 const { renderer } = shared
                 const last = renderer.getRenderTarget()
                 side = 1 - side
-                renderer.setRenderTarget(targets[side])
-                quad.render(renderer)
+                quad.draw(material, targets[side])
                 renderer.setRenderTarget(last)
                 gear.state.value = targets[side].texture
         }
@@ -105,5 +105,6 @@ export const createFlow = (shared: Shared, sheet: Sheet): Flow => {
         }
         material.fragmentNode = createDarcy(sheet, gear)
         reset()
+        quad.warm(material, targets[0]).then(null, () => {})
         return { gear, frame: () => travel, lay, step, shift, reset, clean }
 }
