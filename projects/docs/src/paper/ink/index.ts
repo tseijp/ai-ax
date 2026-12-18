@@ -15,5 +15,5 @@ export const createInk = (shared: Shared, sheet: Sheet): Ink => {
                 pen.clean()
                 flow.clean()
         }
-        return { map, step, shift: flow.shift, reset: flow.reset, clean }
+        return { map: map.node, near: map.near, step, shift: flow.shift, reset: flow.reset, clean }
 }

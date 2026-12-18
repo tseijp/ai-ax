@@ -1,6 +1,6 @@
 import { If, uint } from 'three/tsl'
 
-export const meter = { limit: Infinity, log: [] as number[] }
+export const meter = { limit: Infinity, floor: 0, log: [] as number[] }
 
 const U = (n: number) => uint(n >>> 0)
 
@@ -40,11 +40,14 @@ export const byte = (h: any, n: number) =>
                 .mul(1 / 255)
 
 export const gate = (lod: any, limit: number, fn: () => void) => {
+        const floor = meter.floor
+        if (limit <= floor) return
         const run = () => {
-                const before = meter.limit
-                meter.limit = Math.min(before, limit)
+                const before = { limit: meter.limit, floor: meter.floor }
+                meter.limit = Math.min(before.limit, limit)
+                meter.floor = floor
                 fn()
-                meter.limit = before
+                Object.assign(meter, before)
         }
         If(lod.lessThan(limit), run)
 }

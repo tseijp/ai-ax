@@ -1,48 +1,52 @@
 import { exp, vec3, vec4 } from 'three/tsl'
-import { NodeMaterial, QuadMesh } from 'three/webgpu'
+import { NodeMaterial } from 'three/webgpu'
 import { createLight } from '../light'
 import { encode } from '../light/tone'
-import { prove } from './proof'
+import { createQuad } from '../quad'
+import { createProof } from './proof'
 import type { Layer, Shared, Sheet } from '../types'
 import type { Blend } from './types'
 
 export const createBlend = (shared: Shared, sheet: Sheet, ink: Layer, print: Layer): Blend => {
         const light = createLight(shared, sheet)
-        const dye = ink.map.add(print.map)
-        const color = encode(light.color.mul(exp(dye.rgb.negate())).add(light.sheen(dye.a.saturate())))
+        const { fine } = light
+        const tint = (base: any, dye: any) => encode(base.mul(exp(dye.rgb.negate())).add(light.sheen(dye.a.saturate())))
+        const color = tint(light.color, ink.map.add(print.map))
         const material = new NodeMaterial()
-        const quad = new QuadMesh(material)
-        let close = null as NodeMaterial | null
+        const close = new NodeMaterial()
+        const quad = createQuad(shared.renderer)
+        const proof = createProof(shared, sheet, color)
+        let primed = null as Promise<void> | null
         let isBuilt = false
+        let isProved = false
         const mark = () => {
                 isBuilt = true
                 shared.wake()
         }
-        const open = () => {
-                const near = light.near()
-                const next = new NodeMaterial()
-                const stain = ink.map.add(print.map.mul(vec4(vec3(near.hold), 1)))
-                const mesh = new QuadMesh(next)
-                next.fragmentNode = encode(near.color.mul(exp(stain.rgb.negate())).add(light.sheen(stain.a.saturate())))
-                shared.renderer.setRenderTarget(null)
-                shared.renderer.compileAsync(mesh, mesh.camera).then(mark, mark)
-                return next
-        }
+        const prime = () =>
+                (primed ||= fine
+                        .warm()
+                        .then(() => quad.warm(close))
+                        .then(mark, mark))
+        const warm = () => Promise.all([quad.warm(material), proof.warm()])
         const render = (isClose: boolean) => {
-                if (isClose) close ||= open()
-                light.update()
-                quad.material = isClose && isBuilt && close ? close : material
-                shared.renderer.setRenderTarget(null)
-                quad.render(shared.renderer)
+                const isNear = isClose && isBuilt
+                if (isClose) prime()
+                light.update(isNear)
+                quad.draw(isNear ? close : material)
         }
         const check = () => {
-                light.update()
-                return prove(shared, sheet, color)
+                isProved = true
+                light.update(false)
+                return proof.check()
         }
         const clean = () => {
+                if (!isProved) proof.free()
+                fine.clean()
                 material.dispose()
-                if (close) close.dispose()
+                close.dispose()
         }
         material.fragmentNode = color
-        return { render, prove: check, clean }
+        close.fragmentNode = tint(fine.map.rgb, ink.near(fine.ground).add(print.near(fine.ground).mul(vec4(vec3(fine.map.a), 1))))
+        return { render, warm, prime, prove: check, clean }
 }

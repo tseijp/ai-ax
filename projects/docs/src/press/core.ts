@@ -8,11 +8,11 @@ import type { Stage } from '../paper/stage/types'
 import type { Block, Core, Slot } from './types'
 
 export const createCore = (root: HTMLElement): Core => {
-        const size = { width: 0, height: 0, tall: 0 }
+        const size = { width: 0, height: 0 }
         const isCalm = matchMedia(CALM).matches
         const blocks: Block[] = []
         const front = createFront(blocks)
-        const zoom = createZoom()
+        const zoom = createZoom(root)
         let paper: Stage | null = null
         let win: HTMLElement | null = null
         let isQueued = false
@@ -24,9 +24,6 @@ export const createCore = (root: HTMLElement): Core => {
         const measure = () => {
                 if (!win) return
                 const origin = win.getBoundingClientRect().top - win.scrollTop
-                const isGrown = win.scrollHeight !== size.tall
-                size.tall = win.scrollHeight
-                if (isGrown) watch.refresh()
                 blocks.forEach((block) => block.measure(origin))
         }
 

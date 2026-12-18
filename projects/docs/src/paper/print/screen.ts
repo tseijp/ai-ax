@@ -1,7 +1,7 @@
 import { Vector4 } from 'three/webgpu'
-import { cos, uniform, vec4 } from 'three/tsl'
+import { cos, fwidth, mix, smoothstep, step, uniform, vec4 } from 'three/tsl'
 import { MICRON } from '../const'
-import { ANGLE, LIMIT, RULING } from './const'
+import { ANGLE, FIRM, LIMIT, RULING, SEEN, SPOT } from './const'
 import type { Shared } from '../types'
 import type { Screen } from './types'
 
@@ -23,13 +23,23 @@ export const createScreen = (shared: Shared): Screen => {
                 period.value = (RULING * shared.size.ratio) / MICRON
                 keep.value.fromArray(TURN.map((turn) => fade(reach(turn) / period.value)))
         }
-        const dots = (paper: any, area: any, depth: any) => {
+        const wave = (paper: any) => {
                 const pitch = period.reciprocal().mul(Math.PI * 2)
                 const u = paper.x.mul(cosine).add(paper.y.mul(sine)).mul(pitch)
                 const v = paper.y.mul(cosine).sub(paper.x.mul(sine)).mul(pitch)
-                const wave = cos(u).add(cos(v)).mul(0.5)
-                return area.add(area.min(area.oneMinus()).mul(wave).mul(keep).mul(depth))
+                return cos(u).add(cos(v)).mul(0.5)
+        }
+        const dots = (paper: any, area: any, depth: any) => area.add(area.min(area.oneMinus()).mul(wave(paper)).mul(keep).mul(depth))
+        const spots = (paper: any, area: any, depth: any) => {
+                const ring = wave(paper).toVar()
+                const turn = area.mul(2).sub(1).toVar()
+                const rise = ring.add(turn.mul(SPOT[0])).add(turn.mul(turn).mul(turn).mul(SPOT[1])).toVar()
+                const sharp = rise.div(fwidth(rise).max(1e-4)).add(0.5).saturate()
+                const firm = area.min(area.oneMinus()).div(FIRM).saturate()
+                const seen = smoothstep(SEEN[0], SEEN[1], fwidth(ring)).oneMinus().mul(depth)
+                const flat = area.add(area.min(area.oneMinus()).mul(ring).mul(keep).mul(depth))
+                return mix(flat, mix(step(0.5, area), sharp, firm), seen)
         }
         fit()
-        return { period, dots, fit }
+        return { period, dots, spots, fit }
 }

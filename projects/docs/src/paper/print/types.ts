@@ -17,6 +17,7 @@ export interface Host {
         lock: any
         span: any
         adopt: (el: HTMLElement | null) => void
+        settle: () => Promise<void>
         ask: () => void
         fit: () => void
         clean: () => void
@@ -50,5 +51,6 @@ export interface Sweep {
 export interface Screen {
         period: any
         dots: (paper: any, area: any, depth: any) => any
+        spots: (paper: any, area: any, depth: any) => any
         fit: () => void
 }

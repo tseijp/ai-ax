@@ -1,9 +1,13 @@
-import { screenCoordinate } from 'three/tsl'
+import { float, screenCoordinate } from 'three/tsl'
 import { TEXEL } from '../const'
-import { micro } from '../micro'
+import { createMicro } from '../micro'
+import { SUB } from './const'
 
-export const sample = (from: any, sub: any) => {
-        const gap = sub.reciprocal().mul(TEXEL)
-        const at = screenCoordinate.floor().add(0.5).mul(gap).add(from.mul(TEXEL))
-        return { color: micro(at, gap), output: null }
+const GAP = TEXEL / SUB
+
+const micro = createMicro(GAP)
+
+export const sample = (from: any) => {
+        const at = screenCoordinate.floor().add(0.5).mul(GAP).add(from.mul(TEXEL))
+        return { color: micro(at, float(GAP)), output: null }
 }

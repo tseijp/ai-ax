@@ -34,6 +34,7 @@ export const pinchEvent = <El extends Element = Element>(onPinch?: () => void, c
                 self.active = true
                 self.delta = 1
                 self.movement = 1
+                vec2(0, 0, self.travel)
                 self.pinch(self)
         }
         const pinching = (e: Event, delta: number) => {
@@ -64,8 +65,10 @@ export const pinchEvent = <El extends Element = Element>(onPinch?: () => void, c
                 vec2(e.clientX, e.clientY, point)
                 const isTouch = self.active && self.device === 'touch' && self.points.size === 2
                 if (!isTouch) return
+                const [x, y] = self.value
                 const span = getPointSpan(self.points, self.value)
                 const delta = span / self.span
+                vec2(self.value[0] - x, self.value[1] - y, self.travel)
                 self.span = span
                 self.pinching(e, delta)
         }
@@ -131,6 +134,7 @@ export const pinchEvent = <El extends Element = Element>(onPinch?: () => void, c
                 span: 1,
                 points: new Map<number, Vec2>(),
                 value: vec2(0, 0),
+                travel: vec2(0, 0),
                 delta: 1,
                 offset: 1,
                 movement: 1,

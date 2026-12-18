@@ -10,4 +10,8 @@ export const END = Number.MAX_VALUE
 
 export const CALM = '(prefers-reduced-motion: reduce)'
 
+export const GLIDE = 0.6
+
+export const STILL = 60
+
 export const INPUTS = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']

@@ -8,8 +8,6 @@ import { createView } from './view'
 import type { Shared } from '../types'
 import type { Live, Parts, Stage, StageOptions } from './types'
 
-const PACE = 1 / 30
-
 export const createStage = (options: StageOptions, parts: Parts): Stage => {
         const defer = createDefer()
         const size = { width: 1, height: 1, ratio: 1 }
@@ -18,17 +16,13 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
         let isDead = false
         let isOpen = false
         let top = 0
-        let shown = 0
         let open = () => {}
         const tick = (dt: number, now: number) => {
                 if (!live || !isOpen) return false
                 shared.time.value = now
                 const isWet = live.ink.step(dt)
                 const isBusy = live.print.step(dt)
-                const isClose = lens.zoom > 1
-                if (isClose && now - shown < PACE) return true
-                shown = now
-                live.blend.render(isClose)
+                live.blend.render(lens.zoom > 1)
                 open()
                 return isWet || isBusy
         }
@@ -53,11 +47,13 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
         const view = createView(options, (why) => setTimeout(lose, 0, why))
         const shared: Shared = { renderer: view.renderer, size, scroll: uniform(0), time: uniform(0), wake: loop.wake }
         const prove = () => (live ? live.blend.prove() : false)
+        const prime = () => live?.blend.prime()
         const show = (isGood: boolean) => {
                 if (isDead) return
                 if (!isGood) return lose('proof')
                 isOpen = true
                 loop.wake()
+                if (live!.print.isLive) (window.requestIdleCallback || setTimeout)(prime)
         }
         const start = () => {
                 if (isDead) return view.clean()
@@ -68,7 +64,7 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
                 live = { sheet, ink, print, blend: createBlend(shared, sheet, ink, print) }
                 shared.scroll.value = Math.round(top * size.ratio)
                 defer.bind(print)
-                return sheet.ready.then(prove).then(show)
+                return Promise.all([sheet.ready, live.blend.warm()]).then(defer.open).then(prove).then(show)
         }
         const scroll = (y: number) => {
                 const next = Math.round(y * size.ratio)
@@ -91,7 +87,9 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
         }
         const ready = new Promise<void>((resolve) => {
                 open = resolve
-                view.init().then(start).catch((error) => lose(error.message))
+                view.init()
+                        .then(start)
+                        .catch((error) => lose(error.message))
         })
         const zoom = (scale: number, x: number, y: number) => {
                 lens.move(scale, x, y)
@@ -104,5 +102,17 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
         }
         const { host, job } = defer
         const readLive = () => !!live && live.print.isLive
-        return { ready, host, job, scroll, resize, zoom, pan, clean, get isLive() { return readLive() } }
+        return {
+                ready,
+                host,
+                job,
+                scroll,
+                resize,
+                zoom,
+                pan,
+                clean,
+                get isLive() {
+                        return readLive()
+                },
+        }
 }

@@ -15,6 +15,7 @@ export const COURANT = 0.3
 export const SPAN = 4 * SORB
 export const REST = 2
 export const PAUSE = 0.08
+export const HOLD = 120
 export const FRAME = 1 / 30
 export const EDGE = 1.7
 export const FEATHER = 200

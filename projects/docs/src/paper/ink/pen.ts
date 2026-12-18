@@ -1,6 +1,6 @@
 import { dragEvent } from '../../event'
 import { MICRON } from '../const'
-import { NIB, PAUSE, REST, SOAK } from './const'
+import { HOLD, NIB, PAUSE, REST, SOAK } from './const'
 import { createGuard } from './guard'
 import type { Shared } from '../types'
 import type { Flow, Pen } from './types'
@@ -9,17 +9,28 @@ export const createPen = (shared: Shared, flow: Flow): Pen => {
         const origin = [0, 0]
         const spot = [0, 0]
         const last = [0, 0]
+        const held: number[][] = []
         let dwell = 0
         let stamp = 0
         let idle = 0
+        let timer = 0
         let isDown = false
         let isBlank = true
+        let isHeld = false
+        const lay = (ax: number, ay: number, bx: number, by: number, dose: number) => {
+                if (isHeld) return held.push([ax, ay, bx, by, dose])
+                flow.lay(ax, ay, bx, by, dose)
+        }
+        const free = () => {
+                isHeld = false
+                held.splice(0).forEach(([ax, ay, bx, by, dose]) => flow.lay(ax, ay, bx, by, dose))
+        }
         const mark = (time: number) => {
                 const x = spot[0]
                 const y = spot[1] + flow.frame()
                 const reach = (Math.hypot(x - last[0], y - last[1]) * MICRON) / shared.size.ratio
                 dwell = Math.min(dwell + time, (2 * NIB * time) / Math.max(reach, 1e-6))
-                flow.lay(last[0], last[1], x, y, Math.min(1, Math.sqrt(dwell / SOAK)))
+                lay(last[0], last[1], x, y, Math.min(1, Math.sqrt(dwell / SOAK)))
                 last[0] = x
                 last[1] = y
                 isBlank = false
@@ -39,11 +50,19 @@ export const createPen = (shared: Shared, flow: Flow): Pen => {
                 stamp = e.timeStamp
                 isDown = true
                 isBlank = true
-                flow.lay(last[0], last[1], last[0], last[1], 0)
+                isHeld = e.pointerType === 'touch'
+                held.length = 0
+                clearTimeout(timer)
+                if (isHeld) timer = setTimeout(free, HOLD) as unknown as number
+                lay(last[0], last[1], last[0], last[1], 0)
         }
         const end = (e: any) => {
+                const isLost = e.type === 'pointercancel'
+                clearTimeout(timer)
                 isDown = false
-                if (isBlank) mark(Math.max(e.timeStamp - stamp, 1) / 1000)
+                if (isLost) held.length = 0
+                if (isBlank && !isLost) mark(Math.max(e.timeStamp - stamp, 1) / 1000)
+                free()
         }
         const trace = (e: any) => {
                 place(e)
@@ -70,5 +89,9 @@ export const createPen = (shared: Shared, flow: Flow): Pen => {
         }
         const drag = dragEvent(onDrag, (e: any) => !(e.button > 0))
         drag.mount(createGuard() as any)
-        return { rest, clean: drag.clean }
+        const clean = () => {
+                clearTimeout(timer)
+                drag.clean()
+        }
+        return { rest, clean }
 }
