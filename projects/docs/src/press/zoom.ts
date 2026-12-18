@@ -1,4 +1,4 @@
-import { dragEvent, pinchEvent } from '@ai-ax/share'
+import { dragEvent, pinchEvent } from '../event'
 import type { Stage } from '../paper/stage/types'
 import type { Zoom } from './types'
 

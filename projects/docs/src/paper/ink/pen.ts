@@ -1,4 +1,4 @@
-import { dragEvent } from '@ai-ax/share'
+import { dragEvent } from '../../event'
 import { MICRON } from '../const'
 import { NIB, PAUSE, REST, SOAK } from './const'
 import { createGuard } from './guard'

@@ -18,7 +18,6 @@
     "score": "tsx bake/score.ts"
   },
   "dependencies": {
-    "@ai-ax/share": "workspace:*",
     "@docusaurus/core": "3.10.2",
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
