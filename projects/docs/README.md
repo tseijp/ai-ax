@@ -88,6 +88,8 @@ engine の状態は `html` の `data-paper` に出る仕組み。CSS と確認�
 
 最初の操作として数えるのは `pointermove` `pointerdown` `keydown` `wheel` `touchstart` `scroll` の 6 種類（`src/press/const.ts` の `INPUTS`）。操作が一度もない訪問者には engine が始まらず、素の page のまま。
 
+`live` への切り替えは、本文（`.ax-window`）を engine の canvas の中へ移す操作。scroll している要素を DOM の中で移すと browser が慣性 scroll を打ち切るため、scroll が 0.2 秒止まっていて指も離れているときにだけ行う（`paper/stage/rest.ts`）。scroll を続けている間は素の page のまま。engine が置く取り込み用の canvas は白地なので、`data-paper` が付くまでは `.ax-stage` を背景に乗算で重ね、切り替えの前後で地の色を変えない（`css/base.css`）。
+
 ## 使い方
 
 ### command
@@ -308,16 +310,19 @@ ink は画面のどこでも drag で引ける線。入力は window に受け�
 
 ```
  pinch --> paper.zoom --> 倍率 > 1 --> html[data-zoom="in"]
-                                        scroll を固定、本文の click を無効
                                         左 bar と header を非表示
-                                        drag と wheel は視点の移動 (paper.pan)
+                                        drag、wheel、矢印 key は視点の移動 (paper.pan)
+                                        視点が端に近づくと engine が page を scroll
+                                        本文の link と button は tap で動作
 
- 戻り方: pinch を戻す / Escape / 「もとの大きさに戻す」 / scroll の発生
+ 戻り方: pinch を戻す / Escape / 「もとの大きさに戻す」 / engine の外から起きた scroll
 ```
 
-入力は `.ax-stage` で受ける。`.ax-window` は canvas の中に移っていて、そこに付けた listener には取り消せない wheel しか届かないため。`guard.ts` の規則は 3 つ。本文の上では browser 自身の拡大を止め、engine の拡大だけにする。左 bar と header の button の上は browser 自身の拡大のまま。browser 自身の拡大が掛かっている間（`data-pinch`）は engine の拡大を止め、本文の上でも縮小の pinch だけは browser に渡して元に戻れるようにする。指 2 本をそろえて動かすと視点も動き、指を離すと 0.6 秒だけ滑る。
+入力は `.ax-stage` で受ける。`.ax-window` は canvas の中に移っていて、そこに付けた listener には取り消せない wheel しか届かないため。「もとの大きさに戻す」の button も `.ax-stage` の中に置き、その上の pinch も engine の拡大になる。`guard.ts` の規則は 3 つ。本文の上では browser 自身の拡大を止め、engine の拡大だけにする。左 bar と header の button の上は browser 自身の拡大のまま。browser 自身の拡大が少しでも掛かっている間（`data-pinch`）は engine は何もせず、拡大も縮小も画面の移動も browser に任せる（その間だけ `.ax-window` の `overscroll-behavior` を外す）。指 2 本をそろえて動かすと視点も動き、指を離すと 0.6 秒だけ滑る。
 
-拡大中の紙は 2 段で描く。micro の重い計算は `light/fine.ts` が画面と同じ大きさの texture に描き、画面の pass はそれを読んで ink と印刷を重ねるだけ。視点が動いている間はこの texture を 1/K の解像度で描き、止まって 0.12 秒後に等倍で 1 回だけ描き直す。K は起動後に GPU の速さを 1 回測り、画面の画素数から決める値（1 から 4、`light/const.ts` の `SPARE` と `COARSE`）。視点が動かない frame では micro を計算し直さない。拡大用の shader は page が出たあとの手すきの時間に組み立てる。`flat` では拡大を付けず、browser 自身の pinch のまま。
+拡大した視点は、最初に映っていた画面の外へも進む。画面 1 枚ぶんの取り込みの中で、視点が上下の端から 1/4 以内に入ると、engine が page を scroll して取り込みを視点の下へ動かす（`stage/lens.ts` の `lead`、`stage/index.ts` の `follow`）。視点は紙の上で動かないので絵は連続し、取り込みは端に近づいたときの 1 回だけ。pinch で縮小して視点が取り込みの外へ出るときも同じ動きで、指の下の点を保つ。照明の傾きは視点の中心で決める。Escape と「もとの大きさに戻す」は page を scroll させず、いまの取り込みの 100% に戻る。拡大中は、視点に重なる印刷単位をその下端まで刷り切る（`press/block.ts` の `getReach`）。本文は 100% の配置のままなので、拡大中の tap は視点の座標から本文の座標へ直し、そこにある link か button を押す（`press/zoom.ts` の `tap`）。
+
+拡大中の紙は 2 段で描く。micro の重い計算は `light/fine.ts` が画面と同じ大きさの texture に描き、画面の pass はそれを読んで ink と印刷を重ねるだけ。視点が動いている間はこの texture を 1/K の解像度で描き、止まって 0.12 秒後に等倍で 1 回だけ描き直す。K は起動後に GPU の速さを 1 回測り、画面の画素数から決める値（1 から 4、`light/const.ts` の `SPARE` と `COARSE`）。視点が動かない frame では micro を計算し直さない。拡大用の shader は、紙に切り替わったあと scroll が止まっているときに組み立てる。`flat` では拡大を付けず、browser 自身の pinch のまま。
 
 拡大中の印字と ink の縁は、同じ texture に入れた繊維の向きと高さで決める。ink は繊維に沿って最大 60 µm（pen は 200 µm）進み、縁は画面の 1 pixel の鋭さで切る。網点は点として見える倍率になってから点で描く。100% の描画はこの処理を通らず、変更前と同じ絵。
 

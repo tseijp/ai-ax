@@ -14,12 +14,13 @@ export interface Block {
         move: (line: number) => void
         pass: (line: number) => void
         getBottom: () => number
+        getReach: (from: number, to: number) => number
         clean: () => void
 }
 
 export interface Front {
         step: () => void
-        aim: (win: HTMLElement) => void
+        aim: (win: HTMLElement, base: number) => void
         jump: (line: number) => void
         seek: (target: Node) => void
         stop: () => void
@@ -45,7 +46,7 @@ export interface EngineEvents {
 export interface Engine {
         boot: (root: HTMLElement) => () => void
         host: (el: HTMLElement | null) => void
-        scroll: (top: number) => void
+        scroll: (top: number) => boolean
         resize: () => void
 }
 
@@ -60,6 +61,7 @@ export interface Zoom {
         shut: () => void
         host: (el: HTMLElement | null) => void
         reset: () => void
+        readView: () => number[] | null
 }
 
 export interface Core {

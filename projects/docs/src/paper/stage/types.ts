@@ -9,6 +9,7 @@ export interface StageOptions extends PaperOptions {
 export interface Stage extends Paper {
         zoom: (scale: number, x: number, y: number) => number
         pan: (dx: number, dy: number) => void
+        spot: (x: number, y: number) => number[]
 }
 
 export interface Parts {
