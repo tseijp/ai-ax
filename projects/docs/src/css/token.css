@@ -38,12 +38,15 @@
         --ifm-toc-border-color: var(--ax-line);
         --ax-icon-folder: url('/img/icon/folder.svg');
         --ax-icon-web: url('/img/icon/web.svg');
-        --ax-icon-check: url('/img/icon/check_circle.svg');
+        --ax-icon-calendar: url('/img/icon/calendar_month.svg');
         --ax-icon-audio: url('/img/icon/audio_file.svg');
-        --ax-icon-bulb: url('/img/icon/lightbulb.svg');
+        --ax-icon-kanban: url('/img/icon/view_kanban.svg');
+        --ax-icon-slide: url('/img/icon/slideshow.svg');
         --ax-icon-cloud: url('/img/icon/cloud.svg');
         --ax-icon-shut: url('/img/icon/left_panel_close.svg');
         --ax-icon-open: url('/img/icon/left_panel_open.svg');
+        --ax-icon-lang: url('/img/icon/translate.svg');
+        --ax-icon-search: url('/img/icon/search.svg');
 }
 
 .ax-icon-folder {
@@ -54,16 +57,20 @@
         --ax-icon: var(--ax-icon-web);
 }
 
-.ax-icon-check {
-        --ax-icon: var(--ax-icon-check);
+.ax-icon-calendar {
+        --ax-icon: var(--ax-icon-calendar);
 }
 
 .ax-icon-audio {
         --ax-icon: var(--ax-icon-audio);
 }
 
-.ax-icon-bulb {
-        --ax-icon: var(--ax-icon-bulb);
+.ax-icon-kanban {
+        --ax-icon: var(--ax-icon-kanban);
+}
+
+.ax-icon-slide {
+        --ax-icon: var(--ax-icon-slide);
 }
 
 .ax-icon-cloud {
@@ -76,6 +83,14 @@
 
 .ax-icon-open {
         --ax-icon: var(--ax-icon-open);
+}
+
+.ax-icon-lang {
+        --ax-icon: var(--ax-icon-lang);
+}
+
+.ax-icon-search {
+        --ax-icon: var(--ax-icon-search);
 }
 
 @media (max-width: 996px) {

@@ -1,11 +1,9 @@
 import Link from '@docusaurus/Link'
+import Translate, { translate } from '@docusaurus/Translate'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import Content from '@theme/DocSidebar/Desktop/Content'
+import { Free } from '../../../tag/free'
 import type { Props } from '@theme/DocSidebar/Desktop'
-
-interface Fields {
-        storage: string
-}
 
 interface Navbar {
         title: string
@@ -13,9 +11,10 @@ interface Navbar {
 
 const DocSidebarDesktop = ({ path, sidebar, onCollapse, isHidden }: Props) => {
         const { siteConfig } = useDocusaurusContext()
-        const { storage } = siteConfig.customFields as unknown as Fields
         const { title } = siteConfig.themeConfig.navbar as Navbar
-        const label = isHidden ? 'メニューを開く' : 'メニューを閉じる'
+        const open = translate({ id: 'ax.bar.open', message: 'メニューを開く' })
+        const shut = translate({ id: 'ax.bar.shut', message: 'メニューを閉じる' })
+        const label = isHidden ? open : shut
         return (
                 <>
                         <div className="ax-head">
@@ -34,9 +33,11 @@ const DocSidebarDesktop = ({ path, sidebar, onCollapse, isHidden }: Props) => {
                                         <span>STORAGE</span>
                                 </div>
                                 <div className="ax-meter" />
-                                <p className="ax-free">{storage}</p>
+                                <p className="ax-free">
+                                        <Free />
+                                </p>
                                 <Link className="ax-upgrade" to="/upgrade">
-                                        アップグレード
+                                        <Translate id="ax.bar.upgrade">アップグレード</Translate>
                                 </Link>
                         </div>
                 </>

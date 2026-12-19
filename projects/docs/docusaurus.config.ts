@@ -1,4 +1,5 @@
 import { themes as prismThemes } from 'prism-react-renderer'
+import { CONFIGS, DEFAULT, LOCALES, NAMES } from './locales'
 import type { Config } from '@docusaurus/types'
 import type * as Preset from '@docusaurus/preset-classic'
 
@@ -19,8 +20,6 @@ const HEAD = [
 
 const LOGIN = 'https://folder.glre.dev/api/auth/signin?callbackUrl=https%3A%2F%2Ffolder.glre.dev%2F'
 
-const SHEETS = ['token', 'base', 'bar', 'menu', 'foot', 'head', 'page', 'shot', 'part', 'print', 'zoom']
-
 const config: Config = {
         title: 'ai-ax',
         tagline: 'ファイル、ページ、予定、記録、報告、音楽をひとつの場所で扱うワークスペース',
@@ -31,11 +30,11 @@ const config: Config = {
                 v4: true, // Improve compatibility with the upcoming Docusaurus v4
                 faster: {
                         swcHtmlMinimizer: false,
-                }
+                },
         },
 
         // Set the production url of your site here
-        url: 'https://ai-ax.glre.dev',
+        url: 'https://info.glre.dev',
         // Set the /<baseUrl>/ pathname under which your site is served
         // For GitHub pages deployment, it is often '/<projectName>/'
         baseUrl: '/',
@@ -47,19 +46,18 @@ const config: Config = {
 
         onBrokenLinks: 'throw',
 
-        // Even if you don't use internationalization, you can use this field to set
-        // useful metadata like html lang. For example, if your site is Chinese, you
-        // may want to replace "en" with "zh-Hans".
+        // Locales live in ./locales.ts
         i18n: {
-                defaultLocale: 'ja',
-                locales: ['ja'],
+                defaultLocale: DEFAULT,
+                locales: LOCALES,
+                localeConfigs: CONFIGS,
         },
 
         headTags: HEAD,
 
         customFields: {
                 login: LOGIN,
-                storage: '1000 MB まで無料',
+                names: NAMES,
         },
 
         presets: [
@@ -73,7 +71,7 @@ const config: Config = {
                                 },
                                 blog: false,
                                 theme: {
-                                        customCss: SHEETS.map((name) => `./src/css/${name}.css`),
+                                        customCss: ['token', 'base', 'bar', 'menu', 'foot', 'head', 'page', 'shot', 'part', 'print', 'zoom', 'lang'].map((name) => `./src/css/${name}.css`),
                                 },
                         } satisfies Preset.Options,
                 ],
@@ -96,6 +94,7 @@ const config: Config = {
                                 height: 24,
                         },
                         items: [
+                                { type: 'localeDropdown', position: 'right' },
                                 {
                                         href: LOGIN,
                                         label: 'ログイン',

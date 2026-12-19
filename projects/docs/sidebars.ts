@@ -16,10 +16,10 @@ const sidebars: SidebarsConfig = {
         site: [
                 { type: 'doc', id: 'index', label: 'Folder', className: 'ax-brand ax-icon-folder' },
                 { type: 'doc', id: 'service/designer', label: 'Designer', className: 'ax-icon-web' },
-                { type: 'doc', id: 'service/planner', label: 'Planner', className: 'ax-icon-check' },
+                { type: 'doc', id: 'service/planner', label: 'Planner', className: 'ax-icon-calendar' },
                 { type: 'doc', id: 'service/player', label: 'Player', className: 'ax-icon-audio' },
-                { type: 'doc', id: 'service/recorder', label: 'Recorder', className: 'ax-icon-bulb' },
-                { type: 'doc', id: 'service/reporter', label: 'Reporter', className: 'ax-icon-cloud' },
+                { type: 'doc', id: 'service/recorder', label: 'Recorder', className: 'ax-icon-kanban' },
+                { type: 'doc', id: 'service/reporter', label: 'Reporter', className: 'ax-icon-slide' },
         ],
 }
 
