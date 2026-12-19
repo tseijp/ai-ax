@@ -1,4 +1,6 @@
+import { translate } from '@docusaurus/Translate'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
+import { Free } from './free'
 
 interface LoginProps {
         label?: string
@@ -6,18 +8,19 @@ interface LoginProps {
 
 interface Fields {
         login: string
-        storage: string
 }
 
-export const Login = ({ label = 'ログイン' }: LoginProps) => {
+export const Login = ({ label = translate({ id: 'ax.login', message: 'ログイン' }) }: LoginProps) => {
         const { siteConfig } = useDocusaurusContext()
-        const { login, storage } = siteConfig.customFields as unknown as Fields
+        const { login } = siteConfig.customFields as unknown as Fields
         return (
                 <div className="ax-go">
                         <a className="ax-pill" href={login}>
                                 {label}
                         </a>
-                        <span className="ax-note">{storage}</span>
+                        <span className="ax-note">
+                                <Free />
+                        </span>
                 </div>
         )
 }

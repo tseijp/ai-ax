@@ -1,0 +1,65 @@
+.ax-round.ax-lang {
+        --ax-size: 24px;
+        width: 36px;
+        height: 36px;
+        margin-right: 8px;
+        color: var(--ax-ink);
+}
+
+.ax-langs {
+        display: none;
+}
+
+.ax-langs:popover-open {
+        position: fixed;
+        inset: calc(var(--ifm-navbar-height) - 4px) 36px auto auto;
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        box-sizing: border-box;
+        max-height: calc(100dvh - var(--ifm-navbar-height) - 8px);
+        margin: 0;
+        padding: 8px;
+        border: 1px solid var(--ax-line);
+        border-radius: 12px;
+        background: var(--ax-pale);
+        box-shadow: 0 8px 24px rgb(31 31 33 / 0.08);
+        list-style: none;
+        overflow-y: auto;
+}
+
+.ax-langs li {
+        margin: 0;
+}
+
+.ax-langs a {
+        display: block;
+        padding: 0 12px;
+        border-radius: 8px;
+        color: var(--ax-ink);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 36px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+}
+
+.ax-langs a:hover,
+.ax-langs [aria-current] {
+        background: var(--ax-band);
+        text-decoration: none;
+}
+
+@media (max-width: 996px) {
+        .ax-langs:popover-open {
+                inset-inline: 12px;
+                width: auto;
+                grid-template-columns: repeat(2, minmax(0, auto));
+        }
+}
+
+@media (max-width: 380px) {
+        .ax-langs:popover-open {
+                grid-template-columns: 1fr;
+        }
+}

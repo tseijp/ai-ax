@@ -44,6 +44,7 @@
         --ax-icon-cloud: url('/img/icon/cloud.svg');
         --ax-icon-shut: url('/img/icon/left_panel_close.svg');
         --ax-icon-open: url('/img/icon/left_panel_open.svg');
+        --ax-icon-lang: url('/img/icon/translate.svg');
 }
 
 .ax-icon-folder {
@@ -76,6 +77,10 @@
 
 .ax-icon-open {
         --ax-icon: var(--ax-icon-open);
+}
+
+.ax-icon-lang {
+        --ax-icon: var(--ax-icon-lang);
 }
 
 @media (max-width: 996px) {
