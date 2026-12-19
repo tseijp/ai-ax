@@ -1,5 +1,5 @@
 import { themes as prismThemes } from 'prism-react-renderer'
-import { CONFIGS, DEFAULT, LOCALES } from './locales'
+import { CONFIGS, DEFAULT, LOCALES, NAMES } from './locales'
 import type { Config } from '@docusaurus/types'
 import type * as Preset from '@docusaurus/preset-classic'
 
@@ -57,6 +57,7 @@ const config: Config = {
 
         customFields: {
                 login: LOGIN,
+                names: NAMES,
         },
 
         presets: [

@@ -1,0 +1,10 @@
+{
+  "title": {
+    "message": "Folder",
+    "description": "The title in the navbar"
+  },
+  "item.label.ログイン": {
+    "message": "Se connecter",
+    "description": "Navbar item with label ログイン"
+  }
+}

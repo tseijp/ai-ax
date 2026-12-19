@@ -215,7 +215,7 @@ key は BCP 47 の tag。URL の先頭、`html` の `lang`、`hreflang`、翻訳
 
 ```
 i18n/<key>/
-+- code.json                              src の部品の文言 (ax. で始まる 9 個) と theme の文言
++- code.json                              src の部品の文言 (ax. で始まる 12 個) と theme の文言
 +- docusaurus-theme-classic/
 |  +- navbar.json                         header の login の文言
 +- docusaurus-plugin-content-docs/

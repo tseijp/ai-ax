@@ -13,18 +13,82 @@
 .ax-langs:popover-open {
         position: fixed;
         inset: calc(var(--ifm-navbar-height) - 4px) 36px auto auto;
-        display: grid;
-        grid-template-columns: repeat(3, auto);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
         box-sizing: border-box;
+        width: 600px;
         max-height: calc(100dvh - var(--ifm-navbar-height) - 8px);
         margin: 0;
-        padding: 8px;
+        padding: 12px 8px 8px;
         border: 1px solid var(--ax-line);
         border-radius: 12px;
         background: var(--ax-pale);
         box-shadow: 0 8px 24px rgb(31 31 33 / 0.08);
+        color: var(--ax-ink);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+}
+
+.ax-langs p {
+        margin: 0;
+        padding: 0 12px;
+        font-weight: 600;
+}
+
+.ax-langs label {
+        --ax-size: 18px;
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        margin: 0 12px;
+        padding: 0 8px;
+        border: 1px solid var(--ax-edge);
+        border-radius: 8px;
+        color: var(--ax-mute);
+}
+
+.ax-langs label:focus-within {
+        border-color: var(--ax-ink);
+}
+
+.ax-langs input {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--ax-ink);
+        font: inherit;
+        font-size: 16px;
+        outline: none;
+        transform: scale(0.875);
+        transform-origin: left;
+}
+
+.ax-langs input::placeholder {
+        color: var(--ax-mute);
+}
+
+.ax-langs ul {
+        display: grid;
+        --ax-rows: 6;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-height: calc(var(--ax-rows) * 48px);
+        max-height: min(calc(var(--ax-rows) * 48px), round(down, calc(100dvh - var(--ifm-navbar-height) - 98px), 48px));
+        margin: 0;
+        padding: 0;
         list-style: none;
         overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--ax-edge) transparent;
+}
+
+.ax-langs ul:empty {
+        display: none;
 }
 
 .ax-langs li {
@@ -32,16 +96,13 @@
 }
 
 .ax-langs a {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 48px;
         padding: 0 12px;
         border-radius: 8px;
         color: var(--ax-ink);
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 36px;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        overflow: hidden;
 }
 
 .ax-langs a:hover,
@@ -50,16 +111,33 @@
         text-decoration: none;
 }
 
+.ax-langs a > * {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+}
+
+.ax-langs small {
+        color: var(--ax-mute);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 16px;
+}
+
+.ax-langs > small {
+        padding: 0 12px 4px;
+        font-size: 14px;
+        line-height: 20px;
+}
+
 @media (max-width: 996px) {
         .ax-langs:popover-open {
                 inset-inline: 12px;
                 width: auto;
-                grid-template-columns: repeat(2, minmax(0, auto));
         }
-}
 
-@media (max-width: 380px) {
-        .ax-langs:popover-open {
-                grid-template-columns: 1fr;
+        .ax-langs ul {
+                --ax-rows: 9;
+                grid-template-columns: repeat(2, minmax(0, auto));
         }
 }

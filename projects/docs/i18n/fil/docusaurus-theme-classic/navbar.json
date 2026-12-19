@@ -1,0 +1,10 @@
+{
+  "title": {
+    "message": "Folder",
+    "description": "The title in the navbar"
+  },
+  "item.label.ログイン": {
+    "message": "Mag-log in",
+    "description": "Navbar item with label ログイン"
+  }
+}
