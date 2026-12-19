@@ -12,13 +12,15 @@ export const createCore = (root: HTMLElement): Core => {
         const isCalm = matchMedia(CALM).matches
         const blocks: Block[] = []
         const front = createFront(blocks)
-        const zoom = createZoom(root)
+        const zoom = createZoom(root, () => aim())
         let paper: Stage | null = null
         let win: HTMLElement | null = null
         let isQueued = false
 
         const aim = () => {
-                if (paper && win) front.aim(win)
+                if (!paper || !win) return
+                const view = zoom.readView()
+                front.aim(win, view ? Math.max(...blocks.map((block) => block.getReach(view[0], view[1]))) : 0)
         }
 
         const measure = () => {
@@ -50,8 +52,7 @@ export const createCore = (root: HTMLElement): Core => {
         }
 
         const scroll = (top: number) => {
-                zoom.reset()
-                engine.scroll(top)
+                if (engine.scroll(top)) zoom.reset()
                 aim()
         }
 

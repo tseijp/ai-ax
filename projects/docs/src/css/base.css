@@ -39,6 +39,7 @@ body {
         padding-left: 0;
 }
 
+html:not([data-paper]) .ax-stage,
 html:not([data-paper='live']) .ax-window {
         mix-blend-mode: multiply;
 }

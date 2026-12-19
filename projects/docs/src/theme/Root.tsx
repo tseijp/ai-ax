@@ -13,8 +13,9 @@ const Root = ({ children }: RootProps) => {
         return (
                 <>
                         {children}
-                        <div className="ax-stage" ref={ref} />
-                        <Back />
+                        <div className="ax-stage" ref={ref}>
+                                <Back />
+                        </div>
                 </>
         )
 }

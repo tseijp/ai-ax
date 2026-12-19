@@ -3,6 +3,7 @@ html[data-paper='live'] .ax-window {
 }
 
 html[data-paper='live'][data-pinch] .ax-window {
+        overscroll-behavior: auto;
         touch-action: pan-x pan-y pinch-zoom;
 }
 
@@ -38,6 +39,7 @@ html[data-zoom] .navbar {
         font-size: 15px;
         font-weight: 700;
         transform: translateX(-50%);
+        touch-action: none;
         cursor: pointer;
 }
 

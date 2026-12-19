@@ -1,5 +1,5 @@
 import { texture, uniform, vec2, vec3 } from 'three/tsl'
-import { lens } from '../stage/lens'
+import { lens, shift, shrink } from '../stage/lens'
 import { body } from './body'
 import { FIBRE, GLARE, GLOSS, RISE } from './const'
 import { createFine } from './fine'
@@ -37,9 +37,10 @@ export const createLight = (shared: Shared, sheet: Sheet) => {
         const update = (isNear: boolean) => {
                 const { width, height, ratio } = shared.size
                 const lamp = readLamp(shared.scroll.value / ratio)
+                const view = shift.value.y / ratio + (height * (shrink.value - 1)) / 2
                 tile.value = sheet.tile
                 top.value = shared.scroll.value % sheet.tile
-                slope.value = lamp.slope
+                slope.value = readLamp(shared.scroll.value / ratio + view).slope
                 rise.value = RISE * ratio
                 spot.value.set((width / 2) * ratio, (height / 2 - lamp.near) * ratio)
                 if (isNear) fine.update()

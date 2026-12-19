@@ -53,7 +53,7 @@ export const createEngine = ({ onOpen, onShut }: EngineEvents): Engine => {
                 paper?.host(el)
         }
 
-        const scroll = (top: number) => paper?.scroll(top)
+        const scroll = (top: number) => !!paper?.scroll(top)
 
         const resize = () => paper?.resize()
 
