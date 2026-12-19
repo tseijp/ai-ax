@@ -53,7 +53,7 @@ export interface Paper {
         isLive: boolean
         ready: Promise<void>
         host: (el: HTMLElement | null) => void
-        scroll: (y: number) => void
+        scroll: (y: number) => boolean
         job: (el: Element) => Job
         resize: () => void
         clean: () => void

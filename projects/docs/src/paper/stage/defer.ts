@@ -1,3 +1,4 @@
+import { waitRest } from './rest'
 import type { Job, Print } from '../types'
 import type { Wait } from './types'
 
@@ -34,12 +35,13 @@ export const createDefer = () => {
                 waits.forEach((wait) => start(wait, next))
                 waits.length = 0
         }
-        const open = () => {
-                isOpen = true
+        const adopt = () => {
                 if (!print) return
+                isOpen = true
                 print.host(held)
                 return print.settle()
         }
+        const open = () => waitRest(held).then(adopt)
         const stop = () => {
                 print = null
                 isOpen = false

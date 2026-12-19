@@ -35,11 +35,11 @@ docs/
 +- src/
 |  +- tag/               MDX から使う部品と shot.json
 |  +- theme/             Docusaurus の部品の差し替え
-|  +- css/               見た目 (11 枚)
+|  +- css/               見た目 (12 枚)
 |  +- press/             印刷の進行、engine の起動、拡大
 |  +- paper/             紙の engine
 |  +- event/             drag と pinch を数値にする部品
-+- bake/                 手元で走らせる script
++- bake/                 手元で走らせる script と build の入口
 +- static/
 |  +- shot/              画面の画像 (webp)
 |  +- ref/               顕微鏡写真 (手本)
@@ -47,10 +47,12 @@ docs/
 |  +- img/               icon
 +- docusaurus.config.ts  site の設定、login の link 先、CSS の一覧
 +- sidebars.ts           左 bar の項目
++- locales.ts            言語の一覧
++- i18n/                 翻訳の置き場 (訳す言語から順に作成)
 +- wrangler.jsonc        配信の設定
 ```
 
-`src/theme` で差し替えている部品は 6 つ。`Root.tsx` は engine の置き場（`.ax-stage`）と `press.boot` の呼び出し、拡大から戻る button の配置。`DocRoot/Layout` は左 bar と本文の枠。`DocItem/Layout` は本文の `article`（`.ax-page`）と、page が替わるたびの `press.reset`。`DocSidebar/Desktop` は左 bar の中身（名前、開閉の button、容量の表示、upgrade への link）。`NotFound/Content` は 404 の表示。`MDXComponents.tsx` は tag の登録。
+`src/theme` で差し替えている部品は 7 つ。`Root.tsx` は engine の置き場（`.ax-stage`）と `press.boot` の呼び出し、拡大から戻る button の配置。`DocRoot/Layout` は左 bar と本文の枠。`DocItem/Layout` は本文の `article`（`.ax-page`）と、page が替わるたびの `press.reset`。`DocSidebar/Desktop` は左 bar の中身（名前、開閉の button、容量の表示、upgrade への link）。`NotFound/Content` は 404 の表示。`NavbarItem/LocaleDropdownNavbarItem` は言語を切り替える button と一覧。`MDXComponents.tsx` は tag の登録。
 
 ### page と遷移
 
@@ -61,7 +63,7 @@ docs/
  存在しない URL --------> 404 --「最初のページへ戻る」--> /
 ```
 
-本文の入れ物は `.ax-window` という 1 つの scroll 領域（`src/tag/window.tsx`）。左 bar は幅 233 px の固定表示で、閉じると本文が全幅。左 bar の項目は `sidebars.ts`、login の link 先は `docusaurus.config.ts` の `LOGIN`、容量の文言は同じ file の `customFields.storage`。page が替わるたびに `press.reset` が scroll を先頭へ戻し、印刷の線も 0 に戻す動き。
+本文の入れ物は `.ax-window` という 1 つの scroll 領域（`src/tag/window.tsx`）。左 bar は幅 233 px の固定表示で、閉じると本文が全幅。左 bar の項目は `sidebars.ts`、login の link 先は `docusaurus.config.ts` の `LOGIN`、容量の文言は `src/tag/free.tsx`。page が替わるたびに `press.reset` が scroll を先頭へ戻し、印刷の線も 0 に戻す動き。
 
 ### 状態と属性
 
@@ -86,14 +88,17 @@ engine の状態は `html` の `data-paper` に出る仕組み。CSS と確認�
 
 最初の操作として数えるのは `pointermove` `pointerdown` `keydown` `wheel` `touchstart` `scroll` の 6 種類（`src/press/const.ts` の `INPUTS`）。操作が一度もない訪問者には engine が始まらず、素の page のまま。
 
+`live` への切り替えは、本文（`.ax-window`）を engine の canvas の中へ移す操作。scroll している要素を DOM の中で移すと browser が慣性 scroll を打ち切るため、scroll が 0.2 秒止まっていて指も離れているときにだけ行う（`paper/stage/rest.ts`）。scroll を続けている間は素の page のまま。engine が置く取り込み用の canvas は白地なので、`data-paper` が付くまでは `.ax-stage` を背景に乗算で重ね、切り替えの前後で地の色を変えない（`css/base.css`）。
+
 ## 使い方
 
 ### command
 
 | command | 内容 |
 | --- | --- |
-| `pnpm start` | 開発用の server |
-| `pnpm build` | `build/` への書き出し。切れた link があれば失敗 |
+| `pnpm start` | 開発用の server (日本語のみ。`--locale <key>` でほかの言語) |
+| `pnpm build` | 全 36 言語の `build/` への書き出し。切れた link があれば失敗 |
+| `pnpm write-translations --locale <key>` | その言語の翻訳用 JSON を `i18n/<key>` に作成 |
 | `pnpm serve` | `build/` の確認用 server |
 | `pnpm typecheck` | 型の検査 (`tsc`) |
 | `pnpm bake` | 画面の画像を `static/shot` へ変換 |
@@ -155,6 +160,83 @@ engine の状態は `html` の `data-paper` に出る仕組み。CSS と確認�
 `parts` のどれにも入らない部分が base。base が最初に刷られ、続いて `parts` が並べた順に 1 つずつ刷られる流れ。画像の枠の高さを「`parts` の数 + 1」で等分し、印刷の線が i 番目の区間を通る間に i 番目を刷る割り当て。部品を増やす場合は `parts` に矩形を足すだけ。矩形どうしの重なりは不可、隣り合わせは可。
 
 `pnpm bake` は、`ai-ax` と同じ階層に並ぶ各 service の `public` にある png（`<name>.png` と `<name>2.png`）を、劣化のない webp に変換して `static/shot` に置く script。あわせて og:image 用の png を 1 枚 copy。自作の画像に替える場合は、file を `static/shot` に置き、`shot.json` の `src` と寸法と座標を書き換える手順。
+
+### 言語
+
+対応する言語は 36。一覧は `locales.ts` の `LABELS` で、key が locale、値が切り替えの一覧に出す名前。既定の言語は同じ file の `DEFAULT`（`ja`）。
+
+```
+ ja (既定) ------> /           /service/<name>
+ それ以外 -------> /<key>/     /<key>/service/<name>     例: /en/  /zh-Hans/  /es-419/
+```
+
+key は BCP 47 の tag。URL の先頭、`html` の `lang`、`hreflang`、翻訳の置き場 `i18n/<key>` のすべてに同じ文字列を使う決まり。文字の向きと暦は Docusaurus が key から決めるため、`locales.ts` に書くのは名前だけ。36 言語はすべて左から右に書く言語で、`rtl` の指定が要る言語はなし。暦は `th` だけ仏暦、ほかは西暦（日付を出す部品を置いた場合にだけ効く値）。
+
+| key | 一覧に出る名前 | 言語 |
+| --- | --- | --- |
+| `am` | አማርኛ | Amharic |
+| `bn` | বাংলা | Bangla |
+| `bho` | भोजपुरी | Bhojpuri |
+| `zh-Hans` | 中文（简体） | Chinese (Simplified) |
+| `zh-Hant` | 中文（繁體） | Chinese (Traditional) |
+| `da` | dansk | Danish |
+| `nl` | Nederlands | Dutch |
+| `en` | English (United States) | English (United States) |
+| `fil` | Filipino | Filipino |
+| `fi` | suomi | Finnish |
+| `fr` | français (France) | French (France) |
+| `de` | Deutsch (Deutschland) | German (Germany) |
+| `gu` | ગુજરાતી | Gujarati |
+| `ha` | Hausa | Hausa |
+| `hi` | हिन्दी (भारत) | Hindi (India) |
+| `id` | Indonesia (Indonesia) | Indonesian (Indonesia) |
+| `it` | italiano (Italia) | Italian (Italy) |
+| `ja` | 日本語 (日本) | Japanese (Japan) |
+| `kn` | ಕನ್ನಡ | Kannada |
+| `ko` | 한국어(대한민국) | Korean (South Korea) |
+| `ml` | മലയാളം | Malayalam |
+| `mr` | मराठी | Marathi |
+| `nb` | norsk bokmål | Norwegian Bokmål |
+| `pt-BR` | português (Brasil) | Portuguese (Brazil) |
+| `ru` | русский | Russian |
+| `es-419` | español (Latinoamérica) | Spanish (Latin America) |
+| `es` | español (España) | Spanish (Spain) |
+| `sw` | Kiswahili | Swahili |
+| `sv` | svenska | Swedish |
+| `ta` | தமிழ் | Tamil |
+| `te` | తెలుగు | Telugu |
+| `th` | ไทย | Thai |
+| `tr` | Türkçe | Turkish |
+| `uk` | українська | Ukrainian |
+| `vi` | Tiếng Việt | Vietnamese |
+| `yo` | Èdè Yorùbá | Yoruba |
+
+地域の付いた名前のうち、言語に 1 種類しかないものは key を言語だけにした形（`en`、`fr`、`de`、`hi`、`id`、`it`、`ja`、`ko`）。スペイン語は `es`（スペイン）と `es-419`（中南米）、中国語は `zh-Hans`（簡体字）と `zh-Hant`（繁体字）の 2 つずつ。
+
+翻訳の置き場は言語ごとの `i18n/<key>`。
+
+```
+i18n/<key>/
++- code.json                              src の部品の文言 (ax. で始まる 12 個) と theme の文言
++- docusaurus-theme-classic/
+|  +- navbar.json                         header の login の文言
++- docusaurus-plugin-content-docs/
+   +- current.json                        左 bar の項目名 (service の名前なので訳は不要)
+   +- current/                            docs/ と同じ path に置く MDX の訳
+      +- index.mdx
+      +- upgrade.mdx
+      +- service/<name>.mdx
+```
+
+`pnpm write-translations --locale <key>` が JSON 3 枚を作り、`message` を訳す流れ。MDX は `docs/` から同じ path へ copy して訳す。MDX で訳すのは frontmatter の `title` と `description`、本文、tag の `label` と `alt` と `title`。`shot` の名前と link の path（`/service/planner` など）はそのまま。link の先頭の `/<key>` は Docusaurus が付ける。
+
+`code.json` に並ぶ theme の文言のうち、この site の画面に出るのは読み上げ用の label 7 個だけ（`theme.common.skipToMainContent`、`theme.common.headingLinkTitle`、`theme.NavBar.navAriaLabel`、`theme.docs.sidebar.navAriaLabel`、`theme.docs.sidebar.toggleSidebarButtonAriaLabel`、`theme.navbar.mobileLanguageDropdown.label`、`theme.IconExternalLink.ariaLabel`）。Docusaurus が訳を持つ言語では何も置かなくても訳され、持たない 13 言語（`am`、`bho`、`fi`、`gu`、`ha`、`kn`、`ml`、`mr`、`sw`、`ta`、`te`、`th`、`yo`）では英語になるため、訳すのはこの 7 個で足りる。
+
+訳のない file は日本語の内容で出力。`i18n/<key>` がない言語は全 page が日本語のままで、`lang` だけが key になる。JSON を作ったまま訳さずに置くと、あとで日本語の文言を変えてもその言語には古い文言が残るため、作るのは訳す時点。
+
+確認は `pnpm start --locale <key>`（その言語だけの開発 server、URL は `/<key>/`）。開発 server が持つのは 1 言語だけで、切り替えの一覧からほかの言語を選ぶと 404 になるのが Docusaurus の仕様。切り替えを通しで試す場合は `pnpm build` のあとの `pnpm serve`。`pnpm build --locale <key>` は 1 言語だけを `build/` の直下に出す Docusaurus の仕様で、URL に `/<key>/` が付かない出力。
+
+切り替えの部品は header の icon 1 つ。押すと 36 言語の一覧が開き、選ぶと同じ page の別の言語へ移動。中身は `src/theme/NavbarItem/LocaleDropdownNavbarItem` と `src/css/lang.css` の 2 file で、設定は Docusaurus 標準の `localeDropdown`。開閉は browser の Popover API に任せ、script なし。見た目は仮で、各 service と共通の design が決まった時点で差し替える前提。
 
 ### 印刷の進み方
 
@@ -228,16 +310,19 @@ ink は画面のどこでも drag で引ける線。入力は window に受け�
 
 ```
  pinch --> paper.zoom --> 倍率 > 1 --> html[data-zoom="in"]
-                                        scroll を固定、本文の click を無効
                                         左 bar と header を非表示
-                                        drag と wheel は視点の移動 (paper.pan)
+                                        drag、wheel、矢印 key は視点の移動 (paper.pan)
+                                        視点が端に近づくと engine が page を scroll
+                                        本文の link と button は tap で動作
 
- 戻り方: pinch を戻す / Escape / 「もとの大きさに戻す」 / scroll の発生
+ 戻り方: pinch を戻す / Escape / 「もとの大きさに戻す」 / engine の外から起きた scroll
 ```
 
-入力は `.ax-stage` で受ける。`.ax-window` は canvas の中に移っていて、そこに付けた listener には取り消せない wheel しか届かないため。`guard.ts` の規則は 3 つ。本文の上では browser 自身の拡大を止め、engine の拡大だけにする。左 bar と header の button の上は browser 自身の拡大のまま。browser 自身の拡大が掛かっている間（`data-pinch`）は engine の拡大を止め、本文の上でも縮小の pinch だけは browser に渡して元に戻れるようにする。指 2 本をそろえて動かすと視点も動き、指を離すと 0.6 秒だけ滑る。
+入力は `.ax-stage` で受ける。`.ax-window` は canvas の中に移っていて、そこに付けた listener には取り消せない wheel しか届かないため。「もとの大きさに戻す」の button も `.ax-stage` の中に置き、その上の pinch も engine の拡大になる。`guard.ts` の規則は 3 つ。本文の上では browser 自身の拡大を止め、engine の拡大だけにする。左 bar と header の button の上は browser 自身の拡大のまま。browser 自身の拡大が少しでも掛かっている間（`data-pinch`）は engine は何もせず、拡大も縮小も画面の移動も browser に任せる（その間だけ `.ax-window` の `overscroll-behavior` を外す）。指 2 本をそろえて動かすと視点も動き、指を離すと 0.6 秒だけ滑る。
 
-拡大中の紙は 2 段で描く。micro の重い計算は `light/fine.ts` が画面と同じ大きさの texture に描き、画面の pass はそれを読んで ink と印刷を重ねるだけ。視点が動いている間はこの texture を 1/K の解像度で描き、止まって 0.12 秒後に等倍で 1 回だけ描き直す。K は起動後に GPU の速さを 1 回測り、画面の画素数から決める値（1 から 4、`light/const.ts` の `SPARE` と `COARSE`）。視点が動かない frame では micro を計算し直さない。拡大用の shader は page が出たあとの手すきの時間に組み立てる。`flat` では拡大を付けず、browser 自身の pinch のまま。
+拡大した視点は、最初に映っていた画面の外へも進む。画面 1 枚ぶんの取り込みの中で、視点が上下の端から 1/4 以内に入ると、engine が page を scroll して取り込みを視点の下へ動かす（`stage/lens.ts` の `lead`、`stage/index.ts` の `follow`）。視点は紙の上で動かないので絵は連続し、取り込みは端に近づいたときの 1 回だけ。pinch で縮小して視点が取り込みの外へ出るときも同じ動きで、指の下の点を保つ。照明の傾きは視点の中心で決める。Escape と「もとの大きさに戻す」は page を scroll させず、いまの取り込みの 100% に戻る。拡大中は、視点に重なる印刷単位をその下端まで刷り切る（`press/block.ts` の `getReach`）。本文は 100% の配置のままなので、拡大中の tap は視点の座標から本文の座標へ直し、そこにある link か button を押す（`press/zoom.ts` の `tap`）。
+
+拡大中の紙は 2 段で描く。micro の重い計算は `light/fine.ts` が画面と同じ大きさの texture に描き、画面の pass はそれを読んで ink と印刷を重ねるだけ。視点が動いている間はこの texture を 1/K の解像度で描き、止まって 0.12 秒後に等倍で 1 回だけ描き直す。K は起動後に GPU の速さを 1 回測り、画面の画素数から決める値（1 から 4、`light/const.ts` の `SPARE` と `COARSE`）。視点が動かない frame では micro を計算し直さない。拡大用の shader は、紙に切り替わったあと scroll が止まっているときに組み立てる。`flat` では拡大を付けず、browser 自身の pinch のまま。
 
 拡大中の印字と ink の縁は、同じ texture に入れた繊維の向きと高さで決める。ink は繊維に沿って最大 60 µm（pen は 200 µm）進み、縁は画面の 1 pixel の鋭さで切る。網点は点として見える倍率になってから点で描く。100% の描画はこの処理を通らず、変更前と同じ絵。
 
@@ -260,7 +345,11 @@ ink は画面のどこでも drag で引ける線。入力は window に受け�
 
 ### 配信
 
-`pnpm build` の出力先は `build/`。`wrangler.jsonc` は、その `build/` を `ai-ax-docs` という名前の静的 asset として配る設定。配信用の command は `package.json` に未登録。
+`pnpm build` の出力先は `build/`。日本語が直下、ほかの 35 言語が `build/<key>/`。Docusaurus は言語ごとに site 全体を組み直し、`static` も言語ごとに複製するため、出力は 146 MB、2412 file（2026-12-19 の計測）。build の時間は日本語だけで約 5 秒、36 言語で約 1 分から 1 分 40 秒。
+
+1 つの process で言語を続けて build すると、1 言語につき約 100 MB ずつ memory が積み上がり、36 言語で約 4.2 GB。そのため `bake/build.ts` が言語を 12 個ずつ 3 組に分け、組ごとに `docusaurus build` を別の process で実行。`pnpm build` に付けた引数（`--out-dir` など）は各組にそのまま渡り、`--locale` を付けた場合は分けずに 1 回だけの実行。
+
+`wrangler.jsonc` は、その `build/` を `ai-ax-docs` という名前の静的 asset として配る設定。配信用の command は `package.json` に未登録。
 
 font は Inter と Noto Sans JP。stylesheet の読み込みは page の load のあと。画像は first view の 1 枚だけ先読み、残りは遅延読み込み。
 
@@ -282,5 +371,7 @@ font は Inter と Noto Sans JP。stylesheet の読み込みは page の load �
 再現と顕微鏡写真の一致は未達。点は上の表のとおりで、見た印象も写真とは別物。100 倍は押し固めた felt に対して藁を並べたような絵、1000 倍と 2500 倍は fibril の絡まりに対して帯状の線が黒の上を這う絵。
 
 拡大した文字の形は page の取り込み（132 µm 単位）から作るため、文字の輪郭そのものは取り込みの解像度まで。縁の毛羽立ちは繊維から決まる。黒の周りの C、M、Y のずれは拡大してもぼけたまま。1000 倍を超えると紙の陰影に階段状の乱れが出る（micro の式の側の性質）。
+
+翻訳は未着手。`i18n/` はまだなく、日本語以外の 35 言語は日本語の内容のまま `lang` と `hreflang` だけがその言語になる出力。この状態で配信すると、検索 engine には言語の表示と中身が合わない page が 35 言語ぶん見える。font は Inter と Noto Sans JP のままで、ほかの文字は端末の font で表示。中国語の漢字が日本の字形になる点を含め、font の言語ごとの切り替えは未実装。
 
 確認に使ったのは GPU を software で代用する headless の browser のみ。実機の GPU での速さと発熱、実機の touch、Safari、WebGL2 の経路、`pnpm typecheck` の結果は未確認。`static/ref` の顕微鏡写真は build に含まれて公開される配置。

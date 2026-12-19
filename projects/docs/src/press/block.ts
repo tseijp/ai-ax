@@ -6,6 +6,7 @@ export const createBlock = (el: HTMLElement, slot: Slot | null): Block => {
         let job: Job | null = null
         let top = Infinity
         let seen = Infinity
+        let foot = Infinity
         let height = 1
         let isOver = false
 
@@ -43,6 +44,7 @@ export const createBlock = (el: HTMLElement, slot: Slot | null): Block => {
                 const share = slot ? 1 / slot.count : 1
                 const index = slot ? slot.index : 0
                 seen = rect.top - origin
+                foot = rect.bottom - origin
                 height = Math.max(1, span.height * share)
                 top = span.top - origin + height * index
         }
@@ -55,11 +57,13 @@ export const createBlock = (el: HTMLElement, slot: Slot | null): Block => {
 
         const getBottom = () => (top === Infinity ? 0 : top + height)
 
+        const getReach = (from: number, to: number) => (seen < to && foot > from ? getBottom() : 0)
+
         const clean = () => {
                 job?.drop()
                 paper = job = null
                 delete el.dataset.print
         }
 
-        return { el, arm, measure, move, pass, getBottom, clean }
+        return { el, arm, measure, move, pass, getBottom, getReach, clean }
 }

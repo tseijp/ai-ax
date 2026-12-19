@@ -7,12 +7,12 @@ export const createFront = (blocks: Block[]): Front => {
 
         const step = () => blocks.forEach((block) => block.move(state.line))
 
-        const aim = (win: HTMLElement) => {
+        const aim = (win: HTMLElement, base: number) => {
                 const view = win.clientHeight
                 const rest = win.scrollHeight - view - win.scrollTop
                 const edge = Math.min(rest, win.scrollTop)
                 const lift = Math.min(1, Math.max(0, 1 - edge / (view * 0.5)))
-                const goal = Math.max(state.reach, win.scrollTop + view * (LINE + (1 - LINE) * lift))
+                const goal = Math.max(state.reach, base, win.scrollTop + view * (LINE + (1 - LINE) * lift))
                 if (goal <= state.goal) return
                 const duration = Math.min(LONG, Math.max(SHORT, (goal - state.line) / SPEED))
                 state.goal = goal

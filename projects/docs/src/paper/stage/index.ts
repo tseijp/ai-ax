@@ -4,6 +4,7 @@ import { createBlend } from './blend'
 import { createDefer } from './defer'
 import { createLens } from './lens'
 import { createLoop } from './loop'
+import { waitRest } from './rest'
 import { createView } from './view'
 import type { Shared } from '../types'
 import type { Live, Parts, Stage, StageOptions } from './types'
@@ -13,6 +14,7 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
         const size = { width: 1, height: 1, ratio: 1 }
         const lens = createLens(size)
         let live = null as Live | null
+        let page = null as HTMLElement | null
         let isDead = false
         let isOpen = false
         let top = 0
@@ -32,6 +34,7 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
                 isDead = true
                 loop.stop()
                 lens.move(1, 0, 0)
+                lens.hold()
                 if (live) live.print.host(null)
                 defer.stop()
                 if (live) [live.blend, live.print, live.ink, live.sheet].forEach((part) => part.clean())
@@ -53,7 +56,7 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
                 if (!isGood) return lose('proof')
                 isOpen = true
                 loop.wake()
-                if (live!.print.isLive) (window.requestIdleCallback || setTimeout)(prime)
+                if (live!.print.isLive) waitRest(page).then(prime)
         }
         const start = () => {
                 if (isDead) return view.clean()
@@ -70,17 +73,19 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
                 const next = Math.round(y * size.ratio)
                 const dy = next - shared.scroll.value
                 top = y
-                if (!live || !dy) return
+                if (!live || !dy) return false
                 shared.scroll.value = next
+                lens.carry(dy)
                 live.ink.shift(dy)
                 live.print.shift(dy)
                 loop.wake()
+                return true
         }
         const resize = () => {
                 if (!live) return
                 view.fit(size)
                 shared.scroll.value = Math.round(top * size.ratio)
-                lens.pan(0, 0)
+                lens.hold()
                 live.ink.reset()
                 live.print.reset()
                 loop.wake()
@@ -91,16 +96,28 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
                         .then(start)
                         .catch((error) => lose(error.message))
         })
+        const follow = (band?: number) => {
+                const lead = lens.lead(band)
+                if (lead && page) page.scrollTop += lead
+                if (lead && page) scroll(page.scrollTop)
+                lens.hold()
+                loop.wake()
+        }
         const zoom = (scale: number, x: number, y: number) => {
                 lens.move(scale, x, y)
-                loop.wake()
+                follow(0)
                 return lens.zoom
         }
         const pan = (dx: number, dy: number) => {
+                if (!dx && !dy) return
                 lens.pan(dx, dy)
-                loop.wake()
+                follow()
         }
-        const { host, job } = defer
+        const host = (el: HTMLElement | null) => {
+                page = el
+                defer.host(el)
+        }
+        const { job } = defer
         const readLive = () => !!live && live.print.isLive
         return {
                 ready,
@@ -110,6 +127,7 @@ export const createStage = (options: StageOptions, parts: Parts): Stage => {
                 resize,
                 zoom,
                 pan,
+                spot: lens.spot,
                 clean,
                 get isLive() {
                         return readLive()
