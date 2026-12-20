@@ -40,7 +40,7 @@ const LIST = [
         ['yo', 'Èdè Yorùbá', 'Yoruba'],
 ]
 
-export const DEFAULT = 'ja'
+export const DEFAULT = 'en'
 
 export const LOCALES = LIST.map(([key]) => key)
 

@@ -12,8 +12,8 @@ interface Navbar {
 const DocSidebarDesktop = ({ path, sidebar, onCollapse, isHidden }: Props) => {
         const { siteConfig } = useDocusaurusContext()
         const { title } = siteConfig.themeConfig.navbar as Navbar
-        const open = translate({ id: 'ax.bar.open', message: 'メニューを開く' })
-        const shut = translate({ id: 'ax.bar.shut', message: 'メニューを閉じる' })
+        const open = translate({ id: 'ax.bar.open', message: 'Open menu' })
+        const shut = translate({ id: 'ax.bar.shut', message: 'Close menu' })
         const label = isHidden ? open : shut
         return (
                 <>
@@ -37,7 +37,7 @@ const DocSidebarDesktop = ({ path, sidebar, onCollapse, isHidden }: Props) => {
                                         <Free />
                                 </p>
                                 <Link className="ax-upgrade" to="/upgrade">
-                                        <Translate id="ax.bar.upgrade">アップグレード</Translate>
+                                        <Translate id="ax.bar.upgrade">Upgrade</Translate>
                                 </Link>
                         </div>
                 </>

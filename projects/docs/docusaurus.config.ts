@@ -22,7 +22,7 @@ const LOGIN = 'https://folder.glre.dev/api/auth/signin?callbackUrl=https%3A%2F%2
 
 const config: Config = {
         title: 'ai-ax',
-        tagline: 'ファイル、ページ、予定、記録、報告、音楽をひとつの場所で扱うワークスペース',
+        tagline: 'One workspace for files, pages, schedules, records, reports, and music',
         favicon: 'img/favicon.svg',
 
         // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -97,7 +97,7 @@ const config: Config = {
                                 { type: 'localeDropdown', position: 'right' },
                                 {
                                         href: LOGIN,
-                                        label: 'ログイン',
+                                        label: 'Log in',
                                         position: 'right',
                                         target: '_self',
                                         className: 'ax-login',
