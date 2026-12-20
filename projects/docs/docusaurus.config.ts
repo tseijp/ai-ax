@@ -23,7 +23,7 @@ const LOGIN = 'https://folder.glre.dev/api/auth/signin?callbackUrl=https%3A%2F%2
 const config: Config = {
         title: 'ai-ax',
         tagline: 'One workspace for files, pages, schedules, records, reports, and music',
-        favicon: 'img/favicon.svg',
+        favicon: 'img/icon/support_agent.svg',
 
         // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
         future: {
