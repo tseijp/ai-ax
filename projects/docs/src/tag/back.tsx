@@ -3,6 +3,6 @@ import { press } from '../press'
 
 export const Back = () => (
         <button className="ax-back" type="button" onClick={press.unzoom}>
-                <Translate id="ax.back">もとの大きさに戻す</Translate>
+                <Translate id="ax.back">Back to normal size</Translate>
         </button>
 )
