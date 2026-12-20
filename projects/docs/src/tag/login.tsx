@@ -10,7 +10,7 @@ interface Fields {
         login: string
 }
 
-export const Login = ({ label = translate({ id: 'ax.login', message: 'ログイン' }) }: LoginProps) => {
+export const Login = ({ label = translate({ id: 'ax.login', message: 'Log in' }) }: LoginProps) => {
         const { siteConfig } = useDocusaurusContext()
         const { login } = siteConfig.customFields as unknown as Fields
         return (

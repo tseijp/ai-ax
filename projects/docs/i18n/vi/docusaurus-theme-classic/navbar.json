@@ -3,8 +3,8 @@
     "message": "Folder",
     "description": "The title in the navbar"
   },
-  "item.label.ログイン": {
+  "item.label.Log in": {
     "message": "Đăng nhập",
-    "description": "Navbar item with label ログイン"
+    "description": "Navbar item with label Log in"
   }
 }

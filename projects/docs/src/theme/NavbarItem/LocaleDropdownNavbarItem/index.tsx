@@ -51,9 +51,9 @@ const LocaleDropdownNavbarItem = ({ mobile }: Props) => {
         const given = i18n.locales.map((locale) => [i18n.localeConfigs[locale].label, names[locale]])
         const rank = useMemo(() => createRank(i18n.locales, given, i18n.currentLocale), [])
         const label = translate({ id: 'theme.navbar.mobileLanguageDropdown.label', message: 'Languages' })
-        const title = translate({ id: 'ax.lang.title', message: '言語を選択してください' })
-        const hint = translate({ id: 'ax.lang.search', message: '言語を検索' })
-        const none = translate({ id: 'ax.lang.none', message: '該当する言語がありません' })
+        const title = translate({ id: 'ax.lang.title', message: 'Choose your language' })
+        const hint = translate({ id: 'ax.lang.search', message: 'Search languages' })
+        const none = translate({ id: 'ax.lang.none', message: 'No matching languages' })
         const found = rank.find(query)
 
         // Enter で先頭の候補へ移動

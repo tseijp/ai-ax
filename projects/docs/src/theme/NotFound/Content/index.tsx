@@ -12,14 +12,14 @@ const NotFoundContent = () => {
                         <article className="ax-page">
                                 <Hero>
                                         <h1>
-                                                <Translate id="ax.lost.title">このページは見つかりませんでした</Translate>
+                                                <Translate id="ax.lost.title">This page could not be found</Translate>
                                         </h1>
                                         <p>
-                                                <Translate id="ax.lost.text">移動したか、アドレスがまちがっている可能性があります。最初のページから探してみてください。</Translate>
+                                                <Translate id="ax.lost.text">It may have moved, or the address may be wrong. Try looking for it from the first page.</Translate>
                                         </p>
                                         <div className="ax-go">
                                                 <Link className="ax-pill" to="/">
-                                                        <Translate id="ax.lost.home">最初のページへ戻る</Translate>
+                                                        <Translate id="ax.lost.home">Back to the first page</Translate>
                                                 </Link>
                                         </div>
                                 </Hero>
