@@ -30,6 +30,9 @@
   "ax.bar.upgrade": {
     "message": "Upgraden"
   },
+  "ax.bar.store": {
+    "message": "OPSLAG"
+  },
   "ax.lost.title": {
     "message": "Deze pagina is niet gevonden"
   },

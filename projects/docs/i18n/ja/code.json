@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "アップグレード"
   },
+  "ax.bar.store": {
+    "message": "保存容量"
+  },
   "ax.lost.title": {
     "message": "このページは見つかりませんでした"
   },

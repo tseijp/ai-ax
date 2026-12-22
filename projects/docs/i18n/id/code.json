@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Upgrade"
   },
+  "ax.bar.store": {
+    "message": "PENYIMPANAN"
+  },
   "ax.lost.title": {
     "message": "Halaman ini tidak ditemukan"
   },

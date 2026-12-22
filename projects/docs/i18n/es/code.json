@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Mejorar plan"
   },
+  "ax.bar.store": {
+    "message": "ALMACENAMIENTO"
+  },
   "ax.lost.title": {
     "message": "No se ha encontrado esta página"
   },

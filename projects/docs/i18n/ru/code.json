@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Больше места"
   },
+  "ax.bar.store": {
+    "message": "ХРАНИЛИЩЕ"
+  },
   "ax.lost.title": {
     "message": "Страница не найдена"
   },

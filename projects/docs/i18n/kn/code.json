@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "ಅಪ್‌ಗ್ರೇಡ್"
   },
+  "ax.bar.store": {
+    "message": "ಸ್ಟೋರೇಜ್"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "ಭಾಷೆಗಳು",
     "description": "The label for the mobile language switcher dropdown"

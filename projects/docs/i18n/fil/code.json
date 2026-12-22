@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Mag-upgrade"
   },
+  "ax.bar.store": {
+    "message": "STORAGE"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Languages",
     "description": "The label for the mobile language switcher dropdown"

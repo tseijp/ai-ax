@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Fazer upgrade"
   },
+  "ax.bar.store": {
+    "message": "ARMAZENAMENTO"
+  },
   "ax.lost.title": {
     "message": "Esta página não foi encontrada"
   },

@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Nâng cấp"
   },
+  "ax.bar.store": {
+    "message": "LƯU TRỮ"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Ngôn ngữ",
     "description": "The label for the mobile language switcher dropdown"

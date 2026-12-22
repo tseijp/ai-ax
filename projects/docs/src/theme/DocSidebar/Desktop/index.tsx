@@ -30,7 +30,7 @@ const DocSidebarDesktop = ({ path, sidebar, onCollapse, isHidden }: Props) => {
                         <div className="ax-foot">
                                 <div className="ax-store">
                                         <span className="ax-icon ax-icon-cloud" />
-                                        <span>STORAGE</span>
+                                        <span><Translate id="ax.bar.store">STORAGE</Translate></span>
                                 </div>
                                 <div className="ax-meter" />
                                 <p className="ax-free">

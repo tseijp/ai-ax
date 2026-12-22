@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Uppgradera"
   },
+  "ax.bar.store": {
+    "message": "LAGRING"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Språk",
     "description": "The label for the mobile language switcher dropdown"

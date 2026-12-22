@@ -30,6 +30,9 @@
   "ax.bar.upgrade": {
     "message": "Mettre à niveau"
   },
+  "ax.bar.store": {
+    "message": "STOCKAGE"
+  },
   "ax.lost.title": {
     "message": "Cette page est introuvable"
   },

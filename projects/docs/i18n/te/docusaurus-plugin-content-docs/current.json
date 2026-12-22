@@ -4,27 +4,27 @@
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
-    "message": "Folder",
+    "message": "ఫోల్డర్",
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "Designer",
+    "message": "డిజైనర్",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "Planner",
+    "message": "ప్లానర్",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "Player",
+    "message": "ప్లేయర్",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "Recorder",
+    "message": "రికార్డర్",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "Reporter",
+    "message": "రిపోర్టర్",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

@@ -39,6 +39,9 @@
   "ax.bar.upgrade": {
     "message": "Mejorar plan"
   },
+  "ax.bar.store": {
+    "message": "ALMACENAMIENTO"
+  },
   "theme.ErrorPageContent.title": {
     "message": "Esta página ha fallado.",
     "description": "The title of the fallback page when the page crashed"

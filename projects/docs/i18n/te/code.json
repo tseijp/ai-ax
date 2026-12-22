@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "అప్‌గ్రేడ్"
   },
+  "ax.bar.store": {
+    "message": "స్టోరేజ్"
+  },
   "ax.lost.title": {
     "message": "ఈ పేజీ దొరకలేదు"
   },

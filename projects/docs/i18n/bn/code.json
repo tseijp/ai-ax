@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "আপগ্রেড"
   },
+  "ax.bar.store": {
+    "message": "স্টোরেজ"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Languages",
     "description": "The label for the mobile language switcher dropdown"

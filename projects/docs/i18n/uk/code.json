@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Більше місця"
   },
+  "ax.bar.store": {
+    "message": "СХОВИЩЕ"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Мови",
     "description": "The label for the mobile language switcher dropdown"

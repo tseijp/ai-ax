@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Fi àyè kún un"
   },
+  "ax.bar.store": {
+    "message": "ÀYÈ ÌPAMỌ́"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Àwọn èdè",
     "description": "The label for the mobile language switcher dropdown"

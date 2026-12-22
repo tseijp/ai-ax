@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "업그레이드"
   },
+  "ax.bar.store": {
+    "message": "저장 용량"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "언어",
     "description": "The label for the mobile language switcher dropdown"

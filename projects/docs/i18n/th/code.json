@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "อัปเกรด"
   },
+  "ax.bar.store": {
+    "message": "พื้นที่จัดเก็บ"
+  },
   "ax.lost.title": {
     "message": "ไม่พบหน้านี้"
   },

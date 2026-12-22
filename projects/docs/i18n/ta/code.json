@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "மேம்படுத்துங்கள்"
   },
+  "ax.bar.store": {
+    "message": "சேமிப்பிடம்"
+  },
   "ax.lost.title": {
     "message": "இந்தப் பக்கம் கிடைக்கவில்லை"
   },

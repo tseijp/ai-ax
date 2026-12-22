@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Ƙara sarari"
   },
+  "ax.bar.store": {
+    "message": "SARARIN ADANAWA"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Harsuna",
     "description": "The label for the mobile language switcher dropdown"

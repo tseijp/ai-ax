@@ -4,7 +4,7 @@
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
-    "message": "Folder",
+    "message": "Folda",
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {

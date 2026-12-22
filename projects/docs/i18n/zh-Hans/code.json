@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "升级"
   },
+  "ax.bar.store": {
+    "message": "存储空间"
+  },
   "ax.lost.title": {
     "message": "找不到这个页面"
   },

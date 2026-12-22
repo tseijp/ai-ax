@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "अपग्रेड करीं"
   },
+  "ax.bar.store": {
+    "message": "स्टोरेज"
+  },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "भाषा",
     "description": "The label for the mobile language switcher dropdown"

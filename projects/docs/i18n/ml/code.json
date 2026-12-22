@@ -39,6 +39,9 @@
   "ax.bar.upgrade": {
     "message": "അപ്‌ഗ്രേഡ്"
   },
+  "ax.bar.store": {
+    "message": "സ്റ്റോറേജ്"
+  },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",
     "description": "The title of the fallback page when the page crashed"

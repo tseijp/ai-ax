@@ -30,6 +30,9 @@
   "ax.bar.upgrade": {
     "message": "अपग्रेड करें"
   },
+  "ax.bar.store": {
+    "message": "स्टोरेज"
+  },
   "ax.lost.title": {
     "message": "यह पेज नहीं मिला"
   },

@@ -17,6 +17,9 @@
   "ax.bar.upgrade": {
     "message": "Opgrader"
   },
+  "ax.bar.store": {
+    "message": "LAGERPLADS"
+  },
   "ax.lost.title": {
     "message": "Siden blev ikke fundet"
   },
