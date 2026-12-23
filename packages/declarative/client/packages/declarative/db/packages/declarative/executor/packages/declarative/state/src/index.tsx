@@ -1,4 +1,4 @@
-import { HIDDEN, PAPER, ROWS } from '@ai-ax/client-db-share'
+import { COMPILER, HIDDEN, PAPER, ROWS } from '@ai-ax/client-db-share'
 import { createWire } from '@ai-ax/client-db-executor-state-wire'
 import type { Col, Event, Input, Snap, State } from '@ai-ax/client-db-share'
 
@@ -28,7 +28,7 @@ export const createState = ({ doc, id, send }: Input) => {
                 const { shown } = _state.look
                 _seen = found.shown === '' && _seen.shown === _state.page ? _seen : found
                 _late = found.shown === '' ? _late : []
-                _snap = {
+                const snap = {
                         ..._state,
                         id,
                         open: [..._late, ..._wire.open()],
@@ -38,6 +38,7 @@ export const createState = ({ doc, id, send }: Input) => {
                         pages: _list('pages').map(([name]) => name),
                         meta: Object.fromEntries(_list('meta')),
                 }
+                _snap = { ...snap, ...COMPILER.seen('laid', { page: snap.page, cols: snap.cols, drag: snap.drag, open: snap.open }) }
                 _listeners.forEach((listener) => listener())
         }
         const patch = (next: Partial<State>) => {

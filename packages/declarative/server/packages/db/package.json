@@ -3,7 +3,6 @@
         "type": "module",
         "exports": "./src/index.ts",
         "devDependencies": {
-                "@ai-ax/server-db-compiler": "workspace:*",
                 "@ai-ax/server-db-executor": "workspace:*",
                 "@ai-ax/server-db-share": "workspace:*"
         }

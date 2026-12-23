@@ -3,7 +3,6 @@ import { decode, encode } from '@auth/core/jwt'
 import { getAuthUser, initAuthConfig } from '@hono/auth-js'
 import { env } from 'hono/adapter'
 import { trustOf } from '@ai-ax/share'
-import { AUTH_PATH } from '@ai-ax/hono-share'
 import type { Config } from '@ai-ax/hono-share'
 
 const _SALT = 'authjs.mcp-token'
@@ -42,11 +41,6 @@ export const createAuth = (config: Config) => {
                 owner,
                 init: (c: any) => new Promise<void>((done) => void _init(c, async () => done())),
                 key: (c: any) => trustOf(_secret(c)),
-                async guard(c: any, isPage: boolean) {
-                        const login = config.login?.(c) ?? `${AUTH_PATH}signin?callbackUrl=${encodeURIComponent(c.req.url)}`
-                        if ((await config.open?.(c)) || (await sub(c))) return undefined
-                        return isPage ? c.redirect(login) : c.text('Unauthorized', 401)
-                },
                 async mint(c: any, who: string, path: string): Promise<string> {
                         if (!(await owner(c, who, path))) return ''
                         return encode<any>({ token: { sub: who, path }, secret: _secret(c), salt: _salt(), maxAge: config.maxAge ?? _MAX_AGE })

@@ -1,32 +1,36 @@
-import { explain } from '@ai-ax/share'
-import { compile, prepared, types } from '@ai-ax/server-ai-compiler'
-import { createExecutor } from '@ai-ax/server-ai-executor'
-import { OPS } from '@ai-ax/server-ai-share'
+import { LIMITS, OPS, compile, createExecutor, explain, listing, types } from '@ai-ax/server-ai-executor'
 import type { Devices, Op } from '@ai-ax/server-ai-share'
 
-export const listing = (): Record<string, any[][]> => Object.fromEntries(Object.keys(prepared).map((type) => [type, explain(prepared[type], OPS)]))
+const _HEADERS = { 'content-type': 'text/plain; charset=utf-8' }
 
 export const createAI = () => {
         const _executor = createExecutor()
+        const run = async (op: Op, devices: Devices) => _executor.run(compile(op), devices)
         return {
-                types,
-                prepared,
+                types: types as string[],
                 compile,
                 listing,
-                explain: (bytes: Uint8Array) => explain(bytes, OPS),
+                explain,
                 execute: _executor.run,
+                debug: _executor.debug,
                 trace: _executor.trace,
-                run: (op: Op, devices: Devices) => Promise.resolve().then(() => _executor.run(compile(op), devices)),
+                run,
                 stream(op: Op, devices: Devices) {
-                        const { readable, writable } = new TransformStream<string, string>()
+                        const { readable, writable } = new TransformStream()
                         const writer = writable.getWriter()
-                        const done = Promise.resolve().then(() => _executor.run(compile(op), { ...devices, write: (text) => void writer.write(text) }))
-                        void done.then(() => writer.close(), (error) => writer.write(`\n[error] ${String(error?.message ?? error)}`).then(() => writer.close()))
-                        return new Response(readable.pipeThrough(new TextEncoderStream()), { headers: { 'content-type': 'text/plain; charset=utf-8' } })
+                        const coder = new TextEncoder()
+                        const write = (text: string) => void writer.write(coder.encode(text)).catch(() => {})
+                        run(op, { ...devices, write })
+                                .catch((error) => write(`\n[error] ${error?.message ?? error}`))
+                                .then(() => writer.close())
+                                .catch(() => {})
+                        return new Response(readable, { headers: _HEADERS })
                 },
         }
 }
 
-export { BETAS, CLAUDE_URL, MAX_TOKENS, MAX_TURNS, MODEL, OPS, PRAGMA, TIMEOUT } from '@ai-ax/server-ai-share'
+export const { BETAS, CLAUDE_URL, MAX_TOKENS, MAX_TURNS, MODEL, PRAGMA, TIMEOUT } = LIMITS
+
+export { OPS, listing }
 
 export type { Devices, Op } from '@ai-ax/server-ai-share'

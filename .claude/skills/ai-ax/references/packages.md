@@ -4,276 +4,210 @@
 
 ## 木
 
-`名前  kind/role  行数  ← 外部の package`。kind は d = declarative、p = procedural。role は c = compiler、e = executor、o = その他。▇ 1 つが 25 行。
+`名前  kind/role  ts と rs の行数  ← 外部の package`。kind は d = declarative、p = procedural。role は c = compiler、e = executor、o = その他。▇ 1 つが 25 行。ts は package.json、rs は Cargo.toml を持つ package。同じ名前が declarative と procedural の両方にあるものは | で並べる。
 
 ```text
-├─ client  d/o  34 ▇▇  ← y-partyserver
-│  ├─ ai  d/o  35 ▇▇
-│  │  ├─ compiler  d/c  10 ▇
-│  │  │  ├─ parse  d/c  41 ▇▇
-│  │  │  │  └─ items  p/c  31 ▇▇
-│  │  │  └─ plan  d/c  56 ▇▇▇
-│  │  │     ├─ deck  d/c  37 ▇▇
-│  │  │     │  ├─ habit  p/c  14 ▇
-│  │  │     │  └─ history  p/c  32 ▇▇
-│  │  │     ├─ turn  d/c  32 ▇▇
-│  │  │     │  ├─ speech  p/c  17 ▇
-│  │  │     │  └─ talk  p/c  35 ▇▇
-│  │  │     └─ share  p/c  18 ▇
-│  │  ├─ executor  d/e  27 ▇▇
-│  │  │  ├─ dom  d/e  170 ▇▇▇▇▇▇▇  ← react
-│  │  │  ├─ voice  d/e  76 ▇▇▇▇
-│  │  │  └─ wire  d/e  25 ▇
-│  │  └─ share  p/o  92 ▇▇▇▇
-│  ├─ db  d/o  42 ▇▇  ← react
-│  │  ├─ compiler  d/c  9 ▇
-│  │  │  ├─ parse  d/c  41 ▇▇
-│  │  │  │  └─ csv  p/c  23 ▇
-│  │  │  ├─ plan  d/c  14 ▇
-│  │  │  │  ├─ view  d/c  76 ▇▇▇▇
-│  │  │  │  ├─ write  d/c  84 ▇▇▇▇
-│  │  │  │  │  └─ name  p/c  22 ▇
-│  │  │  │  └─ share  p/c  85 ▇▇▇▇
-│  │  │  └─ share  p/c  27 ▇▇
-│  │  ├─ executor  d/e  34 ▇▇
-│  │  │  ├─ dom  d/e  336 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← react
-│  │  │  ├─ state  d/e  65 ▇▇▇
-│  │  │  │  └─ wire  d/e  19 ▇
-│  │  │  └─ share  p/e  23 ▇
-│  │  └─ share  p/o  234 ▇▇▇▇▇▇▇▇▇▇  ← yjs
-│  ├─ r2  d/o  27 ▇▇
-│  │  ├─ compiler  d/c  9 ▇
-│  │  │  ├─ parse  d/c  21 ▇
-│  │  │  │  └─ keys  p/c  8 ▇
-│  │  │  └─ plan  d/c  38 ▇▇
-│  │  │     ├─ file  d/c  32 ▇▇
-│  │  │     ├─ nav  d/c  44 ▇▇
-│  │  │     └─ share  p/c  26 ▇▇
-│  │  ├─ executor  d/e  32 ▇▇
-│  │  │  ├─ dom  d/e  158 ▇▇▇▇▇▇▇  ← react
-│  │  │  │  └─ rows  p/e  100 ▇▇▇▇
-│  │  │  ├─ route  d/e  55 ▇▇▇
-│  │  │  └─ gesture  p/e  253 ▇▇▇▇▇▇▇▇▇▇▇  ← )
-        return from === null || from.split(
-│  │  └─ share  p/o  78 ▇▇▇▇
-│  ├─ ui  d/o  7 ▇
-│  │  ├─ excel  d/o  19 ▇
-│  │  │  ├─ compiler  d/c  9 ▇
-│  │  │  │  ├─ parse  d/c  9 ▇
-│  │  │  │  └─ plan  d/c  22 ▇
-│  │  │  │     └─ query  p/c  13 ▇
-│  │  │  ├─ executor  d/e  6 ▇
-│  │  │  │  └─ dom  d/e  30 ▇▇
-│  │  │  └─ share  p/o  7 ▇
-│  │  ├─ form  d/o  19 ▇
-│  │  │  ├─ compiler  d/c  9 ▇
-│  │  │  │  ├─ parse  d/c  9 ▇
-│  │  │  │  └─ plan  d/c  22 ▇
-│  │  │  │     └─ row  p/c  4 ▇
-│  │  │  ├─ executor  d/e  16 ▇
-│  │  │  │  └─ dom  d/e  60 ▇▇▇
-│  │  │  └─ share  p/o  7 ▇
-│  │  ├─ slide  d/o  19 ▇
-│  │  │  ├─ compiler  d/c  9 ▇
-│  │  │  │  ├─ parse  d/c  14 ▇
-│  │  │  │  └─ plan  d/c  65 ▇▇▇
-│  │  │  │     ├─ size  p/c  40 ▇▇
-│  │  │  │     └─ spot  p/c  192 ▇▇▇▇▇▇▇▇
-│  │  │  ├─ executor  d/e  18 ▇
-│  │  │  │  ├─ dom  d/e  162 ▇▇▇▇▇▇▇  ← react
-│  │  │  │  └─ gesture  p/e  300 ▇▇▇▇▇▇▇▇▇▇▇▇
-│  │  │  └─ share  p/o  127 ▇▇▇▇▇▇
-│  │  └─ print  p/o  51 ▇▇▇  ← react
-│  └─ share  p/o  245 ▇▇▇▇▇▇▇▇▇▇  ← react
-├─ core  d/o  175 ▇▇▇▇▇▇▇  ← yjs zod
-│  ├─ compiler  d/c  9 ▇
-│  │  ├─ parse  d/c  27 ▇▇
-│  │  │  └─ check  p/c  14 ▇
-│  │  ├─ plan  d/c  11 ▇
-│  │  │  ├─ lock  p/c  24 ▇
-│  │  │  └─ side  p/c  9 ▇
-│  │  └─ share  p/c  2 ▇
-│  ├─ executor  d/e  76 ▇▇▇▇
-│  │  ├─ tree  d/e  39 ▇▇
-│  │  │  └─ wire  d/e  51 ▇▇▇
-│  │  ├─ lock  p/e  24 ▇
-│  │  └─ share  p/e  19 ▇
-│  └─ share  p/o  33 ▇▇
-├─ hono  d/o  30 ▇▇  ← hono
-│  ├─ compiler  d/c  14 ▇
-│  │  ├─ parse  d/c  18 ▇
-│  │  │  └─ path  p/c  6 ▇
-│  │  ├─ plan  d/c  15 ▇
-│  │  └─ share  p/c  6 ▇
-│  ├─ executor  d/e  64 ▇▇▇  ← hono
-│  │  ├─ auth  d/e  61 ▇▇▇  ← @auth/core @hono/auth-js hono
-│  │  ├─ relay  d/e  41 ▇▇  ← @hono/mcp @modelcontextprotocol/sdk hono partyserver
-│  │  └─ share  p/e  4 ▇
-│  └─ share  p/o  52 ▇▇▇
-├─ server  d/o  73 ▇▇▇  ← y-partyserver
-│  ├─ ai  d/o  33 ▇▇
-│  │  ├─ compiler  d/c  14 ▇
-│  │  │  ├─ parse  d/c  40 ▇▇
-│  │  │  │  └─ check  p/c  12 ▇
-│  │  │  └─ plan  d/c  29 ▇▇
-│  │  │     └─ body  p/c  15 ▇
-│  │  ├─ executor  d/e  44 ▇▇
-│  │  │  ├─ claude  d/e  38 ▇▇
-│  │  │  │  └─ sse  p/e  56 ▇▇▇
-│  │  │  └─ sandbox  d/e  15 ▇
-│  │  │     └─ wrap  p/e  23 ▇
-│  │  └─ share  p/o  33 ▇▇
-│  ├─ db  d/o  39 ▇▇
-│  │  ├─ compiler  d/c  14 ▇
-│  │  │  ├─ parse  d/c  57 ▇▇▇
-│  │  │  │  └─ check  p/c  48 ▇▇
-│  │  │  ├─ plan  d/c  9 ▇
-│  │  │  │  ├─ sync  d/c  109 ▇▇▇▇▇  ← _mark _meta _style drizzle-orm sqlite_master
-│  │  │  │  ├─ write  d/c  114 ▇▇▇▇▇  ← _meta drizzle-orm
-│  │  │  │  │  └─ table  d/c  93 ▇▇▇▇  ← _style drizzle-orm
-│  │  │  │  └─ share  p/c  72 ▇▇▇  ← drizzle-orm
-│  │  │  └─ share  p/c  13 ▇
-│  │  ├─ executor  d/e  98 ▇▇▇▇
-│  │  │  ├─ sqlite  d/e  53 ▇▇▇  ← wa-sqlite
-│  │  │  │  ├─ page  d/e  111 ▇▇▇▇▇  ← wa-sqlite
-│  │  │  │  │  ├─ store  d/e  114 ▇▇▇▇▇
-│  │  │  │  │  │  └─ codec  p/e  78 ▇▇▇▇
-│  │  │  │  │  └─ frame  p/e  15 ▇
-│  │  │  │  └─ guard  p/e  18 ▇  ← wa-sqlite
-│  │  │  ├─ tree  d/e  65 ▇▇▇  ← yjs
-│  │  │  └─ share  p/e  22 ▇
-│  │  └─ share  p/o  143 ▇▇▇▇▇▇  ← yjs
-│  ├─ r2  d/o  37 ▇▇
-│  │  ├─ compiler  d/c  14 ▇
-│  │  │  ├─ parse  d/c  50 ▇▇
-│  │  │  │  └─ check  p/c  59 ▇▇▇
-│  │  │  └─ plan  d/c  9 ▇
-│  │  │     ├─ file  d/c  103 ▇▇▇▇▇
-│  │  │     ├─ text  d/c  67 ▇▇▇
-│  │  │     └─ share  p/c  14 ▇
-│  │  ├─ executor  d/e  90 ▇▇▇▇
-│  │  │  ├─ tree  d/e  69 ▇▇▇  ← yjs
-│  │  │  │  ├─ entry  p/e  48 ▇▇
-│  │  │  │  └─ name  p/e  25 ▇
-│  │  │  └─ text  p/e  40 ▇▇
-│  │  └─ share  p/o  175 ▇▇▇▇▇▇▇  ← yjs
-│  └─ ui  d/o  24 ▇
-│     ├─ compiler  d/c  10 ▇
-│     │  ├─ parse  d/c  57 ▇▇▇
-│     │  └─ plan  d/c  18 ▇
-│     │     ├─ item  d/c  70 ▇▇▇
-│     │     │  └─ move  d/c  133 ▇▇▇▇▇▇
-│     │     ├─ page  d/c  65 ▇▇▇
-│     │     ├─ section  d/c  56 ▇▇▇
-│     │     └─ share  p/c  87 ▇▇▇▇
-│     ├─ executor  d/e  36 ▇▇  ← yjs
-│     └─ share  p/o  25 ▇  ← yjs
-├─ test  d/o  314 ▇▇▇▇▇▇▇▇▇▇▇▇▇
-│  ├─ compiler  d/c  37 ▇▇
-│  │  ├─ parse  d/c  66 ▇▇▇
-│  │  │  ├─ space  d/c  23 ▇
-│  │  │  ├─ storm  d/c  65 ▇▇▇
-│  │  │  ├─ story  d/c  70 ▇▇▇
-│  │  │  └─ share  p/c  132 ▇▇▇▇▇▇  ← ${from( any dict own
-│  │  ├─ plan  d/c  10 ▇
-│  │  │  ├─ act  d/c  79 ▇▇▇▇
-│  │  │  │  ├─ boot  d/c  57 ▇▇▇
-│  │  │  │  └─ save  d/c  66 ▇▇▇
-│  │  │  ├─ book  d/c  83 ▇▇▇▇
-│  │  │  │  ├─ boot  d/c  52 ▇▇▇
-│  │  │  │  └─ land  d/c  58 ▇▇▇
-│  │  │  ├─ rule  d/c  116 ▇▇▇▇▇
-│  │  │  └─ share  p/c  44 ▇▇
-│  │  └─ share  p/c  46 ▇▇
-│  ├─ executor  d/e  98 ▇▇▇▇
-│  │  ├─ judge  d/e  37 ▇▇
-│  │  │  └─ cost  p/e  44 ▇▇
-│  │  ├─ store  d/e  84 ▇▇▇▇
-│  │  │  └─ object  p/e  118 ▇▇▇▇▇
-│  │  ├─ world  d/e  64 ▇▇▇
-│  │  │  └─ pool  p/e  66 ▇▇▇
-│  │  └─ share  p/e  65 ▇▇▇
-│  ├─ node  p/o  214 ▇▇▇▇▇▇▇▇▇  ← ${String(name).replace( sqlite_master yjs
-│  │  ├─ host  p/o  176 ▇▇▇▇▇▇▇▇
-│  │  └─ peer  p/o  58 ▇▇▇
-│  └─ share  p/o  207 ▇▇▇▇▇▇▇▇▇
-├─ chore  p/o  651 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← ${dep} ${scope} ,
-                fence(strays(found)),
-                 , broken], [ [^
-└─ share  p/o  748 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← yjs
+├─ client  d/o  ts 34  ▇▇  ← y-partyserver
+│  ├─ ai  d/o  ts 18  ▇
+│  │  ├─ executor  d/e  ts 21  ▇
+│  │  │  ├─ dom  d/e  ts 170  ▇▇▇▇▇▇▇  ← react
+│  │  │  ├─ voice  d/e  ts 76  ▇▇▇▇
+│  │  │  └─ wire  d/e  ts 25  ▇
+│  │  ├─ share  p/o  ts 99  ▇▇▇▇  ← #client-ai
+│  │  └─ compiler  d/c  rs 686  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  ├─ db  d/o  ts 40  ▇▇  ← react
+│  │  ├─ executor  d/e  ts 33  ▇▇
+│  │  │  ├─ dom  d/e  ts 371  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← react
+│  │  │  │  └─ touch  p/e  ts 15  ▇
+│  │  │  ├─ state  d/e  ts 66  ▇▇▇
+│  │  │  │  └─ wire  d/e  ts 19  ▇
+│  │  │  └─ share  p/e  ts 19  ▇
+│  │  ├─ share  p/o  ts 165  ▇▇▇▇▇▇▇  ← #client-db yjs
+│  │  └─ compiler  d/c  rs 1034  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  ├─ r2  d/o  ts 16  ▇
+│  │  ├─ executor  d/e  ts 30  ▇▇
+│  │  │  ├─ dom  d/e  ts 201  ▇▇▇▇▇▇▇▇▇  ← react
+│  │  │  │  └─ rows  p/e  ts 128  ▇▇▇▇▇▇
+│  │  │  ├─ route  d/e  ts 55  ▇▇▇
+│  │  │  └─ gesture  p/e  ts 253  ▇▇▇▇▇▇▇▇▇▇▇
+│  │  ├─ share  p/o  ts 73  ▇▇▇  ← #client-r2
+│  │  └─ compiler  d/c  rs 430  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  ├─ ui  d/o  ts 7  ▇
+│  │  ├─ excel  d/o  ts 18  ▇  ← #client-excel
+│  │  │  ├─ executor  d/e  ts 2  ▇
+│  │  │  │  └─ dom  d/e  ts 30  ▇▇
+│  │  │  ├─ share  p/o  ts 7  ▇
+│  │  │  └─ compiler  d/c  rs 84  ▇▇▇▇
+│  │  ├─ form  d/o  ts 19  ▇  ← #client-form
+│  │  │  ├─ executor  d/e  ts 12  ▇
+│  │  │  │  └─ dom  d/e  ts 60  ▇▇▇
+│  │  │  ├─ share  p/o  ts 7  ▇
+│  │  │  └─ compiler  d/c  rs 49  ▇▇
+│  │  ├─ slide  d/o  ts 19  ▇  ← #client-slide
+│  │  │  ├─ executor  d/e  ts 11  ▇
+│  │  │  │  ├─ dom  d/e  ts 230  ▇▇▇▇▇▇▇▇▇▇  ← react react-dom
+│  │  │  │  │  ├─ float  d/e  ts 31  ▇▇
+│  │  │  │  │  │  └─ place  p/e  ts 21  ▇
+│  │  │  │  │  ├─ side  d/e  ts 32  ▇▇
+│  │  │  │  │  │  └─ place  p/e  ts 22  ▇
+│  │  │  │  │  └─ frame  p/e  ts 14  ▇
+│  │  │  │  └─ gesture  p/e  ts 302  ▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │  ├─ share  p/o  ts 217  ▇▇▇▇▇▇▇▇▇
+│  │  │  └─ compiler  d/c  rs 563  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  └─ print  p/o  ts 51  ▇▇▇  ← react
+│  └─ share  p/o  ts 383  rs 71  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← react
+├─ core  d/o  ts 182  rs 98  ▇▇▇▇▇▇▇▇▇▇▇▇  ← yjs zod
+│  ├─ executor  d/e  ts 93  ▇▇▇▇  ← #core  |  p/e  rs 102  ▇▇▇▇▇
+│  │  └─ tree  d/e  ts 44  ▇▇
+│  │     └─ wire  d/e  ts 68  ▇▇▇
+│  ├─ share  p/o  ts 23  rs 23  ▇▇  ← yjs
+│  └─ compiler  d/c  rs 261  ▇▇▇▇▇▇▇▇▇▇▇
+├─ hono  d/o  ts 36  rs 54  ▇▇▇▇  ← hono
+│  ├─ executor  d/e  ts 70  ▇▇▇  ← #hono hono  |  p/e  rs 24  ▇
+│  │  ├─ auth  d/e  ts 55  ▇▇▇  ← @auth/core @hono/auth-js hono
+│  │  └─ relay  d/e  ts 36  ▇▇  ← @hono/mcp @modelcontextprotocol/sdk hono partyserver
+│  ├─ share  p/o  ts 44  rs 19  ▇▇▇
+│  └─ compiler  d/c  rs 169  ▇▇▇▇▇▇▇
+├─ server  d/o  ts 73  ▇▇▇  ← y-partyserver
+│  ├─ ai  d/o  ts 37  rs 61  ▇▇▇▇
+│  │  ├─ executor  d/e  ts 50  ▇▇  ← #server-ai  |  p/e  rs 379  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │  ├─ claude  d/e  ts 15  ▇
+│  │  │  └─ sandbox  d/e  ts 15  ▇
+│  │  │     └─ wrap  p/e  ts 17  ▇
+│  │  ├─ share  p/o  ts 15  rs 27  ▇▇
+│  │  └─ compiler  d/c  rs 208  ▇▇▇▇▇▇▇▇▇
+│  ├─ db  d/o  ts 27  rs 144  ▇▇▇▇▇▇▇
+│  │  ├─ executor  d/e  ts 52  ▇▇▇  ← #server-db  |  p/e  rs 350  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │  ├─ sqlite  d/e  ts 256  ▇▇▇▇▇▇▇▇▇▇▇  ← wa-sqlite
+│  │  │  ├─ tree  d/e  ts 25  ▇  ← yjs  |  p/e  rs 459  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │  └─ page  p/e  rs 518  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  ├─ share  p/o  ts 118  rs 37  ▇▇▇▇▇▇▇  ← yjs
+│  │  ├─ compiler  d/c  rs 15  ▇
+│  │  │  ├─ parse  d/c  rs 1591  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │  ├─ plan  d/c  rs 314  ▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │  └─ emit  p/c  rs 269  ▇▇▇▇▇▇▇▇▇▇▇
+│  │  └─ test  d/o  rs 1828  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  ├─ r2  d/o  ts 26  rs 82  ▇▇▇▇▇
+│  │  ├─ executor  d/e  ts 91  ▇▇▇▇  ← #server-r2  |  p/e  rs 140  ▇▇▇▇▇▇
+│  │  │  ├─ text  p/e  ts 16  ▇  |  p/e  rs 101  ▇▇▇▇▇
+│  │  │  └─ tree  p/e  rs 343  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  ├─ share  p/o  ts 135  rs 93  ▇▇▇▇▇▇▇▇▇▇  ← yjs
+│  │  └─ compiler  d/c  rs 15  ▇
+│  │     ├─ parse  d/c  rs 229  ▇▇▇▇▇▇▇▇▇▇
+│  │     └─ plan  d/c  rs 356  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  └─ ui  d/o  ts 35  ▇▇
+│     ├─ compiler  d/c  ts 23  rs 55  ▇▇▇▇  ← #server-ui
+│     │  ├─ parse  d/c  rs 90  ▇▇▇▇
+│     │  └─ plan  d/c  rs 859  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│     ├─ executor  d/e  ts 33  ▇▇  ← yjs
+│     └─ share  p/o  ts 15  ▇  ← yjs
+├─ test  d/o  ts 314  ▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  ├─ compiler  d/c  ts 37  ▇▇
+│  │  ├─ parse  d/c  ts 66  ▇▇▇
+│  │  │  ├─ space  d/c  ts 23  ▇
+│  │  │  ├─ storm  d/c  ts 65  ▇▇▇
+│  │  │  ├─ story  d/c  ts 70  ▇▇▇
+│  │  │  └─ share  p/c  ts 132  ▇▇▇▇▇▇
+│  │  ├─ plan  d/c  ts 10  ▇
+│  │  │  ├─ act  d/c  ts 79  ▇▇▇▇
+│  │  │  │  ├─ boot  d/c  ts 57  ▇▇▇
+│  │  │  │  └─ save  d/c  ts 66  ▇▇▇
+│  │  │  ├─ book  d/c  ts 83  ▇▇▇▇
+│  │  │  │  ├─ boot  d/c  ts 52  ▇▇▇
+│  │  │  │  └─ land  d/c  ts 58  ▇▇▇
+│  │  │  ├─ rule  d/c  ts 116  ▇▇▇▇▇
+│  │  │  └─ share  p/c  ts 45  ▇▇
+│  │  └─ share  p/c  ts 46  ▇▇
+│  ├─ executor  d/e  ts 98  ▇▇▇▇
+│  │  ├─ judge  d/e  ts 37  ▇▇
+│  │  │  └─ cost  p/e  ts 44  ▇▇
+│  │  ├─ store  d/e  ts 84  ▇▇▇▇
+│  │  │  └─ object  p/e  ts 118  ▇▇▇▇▇
+│  │  ├─ world  d/e  ts 64  ▇▇▇
+│  │  │  └─ pool  p/e  ts 66  ▇▇▇
+│  │  └─ share  p/e  ts 65  ▇▇▇
+│  ├─ node  p/o  ts 214  ▇▇▇▇▇▇▇▇▇  ← yjs
+│  │  ├─ host  p/o  ts 176  ▇▇▇▇▇▇▇▇
+│  │  └─ peer  p/o  ts 58  ▇▇▇
+│  └─ share  p/o  ts 288  ▇▇▇▇▇▇▇▇▇▇▇▇
+├─ chore  p/o  ts 784  rs 229  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+├─ share  p/o  ts 715  rs 785  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← yjs
+├─ lite  p/o  rs 660  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+└─ wasm  p/o  rs 72  ▇▇▇
 ```
 
 ## 行数と分岐
 
-| kind | role | package | 行 | 分岐 (if と ?:) |
-| --- | --- | --- | --- | --- |
-| declarative | compiler | 64 | 2719 | 306 |
-| declarative | executor | 38 | 2637 | 272 |
-| declarative | other | 16 | 927 | 45 |
-| procedural | compiler | 33 | 1190 | 180 |
-| procedural | executor | 20 | 1341 | 219 |
-| procedural | other | 20 | 3356 | 320 |
+| kind | role | ts の package | ts の行 | ts の分岐 (if と ?:) | rs の package | rs の行 | rs の分岐 (if と match) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| declarative | compiler | 14 | 805 | 35 | 18 | 7008 | 444 |
+| declarative | executor | 37 | 2661 | 229 | 0 | 0 | 0 |
+| declarative | other | 16 | 901 | 47 | 6 | 2267 | 136 |
+| procedural | compiler | 3 | 223 | 22 | 1 | 269 | 21 |
+| procedural | executor | 14 | 1100 | 182 | 9 | 2416 | 127 |
+| procedural | other | 20 | 3587 | 344 | 10 | 2016 | 98 |
 
-| area | package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
-| --- | --- | --- | --- | --- | --- |
-| client | 77 | 2203 | 2104 | 1299 | 1965 |
-| core | 14 | 388 | 125 | 96 | 209 |
-| hono | 11 | 243 | 68 | 59 | 170 |
-| server | 58 | 2070 | 1021 | 1451 | 1058 |
-| test | 29 | 1379 | 1170 | 1004 | 576 |
-| chore | 1 | 0 | 651 | 0 | 0 |
-| share | 1 | 0 | 748 | 0 | 0 |
+| area | ts の package | rs の package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
+| --- | --- | --- | --- | --- | --- | --- |
+| client | 43 | 7 | 4492 | 1847 | 2846 | 2249 |
+| core | 5 | 4 | 746 | 148 | 261 | 307 |
+| hono | 5 | 4 | 420 | 87 | 169 | 185 |
+| server | 20 | 25 | 6605 | 3032 | 4024 | 2860 |
+| test | 29 | 0 | 1379 | 1252 | 1005 | 576 |
+| chore | 1 | 1 | 0 | 1013 | 0 | 0 |
+| share | 1 | 1 | 0 | 1500 | 0 | 0 |
+| lite | 0 | 1 | 0 | 660 | 0 | 0 |
+| wasm | 0 | 1 | 0 | 72 | 0 | 0 |
 
 ## import される本数の上位
 
-| package | 本数 |
-| --- | --- |
-| @ai-ax/share | 96 |
-| @ai-ax/client-share | 32 |
-| @ai-ax/test-share | 20 |
-| @ai-ax/client-ai-share | 15 |
-| @ai-ax/server-db-share | 15 |
-| @ai-ax/client-db-share | 13 |
-| @ai-ax/client-r2-share | 12 |
-| @ai-ax/server-r2-share | 10 |
-| @ai-ax/server-ui-share | 10 |
-| @ai-ax/client-ui-slide-share | 8 |
+| package | ts から | rs から |
+| --- | --- | --- |
+| @ai-ax/share | 33 | 12 |
+| @ai-ax/client-share | 24 | 6 |
+| @ai-ax/test-share | 21 | 0 |
+| @ai-ax/server-db-share | 2 | 8 |
+| @ai-ax/server-r2-share | 2 | 7 |
+| @ai-ax/test-compiler-plan-share | 8 | 0 |
+| @ai-ax/client-db-share | 7 | 0 |
+| @ai-ax/core-share | 4 | 3 |
+| @ai-ax/hono-share | 4 | 3 |
+| @ai-ax/server-ai-share | 4 | 3 |
 
 ## 子への import が 3 本を超える package
 
 ```text
-@ai-ax/client-ui
+ts  @ai-ax/client-ui
 ```
 
 ## 130 行を超える file を持つ package
 
 ```text
-@ai-ax/client-db-executor-dom 134
-@ai-ax/client-ui-slide-executor-dom 162
-@ai-ax/core 133
-@ai-ax/server-ui-compiler-plan-item-move 133
-@ai-ax/test 140
-@ai-ax/test-compiler-parse-share 132
-@ai-ax/test-node-host 134
-@ai-ax/share 174
+ts  @ai-ax/client-ui-slide-executor-dom 230
+ts  @ai-ax/core 140
+ts  @ai-ax/test 140
+ts  @ai-ax/test-compiler-parse-share 132
+ts  @ai-ax/test-node-host 134
+ts  @ai-ax/share 174
 ```
 
 ## 木の外へ向かう import
 
 ```text
-@ai-ax/core -> @ai-ax/client-ai
-@ai-ax/core -> @ai-ax/client-db
-@ai-ax/core -> @ai-ax/client-r2
-@ai-ax/core -> @ai-ax/client-share
-@ai-ax/core -> @ai-ax/client-ui
-@ai-ax/core -> @ai-ax/client
-@ai-ax/core -> @ai-ax/hono
-@ai-ax/core -> @ai-ax/server-ai
-@ai-ax/core -> @ai-ax/server-db
-@ai-ax/core -> @ai-ax/server-r2
-@ai-ax/core -> @ai-ax/server-ui
-@ai-ax/core -> @ai-ax/server
-@ai-ax/core -> @ai-ax/test
+ts  @ai-ax/core -> @ai-ax/client-ai
+ts  @ai-ax/core -> @ai-ax/client-db
+ts  @ai-ax/core -> @ai-ax/client-r2
+ts  @ai-ax/core -> @ai-ax/client-share
+ts  @ai-ax/core -> @ai-ax/client-ui
+ts  @ai-ax/core -> @ai-ax/client
+ts  @ai-ax/core -> @ai-ax/hono
+ts  @ai-ax/core -> @ai-ax/server-ai
+ts  @ai-ax/core -> @ai-ax/server-db
+ts  @ai-ax/core -> @ai-ax/server-r2
+ts  @ai-ax/core -> @ai-ax/server-ui
+ts  @ai-ax/core -> @ai-ax/server
+ts  @ai-ax/core -> @ai-ax/test
+rs  @ai-ax/lite -> @ai-ax/server-db
 ```
 
 ## 循環

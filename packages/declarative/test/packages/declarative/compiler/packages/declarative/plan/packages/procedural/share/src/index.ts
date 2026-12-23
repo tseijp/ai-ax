@@ -1,6 +1,7 @@
-import { SLOT, control, ins, into, label, mute, reg } from '@ai-ax/share'
-import { OP } from '@ai-ax/test-share'
-import type { Code, Item } from '@ai-ax/share'
+import { SLOT, ins } from '@ai-ax/share'
+import { OP, control, into, label, mute, reg } from '@ai-ax/test-share'
+import type { Code } from '@ai-ax/share'
+import type { Item } from '@ai-ax/test-share'
 
 export const V: any = SLOT
 

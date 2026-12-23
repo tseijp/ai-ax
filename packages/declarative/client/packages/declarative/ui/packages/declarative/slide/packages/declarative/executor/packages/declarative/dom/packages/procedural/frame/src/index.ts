@@ -1,4 +1,5 @@
-import { floorOf, frameOf, shownOf, widthOf } from '@ai-ax/share'
+import { frameOf, shownOf } from '@ai-ax/share'
+import { floorOf, widthOf } from '@ai-ax/client-ui-slide-share'
 
 // @MEMO isFixed のときは page の幅を枠の幅 (room) で変えないこと。k 列が想定する幅で固定して縮尺だけを変える (幅を room に合わせると、window の幅で preview の layout が変わる)
 export const sheetOf = (cols: number, room: number, isFixed = false): [wide: number, zoom: number] => {

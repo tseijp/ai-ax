@@ -2,7 +2,5 @@
         "name": "@ai-ax/server-ai-executor-claude",
         "type": "module",
         "exports": "./src/index.tsx",
-        "devDependencies": {
-                "@ai-ax/server-ai-executor-claude-sse": "workspace:*"
-        }
+        "devDependencies": {}
 }

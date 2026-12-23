@@ -1,16 +1,6 @@
-import type { Code } from '@ai-ax/share'
+import type * as Y from 'yjs'
 
-export const OPS = ['say', 'set', 'del', 'wipe', 'dev', 'unless', 'dump', 'load', 'if', 'jump', 'hold', 'free']
-
-export const OP: Record<string, number> = Object.fromEntries(OPS.map((name, at) => [name, at]))
-
-export const JUMPS = [OP.unless, OP.if, OP.jump]
-
-export const SIDES = ['both', 'server', 'client']
-
-export const SIDE: Record<string, number> = Object.fromEntries(SIDES.map((name, at) => [name, at]))
-
-export const rebase = (codes: Code[], shift: number): Code[] => codes.map(([op, p1, p2, p3, p4, p5]): Code => [op, p1, JUMPS.includes(op) ? p2 + shift : p2, p3, p4, p5])
+export type Item = [name: string, args: any, to?: number, label?: string]
 
 export interface Statement {
         text: string
@@ -26,7 +16,7 @@ export interface Layer {
 }
 
 export interface NodeInput {
-        doc: any
+        doc: Y.Doc
         side: string
         id: string
 }

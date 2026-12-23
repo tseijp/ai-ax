@@ -1,5 +1,6 @@
 import { createContext, createElement as h, useContext, useMemo, useRef, useState } from 'react'
-import { dragEvent, dropEvent } from '@ai-ax/share'
+import { dragEvent } from '@ai-ax/share'
+import { dropEvent } from './drop.tsx'
 import { patch, snap, translate, useValue } from './host.ts'
 import { isSame, place, rectOf, sizeOf } from './place.ts'
 import type { Placed } from './place.ts'

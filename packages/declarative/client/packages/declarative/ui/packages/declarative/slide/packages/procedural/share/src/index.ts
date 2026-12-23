@@ -113,14 +113,8 @@ export const xOf = (m: Metrics, line: number) => m.left + line * _unit(m)
 
 export const wOf = (m: Metrics, span: number) => span * m.colw + (span - 1) * m.gap
 
-export const lineAt = (m: Metrics, x: number) => _clamp(Math.round((x - m.left) / _unit(m)), 0, m.tracks)
-
-export const endAt = (m: Metrics, x: number) => _clamp(Math.round((x - m.left + m.gap) / _unit(m)), 0, m.tracks)
-
-export const colAt = (m: Metrics, x: number) => _clamp(Math.floor((x - m.left + m.gap / 2) / _unit(m)), 0, m.tracks - 1)
-
 export const startOfRect = (m: Metrics, left: number) => _clamp(Math.round((left - m.left) / _unit(m)), 0, m.tracks - 1)
 
 export const spanOfWidth = (m: Metrics, width: number) => _clamp(Math.round((width + m.gap) / _unit(m)), 1, m.tracks)
 
-export const edgeLine = (rect: Box, side: string): Seg => ({ left: rect.left + 4, top: (side === 'top' ? rect.top : rect.bottom) - 3, width: rect.width - 8, height: 6 })
+export { fit, floorOf, flow, gapOf, widthOf } from './flow.ts'

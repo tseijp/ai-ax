@@ -1,4 +1,4 @@
-import { branch } from '@ai-ax/share'
+import { branch } from '@ai-ax/test-share'
 import { brief, keyOf } from '@ai-ax/test-executor-share'
 import { costOf } from '@ai-ax/test-executor-judge-cost'
 import type { Cost, Count, Fail } from '@ai-ax/test-share'

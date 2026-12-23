@@ -5,32 +5,14 @@
                         "vite/client"
                 ],
                 "paths": {
-                        "@ai-ax/server-ai-compiler": [
-                                "./packages/declarative/compiler/src/index.tsx"
+                        "@ai-ax/server-ai-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ],
                         "@ai-ax/server-ai-share": [
                                 "./packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/server-ai-compiler-parse": [
-                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ai-compiler-parse-check": [
-                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/check/src/index.ts"
-                        ],
-                        "@ai-ax/server-ai-compiler-plan": [
-                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ai-compiler-plan-body": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/body/src/index.ts"
-                        ],
-                        "@ai-ax/server-ai-executor": [
-                                "./packages/declarative/executor/src/index.tsx"
-                        ],
                         "@ai-ax/server-ai-executor-claude": [
                                 "./packages/declarative/executor/packages/declarative/claude/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ai-executor-claude-sse": [
-                                "./packages/declarative/executor/packages/declarative/claude/packages/procedural/sse/src/index.ts"
                         ],
                         "@ai-ax/server-ai-executor-sandbox": [
                                 "./packages/declarative/executor/packages/declarative/sandbox/src/index.tsx"

@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["ports/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unreachable_pub = "deny"
+unused_crate_dependencies = "deny"
+
+[workspace.lints.clippy]
+disallowed_macros = "deny"
+disallowed_types = "deny"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[package]
+name = "ai-ax-dst"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-server-db-test = { path = "packages/declarative/server/packages/db/packages/declarative/test" }
+ai-ax-lite = { path = "packages/procedural/lite" }
+ai-ax-share = { path = "packages/procedural/share" }
+
+[lints]
+workspace = true

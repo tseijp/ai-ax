@@ -2,9 +2,13 @@
         "name": "@ai-ax/server-ui-compiler",
         "type": "module",
         "exports": "./src/index.tsx",
+        "imports": {
+                "#server-ui": {
+                        "workerd": "./src/rust/ui.wasm",
+                        "default": "./src/rust/node.ts"
+                }
+        },
         "devDependencies": {
-                "@ai-ax/server-ui-share": "workspace:*",
-                "@ai-ax/server-ui-compiler-parse": "workspace:*",
-                "@ai-ax/server-ui-compiler-plan": "workspace:*"
+                "@ai-ax/share": "workspace:*"
         }
 }

@@ -1,4 +1,11 @@
+import { readFileSync, readdirSync } from 'node:fs'
 import { defineConfig } from 'tsdown/config'
+
+const _ROOT = `${import.meta.dirname}/../../..`
+
+const _dirOf = (port: string) => /^to = "(.*)\/\w+"$/m.exec(readFileSync(`${_ROOT}/ports/${port}/Cargo.toml`, 'utf8'))![1]
+
+const _PORTS = readdirSync(`${_ROOT}/ports`, { withFileTypes: true }).filter((it) => it.isDirectory()).map((it) => it.name)
 
 export default defineConfig({
         cwd: process.cwd(),
@@ -26,6 +33,7 @@ export default defineConfig({
         dts: true,
         minify: true,
         clean: true,
+        copy: _PORTS.map((port) => ({ from: `${_ROOT}/${_dirOf(port)}/*.{wasm,ts}`, to: `dist/rust/${port}`, rename: (name, ext) => `${name}.${ext === 'ts' ? 'js' : ext}` })),
         deps: {
                 // @MEMO npm の package 名の形をした import を全て外部扱いにする (yjs や react を dist に入れない)
                 neverBundle: true,
@@ -43,6 +51,7 @@ export default defineConfig({
         }),
         inputOptions: (options) => ({
                 ...options,
+                external: /^#/,
                 // @MEMO entry の export に追加を許し、share の code を share.js に置く。既定だと共有 chunk (src-*.js) に分かれる
                 preserveEntrySignatures: 'allow-extension',
         }),

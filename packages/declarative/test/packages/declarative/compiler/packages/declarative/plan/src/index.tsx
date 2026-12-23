@@ -1,4 +1,4 @@
-import { assemble } from '@ai-ax/share'
+import { assemble } from '@ai-ax/test-share'
 import { act } from '@ai-ax/test-compiler-plan-act'
 import { rule } from '@ai-ax/test-compiler-plan-rule'
 import { book } from '@ai-ax/test-compiler-plan-book'

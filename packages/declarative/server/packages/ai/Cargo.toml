@@ -1,0 +1,13 @@
+[package]
+name = "ai-ax-server-ai"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-server-ai-compiler = { path = "packages/declarative/compiler" }
+ai-ax-server-ai-executor = { path = "packages/procedural/executor" }
+ai-ax-server-ai-share = { path = "packages/procedural/share" }
+
+[lints]
+workspace = true

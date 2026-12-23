@@ -28,35 +28,32 @@
 | --- | --- | --- | --- |
 | do/db | open | - | done |
 | do/db | save | light: flag | done |
-| do/db | window | isFirst: word、page: word、first: count、cols: words、isSorted: word、id: word、top: count、isAll: word、value: word、find: word、size: count、col: word、by: word、scan: words、desc: flag、num: flag、skip: count | done |
 | do/db | verify | - | done |
 | do/db | publish | - | done |
-| do/db | sql | text: word | done |
-| do/db | exec | text: word | done |
-| do/db | query | text: word、params: words、names: none | done |
-| do/db | apply | steps: skip | dead |
+| do/db | window | cols: words、below: words、equal: words、search: word、size: count、skip: count、id: word、page: word、first: count、top: count、by: word、num: flag、desc: flag、scan: words | done |
 | do/db | leave | id: word | done |
-| do/db | undo | id: word | done |
-| do/db | redo | id: word | done |
-| do/db | page.add | page: word | done |
+| do/db | page.add | page: word、names: words | done |
 | do/db | page.del | page: word | done |
 | do/db | page.name | page: word、name: word | done |
 | do/db | page.copy | page: word、name: word | done |
 | do/db | col.add | page: word、col: word、before: word | done |
 | do/db | col.del | page: word、col: word | done |
-| do/db | col.name | col: word、name: word、page: word | done |
+| do/db | col.name | page: word、col: word、name: word | done |
 | do/db | col.clear | page: word、col: word | done |
-| do/db | row.add | at: count、page: word、id: word | done |
-| do/db | row.del | page: word、row: count、id: word | done |
-| do/db | row.clear | page: word、row: count | done |
-| do/db | cell | row: count、page: word、col: word、text: word、marks: none、id: word | done |
-| do/db | style | row: count、page: word、col: word、name: word、value: word、id: word | done |
-| do/db | meta | value: word、key: word | done |
-| do/db | import | page: word、names: words、rows: table | done |
+| do/db | row.add | id: word、page: word、at: count、cells: none、now: word | done |
+| do/db | row.del | row: count、id: word、page: word | done |
+| do/db | row.clear | row: count、id: word、page: word | done |
+| do/db | cell | row: count、id: word、page: word、col: word、text: word、marks: none、now: word | done |
+| do/db | style | row: count、id: word、page: word、col: word、name: word、value: word | done |
+| do/db | meta | key: word、value: word、patch: none、under: word | done |
+| do/db | import | id: word、page: word、names: words、rows: table、grow: flag、now: word | done |
 | do/db | absorb | page: word、names: words、rows: table | done |
-| do/db | echo.cell | text: word、row: count、page: word、col: word、marks: none | done |
-| do/db | echo.style | value: word、page: word、row: count、col: word、name: word | done |
-| do/db | echo.row | row: skip、page: word、isAlive: word、values: word、names: word | dead |
+| do/db | undo | id: word | done |
+| do/db | redo | id: word | done |
+| do/db | sql | text: word | done |
+| do/db | exec | text: word | done |
+| do/db | query | text: word、params: words、names: none | done |
+| do/db | apply | steps: words | done |
 
 ## 不変条件
 

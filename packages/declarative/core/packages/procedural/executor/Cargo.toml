@@ -1,0 +1,11 @@
+[package]
+name = "ai-ax-core-executor"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-core-share = { path = "../share" }
+
+[lints]
+workspace = true

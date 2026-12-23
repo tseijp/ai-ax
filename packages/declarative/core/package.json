@@ -63,9 +63,65 @@
                         "default": "./dist/share.js"
                 }
         },
+        "imports": {
+                "#client-ai": {
+                        "workerd": "./dist/rust/client-ai/ai.wasm",
+                        "browser": "./dist/rust/client-ai/web.js",
+                        "default": "./dist/rust/client-ai/node.js"
+                },
+                "#client-db": {
+                        "workerd": "./dist/rust/client-db/db.wasm",
+                        "browser": "./dist/rust/client-db/web.js",
+                        "default": "./dist/rust/client-db/node.js"
+                },
+                "#client-excel": {
+                        "workerd": "./dist/rust/client-excel/excel.wasm",
+                        "browser": "./dist/rust/client-excel/web.js",
+                        "default": "./dist/rust/client-excel/node.js"
+                },
+                "#client-form": {
+                        "workerd": "./dist/rust/client-form/form.wasm",
+                        "browser": "./dist/rust/client-form/web.js",
+                        "default": "./dist/rust/client-form/node.js"
+                },
+                "#client-r2": {
+                        "workerd": "./dist/rust/client-r2/r2.wasm",
+                        "browser": "./dist/rust/client-r2/web.js",
+                        "default": "./dist/rust/client-r2/node.js"
+                },
+                "#client-slide": {
+                        "workerd": "./dist/rust/client-slide/slide.wasm",
+                        "browser": "./dist/rust/client-slide/web.js",
+                        "default": "./dist/rust/client-slide/node.js"
+                },
+                "#core": {
+                        "workerd": "./dist/rust/core/core.wasm",
+                        "browser": "./dist/rust/core/web.js",
+                        "default": "./dist/rust/core/node.js"
+                },
+                "#hono": {
+                        "workerd": "./dist/rust/hono/hono.wasm",
+                        "default": "./dist/rust/hono/node.js"
+                },
+                "#server-ai": {
+                        "workerd": "./dist/rust/server-ai/ai.wasm",
+                        "default": "./dist/rust/server-ai/node.js"
+                },
+                "#server-db": {
+                        "workerd": "./dist/rust/server-db/db.wasm",
+                        "default": "./dist/rust/server-db/node.js"
+                },
+                "#server-r2": {
+                        "workerd": "./dist/rust/server-r2/r2.wasm",
+                        "default": "./dist/rust/server-r2/node.js"
+                },
+                "#server-ui": {
+                        "workerd": "./dist/rust/server-ui/ui.wasm",
+                        "default": "./dist/rust/server-ui/node.js"
+                }
+        },
         "devDependencies": {
                 "@ai-ax/share": "workspace:*",
-                "@ai-ax/core-compiler": "workspace:*",
                 "@ai-ax/core-executor": "workspace:*",
                 "@ai-ax/core-share": "workspace:*",
                 "@ai-ax/client": "workspace:*",

@@ -1,4 +1,4 @@
-import { fire, run } from '@ai-ax/client-share'
+import { fire } from '@ai-ax/client-share'
 import { AREA } from '@ai-ax/client-r2-share'
 import { createRoute } from '@ai-ax/client-r2-executor-route'
 import { mount, pick, save } from '@ai-ax/client-r2-executor-gesture'
@@ -15,7 +15,7 @@ const _replay = () => {
         found.forEach((event) => fire(AREA, event))
 }
 
-const _EMITS: Record<string, (detail: any) => any> = {
+export const DEVICES: Record<string, (detail: any) => any> = {
         mount: () => mount(),
         route: () => _route.read(),
         watch: () => _route.watch(),
@@ -27,5 +27,3 @@ const _EMITS: Record<string, (detail: any) => any> = {
         hold: (event) => void _held.set(event.type, event),
         replay: () => _replay(),
 }
-
-export const execute = (bytes: Uint8Array) => run(bytes).reduce((_: any, { type, detail }) => _EMITS[type]?.(detail), undefined)

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { BLOCKS, blockCss, blocked, cleared, cssOf, linesOf, painted, shifted, toggled } from '@ai-ax/client-db-share'
+import { COMPILER, blockCss, cssOf, linesOf } from '@ai-ax/client-db-share'
 import type { Mark } from '@ai-ax/client-db-share'
 
 type Props = Record<string, any>
@@ -13,8 +13,6 @@ interface Edit {
         stop: number
         turn: number
 }
-
-const _TOGGLES = ['bold', 'italic', 'underline', 'strike', 'code']
 
 const _LISTS: Record<string, string> = { bullet: 'disc', number: 'decimal' }
 
@@ -62,12 +60,6 @@ const _picked = (root: HTMLElement | null, fallback: [number, number]): [number,
         return [_offsetOf(root, range.startContainer, range.startOffset), _offsetOf(root, range.endContainer, range.endOffset)]
 }
 
-const _marked = ({ text, marks }: Edit, start: number, stop: number, name: string, value?: string): Mark[] => {
-        if (name === 'clear') return cleared(marks, start, stop)
-        if (BLOCKS.includes(name)) return blocked(text, marks, start, stop, name, value ?? '')
-        return _TOGGLES.includes(name) && value === undefined ? toggled(marks, start, stop, name) : painted(marks, start, stop, name, value ?? '')
-}
-
 export const aim = (format: Format | null) => void (_format = format)
 
 export const format: Format = (name, value) => void _format?.(name, value)
@@ -98,7 +90,7 @@ export const Rich = ({ text = '', marks = [], live = false, placeholder = '', ma
         const onInput = () => {
                 const next = _textOf(root.current!)
                 const [start, stop] = _picked(root.current, [held.start, held.stop])
-                if (!isComposing.current) setEdit({ text: next, marks: shifted(held.marks, held.text, next), start, stop, turn: held.turn + 1 })
+                if (!isComposing.current) setEdit({ text: next, marks: COMPILER.seen('shifted', null, { ...held, next }), start, stop, turn: held.turn + 1 })
         }
         const onPaste = (e: any) => (e.preventDefault(), void document.execCommand('insertText', false, e.clipboardData.getData('text/plain')))
         const onBlur = () => {
@@ -106,7 +98,7 @@ export const Rich = ({ text = '', marks = [], live = false, placeholder = '', ma
         }
         latest.current = (name, value) => {
                 const [start, stop] = _picked(root.current, range.current)
-                setEdit({ ...held, marks: _marked(held, start, stop, name, value), start, stop, turn: held.turn + 1 })
+                setEdit({ ...held, marks: COMPILER.seen('marked', null, { ...held, start, stop, name, value }), start, stop, turn: held.turn + 1 })
         }
         useEffect(() => setEdit(null), [text, JSON.stringify(marks)])
         useLayoutEffect(() => {

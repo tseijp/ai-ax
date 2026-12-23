@@ -52,7 +52,8 @@ export const register = () => {
                         const anchor = entry ? '' : anchorOf(specifier)
                         if (specifier === 'cloudflare:workers') return _module(WORKERS)
                         const next = entry ? nextResolve(pathToFileURL(entry).href, context) : nextResolve(specifier, anchor ? { ...context, parentURL: pathToFileURL(join(anchor, 'index.js')).href } : context)
-                        return next.url.endsWith('.wasm') ? _module(_wasm(fileURLToPath(next.url))) : next
+                        const isBinary = next.url.endsWith('.wasm') && context.conditions.includes('import')
+                        return isBinary ? _module(_wasm(fileURLToPath(next.url))) : next
                 },
         })
 }

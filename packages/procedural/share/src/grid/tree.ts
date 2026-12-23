@@ -14,15 +14,6 @@ export const sectionPath = (page: string, sid: string) => `${pagePath(page)}/sec
 
 export const itemPath = (page: string, sid: string, eid: string) => `${sectionPath(page, sid)}/grid/${eid}`
 
-export const kidPath = (page: string, sid: string, gid: string, eid: string) => `${itemPath(page, sid, gid)}/items/${eid}`
-
-export const keyPath = (page: string, key: string): string => {
-        const [sid, a, b] = key.split(':')
-        if (b) return kidPath(page, sid, a, b)
-        if (a) return itemPath(page, sid, a)
-        return sectionPath(page, sid)
-}
-
 export const pagesOf = (tree: Tree): any[] => _under(tree, PAGES)
 
 export const sectionsOf = (tree: Tree, page: string): any[] => _under(tree, `${pagePath(page)}/sections/`)

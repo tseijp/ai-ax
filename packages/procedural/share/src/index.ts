@@ -1,8 +1,12 @@
-export { SLOT, acc, assemble, bind, branch, concat, control, decode, encode, explain, extend, holds, ins, into, isEmpty, keep, label, mute, pick, reg, resolve, to } from './code/index.ts'
-export { addV, cpV, dragEvent, dropEvent, pinchEvent, subV, vec2 } from './event/index.ts'
-export { MAX_SHOWN, MIN_SHOWN, PAGES, PAGE_WIDTH, SP_BREAK, TRACKS, colsOf, compress, fit, floorOf, flow, frameOf, gapOf, itemPath, itemsOf, keyPath, keyedOf, kidPath, kidsOf, pagePath, pagesOf, sectionPath, sectionsOf, shownOf, spanOf, widthOf } from './grid/index.ts'
+export { SLOT, bind, decode, encode, explain, extend, ins, pick } from './code/index.ts'
+export { dragEvent, vec2 } from './event/index.ts'
+export { SP_BREAK, TRACKS, colsOf, frameOf, itemsOf, keyedOf, kidsOf, pagesOf, sectionsOf, shownOf } from './grid/index.ts'
 export { ALIAS, BINDING, HIDDEN, LLM_PATH, MCP_PATH, STORAGE_PATH, TRASH, TREE, TRUST, clockOf, configure, reached, trustOf } from './wire/index.ts'
-export type { Item } from './code/index.ts'
-export type { DragState, DropState, PinchState, Vec2 } from './event/index.ts'
-export type { Placement, Tree } from './grid/index.ts'
+export type { Tree } from './grid/index.ts'
 export type { Clock, Code, Json, Param, Value } from './wire/index.ts'
+
+export { createEngine, read } from './rust'
+export { createBoard } from './rust/board'
+export { createPump, settled } from './rust/pump'
+
+export type { Engine } from './rust'

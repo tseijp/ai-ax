@@ -2,5 +2,14 @@
         "name": "@ai-ax/client-db-share",
         "type": "module",
         "exports": "./src/index.ts",
-        "devDependencies": {}
+        "imports": {
+                "#client-db": {
+                        "workerd": "./src/rust/db.wasm",
+                        "browser": "./src/rust/web.ts",
+                        "default": "./src/rust/node.ts"
+                }
+        },
+        "devDependencies": {
+                "@ai-ax/client-share": "workspace:*"
+        }
 }

@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo } from 'react'
 import { dragEvent } from '@ai-ax/share'
-import { SQUARE, heldAt, spanOf, textAt } from '@ai-ax/client-db-share'
+import { SQUARE } from '@ai-ax/client-db-share'
 import { rectOf } from '@ai-ax/client-db-executor-dom-touch'
-import { boxOf } from '@ai-ax/client-db-executor-share'
+import { boxOf, spanOf, textAt } from '@ai-ax/client-db-executor-share'
 import { Text } from './rich.tsx'
 import type { ReactNode } from 'react'
 import type { Dispatch, Snap } from '@ai-ax/client-db-share'
@@ -35,7 +35,7 @@ const _fieldOf = (snap: Snap, index: number): Field => ({ name: snap.cols[index]
 const _spotOf = (snap: Snap, slot: number, index: number): Spot => {
         const field = _fieldOf(snap, index)
         const row: number = snap.rows[slot][0]
-        return { ...field, row, slot, text: textAt(snap, slot, field.name), marks: heldAt(snap, { type: 'cell', row, col: field.name })?.marks ?? snap.marks[`${row}/${field.name}`] ?? [], fill: snap.styles[`${row}/${field.name}/fill`] ?? '', isPicked: snap.sel?.[0] === slot && snap.sel?.[1] === index }
+        return { ...field, row, slot, text: textAt(snap, slot, field.name), marks: snap.held[`${row}/${field.name}`]?.marks ?? snap.marks[`${row}/${field.name}`] ?? [], fill: snap.styles[`${row}/${field.name}/fill`] ?? '', isPicked: snap.sel?.[0] === slot && snap.sel?.[1] === index }
 }
 
 const _events = ({ dispatch, touch }: { dispatch: Dispatch; touch: { current: number[] | null } }, kind: string, slot: number, index: number, isPicked = false) => ({

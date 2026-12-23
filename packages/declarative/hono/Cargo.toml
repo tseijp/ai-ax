@@ -1,0 +1,13 @@
+[package]
+name = "ai-ax-hono"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-hono-compiler = { path = "packages/declarative/compiler" }
+ai-ax-hono-executor = { path = "packages/procedural/executor" }
+ai-ax-hono-share = { path = "packages/procedural/share" }
+
+[lints]
+workspace = true

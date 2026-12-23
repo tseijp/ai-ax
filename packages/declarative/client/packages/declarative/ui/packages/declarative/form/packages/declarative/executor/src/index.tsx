@@ -1,4 +1,4 @@
-import { patch, run } from '@ai-ax/client-share'
+import { patch } from '@ai-ax/client-share'
 
 export { Form } from '@ai-ax/client-ui-form-executor-dom'
 
@@ -8,8 +8,4 @@ const _post = ({ path, body }: { path: string; body: object }) =>
                 () => patch({ sending: false, sent: false }, true),
         )
 
-export const execute = (bytes: Uint8Array) => {
-        const emits = run(bytes)
-        emits.filter(({ type }) => type === 'post').forEach(({ detail }) => void _post(detail))
-        return emits.length
-}
+export const DEVICES = { post: (detail: any) => void _post(detail) }

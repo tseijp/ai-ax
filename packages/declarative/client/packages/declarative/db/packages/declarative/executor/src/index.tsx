@@ -1,5 +1,4 @@
-import { decode } from '@ai-ax/share'
-import { OPS } from '@ai-ax/client-db-share'
+import { COMPILER } from '@ai-ax/client-db-share'
 import { createState } from '@ai-ax/client-db-executor-state'
 import type { Event, Input, State } from '@ai-ax/client-db-share'
 
@@ -11,17 +10,17 @@ export const createExecutor = (input: Input) => {
         const _state = createState(input)
         const _trace: any[][] = []
         let _isDebug = false
-        const _CODES: Record<string, (p4: any) => void> = {
+        const _CODES: Record<string, (...args: any[]) => void> = {
                 state: (patch: Partial<State>) => _state.patch(patch),
-                send: ([op, key, value]: [Event, string | null, any]) => _state.send(op, key, value),
+                send: (op: Event, key: string | null, value: any) => _state.send(op, key, value),
                 clip: (text: string) => void globalThis.navigator?.clipboard?.writeText(text),
         }
         return {
                 run(bytes: Uint8Array) {
-                        const codes = decode(bytes)
-                        if (_isDebug) codes.forEach(([op, ...operands], addr) => _trace.push([addr, OPS[op], ...operands]))
-                        codes.forEach(([op, , , , p4]) => _CODES[OPS[op]](p4))
-                        return codes.length
+                        const rows = COMPILER.explain(bytes)
+                        if (_isDebug) _trace.push(...rows)
+                        rows.forEach(([, op, ...args]) => _CODES[op](...args))
+                        return rows.length
                 },
                 snap: _state.snap,
                 subscribe: _state.subscribe,

@@ -1,27 +1,10 @@
-import { explain } from '@ai-ax/share'
-import { OPS, fire, on, snap } from '@ai-ax/client-share'
-import { compile, types } from '@ai-ax/client-ai-compiler'
-import { execute } from '@ai-ax/client-ai-executor'
-import { AREA } from '@ai-ax/client-ai-share'
-import type { Event } from '@ai-ax/client-ai-share'
+import { createArea } from '@ai-ax/client-share'
+import { DEVICES } from '@ai-ax/client-ai-executor'
+import { AREA, COMPILER } from '@ai-ax/client-ai-share'
 
-const _EMPTY = 8
+const _clock = () => ({ now: Date.now(), hour: new Date().getHours() })
 
-const _handle = (event: Event) => {
-        const bytes = compile({ now: Date.now(), ...event }, snap())
-        execute(bytes)
-        return bytes.length > _EMPTY
-}
-
-on(AREA, _handle)
-
-export const chat = {
-        types,
-        compile,
-        execute,
-        explain: (bytes: Uint8Array) => explain(bytes, OPS),
-        dispatch: (event: Event) => fire(AREA, event),
-}
+export const chat = createArea(AREA, COMPILER, DEVICES, _clock)
 
 export { Chat } from '@ai-ax/client-ai-executor'
 

@@ -1,1 +1,0 @@
-export const isSlot = (value: any) => !!value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 1 && ['$', '$get', '$acc', '$reg'].some((name) => typeof value[name] === 'string')

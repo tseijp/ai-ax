@@ -1,9 +1,17 @@
-import { encode } from '@ai-ax/share'
-import { parse, types } from '@ai-ax/server-ui-compiler-parse'
-import { plan } from '@ai-ax/server-ui-compiler-plan'
+import core from '#server-ui'
+import { createEngine } from '@ai-ax/share'
 import type { Tree } from '@ai-ax/share'
 import type { Op } from '@ai-ax/server-ui-share'
 
-export { types }
+const _KIND = { sync: 1, explain: 2, facts: 3 }
 
-export const compile = (op: Op, tree: Tree): Uint8Array => encode(plan(parse(op), tree))
+export const createCompiler = () => {
+        const _engine = createEngine(core)
+        return {
+                compile: (op: Op, tree?: Tree) => _engine.compile([op, tree ?? null]),
+                sync: (changes: [string, any][]) => _engine.ask(_KIND.sync, changes),
+                explain: (bytes: Uint8Array): any[][] => _engine.ask(_KIND.explain, bytes),
+        }
+}
+
+export const [OPS, types]: string[][] = createEngine(core).ask(_KIND.facts, null)

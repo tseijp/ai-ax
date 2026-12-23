@@ -71,6 +71,8 @@ const _fill = (value: any, vars: Record<string, any>): any => {
         return Object.fromEntries(Object.keys(value).map((key) => [key, _fill(value[key], vars)]))
 }
 
+export const SLOT: any = new Proxy({}, { get: (_, name) => ({ $: String(name) }) })
+
 export const ins = (op: number, p4: any = null, p1 = 0, p2 = 0, p3 = 0, p5 = 0): Code => [op, p1, p2, p3, p4, p5]
 
 export const encode = (codes: Code[]): Uint8Array => {

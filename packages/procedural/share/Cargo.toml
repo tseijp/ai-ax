@@ -1,0 +1,11 @@
+[package]
+name = "ai-ax-share"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+ai-ax-chore = { path = "../chore" }
+
+[lints]
+workspace = true

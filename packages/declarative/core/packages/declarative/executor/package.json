@@ -2,10 +2,16 @@
         "name": "@ai-ax/core-executor",
         "type": "module",
         "exports": "./src/index.tsx",
+        "imports": {
+                "#core": {
+                        "workerd": "./src/rust/core.wasm",
+                        "browser": "./src/rust/web.ts",
+                        "default": "./src/rust/node.ts"
+                }
+        },
         "devDependencies": {
+                "@ai-ax/share": "workspace:*",
                 "@ai-ax/core-share": "workspace:*",
-                "@ai-ax/core-executor-tree": "workspace:*",
-                "@ai-ax/core-executor-lock": "workspace:*",
-                "@ai-ax/core-executor-share": "workspace:*"
+                "@ai-ax/core-executor-tree": "workspace:*"
         }
 }

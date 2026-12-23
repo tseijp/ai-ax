@@ -2,8 +2,15 @@
         "name": "@ai-ax/client-ui-excel",
         "type": "module",
         "exports": "./src/index.tsx",
+        "imports": {
+                "#client-excel": {
+                        "workerd": "./src/rust/excel.wasm",
+                        "browser": "./src/rust/web.ts",
+                        "default": "./src/rust/node.ts"
+                }
+        },
         "devDependencies": {
-                "@ai-ax/client-ui-excel-compiler": "workspace:*",
+                "@ai-ax/client-share": "workspace:*",
                 "@ai-ax/client-ui-excel-executor": "workspace:*",
                 "@ai-ax/client-ui-excel-share": "workspace:*"
         }

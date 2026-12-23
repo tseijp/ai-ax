@@ -4,7 +4,6 @@
         "exports": "./src/index.tsx",
         "devDependencies": {
                 "@ai-ax/client-share": "workspace:*",
-                "@ai-ax/client-r2-compiler": "workspace:*",
                 "@ai-ax/client-r2-executor": "workspace:*",
                 "@ai-ax/client-r2-share": "workspace:*"
         }

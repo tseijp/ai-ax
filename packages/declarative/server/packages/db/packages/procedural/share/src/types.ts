@@ -22,22 +22,3 @@ export interface Op {
         type: string
         [key: string]: any
 }
-
-export interface Stat {
-        pages: number
-        base: number
-        dirty: number
-        patch: number
-        next: number
-        gen: number
-        head: number
-}
-
-export type Sheet = [pgno: number, bytes: Uint8Array]
-
-export interface Pulled {
-        first: Uint8Array | null
-        kept: number
-        commit: number
-        patch: Sheet[]
-}

@@ -1,7 +1,3 @@
-import { PRAGMA } from '@ai-ax/server-ai-share'
-
-export const isBound = (source: string, service: string) => source.split('\n').some((line) => line.trim() === `${PRAGMA} ${service}`)
-
 export const wrap = (allow: string[]) => `import main from './main.js'
 const ALLOW = ${JSON.stringify(allow)}
 export default {
@@ -18,5 +14,3 @@ export default {
         },
 }
 `
-
-export const idOf = (path: string, source: string) => `${path}:${source.length}:${[...source].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 7)}`

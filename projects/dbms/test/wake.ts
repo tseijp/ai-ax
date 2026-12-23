@@ -2,7 +2,7 @@ import * as Y from 'yjs'
 import { createGrid } from 'ai-ax/client/db'
 import { reached } from 'ai-ax/share'
 import { test } from 'ai-ax/test'
-import { textAt, widthsOf } from '@ai-ax/client-db-share'
+import { textAt } from '@ai-ax/client-db-executor-share'
 import { createHost, envOf, install } from '@ai-ax/test-node-host'
 import { createPeer } from '@ai-ax/test-node-peer'
 import { DbServer } from '../src/server.tsx'
@@ -37,7 +37,7 @@ await post({
 const grid = createGrid({ doc: near, id: 'me', send })
 const look = () => {
         const snap: any = grid.snap()
-        return `page ${snap.page} cols ${snap.cols.length} rows ${snap.rows.length} cell ${JSON.stringify(textAt(snap, 0, 'a'))} width ${widthsOf(snap)[0]}`
+        return `page ${snap.page} cols ${snap.cols.length} rows ${snap.rows.length} cell ${JSON.stringify(textAt(snap, 0, 'a'))} width ${snap.lefts[1]}`
 }
 const act = async (events: any[]) => {
         events.forEach((event) => grid.dispatch(event))

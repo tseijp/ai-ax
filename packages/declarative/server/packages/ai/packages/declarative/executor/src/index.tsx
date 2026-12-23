@@ -1,43 +1,44 @@
-import { branch, decode, keep, resolve } from '@ai-ax/share'
-import { OPS } from '@ai-ax/server-ai-share'
+import core from '#server-ai'
+import { createEngine, createPump, settled } from '@ai-ax/share'
 import { createClaude } from '@ai-ax/server-ai-executor-claude'
 import { createSandbox } from '@ai-ax/server-ai-executor-sandbox'
-import type { Devices } from '@ai-ax/server-ai-share'
+import type { Devices, Op } from '@ai-ax/server-ai-share'
+
+const _KIND = { start: 1, answer: 2, reject: 3, feed: 4, explain: 5, facts: 6, listing: 7 }
+
+const _base = createEngine(core)
+
+export const { OPS, types, ...LIMITS }: Record<string, any> = _base.ask(_KIND.facts, null)
+
+export const listing = (): Record<string, any[][]> => _base.ask(_KIND.listing, null)
+
+export const explain = (bytes: Uint8Array): any[][] => _base.ask(_KIND.explain, bytes)
+
+export const compile = (op: Op): Uint8Array => _base.compile(op)
 
 export const createExecutor = () => {
-        const _claude = createClaude()
+        const _engine = createEngine(core)
+        const _pump = createPump()
+        const _claude = createClaude(LIMITS.CLAUDE_URL, LIMITS.BETAS)
         const _sandbox = createSandbox()
-        const _trace: any[][] = []
-        const _CODES: Record<string, (args: any, devices: Devices) => any> = {
-                mint: async ([path], devices) => {
-                        const token = devices.mint ? await devices.mint(path) : ''
-                        return { token, isDenied: !!devices.mint && !token }
-                },
-                post: ([body, turns], devices) => _claude.post(body, turns, devices),
-                load: ([path], devices) => devices.read?.(path) ?? null,
-                bound: ([source, service]) => _sandbox.isBound(source, service),
-                spawn: ([job, source, timeout], devices) => _sandbox.spawn(job, source, timeout, devices),
-                unless: () => undefined,
-                if: () => undefined,
-                jump: () => undefined,
-                say: (value) => value,
-                fail: (parts) => Promise.reject(new Error(parts.join(''))),
+        let _lane = 0
+        const _devicesOf = (devices: Devices, lane: number): Record<string, (args: any[]) => any> => {
+                const write = (text: string | null) => void (text && devices.write?.(text))
+                return {
+                        mint: async ([path]) => (devices.mint ? (await devices.mint(path)) || '' : null),
+                        post: ([body]) => _claude.post(body, devices, (bytes) => write(_engine.ask(_KIND.feed, [lane, bytes]))),
+                        write: async ([text]) => write(text),
+                        read: async ([path]) => (await devices.read?.(path)) ?? null,
+                        spawn: (args) => _sandbox.spawn(args, devices),
+                }
         }
         return {
                 async run(bytes: Uint8Array, devices: Devices) {
-                        const codes = decode(bytes)
-                        const regs: any[] = []
-                        for (let pc = 0; pc < codes.length; pc++) {
-                                const [op, , p2, p3, p4] = codes[pc]
-                                const args = resolve(p4, regs)
-                                const next = branch(OPS[op], p2, args, regs[0])
-                                _trace.push([pc, OPS[op], p2, p3])
-                                if (next >= 0) pc = next - 1
-                                if (next >= 0) continue
-                                keep(regs, p3, await _CODES[OPS[op]](args, devices))
-                        }
-                        return regs[0]
+                        const lane = _lane++
+                        const told = ({ error, value }: any) => (error === undefined ? _engine.ask(_KIND.answer, [lane, value]) : _engine.ask(_KIND.reject, [lane, error]))
+                        return settled(await _pump.until(_devicesOf(devices, lane), _engine.ask(_KIND.start, [lane, bytes]), told))
                 },
-                trace: () => _trace.splice(0),
+                debug: _pump.debug,
+                trace: _pump.trace,
         }
 }

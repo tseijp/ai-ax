@@ -30,7 +30,11 @@ const _isClash = (dir: string, name: string) => basename(dir) === 'procedural' &
 
 export const dirsOf = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory() && entry.name !== 'node_modules').map((entry) => join(dir, entry.name)) : [])
 
-export const childrenOf = (dir: string): string[] => dirsOf(join(dir, 'packages')).flatMap((sub) => (KINDS.includes(basename(sub)) ? dirsOf(sub) : [sub]))
+const _foundOf = (dir: string): string[] => dirsOf(join(dir, 'packages')).flatMap((sub) => (KINDS.includes(basename(sub)) ? dirsOf(sub) : [sub]))
+
+const _isTyped = (dir: string) => !existsSync(join(dir, 'Cargo.toml')) || existsSync(join(dir, 'package.json'))
+
+export const childrenOf = (dir: string): string[] => _foundOf(dir).filter(_isTyped)
 
 export const walk = (dir: string): string[] => [dir, ...childrenOf(dir).flatMap(walk)]
 

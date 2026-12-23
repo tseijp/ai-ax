@@ -1,89 +1,85 @@
-import { HIDDEN, branch, decode, keep, resolve } from '@ai-ax/share'
-import { OPS } from '@ai-ax/server-r2-share'
-import { createTree } from '@ai-ax/server-r2-executor-tree'
-import { isBinary, matchesOf, regexOf, shown, spliced } from '@ai-ax/server-r2-executor-text'
-import type { Input, Obj } from '@ai-ax/server-r2-share'
+import core from '#server-r2'
+import { createBoard, createEngine, createPump, settled } from '@ai-ax/share'
+import { isBinary, matchesOf, regexOf } from '@ai-ax/server-r2-executor-text'
+import type { Input, Obj, Op } from '@ai-ax/server-r2-share'
 
-const _path = (parts: any): string => (Array.isArray(parts) ? parts.join('') : String(parts ?? '')).replace(/\/+$/, '')
+const _KIND = { start: 1, answer: 2, reject: 3, sync: 4, changes: 5, explain: 6, normalize: 7, facts: 8, listing: 9, fitting: 10 }
 
-export const createExecutor = ({ store, doc, quota }: Input) => {
-        const _tree = createTree(doc, quota)
-        const _trace: any[][] = []
-        let _isDebug = false
-        const _text = async (path: string) => {
+const _ORIGIN = 'r2'
+
+const _base = createEngine(core)
+
+const _row = (it: Obj | null) => it && [it.path, it.size, it.date, it.kind ?? null, it.site ?? null, it.etag]
+
+export const { OPS, types, ...LIMITS }: Record<string, any> = _base.ask(_KIND.facts, null)
+
+export const listing = (): Record<string, any[][]> => _base.ask(_KIND.listing, null)
+
+export const explain = (bytes: Uint8Array): any[][] => _base.ask(_KIND.explain, bytes)
+
+export const normalize = (path: any): string => _base.ask(_KIND.normalize, path)
+
+export const compile = (op: Op): Uint8Array => _base.compile(op)
+
+export const createExecutor = ({ store, doc }: Input) => {
+        const _engine = createEngine(core)
+        const _board = createBoard(doc, _ORIGIN, false)
+        const _waits: (() => void)[] = []
+        let _lane = 0
+        const _text = async (path: string, max: number | null) => {
                 const found = await store.get(path)
-                const text = found ? await new Response(found.body).text() : ''
-                return found ? { text, size: found.size, etag: found.etag, isBinary: isBinary(text) } : null
+                if (!found) return null
+                const text = await new Response(found.body).text()
+                return { text: text.slice(0, max === null ? undefined : max + 1), size: found.size, etag: found.etag, isBinary: isBinary(text) }
         }
-        const _files = async (source: string): Promise<Obj[]> => {
-                const regex = new RegExp(source)
-                return (await store.list('')).filter(({ path }) => !path.startsWith('.') && !path.endsWith('/') && regex.test(path))
+        const _scan = async (source: any[]): Promise<Obj[]> => {
+                const found = await store.list('')
+                const fits: number[] = _base.ask(_KIND.fitting, [source, found.map(({ path }) => path).join('\n')])
+                return fits.map((at) => found[at])
         }
-        const _CODES: Record<string, (args: any) => any> = {
-                list: ([prefix]) => store.list(prefix),
-                head: ([path]) => store.head(_path(path)),
-                taken: async ([path]) => (await store.head(_path(path))) ?? (await store.head(`${_path(path)}/`)),
-                text: ([path]) => _text(_path(path)),
-                put: ([path, body, meta]) => store.put(Array.isArray(path) ? path.join('') : path, body, meta),
-                move: ([from, to]) => store.move(_path(from), _path(to)),
-                drop: ([path]) => store.drop(_path(path)),
-                async dirs([id]) {
-                        for (const dir of _tree.missing(_path(id))) _tree.mirror(await store.put(`${dir}/`, '', { kind: 'folder' }), false)
-                },
-                async purge([id]) {
-                        for (const entry of _tree.under(_path(id))) if (entry.site) await store.drop(`${HIDDEN}/${entry.site}`)
-                        return _tree.purge(_path(id))
-                },
-                mirror: ([found, isFull]) => _tree.mirror(found, isFull === true),
-                usage: ([found]) => _tree.usage(found),
-                find: ([id]) => _tree.find(_path(id)),
-                free: ([name, dir]) => _tree.free(name, _path(dir)),
-                shift: ([from, to]) => _tree.shift(_path(from), _path(to)),
-                pin: ([id]) => _tree.pin(_path(id)),
-                push: ([stack, op, depth]) => _tree.push(stack, op, depth),
-                pop: ([stack]) => _tree.pop(stack),
-                set: ([key, value]) => _tree.set(key, value),
-                show: ([text, max, isRaw]) => shown(text, max, isRaw === true),
-                splice: ([text, old, next]) => spliced(text, old, next),
+        const _pump = createPump()
+        const _DEVICES: Record<string, (args: any[]) => any> = {
+                wait: () => new Promise<void>((free) => _waits.push(free)),
+                list: async ([prefix]) => (await store.list(prefix)).map(_row),
+                head: ([paths]) => Promise.all(paths.map((path: string) => store.head(path).then(_row))),
+                text: ([path, max]) => _text(path, max),
+                put: ([items]) => Promise.all(items.map((item: Parameters<typeof store.put>) => store.put(...item).then(_row))),
+                move: ([from, to]) => store.move(from, to),
+                drop: ([paths]) => Promise.all(paths.map((path: string) => store.drop(path))),
                 async scan([source, hits]) {
-                        const found = await _files(source)
-                        return { count: found.length, files: found.slice(0, hits).map(({ path, size, date }) => ({ path, size, date })) }
+                        const found = await _scan(source)
+                        return [found.length, found.slice(0, hits).map(({ path, size, date }) => ({ path, size, date }))]
                 },
                 async grep([pattern, source, hits, budget]) {
                         const regex = await regexOf(pattern)
                         const matches: string[] = []
                         let room: number = budget
                         if (!regex) return null
-                        for (const { path, size } of await _files(source)) {
-                                if (matches.length >= hits || room < size) break
-                                room -= size
-                                const found = await _text(path)
+                        for (const { path, size } of await _scan(source)) {
+                                if (matches.length >= hits || (room -= size) < 0) break
+                                const found = await _text(path, null)
                                 if (found && !found.isBinary) matches.push(...matchesOf(path, found.text, regex, hits - matches.length))
                         }
-                        return { count: matches.length, matches }
+                        return [matches.length, matches]
                 },
-                unless: () => undefined,
-                if: () => undefined,
-                jump: () => undefined,
-                say: (value) => value,
-                fail: (parts) => Promise.reject(new Error(parts.join(''))),
+        }
+        const _turned = (kind: number, lane: number, value: any): any[] => {
+                const late = _board.late()
+                if (late.length) _engine.ask(_KIND.sync, late)
+                const ask = _engine.ask(kind, [lane, value])
+                _board.write(_engine.ask(_KIND.changes, null))
+                return ask
         }
         return {
                 async run(bytes: Uint8Array) {
-                        const codes = decode(bytes)
-                        const regs: any[] = []
-                        for (let pc = 0; pc < codes.length; pc++) {
-                                const [op, , p2, p3, p4] = codes[pc]
-                                const args = resolve(p4, regs)
-                                const next = branch(OPS[op], p2, args, regs[0])
-                                if (_isDebug) _trace.push([pc, OPS[op], p2, p3, p4])
-                                if (next >= 0) pc = next - 1
-                                if (next >= 0) continue
-                                keep(regs, p3, await _CODES[OPS[op]](args))
-                        }
-                        return regs[0]
+                        const lane = _lane++
+                        const ask = await _pump.until(_DEVICES, _turned(_KIND.start, lane, bytes), ({ error, value }) =>
+                                error === undefined ? _turned(_KIND.answer, lane, value) : _turned(_KIND.reject, lane, error)
+                        )
+                        _waits.splice(0).forEach((free) => free())
+                        return settled(ask)
                 },
-                debug: (isOn: boolean) => void (_isDebug = isOn),
-                trace: () => _trace.splice(0),
+                debug: _pump.debug,
+                trace: _pump.trace,
         }
 }

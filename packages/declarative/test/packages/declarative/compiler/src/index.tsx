@@ -1,9 +1,9 @@
-import { assemble, bind, encode } from '@ai-ax/share'
+import { bind, encode } from '@ai-ax/share'
+import { assemble } from '@ai-ax/test-share'
 import { grow, kinds, learning, nodeOf, parse, space, storm, story, tail } from '@ai-ax/test-compiler-parse'
 import { plans, q } from '@ai-ax/test-compiler-plan'
 import { print } from '@ai-ax/test-compiler-share'
-import type { Item } from '@ai-ax/share'
-import type { Facts, Region, Statement, Step, World } from '@ai-ax/test-share'
+import type { Facts, Item, Region, Statement, Step, World } from '@ai-ax/test-share'
 
 export const prepared: Record<string, Statement> = Object.fromEntries(Object.keys(plans).map((kind) => [kind, { params: [], code: encode(plans[kind]) }]))
 

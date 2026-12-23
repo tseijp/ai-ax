@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { dropEvent } from '@ai-ax/share'
+import { dropEvent } from '@ai-ax/client-share'
 import { GUTTER, SQUARE } from '@ai-ax/client-db-share'
 import { rectOf, stepOf } from '@ai-ax/client-db-executor-dom-touch'
 import { colAt, labelBox, letterOf } from '@ai-ax/client-db-executor-share'

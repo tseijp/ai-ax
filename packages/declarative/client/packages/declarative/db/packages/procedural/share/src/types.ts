@@ -51,6 +51,8 @@ export interface State {
 }
 
 export interface Snap extends State {
+        lefts: number[]
+        held: Record<string, { text?: string; marks?: any[][] }>
         id: string
         open: Event[]
         pages: string[]

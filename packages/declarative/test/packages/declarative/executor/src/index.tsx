@@ -1,5 +1,5 @@
-import { branch, decode, keep, resolve } from '@ai-ax/share'
-import { OPS, isMain } from '@ai-ax/test-share'
+import { decode } from '@ai-ax/share'
+import { OPS, branch, isMain, keep, resolve } from '@ai-ax/test-share'
 import { createStore } from '@ai-ax/test-executor-store'
 import { createWorld } from '@ai-ax/test-executor-world'
 import { createJudge } from '@ai-ax/test-executor-judge'

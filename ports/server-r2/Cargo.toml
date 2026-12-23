@@ -1,0 +1,19 @@
+[package]
+name = "ai-ax-ports-server-r2"
+version.workspace = true
+edition = "2021"
+publish.workspace = true
+
+[package.metadata]
+to = "packages/declarative/server/packages/r2/packages/declarative/executor/src/rust/r2"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ai-ax-server-r2 = { path = "../../packages/declarative/server/packages/r2" }
+ai-ax-share = { path = "../../packages/procedural/share" }
+ai-ax-wasm = { path = "../../packages/procedural/wasm" }
+
+[lints.rust]
+unsafe_code = "allow"

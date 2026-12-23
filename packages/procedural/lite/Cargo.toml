@@ -1,0 +1,12 @@
+[package]
+name = "ai-ax-lite"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-share = { path = "../share" }
+ai-ax-server-db = { path = "../../declarative/server/packages/db" }
+
+[lints.rust]
+unsafe_code = "allow"

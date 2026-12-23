@@ -1,6 +1,6 @@
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { OPS as CORE } from '@ai-ax/core-share'
+import { OPS as CORE } from '@ai-ax/core-executor'
 import { grow, next, space } from '@ai-ax/test-compiler'
 import { R } from '@ai-ax/test-compiler-plan-share'
 import { AXES, EVENTS, USES } from '@ai-ax/test-share'

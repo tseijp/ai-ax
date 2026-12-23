@@ -1,0 +1,12 @@
+[package]
+name = "ai-ax-client-ui-slide-compiler"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-client-share = { path = "../../../../../../../../procedural/share" }
+ai-ax-share = { path = "../../../../../../../../../../../procedural/share" }
+
+[lints]
+workspace = true

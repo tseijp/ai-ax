@@ -10,18 +10,13 @@ const _VERSION = '1.0.0'
 const _ROOM = 3
 
 export const createRelay = (config: Config) => {
-        const _name = () => config.binding ?? BINDING
         const call = async (c: any, room: string, key: string, name: string, input: any) => {
-                const stub = await getServerByName(env<any>(c)[_name()], room)
+                const stub = await getServerByName(env<any>(c)[config.binding ?? BINDING], encodeURIComponent(room))
                 const res = await stub.fetch('https://internal/act', { method: 'POST', headers: { [TRUST]: key }, body: JSON.stringify({ name, input }) })
                 return res.json()
         }
         return {
                 call,
-                alias(c: any) {
-                        const segs = new URL(c.req.url).pathname.split('/')
-                        return segs[_ROOM - 1] === _name() ? decodeURIComponent(segs[_ROOM] ?? '') : null
-                },
                 async party(c: any, room: string) {
                         const url = new URL(c.req.url)
                         const segs = url.pathname.split('/')

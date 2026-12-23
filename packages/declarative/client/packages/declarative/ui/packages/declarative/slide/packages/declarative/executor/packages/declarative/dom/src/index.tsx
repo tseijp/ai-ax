@@ -1,11 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { TRACKS, fit, flow, gapOf, itemsOf, kidsOf, sectionsOf } from '@ai-ax/share'
+import { TRACKS, itemsOf, kidsOf, sectionsOf } from '@ai-ax/share'
 import { Scope, fire, useScope, useSnap } from '@ai-ax/client-share'
 import { createFloat } from '@ai-ax/client-ui-slide-executor-dom-float'
 import { lanesOf, sheetOf } from '@ai-ax/client-ui-slide-executor-dom-frame'
 import { createSide } from '@ai-ax/client-ui-slide-executor-dom-side'
-import { AREA, localOf } from '@ai-ax/client-ui-slide-share'
+import { AREA, fit, flow, gapOf, localOf } from '@ai-ax/client-ui-slide-share'
 import type { ReactNode } from 'react'
 
 type Props = Record<string, any>

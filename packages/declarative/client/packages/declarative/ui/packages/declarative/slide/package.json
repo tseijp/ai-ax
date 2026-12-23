@@ -2,8 +2,15 @@
         "name": "@ai-ax/client-ui-slide",
         "type": "module",
         "exports": "./src/index.tsx",
+        "imports": {
+                "#client-slide": {
+                        "workerd": "./src/rust/slide.wasm",
+                        "browser": "./src/rust/web.ts",
+                        "default": "./src/rust/node.ts"
+                }
+        },
         "devDependencies": {
-                "@ai-ax/client-ui-slide-compiler": "workspace:*",
+                "@ai-ax/client-share": "workspace:*",
                 "@ai-ax/client-ui-slide-executor": "workspace:*",
                 "@ai-ax/client-ui-slide-share": "workspace:*"
         }

@@ -2,5 +2,12 @@
         "name": "@ai-ax/client-r2-share",
         "type": "module",
         "exports": "./src/index.ts",
+        "imports": {
+                "#client-r2": {
+                        "workerd": "./src/rust/r2.wasm",
+                        "browser": "./src/rust/web.ts",
+                        "default": "./src/rust/node.ts"
+                }
+        },
         "devDependencies": {}
 }

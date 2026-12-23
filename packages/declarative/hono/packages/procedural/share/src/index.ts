@@ -1,15 +1,3 @@
-export const OPS = ['auth', 'guard', 'grant', 'own', 'party', 'mcp', 'hook', 'pass']
-
-export const OP: Record<string, number> = Object.fromEntries(OPS.map((name, at) => [name, at]))
-
-export const AUTH_PATH = '/api/auth/'
-
-export const PARTY_PATH = '/parties/'
-
-export const SESSION = 0
-
-export const GRANT = 1
-
 export interface Hook {
         path: string
         isOpen?: boolean
@@ -45,7 +33,11 @@ export interface Config {
 export interface Facts {
         method: string
         path: string
+        raw: string
         isUpgrade: boolean
         endpoint: string
+        binding: string
         hooks: [path: string, isOpen: boolean][]
+        isOpen: boolean
+        isOwned: boolean
 }
