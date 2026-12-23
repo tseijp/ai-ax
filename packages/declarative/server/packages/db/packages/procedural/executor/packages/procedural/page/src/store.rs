@@ -1,5 +1,4 @@
-use crate::head::{body_at, brief, full, part_at, shown, sum};
-use crate::lz::unpack;
+use crate::head::{body_at, brief, full, opened, part_at, shown};
 use crate::state::{Pages, SIZE, Slot};
 use ai_ax_server_db_share::{HEADER, IMAGE, Json, PATCH};
 use alloc::vec::Vec;
@@ -30,9 +29,7 @@ impl Pages {
                 *self = Pages { slots, ..Pages::default() };
         }
         fn _place(&mut self, index: usize, part: &[u8]) -> Option<()> {
-                let (size, check) = *self.image.as_ref()?.1.table.get(index)?;
-                let is_whole = part.len() == size as usize && sum(part) == check;
-                self.chunks[index] = Some(is_whole.then(|| unpack(part))??);
+                self.chunks[index] = Some(opened(&self.image.as_ref()?.1, index, part)?);
                 Some(())
         }
         pub fn load(&mut self, slot: Option<usize>, is_fill: bool) -> bool {
@@ -64,8 +61,8 @@ impl Pages {
         pub fn patch(&mut self, slot: usize) -> bool {
                 let body = core::mem::take(&mut self.slots[slot].body);
                 let Some(head) = full(&body).filter(|it| it.kind == PATCH && it.table.len() == 1) else { return false };
-                let part = body.get(body_at(&head)..).filter(|it| (it.len() as u32, sum(it)) == head.table[0]);
-                let Some(frames) = part.and_then(unpack) else { return false };
+                let part = body.get(body_at(&head)..);
+                let Some(frames) = part.and_then(|it| opened(&head, 0, it)) else { return false };
                 for it in frames.chunks_exact(SIZE + 4) {
                         let at = it.first_chunk::<4>().map_or(0, |it| u32::from_be_bytes(*it));
                         self.saved.insert(at as usize, it[4..].to_vec());

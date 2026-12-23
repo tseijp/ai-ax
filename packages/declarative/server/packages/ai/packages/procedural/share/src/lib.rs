@@ -4,7 +4,9 @@ extern crate alloc;
 
 mod code;
 
-pub use ai_ax_share::{Host, Item, Json, MUTE, Machine, Step, assemble, decode, encode, masked, print, rows};
+pub use ai_ax_share::{
+        Host, Item, Json, MUTE, Machine, Step, assemble, compiled, decode, encode, masked, port, print, read, rows,
+};
 pub use code::{Code, Op, ops};
 
 pub const CLAUDE_URL: &str = "https://api.anthropic.com/v1/messages";

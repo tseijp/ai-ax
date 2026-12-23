@@ -4,9 +4,9 @@
         "exports": "./src/index.tsx",
         "imports": {
                 "#client-excel": {
-                        "workerd": "./src/rust/excel.wasm",
-                        "browser": "./src/rust/web.ts",
-                        "default": "./src/rust/node.ts"
+                        "workerd": "./src/excel.wasm",
+                        "browser": "./src/web.ts",
+                        "default": "./src/node.ts"
                 }
         },
         "devDependencies": {

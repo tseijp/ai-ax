@@ -4,7 +4,9 @@ extern crate alloc;
 
 mod code;
 
-pub use ai_ax_share::{BOTH, Host, Json, MUTE, Machine, Step, Text, assemble, decode, encode, name_of, print};
+pub use ai_ax_share::{
+        BOTH, Host, Json, MUTE, Machine, Step, Text, assemble, compiled, decode, encode, name_of, port, print, read,
+};
 pub use code::{Code, Item, Lane, Op, ops};
 
 pub const BIND: u8 = 126;

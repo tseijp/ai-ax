@@ -87,15 +87,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ai-ax-dst"
-version = "0.1.0"
-dependencies = [
- "ai-ax-lite",
- "ai-ax-server-db-test",
- "ai-ax-share",
-]
-
-[[package]]
 name = "ai-ax-hono"
 version = "0.1.0"
 dependencies = [
@@ -130,109 +121,8 @@ name = "ai-ax-lite"
 version = "0.1.0"
 dependencies = [
  "ai-ax-server-db",
+ "ai-ax-server-db-test",
  "ai-ax-share",
-]
-
-[[package]]
-name = "ai-ax-ports-client-ai"
-version = "0.1.0"
-dependencies = [
- "ai-ax-client-ai-compiler",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-client-db"
-version = "0.1.0"
-dependencies = [
- "ai-ax-client-db-compiler",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-client-excel"
-version = "0.1.0"
-dependencies = [
- "ai-ax-client-ui-excel-compiler",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-client-form"
-version = "0.1.0"
-dependencies = [
- "ai-ax-client-ui-form-compiler",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-client-r2"
-version = "0.1.0"
-dependencies = [
- "ai-ax-client-r2-compiler",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-client-slide"
-version = "0.1.0"
-dependencies = [
- "ai-ax-client-ui-slide-compiler",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-core"
-version = "0.1.0"
-dependencies = [
- "ai-ax-core",
- "ai-ax-share",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-hono"
-version = "0.1.0"
-dependencies = [
- "ai-ax-hono",
- "ai-ax-share",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-server-ai"
-version = "0.1.0"
-dependencies = [
- "ai-ax-server-ai",
- "ai-ax-share",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-server-db"
-version = "0.1.0"
-dependencies = [
- "ai-ax-server-db",
- "ai-ax-share",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-server-r2"
-version = "0.1.0"
-dependencies = [
- "ai-ax-server-r2",
- "ai-ax-share",
- "ai-ax-wasm",
-]
-
-[[package]]
-name = "ai-ax-ports-server-ui"
-version = "0.1.0"
-dependencies = [
- "ai-ax-server-ui-compiler",
- "ai-ax-share",
- "ai-ax-wasm",
 ]
 
 [[package]]
@@ -431,11 +321,33 @@ name = "ai-ax-share"
 version = "0.1.0"
 dependencies = [
  "ai-ax-chore",
+ "ai-ax-share-engine",
+ "ai-ax-share-view",
 ]
 
 [[package]]
-name = "ai-ax-wasm"
+name = "ai-ax-share-engine"
 version = "0.1.0"
 dependencies = [
- "ai-ax-share",
+ "ai-ax-share-engine-code",
+ "ai-ax-share-engine-lock",
 ]
+
+[[package]]
+name = "ai-ax-share-engine-code"
+version = "0.1.0"
+dependencies = [
+ "ai-ax-share-engine-code-record",
+]
+
+[[package]]
+name = "ai-ax-share-engine-code-record"
+version = "0.1.0"
+
+[[package]]
+name = "ai-ax-share-engine-lock"
+version = "0.1.0"
+
+[[package]]
+name = "ai-ax-share-view"
+version = "0.1.0"

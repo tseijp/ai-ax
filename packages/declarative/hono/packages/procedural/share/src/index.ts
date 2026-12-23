@@ -1,3 +1,5 @@
+export const MCP_PATH = '/api/mcp'
+
 export interface Hook {
         path: string
         isOpen?: boolean

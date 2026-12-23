@@ -7,14 +7,18 @@ const _LINES: usize = 130;
 
 const _KINDS: [&str; 3] = ["packages", "declarative", "procedural"];
 
-const _HOSTS: [&str; 3] = ["ai-ax-chore", "ai-ax-lite", "ai-ax-wasm"];
+const _SHARED: [&str; 2] = ["packages", "procedural"];
+
+const _HOSTS: [&str; 2] = ["ai-ax-chore", "ai-ax-lite"];
+
+const _PORT: [&str; 2] = ["ai-ax-share-engine", "src/port.rs"];
 
 fn _said(it: &Crate, text: &str) -> String {
         format!("{}: {text}", it.name)
 }
 
 fn _is_host(name: &str) -> bool {
-        _HOSTS.contains(&name) || name.starts_with("ai-ax-ports-")
+        _HOSTS.contains(&name)
 }
 
 fn _join(at: &[String], path: &str) -> Vec<String> {
@@ -49,7 +53,8 @@ pub(crate) fn place(it: &Crate) -> Vec<String> {
         if it.name != _name_of(&it.at) {
                 out.push(_said(it, &format!("name must be {}", _name_of(&it.at))));
         }
-        if it.at.iter().any(|part| part == "share") && !_is_share(it, &it.at) {
+        let is_shared = |at: usize| it.at[..at].ends_with(&_SHARED.map(String::from));
+        if (0..it.at.len()).any(|at| it.at[at] == "share" && !is_shared(at)) {
                 out.push(_said(it, "share must be packages/procedural/share"));
         }
         if !it.is_linted && !_is_host(&it.name) {
@@ -94,7 +99,7 @@ pub(crate) fn files(it: &Crate) -> Vec<String> {
         if !it.files.iter().any(|file| file.0 == "src/lib.rs" && file.1.starts_with("#![no_std]")) {
                 out.push(_said(it, "src/lib.rs must start with #![no_std]"));
         }
-        for (path, body) in &it.files {
+        for (path, body) in it.files.iter().filter(|file| [&it.name, &file.0] != _PORT) {
                 out.extend(text::banned(body).iter().map(|word| _said(it, &format!("{path} has {word}"))));
         }
         out

@@ -4,6 +4,9 @@ version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
+[package.metadata]
+wasm = "packages/declarative/server/packages/ui/packages/declarative/compiler/src/ui.wasm"
+
 [dependencies]
 ai-ax-server-ui-compiler-parse = { path = "packages/declarative/parse" }
 ai-ax-server-ui-compiler-plan = { path = "packages/declarative/plan" }

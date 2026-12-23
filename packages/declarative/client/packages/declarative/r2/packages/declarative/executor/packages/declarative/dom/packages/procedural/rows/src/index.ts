@@ -1,4 +1,3 @@
-import { TRASH } from '@ai-ax/share'
 import { entriesOf, isDrive, isFolder, localOf } from '@ai-ax/client-r2-share'
 import type { Entry, Node } from '@ai-ax/client-r2-share'
 
@@ -94,7 +93,7 @@ export const optionsOf = (snap: Snap, chip: string): string[] => {
 // @MEMO mode / folder / picked は null でも落とさないこと。statement の set は 1 つずつ通知されるので、途中の状態 (mode だけ '' で folder が null など) でも描画が走る
 export const crumbsOf = ({ mode, folder, picked }: Snap, trash: string) => {
         const names: string[] = String(((mode ?? '') === '' ? folder : isDrive(mode) ? picked : '') ?? '').split('/').filter(Boolean)
-        return names.map((name: string, at: number) => ({ text: at === 0 && name === TRASH ? trash : name, path: names.slice(0, at + 1).join('/'), isLast: at === names.length - 1 }))
+        return names.map((name: string, at: number) => ({ text: at === 0 && name === '.trash' ? trash : name, path: names.slice(0, at + 1).join('/'), isLast: at === names.length - 1 }))
 }
 
 export const usageOf = ({ used = 0, total = 1 } = {}) => ({ percent: Math.min(100, (used / total) * 100), used: used >= 1073741824 ? `${(used / 1073741824).toFixed(2)} GB` : `${Math.round(used / 1048576)} MB`, total: `${Math.round(total / 1073741824)} GB` })

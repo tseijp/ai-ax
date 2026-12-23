@@ -4,9 +4,9 @@
         "exports": "./src/index.tsx",
         "imports": {
                 "#core": {
-                        "workerd": "./src/rust/core.wasm",
-                        "browser": "./src/rust/web.ts",
-                        "default": "./src/rust/node.ts"
+                        "workerd": "./src/core.wasm",
+                        "browser": "./src/web.ts",
+                        "default": "./src/node.ts"
                 }
         },
         "devDependencies": {

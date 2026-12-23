@@ -1,6 +1,8 @@
 import { YServer } from 'y-partyserver'
 import { TRUST, trustOf } from '@ai-ax/share'
 
+const OPEN = 1
+
 const PUT = 4.5
 
 const SECOND = 1.6
@@ -19,9 +21,12 @@ export class Server extends YServer {
         devices(): Record<string, (payload: any, node: any) => any> {
                 return {}
         }
+        live(): any[] {
+                return [...this.getConnections()].filter((it: any) => it.readyState === OPEN)
+        }
         wire() {
                 if (this.node) return this.node
-                this.node = this.ai.node({ doc: this.document, side: 'server', id: `s:${this.name}` })
+                this.node = this.ai.node({ doc: this.document, side: 'server', id: `s:${this.name}`, isAlone: () => this.live().length === 0 })
                 Object.entries(this.devices()).forEach(([name, handler]) => this.node.attach(name, handler))
                 return this.node
         }
@@ -56,7 +61,9 @@ export class Server extends YServer {
         }
         async onClose(connection: any, code: number, reason: string, wasClean: boolean) {
                 await super.onClose(connection, code, reason, wasClean)
-                if ([...this.getConnections()].length === 0) await this.flush()
+                const live = this.live()
+                if (!live.some((it) => it.id === connection.id)) this.node?.leave(connection.id)
+                if (live.length === 0) await this.flush()
         }
         async onRequest(request: Request): Promise<Response> {
                 if (request.method !== 'POST') return new Response('Not Found', { status: 404 })

@@ -4,8 +4,8 @@
         "exports": "./src/index.tsx",
         "imports": {
                 "#server-ai": {
-                        "workerd": "./src/rust/ai.wasm",
-                        "default": "./src/rust/node.ts"
+                        "workerd": "./src/ai.wasm",
+                        "default": "./src/node.ts"
                 }
         },
         "devDependencies": {

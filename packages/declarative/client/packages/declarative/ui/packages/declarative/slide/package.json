@@ -4,9 +4,9 @@
         "exports": "./src/index.tsx",
         "imports": {
                 "#client-slide": {
-                        "workerd": "./src/rust/slide.wasm",
-                        "browser": "./src/rust/web.ts",
-                        "default": "./src/rust/node.ts"
+                        "workerd": "./src/slide.wasm",
+                        "browser": "./src/web.ts",
+                        "default": "./src/node.ts"
                 }
         },
         "devDependencies": {

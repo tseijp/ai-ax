@@ -2,6 +2,7 @@
 
 extern crate alloc;
 
+mod gz;
 mod head;
 mod lz;
 mod object;

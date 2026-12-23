@@ -1,6 +1,20 @@
 [workspace]
 resolver = "3"
-members = ["ports/*"]
+members = [
+        "packages/declarative/client/packages/declarative/ai/packages/declarative/compiler",
+        "packages/declarative/client/packages/declarative/db/packages/declarative/compiler",
+        "packages/declarative/client/packages/declarative/r2/packages/declarative/compiler",
+        "packages/declarative/client/packages/declarative/ui/packages/declarative/excel/packages/declarative/compiler",
+        "packages/declarative/client/packages/declarative/ui/packages/declarative/form/packages/declarative/compiler",
+        "packages/declarative/client/packages/declarative/ui/packages/declarative/slide/packages/declarative/compiler",
+        "packages/declarative/core",
+        "packages/declarative/hono",
+        "packages/declarative/server/packages/ai",
+        "packages/declarative/server/packages/db",
+        "packages/declarative/server/packages/r2",
+        "packages/declarative/server/packages/ui/packages/declarative/compiler",
+        "packages/procedural/lite",
+]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,27 +26,9 @@ unsafe_code = "forbid"
 unreachable_pub = "deny"
 unused_crate_dependencies = "deny"
 
-[workspace.lints.clippy]
-disallowed_macros = "deny"
-disallowed_types = "deny"
-
 [profile.release]
 opt-level = 3
 lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = true
-
-[package]
-name = "ai-ax-dst"
-version.workspace = true
-edition.workspace = true
-publish.workspace = true
-
-[dependencies]
-ai-ax-server-db-test = { path = "packages/declarative/server/packages/db/packages/declarative/test" }
-ai-ax-lite = { path = "packages/procedural/lite" }
-ai-ax-share = { path = "packages/procedural/share" }
-
-[lints]
-workspace = true

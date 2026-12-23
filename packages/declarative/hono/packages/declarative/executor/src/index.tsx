@@ -1,8 +1,9 @@
 import { env } from 'hono/adapter'
 import core from '#hono'
-import { MCP_PATH, createEngine, createPump, settled } from '@ai-ax/share'
+import { createEngine, createPump, settled } from '@ai-ax/share'
 import { createAuth } from '@ai-ax/hono-executor-auth'
 import { createRelay } from '@ai-ax/hono-executor-relay'
+import { MCP_PATH } from '@ai-ax/hono-share'
 import type { Config, Facts, Tools } from '@ai-ax/hono-share'
 
 type Next = () => Promise<void>

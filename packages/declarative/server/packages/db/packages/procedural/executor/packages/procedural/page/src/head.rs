@@ -1,4 +1,4 @@
-use crate::lz::pack;
+use crate::{gz, lz};
 use ai_ax_server_db_share::{HEADER, IMAGE, Json, PATCH};
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -6,6 +6,8 @@ use alloc::vec::Vec;
 const _MAGIC: u32 = 0x4158_4442;
 
 const _START: usize = HEADER as usize;
+
+const _ROW: usize = 8;
 
 #[derive(Clone, Default)]
 pub(crate) struct Head {
@@ -16,6 +18,7 @@ pub(crate) struct Head {
         pub(crate) sum: u32,
         pub(crate) base: String,
         pub(crate) table: Vec<(u32, u32)>,
+        pub(crate) row: usize,
 }
 
 pub(crate) fn sum(bytes: &[u8]) -> u32 {
@@ -44,7 +47,7 @@ fn _sum(head: &Head) -> u32 {
 }
 
 pub(crate) fn body_at(head: &Head) -> usize {
-        _START + head.base.len() + head.table.len() * 8
+        _START + head.base.len() + head.table.len() * head.row
 }
 
 pub(crate) fn part_at(head: &Head, index: usize) -> usize {
@@ -52,9 +55,9 @@ pub(crate) fn part_at(head: &Head, index: usize) -> usize {
 }
 
 pub(crate) fn build(kind: u32, gen_at: u32, pages: u32, base: &str, parts: &[Vec<u8>]) -> (Head, Vec<u8>) {
-        let packed: Vec<Vec<u8>> = parts.iter().map(|it| pack(it)).collect();
+        let packed: Vec<Vec<u8>> = parts.iter().map(|it| lz::pack(it)).collect();
         let table = packed.iter().map(|it| (it.len() as u32, sum(it))).collect();
-        let mut head = Head { kind, gen_at, pages, size: 0, sum: 0, base: base.into(), table };
+        let mut head = Head { kind, gen_at, pages, size: 0, sum: 0, base: base.into(), table, row: _ROW };
         head.size = (part_at(&head, packed.len())) as u32;
         head.sum = _sum(&head);
         let words = [_MAGIC, kind, gen_at, pages, packed.len() as u32, head.size, head.sum, base.len() as u32];
@@ -76,14 +79,38 @@ pub(crate) fn brief(bytes: &[u8]) -> Option<Head> {
         (word(0)? == _MAGIC && (head.kind == IMAGE || head.kind == PATCH) && word(7).is_some()).then_some(head)
 }
 
+fn _filled(bytes: &[u8], row: usize, count: usize) -> Option<Head> {
+        let mut head = Head { row, ..brief(bytes)? };
+        let end = _START + _word(bytes, 7)? as usize;
+        let table = bytes.get(end..end + count.checked_mul(row)?)?;
+        head.base = String::from_utf8(bytes.get(_START..end)?.into()).ok()?;
+        let part = |it: &[u8]| Some((_word(it, 0)?, _word(it, 1).unwrap_or(0)));
+        head.table = table.chunks_exact(row.max(1)).filter_map(part).collect();
+        Some(head)
+}
+
+fn _old(bytes: &[u8]) -> Option<Head> {
+        let is_image = _word(bytes, 1)? == IMAGE;
+        let (row, count) = if is_image { (4, _word(bytes, 4)? as usize) } else { (0, 0) };
+        let mut head = _filled(bytes, row, count)?;
+        (head.sum, head.size) = (head.size, head.sum);
+        if !is_image {
+                head.table.push((head.size.checked_sub(body_at(&head) as u32)?, 0));
+        }
+        (part_at(&head, head.table.len()) == head.size as usize).then_some(head)
+}
+
 pub(crate) fn full(bytes: &[u8]) -> Option<Head> {
-        let mut head = brief(bytes)?;
-        let (count, long) = (_word(bytes, 4)? as usize, _word(bytes, 7)? as usize);
-        let end = _START + long + count.checked_mul(8)?;
-        let table = bytes.get(_START + long..end)?;
-        head.base = String::from_utf8(bytes.get(_START.._START + long)?.into()).ok()?;
-        head.table = table.chunks_exact(8).filter_map(|it| Some((_word(it, 0)?, _word(it, 1)?))).collect();
-        (_sum(&head) == head.sum).then_some(head)
+        let head = _filled(bytes, _ROW, _word(bytes, 4)? as usize).filter(|it| _sum(it) == it.sum);
+        head.or_else(|| _old(bytes))
+}
+
+pub(crate) fn opened(head: &Head, index: usize, part: &[u8]) -> Option<Vec<u8>> {
+        let (size, check) = *head.table.get(index)?;
+        if head.row != _ROW {
+                return gz::unpack(part).filter(|_| part.len() == size as usize);
+        }
+        (part.len() == size as usize && sum(part) == check).then(|| lz::unpack(part))?
 }
 
 pub(crate) fn shown(head: &Head) -> [(&'static str, Json); 5] {

@@ -1,6 +1,7 @@
 import { createMiddleware } from 'hono/factory'
-import { BINDING, MCP_PATH, configure } from '@ai-ax/share'
+import { BINDING, configure } from '@ai-ax/share'
 import { OPS, createExecutor, listing, plan } from '@ai-ax/hono-executor'
+import { MCP_PATH } from '@ai-ax/hono-share'
 import type { Config, Facts } from '@ai-ax/hono-share'
 
 const _SUBS = new WeakMap<object, (c: any) => Promise<string>>()

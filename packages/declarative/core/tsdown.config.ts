@@ -1,11 +1,18 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { defineConfig } from 'tsdown/config'
 
 const _ROOT = `${import.meta.dirname}/../../..`
 
-const _dirOf = (port: string) => /^to = "(.*)\/\w+"$/m.exec(readFileSync(`${_ROOT}/ports/${port}/Cargo.toml`, 'utf8'))![1]
+const _FILES = globSync('packages/**/package.json', { cwd: _ROOT, exclude: (name) => name === 'node_modules' })
 
-const _PORTS = readdirSync(`${_ROOT}/ports`, { withFileTypes: true }).filter((it) => it.isDirectory()).map((it) => it.name)
+const _WASMS: [name: string, dir: string, paths: Record<string, string>][] = _FILES.flatMap((file) =>
+        Object.entries(JSON.parse(readFileSync(`${_ROOT}/${file}`, 'utf8')).imports ?? {}).map(([name, paths]: any) => [name, dirname(file), paths]),
+)
+
+const _distOf = (name: string, path: string) => path.replace('./src/', `./wasm/${name.slice(1)}/`).replace(/ts$/, 'js')
+
+const _IMPORTS = Object.fromEntries(_WASMS.map(([name, , paths]) => [name, Object.fromEntries(Object.entries(paths).map(([key, path]) => [key, _distOf(name, path)]))]))
 
 export default defineConfig({
         cwd: process.cwd(),
@@ -33,7 +40,15 @@ export default defineConfig({
         dts: true,
         minify: true,
         clean: true,
-        copy: _PORTS.map((port) => ({ from: `${_ROOT}/${_dirOf(port)}/*.{wasm,ts}`, to: `dist/rust/${port}`, rename: (name, ext) => `${name}.${ext === 'ts' ? 'js' : ext}` })),
+        copy: _WASMS.map(([name, dir]) => ({ from: `${_ROOT}/${dir}/src/{*.wasm,node.ts,web.ts}`, to: `dist/wasm/${name.slice(1)}`, rename: (file, ext) => `${file}.${ext.replace('ts', 'js')}` })),
+        plugins: [
+                {
+                        name: 'imports',
+                        generateBundle() {
+                                this.emitFile({ type: 'asset', fileName: 'package.json', source: JSON.stringify({ type: 'module', sideEffects: false, imports: _IMPORTS }) })
+                        },
+                },
+        ],
         deps: {
                 // @MEMO npm の package 名の形をした import を全て外部扱いにする (yjs や react を dist に入れない)
                 neverBundle: true,

@@ -4,9 +4,9 @@
         "exports": "./src/index.tsx",
         "imports": {
                 "#client-form": {
-                        "workerd": "./src/rust/form.wasm",
-                        "browser": "./src/rust/web.ts",
-                        "default": "./src/rust/node.ts"
+                        "workerd": "./src/form.wasm",
+                        "browser": "./src/web.ts",
+                        "default": "./src/node.ts"
                 }
         },
         "devDependencies": {

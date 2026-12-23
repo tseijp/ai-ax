@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/share-view",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

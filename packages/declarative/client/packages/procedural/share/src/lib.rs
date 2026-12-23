@@ -5,5 +5,5 @@ extern crate alloc;
 mod area;
 mod row;
 
-pub use ai_ax_share::{Json, Text, print};
+pub use ai_ax_share::{Json, Text, port, print, read};
 pub use row::{call, cut, emit, is_text, kept, put, said, state, table, toggled};

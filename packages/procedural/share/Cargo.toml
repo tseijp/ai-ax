@@ -4,6 +4,10 @@ version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
+[dependencies]
+ai-ax-share-engine = { path = "packages/procedural/engine" }
+ai-ax-share-view = { path = "packages/procedural/view" }
+
 [build-dependencies]
 ai-ax-chore = { path = "../chore" }
 

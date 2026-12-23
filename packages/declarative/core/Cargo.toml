@@ -4,6 +4,9 @@ version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
+[package.metadata]
+wasm = "packages/declarative/core/packages/declarative/executor/src/core.wasm"
+
 [dependencies]
 ai-ax-core-compiler = { path = "packages/declarative/compiler" }
 ai-ax-core-executor = { path = "packages/procedural/executor" }

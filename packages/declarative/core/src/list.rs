@@ -26,7 +26,7 @@ fn _shown(value: &Json, gets: &Json) -> Json {
         }
 }
 
-pub fn explain(bytes: &[u8]) -> Option<Json> {
+pub(crate) fn explain(bytes: &[u8]) -> Option<Json> {
         let (mut side, mut gets) = (0, Json::Null);
         let mut row = |(pc, it): (usize, &Code)| {
                 match it.op {
@@ -44,7 +44,7 @@ pub fn explain(bytes: &[u8]) -> Option<Json> {
         Some(decode(bytes)?.iter().enumerate().map(&mut row).collect::<Vec<Json>>().into())
 }
 
-pub fn cost(bytes: &[u8]) -> Option<Json> {
+pub(crate) fn cost(bytes: &[u8]) -> Option<Json> {
         let mut sides: Vec<Json> = Vec::new();
         for it in decode::<Op>(bytes)? {
                 let side = it.args.part("0");

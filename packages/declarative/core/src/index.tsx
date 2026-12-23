@@ -1,7 +1,8 @@
 import * as Y from 'yjs'
 import { z } from 'zod'
-import { SLOT, extend } from '@ai-ax/share'
+import { SLOT } from '@ai-ax/share'
 import { bind, compile, cost, createExecutor, explain } from '@ai-ax/core-executor'
+import { extend } from './extend.ts'
 import type { Item, Layer } from '@ai-ax/core-share'
 
 export type Handler = (payload: any, node: any) => any
@@ -58,9 +59,9 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                 if (!found) throw new Error(`unknown statement: ${name}`)
                 return [found.code, shape ? _shapeOf(shape).parse(input ?? {}) : _vars(input)]
         }
-        const node = (input: { doc?: Y.Doc; side?: string; id?: string } = {}) => {
+        const node = (input: { doc?: Y.Doc; side?: string; id?: string; isAlone?: () => boolean } = {}) => {
                 const doc = input.doc ?? new Y.Doc()
-                const executor = createExecutor({ doc, side: input.side ?? side, id: input.id ?? String(doc.clientID) })
+                const executor = createExecutor({ doc, side: input.side ?? side, id: input.id ?? String(doc.clientID), isAlone: input.isAlone })
                 const call = (name: string, payload?: any) => Promise.resolve().then(() => executor.run(..._found(name, payload)))
                 const attach = (name: string, handler: Handler) => executor.attach(name, (payload) => handler(payload, self))
                 const self = { ...executor, doc, call, attach, side: input.side ?? side }
@@ -134,6 +135,6 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
         return ai
 }
 
-export { extend } from '@ai-ax/share'
+export { extend } from './extend.ts'
 
 export type { Layer, Statement } from '@ai-ax/core-share'

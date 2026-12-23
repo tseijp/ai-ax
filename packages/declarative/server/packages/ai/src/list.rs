@@ -4,11 +4,11 @@ use ai_ax_server_ai_share::{
 };
 use alloc::vec::Vec;
 
-pub fn explain(bytes: &[u8]) -> Option<Json> {
+pub(crate) fn explain(bytes: &[u8]) -> Option<Json> {
         Some(rows(&decode::<Op>(bytes)?, &[]))
 }
 
-pub fn listing() -> Json {
+pub(crate) fn listing() -> Json {
         let one = |it: Sample| {
                 let codes: Option<Vec<Code>> = compile(&it.op).ok().and_then(|bytes| decode(&bytes));
                 let shown = codes.map(|codes| rows(&codes, &it.inputs)).unwrap_or_default();
@@ -17,7 +17,7 @@ pub fn listing() -> Json {
         Json::Map(samples().into_iter().map(one).collect())
 }
 
-pub fn facts() -> Json {
+pub(crate) fn facts() -> Json {
         Json::map([
                 ("OPS", ops()),
                 ("types", types().into()),

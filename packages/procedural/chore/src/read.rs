@@ -1,10 +1,13 @@
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+
+const _SKIPPED: [&str; 4] = ["node_modules", "target", "dist", "projects"];
 
 pub(crate) struct Crate {
         pub(crate) at: Vec<String>,
         pub(crate) name: String,
         pub(crate) is_linted: bool,
+        pub(crate) wasm: String,
         pub(crate) deps: Vec<(String, String)>,
         pub(crate) files: Vec<(String, String)>,
 }
@@ -35,38 +38,39 @@ fn _deps(toml: &str) -> Vec<(String, String)> {
         found
 }
 
-fn _files(dir: &Path, at: &str) -> Vec<(String, String)> {
-        let each = |name: String| {
-                let path = dir.join(&name);
-                let next = format!("{at}/{name}");
-                if path.is_dir() {
-                        return _files(&path, &next);
-                }
-                if !name.ends_with(".rs") {
-                        return vec![];
-                }
-                vec![(next, fs::read_to_string(&path).unwrap_or_default())]
-        };
-        _names(dir).into_iter().flat_map(each).collect()
+fn _dirs(dir: &Path) -> Vec<PathBuf> {
+        let is_kept = |name: &String| !name.starts_with('.') && !_SKIPPED.contains(&name.as_str());
+        let names = _names(dir).into_iter().filter(is_kept);
+        names.map(|name| dir.join(name)).filter(|it| it.is_dir()).collect()
+}
+
+fn _files(dir: &Path) -> Vec<(String, String)> {
+        let read = |name: String| (format!("src/{name}"), fs::read_to_string(dir.join(&name)).unwrap_or_default());
+        _names(dir).into_iter().filter(|name| name.ends_with(".rs")).map(read).collect()
 }
 
 fn _crate(dir: &Path, at: &[String]) -> Option<Crate> {
         let toml = fs::read_to_string(dir.join("Cargo.toml")).ok()?;
-        let name = toml.lines().find(|it| it.starts_with("name")).map_or(String::new(), |it| _quoted(it, "name"));
+        let word = |key: &str| toml.lines().find(|it| it.starts_with(key)).map_or(String::new(), |it| _quoted(it, key));
         let is_linted = toml.contains("[lints]\nworkspace = true");
-        Some(Crate { at: at.to_vec(), name, is_linted, deps: _deps(&toml), files: _files(&dir.join("src"), "src") })
+        let (deps, files) = (_deps(&toml), _files(&dir.join("src")));
+        Some(Crate { at: at.to_vec(), name: word("name"), wasm: word("wasm"), is_linted, deps, files })
 }
 
 fn _walk(dir: &Path, at: &[String], out: &mut Vec<Crate>) {
         out.extend(_crate(dir, at).filter(|_| !at.is_empty()));
-        for name in _names(dir) {
-                let is_skipped = matches!(name.as_str(), "node_modules" | "target" | "src" | "projects")
-                        || name.starts_with('.');
-                let next = dir.join(&name);
-                if !is_skipped && next.is_dir() {
-                        _walk(&next, &[at, &[name]].concat(), out);
-                }
+        for next in _dirs(dir).iter().filter(|it| !it.ends_with("src")) {
+                let name = next.file_name().unwrap().to_string_lossy().into_owned();
+                _walk(next, &[at, &[name]].concat(), out);
         }
+}
+
+pub(crate) fn nested(dir: &Path) -> Vec<PathBuf> {
+        let dirs = _dirs(dir);
+        if dir.ends_with("src") {
+                return dirs;
+        }
+        dirs.iter().flat_map(|it| nested(it)).collect()
 }
 
 pub(crate) fn crates(root: &Path) -> Vec<Crate> {

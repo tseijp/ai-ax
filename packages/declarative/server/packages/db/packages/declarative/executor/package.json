@@ -4,8 +4,8 @@
         "exports": "./src/index.tsx",
         "imports": {
                 "#server-db": {
-                        "workerd": "./src/rust/db.wasm",
-                        "default": "./src/rust/node.ts"
+                        "workerd": "./src/db.wasm",
+                        "default": "./src/node.ts"
                 }
         },
         "devDependencies": {

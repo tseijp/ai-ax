@@ -4,8 +4,8 @@
         "exports": "./src/index.tsx",
         "imports": {
                 "#hono": {
-                        "workerd": "./src/rust/hono.wasm",
-                        "default": "./src/rust/node.ts"
+                        "workerd": "./src/hono.wasm",
+                        "default": "./src/node.ts"
                 }
         },
         "devDependencies": {

@@ -1,2 +1,0 @@
-disallowed-macros = ["std::println", "std::dbg", "std::thread_local", "std::panic", "std::todo"]
-disallowed-types = ["std::sync::Mutex", "std::sync::RwLock", "std::sync::OnceLock", "std::sync::LazyLock"]

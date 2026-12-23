@@ -14,7 +14,7 @@ export const client = <T extends object>(ai: T, route: Route = {}): T => {
         const { room = ALIAS, host = location.host, party = BINDING, synced } = route
         if (_opened.has(ai)) return ai
         const doc = (ai as any).open({ side: 'client' }).data()
-        const provider = room ? new YProvider(host, room, doc, { party }) : null
+        const provider = room ? new YProvider(host, room, doc, { party, connectionId: String(doc.clientID) }) : null
         _opened.set(ai, provider)
         if (!synced) return ai
         if (!provider || provider.synced) synced()

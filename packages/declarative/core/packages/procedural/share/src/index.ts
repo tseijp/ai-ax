@@ -19,4 +19,5 @@ export interface NodeInput {
         doc: Y.Doc
         side: string
         id: string
+        isAlone?: () => boolean
 }

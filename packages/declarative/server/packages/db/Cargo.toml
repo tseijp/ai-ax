@@ -4,6 +4,9 @@ version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
+[package.metadata]
+wasm = "packages/declarative/server/packages/db/packages/declarative/executor/src/db.wasm"
+
 [dependencies]
 ai-ax-server-db-compiler = { path = "packages/declarative/compiler" }
 ai-ax-server-db-executor = { path = "packages/procedural/executor" }

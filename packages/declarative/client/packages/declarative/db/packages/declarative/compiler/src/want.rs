@@ -10,6 +10,8 @@ const _MOST: f64 = 200.0;
 
 const _HIDDEN: &str = "hidden";
 
+const _ID: &str = "_id";
+
 fn _seen(snap: &Snap, ends: &[f64], spare: f64) -> Vec<Json> {
         let (start, stop) = (snap.num("left") - spare, snap.num("left") + snap.num("wide") + spare);
         let is_seen = |at: &usize| ends[*at] < stop && ends[at + 1] > start;
@@ -27,7 +29,8 @@ pub(crate) fn want_of(snap: &Snap) -> Json {
         let is_known = snap.facts.part("shown") == page;
         let fields = if is_known { snap.facts.part("fields").list() } else { &[] };
         let by = fields.iter().find(|it| it.part("0") == look.part("by"));
-        let equal = Some(look.part("equal")).filter(|on| fields.iter().any(|it| it.part("0") == on.part("0")));
+        let is_col = |on: &&Json| on.str("0") == _ID || fields.iter().any(|it| it.part("0") == on.part("0"));
+        let equal = Some(look.part("equal")).filter(is_col);
         let scan = fields.iter().filter(|it| it.str("2") != _HIDDEN).map(|it| it.part("0").clone());
         if !page.is_true() {
                 return Json::Null;
@@ -42,7 +45,7 @@ pub(crate) fn want_of(snap: &Snap) -> Json {
                 ("first", _MOST.min(snap.num("wide") + _SPARE).into()),
                 ("cols", if is_known { _cols(snap) } else { Json::Null }),
                 ("scan", scan.collect::<Vec<Json>>().into()),
-                ("by", by.map_or("_id".into(), |it| it.part("0").clone())),
+                ("by", by.map_or(_ID.into(), |it| it.part("0").clone())),
                 ("desc", look.part("desc").clone()),
                 ("num", by.is_some_and(|it| it.str("2") == "number").into()),
                 ("equal", equal.cloned().unwrap_or_default()),

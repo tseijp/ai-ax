@@ -4,6 +4,9 @@ version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
+[package.metadata]
+wasm = "packages/declarative/client/packages/declarative/r2/packages/procedural/share/src/r2.wasm"
+
 [dependencies]
 ai-ax-client-share = { path = "../../../../../procedural/share" }
 

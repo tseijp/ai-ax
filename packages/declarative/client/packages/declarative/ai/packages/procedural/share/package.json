@@ -4,9 +4,9 @@
         "exports": "./src/index.ts",
         "imports": {
                 "#client-ai": {
-                        "workerd": "./src/rust/ai.wasm",
-                        "browser": "./src/rust/web.ts",
-                        "default": "./src/rust/node.ts"
+                        "workerd": "./src/ai.wasm",
+                        "browser": "./src/web.ts",
+                        "default": "./src/node.ts"
                 }
         },
         "devDependencies": {}

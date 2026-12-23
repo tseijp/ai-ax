@@ -72,6 +72,7 @@ export const createExecutor = (input: NodeInput) => {
                 snap: _tree.snap,
                 subscribe: _tree.subscribe,
                 peers: _tree.peers,
+                leave: _tree.leave,
                 debug: _pump.debug,
                 trace: _pump.trace,
                 close() {
