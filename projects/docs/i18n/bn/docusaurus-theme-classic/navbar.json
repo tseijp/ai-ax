@@ -4,7 +4,7 @@
     "description": "The title in the navbar"
   },
   "item.label.Log in": {
-    "message": "লগ ইন",
+    "message": "প্রবেশ করুন",
     "description": "Navbar item with label Log in"
   }
 }

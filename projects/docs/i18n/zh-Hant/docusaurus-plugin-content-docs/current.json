@@ -1,30 +1,30 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "下一版",
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
-    "message": "Folder",
+    "message": "資料夾",
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "Designer",
+    "message": "文宣",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "Planner",
+    "message": "行程表",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "Player",
+    "message": "播放器",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "Recorder",
+    "message": "紀錄簿",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "Reporter",
+    "message": "報告",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

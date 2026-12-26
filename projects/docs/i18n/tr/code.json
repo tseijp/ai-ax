@@ -1,24 +1,24 @@
 {
   "ax.back": {
-    "message": "Özgün boyuta dön"
+    "message": "Normal boyuta dön"
   },
   "ax.free": {
     "message": "1000 MB'a kadar ücretsiz"
   },
   "ax.login": {
-    "message": "Oturum aç"
+    "message": "Giriş yap"
   },
   "ax.bar.open": {
-    "message": "Menüyü aç"
+    "message": "Soldaki menüyü göster"
   },
   "ax.bar.shut": {
-    "message": "Menüyü kapat"
+    "message": "Soldaki menüyü gizle"
   },
   "ax.bar.upgrade": {
-    "message": "Yükselt"
+    "message": "Daha fazla yer al"
   },
   "ax.bar.store": {
-    "message": "DEPOLAMA"
+    "message": "KULLANILAN YER"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Diller",
@@ -31,118 +31,118 @@
     "message": "Dil ara"
   },
   "ax.lang.none": {
-    "message": "Eşleşen dil yok"
+    "message": "Böyle bir dil bulunamadı"
   },
   "ax.lost.title": {
     "message": "Bu sayfa bulunamadı"
   },
   "ax.lost.text": {
-    "message": "Sayfa taşınmış veya adres yanlış olabilir. Ana sayfadan aramayı deneyin."
+    "message": "Sayfa başka yere taşınmış veya adres yanlış yazılmış olabilir. Ana sayfaya dönüp oradan aramayı deneyin."
   },
   "ax.lost.home": {
     "message": "Ana sayfaya dön"
   },
   "theme.ErrorPageContent.title": {
-    "message": "Bu sayfa çöktü.",
+    "message": "Bu sayfada bir hata oluştu.",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Sayfa başına dön",
+    "message": "Sayfanın başına dön",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Arşiv",
+    "message": "Eski yazılar",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Arşiv",
+    "message": "Eski yazılar",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Blog gönderi sayfası navigasyonu",
+    "message": "Blog sayfaları arasında geçiş",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Yeni Girdiler",
+    "message": "Daha yeni yazılar",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Eski Girdiler",
+    "message": "Daha eski yazılar",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Blog gönderi sayfası navigasyonu",
+    "message": "Blog yazıları arasında geçiş",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Daha Yeni Gönderi",
+    "message": "Daha yeni yazı",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "Daha Eski Gönderi",
+    "message": "Daha eski yazı",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "Tüm Etiketleri Görüntüle",
+    "message": "Bütün etiketleri göster",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "cihazınızın ayarı",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "Aydınlık mod",
+    "message": "açık renkler",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "Karanlık mod",
+    "message": "koyu renkler",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Karanlık ve aydınlık mod arasında geçiş yapın (şu anda {mode})",
+    "message": "Koyu ve açık renkler arasında geçiş yap (şu anda: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Gezinti yolu",
+    "message": "Bulunduğunuz yer",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Dokümanlar sayfası",
+    "message": "Yardım sayfaları arasında geçiş",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
-    "message": "Önceki",
+    "message": "Önceki sayfa",
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "Sonraki",
+    "message": "Sonraki sayfa",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "Bir doküman etiketlendi|{count} doküman etiketlendi",
+    "message": "{count} sayfa|{count} sayfa",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "\"{tagName}\" ile etiketlenmiş {nDocsTagged}",
+    "message": "“{tagName}” etiketli {nDocsTagged}",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
-    "message": "Versiyon: {versionLabel}"
+    "message": "Sürüm: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "Bu, {siteTitle} {versionLabel} sürümü için yayınlanmamış dokümantasyondur.",
+    "message": "Bunlar, {siteTitle} {versionLabel} için hazırlanan ve henüz yayımlanmamış yardım sayfalarıdır.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "Bu, {siteTitle} {versionLabel} dokümantasyonudur ve bakımı sonlanmıştır.",
+    "message": "Bunlar, {siteTitle} {versionLabel} için hazırlanmış eski yardım sayfalarıdır ve artık yenilenmiyor.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "Güncel belgeler için bkz. {latestVersionLink} ({versionLabel}).",
+    "message": "En yeni bilgiler burada: {latestVersionLink} ({versionLabel}).",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "en son sürüm",
+    "message": "en yeni sürüm",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
@@ -150,7 +150,7 @@
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "{heading} doğrudan bağlantı",
+    "message": "“{heading}” başlığının bağlantısı",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
@@ -162,15 +162,15 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "En son {atDate} {byUser} güncellendi",
+    "message": "En son{atDate}{byUser} değiştirildi",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
-    "message": "Sayfa Bulunamadı",
+    "message": "Sayfa bulunamadı",
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versiyonlar",
+    "message": "Sürümler",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
@@ -178,7 +178,7 @@
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
-    "message": "uyarı",
+    "message": "dikkat",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
@@ -206,19 +206,19 @@
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Blog son gönderiler navigasyonu",
+    "message": "Son blog yazıları",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Kenar çubuğu kategorisini genişlet '{label}'",
+    "message": "“{label}” başlığının içindekileri göster",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Kenar çubuğu kategorisini daralt '{label}'",
+    "message": "“{label}” başlığının içindekileri gizle",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(opens in new tab)",
+    "message": "(yeni sekmede açılır)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
@@ -226,11 +226,11 @@
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "Aradığınız şeyi bulamadık.",
+    "message": "Aradığınız sayfayı bulamadık.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Lütfen sizi orijinal URL'ye yönlendiren sitenin sahibiyle iletişime geçin ve bağlantısının bozuk olduğunu bildirin.",
+    "message": "Sizi buraya getiren sitenin sahibine, verdiği bağlantının çalışmadığını haber verin.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
@@ -238,15 +238,15 @@
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
-    "message": "Daha Fazla",
+    "message": "Devamını oku",
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "{title} hakkında daha fazla bilgi edinin",
+    "message": "“{title}” yazısının devamını oku",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "{readingTime} dakikalık okuma|{readingTime} dakikalık okuma",
+    "message": "{readingTime} dakikada okunur|{readingTime} dakikada okunur",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
@@ -258,11 +258,11 @@
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Kodu panoya kopyala",
+    "message": "Kodu kopyala",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Kelime kaydırmayı aç/kapat",
+    "message": "Uzun satırları alt satıra bölmeyi aç veya kapat",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
@@ -270,23 +270,23 @@
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Kenar çubuğunu daralt",
+    "message": "Soldaki menüyü gizle",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Kenar çubuğunu daralt",
+    "message": "Soldaki menüyü gizle",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "Belgeler kenar çubuğu",
+    "message": "Yardım sayfalarının menüsü",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Gezinme çubuğunu kapat",
+    "message": "Menüyü kapat",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "Gezinme çubuğunu aç/kapat",
+    "message": "Menüyü aç veya kapat",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
@@ -294,27 +294,27 @@
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "Listeyi aç",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "Listeyi kapat",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Kenar çubuğunu genişlet",
+    "message": "Soldaki menüyü göster",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Kenar çubuğunu genişlet",
+    "message": "Soldaki menüyü göster",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "Bir gönderi|{count} gönderi",
+    "message": "{count} yazı|{count} yazı",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "\"{tagName}\" ile etiketlenmiş {nPosts}",
+    "message": "“{tagName}” etiketli {nPosts}",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -326,19 +326,19 @@
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "Tüm Yazarları Görüntüle",
+    "message": "Bütün yazarları göster",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "Bu yazar henüz herhangi bir yazı yazmadı.",
+    "message": "Bu yazarın henüz bir yazısı yok.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Listelenmeyen sayfa",
+    "message": "Listede görünmeyen sayfa",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "Bu sayfa listelenmemiş. Arama motorları dizine eklemez ve yalnızca doğrudan bağlantısı olan kullanıcılar buna erişebilir.",
+    "message": "Bu sayfa listelerde görünmez, internet aramalarında da çıkmaz. Yalnızca bağlantısını bilenler açabilir.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
@@ -346,19 +346,19 @@
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "Bu sayfa bir taslaktır. Sadece dev'de görünür olacak ve üretim yapısından hariç tutulacaktır.",
+    "message": "Bu sayfa henüz taslak. Onu yalnızca siteyi hazırlayanlar görür, yayımlanan sitede yer almaz.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 öğe|{count} öğe",
+    "message": "{count} sayfa|{count} sayfa",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Tekrar deneyin",
+    "message": "Yeniden dene",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "Ana içeriğe geç",
+    "message": "Doğrudan sayfanın içeriğine geç",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {

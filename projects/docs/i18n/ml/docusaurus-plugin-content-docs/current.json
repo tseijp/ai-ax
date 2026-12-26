@@ -1,30 +1,30 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "അടുത്തത്",
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
-    "message": "ഫോൾഡർ",
+    "message": "ഫയൽപ്പെട്ടി",
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "ഡിസൈനർ",
+    "message": "നോട്ടീസ്",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "പ്ലാനർ",
+    "message": "കലണ്ടർ",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "പ്ലേയർ",
+    "message": "പാട്ടുപെട്ടി",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "റെക്കോർഡർ",
+    "message": "കുറിപ്പുപുസ്തകം",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "റിപ്പോർട്ടർ",
+    "message": "റിപ്പോർട്ട്",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

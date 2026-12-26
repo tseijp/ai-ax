@@ -1,6 +1,6 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "最新版",
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
@@ -8,23 +8,23 @@
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "设计器",
+    "message": "图文设计",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "规划器",
+    "message": "日程本",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "播放器",
+    "message": "音乐盒",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "记录器",
+    "message": "记录本",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "报告器",
+    "message": "报告册",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

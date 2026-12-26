@@ -1,6 +1,6 @@
 {
   "ax.back": {
-    "message": "Terug naar oorspronkelijke grootte"
+    "message": "Terug naar normale grootte"
   },
   "ax.free": {
     "message": "Gratis tot 1000 MB"
@@ -19,7 +19,7 @@
     "message": "Taal zoeken"
   },
   "ax.lang.none": {
-    "message": "Geen taal gevonden"
+    "message": "Deze taal is niet gevonden"
   },
   "ax.bar.open": {
     "message": "Menu openen"
@@ -28,38 +28,38 @@
     "message": "Menu sluiten"
   },
   "ax.bar.upgrade": {
-    "message": "Upgraden"
+    "message": "Meer opslagruimte"
   },
   "ax.bar.store": {
-    "message": "OPSLAG"
+    "message": "OPSLAGRUIMTE"
   },
   "ax.lost.title": {
     "message": "Deze pagina is niet gevonden"
   },
   "ax.lost.text": {
-    "message": "Misschien is de pagina verplaatst of klopt het adres niet. Zoek verder vanaf de startpagina."
+    "message": "Misschien is de pagina verplaatst of klopt het internetadres niet. Zoek verder vanaf de startpagina."
   },
   "ax.lost.home": {
     "message": "Terug naar de startpagina"
   },
   "theme.ErrorPageContent.title": {
-    "message": "Deze pagina is gecrasht.",
+    "message": "Er ging iets mis op deze pagina",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Scroll naar boven",
+    "message": "Terug naar boven",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Paginanavigatie blog",
+    "message": "Meer pagina's met berichten",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Nieuwere items",
+    "message": "Nieuwere berichten",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Oudere items",
+    "message": "Oudere berichten",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.archive.title": {
@@ -71,7 +71,7 @@
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Paginanavigatie blog",
+    "message": "Meer berichten",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
@@ -83,31 +83,31 @@
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "Laat alle tags zien",
+    "message": "Alle onderwerpen bekijken",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "zoals op je apparaat",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "lichte modus",
+    "message": "licht",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "donkere modus",
+    "message": "donker",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Schakel tussen donkere en lichte modus (momenteel {mode})",
+    "message": "Wisselen tussen een lichte en een donkere achtergrond (nu: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Broodkruimels",
+    "message": "Hier ben je nu",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Documentatie pagina",
+    "message": "Meer hulppagina's",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
@@ -119,38 +119,38 @@
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "Een artikel getagd|{count} artikelen getagd",
+    "message": "Eén pagina|{count} pagina's",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} met \"{tagName}\"",
+    "message": "{nDocsTagged} over ‘{tagName}’",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
     "message": "Versie: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "Dit is nog niet uitgegeven documentatie voor {siteTitle}, versie {versionLabel}",
+    "message": "Deze uitleg over {siteTitle} {versionLabel} is nog niet klaar.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "Dit is de documentatie voor {siteTitle} {versionLabel}, welke niet langer actief wordt onderhouden.",
+    "message": "Deze uitleg over {siteTitle} {versionLabel} wordt niet meer bijgewerkt.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "Voor de huidige documentatie, zie de {latestVersionLink} ({versionLabel}).",
+    "message": "Bekijk liever de {latestVersionLink} ({versionLabel}).",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "laatste versie",
+    "message": "nieuwste versie",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.headingLinkTitle": {
-    "message": "Direct link naar {heading}",
+    "message": "Link naar {heading}",
     "description": "Title for link to heading"
   },
   "theme.common.editThisPage": {
-    "message": "Bewerk deze pagina",
+    "message": "Deze pagina aanpassen",
     "description": "The link label to edit the current page"
   },
   "theme.lastUpdated.atDate": {
@@ -162,11 +162,11 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Laatst bijgewerkt{atDate}{byUser}",
+    "message": "Laatst gewijzigd{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
-    "message": "Pagina niet gevonden",
+    "message": "Deze pagina is niet gevonden",
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
@@ -174,7 +174,7 @@
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tags:",
+    "message": "Onderwerpen:",
     "description": "The label alongside a tag list"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
@@ -182,7 +182,7 @@
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.admonition.caution": {
-    "message": "pas op",
+    "message": "let op",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
@@ -190,11 +190,11 @@
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "goed om te weten",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "notitie",
+    "message": "opmerking",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
@@ -206,31 +206,31 @@
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Navigatie recente blogitems",
+    "message": "Nieuwste berichten",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Categorie zijbalk uitklappen '{label}'",
+    "message": "‘{label}’ uitklappen in het menu",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Categorie zijbalk inklappen '{label}'",
+    "message": "‘{label}’ inklappen in het menu",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(opens in new tab)",
+    "message": "(opent in een nieuw tabblad)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "Main",
+    "message": "Hoofdmenu",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "We kunnen niet vinden waar je naar op zoek bent.",
+    "message": "We kunnen niet vinden wat je zoekt.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Neem contact op met de eigenaar van de website die naar de originele URL heeft geleid en laat weten dat de link niet meer werkt.",
+    "message": "Kwam je hier via een link op een andere website? Laat de eigenaar van die website dan weten dat de link niet meer werkt.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
@@ -246,11 +246,11 @@
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "Een minuut leestijd|{readingTime} minuten leestijd",
+    "message": "Eén minuut lezen|{readingTime} minuten lezen",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
-    "message": "Kopieer",
+    "message": "Kopiëren",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
@@ -258,31 +258,31 @@
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Kopieer code naar klembord",
+    "message": "Code kopiëren",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Tekstterugloop in-/uitschakelen",
+    "message": "Lange regels wel of niet afbreken",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Homepagina",
+    "message": "Startpagina",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Zijbalk inklappen",
+    "message": "Menu links verbergen",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Zijbalk inklappen",
+    "message": "Menu links verbergen",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "Docs zijbalk",
+    "message": "Menu van de hulppagina's",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Sluit navigatiebalk",
+    "message": "Menu sluiten",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
@@ -290,31 +290,31 @@
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "Navigatiebalk schakelen",
+    "message": "Menu openen of sluiten",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "Lijst uitklappen",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "Lijst inklappen",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Zijbalk uitklappen",
+    "message": "Menu links tonen",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Zijbalk uitklappen",
+    "message": "Menu links tonen",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "Een bericht|{count} berichten",
+    "message": "Eén bericht|{count} berichten",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} getagd met \"{tagName}\"",
+    "message": "{nPosts} over ‘{tagName}’",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,47 +322,47 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Auteurs",
+    "message": "Schrijvers",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "Bekijk alle auteurs",
+    "message": "Alle schrijvers bekijken",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "Deze auteur heeft nog geen berichten geschreven.",
+    "message": "Deze schrijver heeft nog geen berichten geschreven.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Verborgen page",
+    "message": "Verborgen pagina",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "Deze pagina is verborgen. Zoekmachines indexeren deze niet en alleen gebruikers met een directe link kunnen deze openen.",
+    "message": "Deze pagina is verborgen. Je vindt hem niet met een zoekmachine. Alleen wie de link heeft, kan hem openen.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Concept pagina",
+    "message": "Kladversie",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "Deze pagina is een concept. Deze zal alleen zichtbaar zijn in de ontwikkelomgeving en uitgesloten worden van de productie build.",
+    "message": "Deze pagina is nog in het klad. Alleen de makers van de website zien hem. Hij komt niet op internet te staan.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 artikel|{count} artikelen",
+    "message": "1 pagina|{count} pagina's",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Probeer opnieuw",
+    "message": "Opnieuw proberen",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "Ga naar hoofdinhoud",
+    "message": "Direct naar de inhoud",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tags",
+    "message": "Onderwerpen",
     "description": "The title of the tag list page"
   }
 }
