@@ -15,9 +15,16 @@
                 "pub": "cd packages/declarative/core && npm publish",
                 "ls": "cd packages/declarative/core && npm publish --dry-run",
                 "mmd": "cd packages/declarative/core && npm run mmd",
-                "chore": "pnpx tsx packages/procedural/chore/src/cli.ts",
-                "pkg": "pnpx tsx packages/procedural/chore/src/cli.ts pkg .claude/skills/ai-ax/scripts/pkg.ts",
-                "skill": "pnpx tsx packages/procedural/chore/src/cli.ts docs .claude/skills/ai-ax/scripts/docs.ts"
+                "chore": "tsx packages/procedural/chore/src/cli.ts",
+                "pkg": "tsx packages/procedural/chore/src/cli.ts pkg .claude/skills/ai-ax/scripts/pkg.ts",
+                "skill": "tsx packages/procedural/chore/src/cli.ts docs .claude/skills/ai-ax/scripts/docs.ts",
+                "wasm": "cargo run -q --release --bin wasm",
+                "lint": "cargo fmt --all --check && cargo clippy -q --workspace --release -- -D warnings",
+                "dst": "cargo run -q --release -p ai-ax-chore-lite --bin dst -- 0 240 2 2",
+                "dst:demo": "pnpm run chore seed projects/demo/test/a.ts 0-99 40",
+                "dst:dbms": "pnpm run chore seed projects/dbms/test/table.ts 0-399 60",
+                "bench": "cargo run -q --release -p ai-ax-chore-lite --bin bench",
+                "all": "pnpm run wasm && pnpm run pkg && pnpm run lint && pnpm run dst && pnpm run dst:demo && pnpm run dst:dbms && pnpm run skill"
         },
         "workspaces": [
                 "packages/*",

@@ -1,0 +1,15 @@
+[package]
+name = "ai-ax-chore-gate"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-chore-gate-rule = { path = "packages/declarative/rule" }
+ai-ax-share-engine-port = { path = "../../../../share/packages/procedural/engine/packages/procedural/port" }
+
+[build-dependencies]
+ai-ax-chore-gate-rule = { path = "packages/declarative/rule" }
+
+[lints]
+workspace = true

@@ -1,6 +1,6 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "రాబోయేది",
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
@@ -8,23 +8,23 @@
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "డిజైనర్",
+    "message": "పోస్టర్",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "ప్లానర్",
+    "message": "డైరీ",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "ప్లేయర్",
+    "message": "పాటల పెట్టె",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "రికార్డర్",
+    "message": "నోటు పుస్తకం",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "రిపోర్టర్",
+    "message": "రిపోర్టు",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

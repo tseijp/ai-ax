@@ -1,12 +1,12 @@
 {
   "ax.back": {
-    "message": "Voltar ao tamanho original"
+    "message": "Voltar ao tamanho normal"
   },
   "ax.free": {
     "message": "Grátis até 1000 MB"
   },
   "ax.login": {
-    "message": "Fazer login"
+    "message": "Entrar"
   },
   "ax.bar.open": {
     "message": "Abrir o menu"
@@ -15,55 +15,55 @@
     "message": "Fechar o menu"
   },
   "ax.bar.upgrade": {
-    "message": "Fazer upgrade"
+    "message": "Aumentar o espaço"
   },
   "ax.bar.store": {
-    "message": "ARMAZENAMENTO"
+    "message": "ESPAÇO USADO"
   },
   "ax.lost.title": {
-    "message": "Esta página não foi encontrada"
+    "message": "Não encontramos esta página"
   },
   "ax.lost.text": {
-    "message": "Ela pode ter sido movida ou o endereço pode estar errado. Tente procurar a partir da página inicial."
+    "message": "Ela pode ter mudado de lugar, ou o endereço pode estar errado. Tente procurar a partir da página inicial."
   },
   "ax.lost.home": {
     "message": "Voltar à página inicial"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
-    "message": "Línguas",
+    "message": "Idiomas",
     "description": "The label for the mobile language switcher dropdown"
   },
   "ax.lang.title": {
-    "message": "Selecione um idioma"
+    "message": "Escolha o idioma"
   },
   "ax.lang.search": {
-    "message": "Pesquisar idioma"
+    "message": "Procurar idioma"
   },
   "ax.lang.none": {
     "message": "Nenhum idioma encontrado"
   },
   "theme.ErrorPageContent.title": {
-    "message": "Esta página deu erro.",
+    "message": "Esta página parou de funcionar.",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Voltar para o topo",
+    "message": "Voltar ao alto da página",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Arquivo",
+    "message": "Todas as publicações",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Arquivo",
+    "message": "Todas as publicações",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Navegação da página de listagem do blog",
+    "message": "Páginas da lista do blog",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Publicações mais recentes",
+    "message": "Publicações mais novas",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
@@ -71,11 +71,11 @@
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Navegação da página de publicação do blog",
+    "message": "Outras publicações do blog",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Publicação mais recente",
+    "message": "Publicação mais nova",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
@@ -83,31 +83,31 @@
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "Ver todas as etiquetas",
+    "message": "Ver todos os assuntos",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "modo do sistema",
+    "message": "cores do aparelho",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "modo claro",
+    "message": "cores claras",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "modo escuro",
+    "message": "cores escuras",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Mudar entre modo claro e escuro ({mode} está ativo)",
+    "message": "Trocar as cores da tela (agora: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Trilha",
+    "message": "Onde você está",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Páginas de documento",
+    "message": "Página anterior e página seguinte",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
@@ -115,30 +115,30 @@
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "Próxima",
+    "message": "Seguinte",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "Um documento marcado|{count} documentos marcados",
+    "message": "{count} página|{count} páginas",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} com \"{tagName}\"",
+    "message": "{nDocsTagged} sobre “{tagName}”",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
     "message": "Versão: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "Esta é uma documentação não lançada da versão {versionLabel} para {siteTitle}.",
+    "message": "Esta é a ajuda da versão {versionLabel} de {siteTitle}, que ainda não foi lançada.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "Esta é a documentação para {siteTitle} {versionLabel}, que não é mais mantida ativamente.",
+    "message": "Esta é a ajuda da versão {versionLabel} de {siteTitle}, que não é mais atualizada.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "Para a documentação atualizada, consulte a {latestVersionLink} ({versionLabel}).",
+    "message": "Para ver a ajuda atualizada, abra a {latestVersionLink} ({versionLabel}).",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
@@ -150,7 +150,7 @@
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "Link direto para {heading}",
+    "message": "Link para “{heading}”",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
@@ -162,7 +162,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Última atualização{atDate}{byUser}",
+    "message": "Última alteração{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
@@ -174,7 +174,7 @@
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Etiquetas:",
+    "message": "Assuntos:",
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
@@ -198,7 +198,7 @@
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "aviso",
+    "message": "atenção",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
@@ -206,31 +206,31 @@
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Navegação das publicações recentes do blog",
+    "message": "Publicações recentes do blog",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expandir a categoria '{label}'",
+    "message": "Mostrar o conteúdo de “{label}”",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Recolher a categoria '{label}'",
+    "message": "Esconder o conteúdo de “{label}”",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(opens in new tab)",
+    "message": "(abre em outra aba)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "Navegação principal",
+    "message": "Menu principal",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "Não foi possível encontrar o que você está procurando.",
+    "message": "Não encontramos o que você procurava.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Por favor, entre em contato com o dono do site que ligou você à URL original e informe que o link está quebrado.",
+    "message": "Se puder, avise quem cuida do site de onde você veio que este link não funciona mais.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
@@ -246,7 +246,7 @@
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "Um minuto para ler|{readingTime} min para ler",
+    "message": "{readingTime} minuto de leitura|{readingTime} minutos de leitura",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
@@ -258,63 +258,63 @@
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Copiar código para a área de transferência",
+    "message": "Copiar o código",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Alternar quebra de linha",
+    "message": "Dividir ou não as linhas compridas",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Página Inicial",
+    "message": "Página inicial",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Recolher painel lateral",
+    "message": "Esconder o menu à esquerda",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Recolher painel lateral",
+    "message": "Esconder o menu à esquerda",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "Painel lateral de documentos",
+    "message": "Menu das páginas",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Fechar painel de navegação",
+    "message": "Fechar o menu",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← Voltar para o menu principal",
+    "message": "← Voltar ao menu principal",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "Alternar painel de navegação",
+    "message": "Abrir ou fechar o menu",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expandir a seleção",
+    "message": "Mostrar as opções",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Recolher a seleção",
+    "message": "Esconder as opções",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Expandir painel lateral",
+    "message": "Mostrar o menu à esquerda",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Expandir painel lateral",
+    "message": "Mostrar o menu à esquerda",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "Uma publicação|{count} publicações",
+    "message": "{count} publicação|{count} publicações",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} com a etiqueta \"{tagName}\"",
+    "message": "{nPosts} sobre “{tagName}”",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,47 +322,47 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Autores",
+    "message": "Quem escreve",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "Ver todos os autores",
+    "message": "Ver todas as pessoas que escrevem",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "Este autor ainda não escreveu nenhuma publicação.",
+    "message": "Ainda não há publicações desta pessoa.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Página não listada",
+    "message": "Página fora da lista",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "Esta página não está listada. Mecanismos de busca não irão indexá-la, e somente usuários que possuam o link direto poderão acessá-la",
+    "message": "Esta página não aparece nos menus nem nos sites de busca. Só quem tem o link consegue abrir.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Página de rascunho",
+    "message": "Rascunho",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "Esta página é um rascunho. Ela estará visível apenas no desenvolvimento e será excluída da compilação de produção.",
+    "message": "Esta página é um rascunho. Só quem prepara o site consegue ver, e ela não vai aparecer no site publicado.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 item|{count} itens",
+    "message": "{count} item|{count} itens",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Tentar novamente",
+    "message": "Tentar de novo",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "Pular para o conteúdo principal",
+    "message": "Ir direto para o conteúdo",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Etiquetas",
+    "message": "Assuntos",
     "description": "The title of the tag list page"
   }
 }

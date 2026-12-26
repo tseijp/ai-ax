@@ -1,6 +1,6 @@
 import { YServer } from 'y-partyserver'
-import wasm from 'wa-sqlite/dist/wa-sqlite-async.wasm'
-import { createDB, r2Store } from 'ai-ax/server/db'
+import wasm from 'wa-sqlite/dist/wa-sqlite.wasm'
+import { createDB, r2Store, roomJournal } from 'ai-ax/server/db'
 import { clockOf } from 'ai-ax/share'
 
 const HIDDEN = '.ax'
@@ -9,7 +9,7 @@ export class DbServer extends YServer {
         static options = { hibernate: true }
         static callbackOptions = { debounceWait: 28125, debounceMaxWait: 56250 }
         declare env: any
-        db = createDB({ wasm, store: r2Store(this.env.BUCKET, `${HIDDEN}/${this.name}`), doc: this.document })
+        db = createDB({ wasm, store: r2Store(this.env.BUCKET, `${HIDDEN}/${this.name}`), doc: this.document, journal: roomJournal(this.ctx.storage) })
         async onStart() {
                 await super.onStart()
                 await this.db.run({ type: 'open' })

@@ -5,7 +5,6 @@
         "devDependencies": {
                 "@ai-ax/share": "workspace:*",
                 "@ai-ax/hono-compiler": "workspace:*",
-                "@ai-ax/hono-executor": "workspace:*",
-                "@ai-ax/hono-share": "workspace:*"
+                "@ai-ax/hono-executor": "workspace:*"
         }
 }

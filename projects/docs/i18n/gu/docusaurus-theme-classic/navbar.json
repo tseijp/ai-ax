@@ -1,10 +1,10 @@
 {
   "title": {
-    "message": "ફોલ્ડર",
+    "message": "ફાઇલ ફોલ્ડર",
     "description": "The title in the navbar"
   },
   "item.label.Log in": {
-    "message": "લૉગ ઇન કરો",
+    "message": "પ્રવેશ કરો",
     "description": "Navbar item with label Log in"
   }
 }

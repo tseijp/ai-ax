@@ -1,27 +1,33 @@
 import { YServer } from 'y-partyserver'
-import { TRUST, trustOf } from '@ai-ax/share'
+import { TREE, TRUST, trustOf } from '@ai-ax/share'
 
-const PUT = 4.5
+const _OPEN = 1
 
-const SECOND = 1.6
+const _PUT = 4.5
 
-const WAIT = Math.round((PUT / SECOND) * 1000)
+const _SECOND = 1.6
+
+const _WAIT = Math.round((_PUT / _SECOND) * 1000)
 
 export class Server extends YServer {
         static options = { hibernate: true }
-        static callbackOptions = { debounceWait: WAIT, debounceMaxWait: WAIT * 10 }
+        static callbackOptions = { debounceWait: _WAIT, debounceMaxWait: _WAIT * 10 }
         declare env: any
         declare ctx: any
         ai: any = null
         node: any = null
         ready: Promise<any> | null = null
+        isKept = true
         queue: Promise<any> = Promise.resolve()
         devices(): Record<string, (payload: any, node: any) => any> {
                 return {}
         }
+        live(): any[] {
+                return [...this.getConnections()].filter((it: any) => it.readyState === _OPEN)
+        }
         wire() {
                 if (this.node) return this.node
-                this.node = this.ai.node({ doc: this.document, side: 'server', id: `s:${this.name}` })
+                this.node = this.ai.node({ doc: this.document, side: 'server', id: `s:${this.name}`, isAlone: () => this.live().length === 0 })
                 Object.entries(this.devices()).forEach(([name, handler]) => this.node.attach(name, handler))
                 return this.node
         }
@@ -30,8 +36,23 @@ export class Server extends YServer {
                 this.queue = done.catch(() => {})
                 return done
         }
+        async keep() {
+                if (this.isKept) return
+                this.isKept = true
+                await this.wire().call('keep')
+        }
+        watch() {
+                this.document.getMap(TREE).observe(() => {
+                        if (this.isKept) this.line(() => this.keep()).catch(() => {})
+                        this.isKept = false
+                })
+        }
         call(name: string, input?: any) {
-                return this.line(() => this.wire().call(name, input))
+                return this.line(async () => {
+                        const out = await this.wire().call(name, input)
+                        await this.keep()
+                        return out
+                })
         }
         inner(name: string, input?: any): Promise<any> {
                 const allow: string[] = this.ai.settings.allow ?? []
@@ -50,13 +71,16 @@ export class Server extends YServer {
                 await (this.ready ??= super.onStart())
                 this.wire()
                 if (this.ai.layer().statements.open) await this.call('open')
+                if (this.ai.layer().statements.keep) this.watch()
         }
         async onSave() {
                 await this.flush()
         }
         async onClose(connection: any, code: number, reason: string, wasClean: boolean) {
                 await super.onClose(connection, code, reason, wasClean)
-                if ([...this.getConnections()].length === 0) await this.flush()
+                const live = this.live()
+                if (!live.some((it) => it.id === connection.id)) this.node?.leave(connection.id)
+                if (live.length === 0) await this.flush()
         }
         async onRequest(request: Request): Promise<Response> {
                 if (request.method !== 'POST') return new Response('Not Found', { status: 404 })
@@ -70,3 +94,5 @@ export class Server extends YServer {
 }
 
 export { configure } from '@ai-ax/share'
+
+export { createBook } from './book.ts'

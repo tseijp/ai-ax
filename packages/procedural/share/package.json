@@ -2,5 +2,8 @@
         "name": "@ai-ax/share",
         "type": "module",
         "exports": "./src/index.ts",
-        "devDependencies": {}
+        "devDependencies": {
+                "@ai-ax/share-engine": "workspace:*",
+                "@ai-ax/share-view": "workspace:*"
+        }
 }

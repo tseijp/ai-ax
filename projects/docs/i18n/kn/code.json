@@ -1,320 +1,320 @@
 {
   "ax.back": {
-    "message": "ಮೂಲ ಅಳತೆಗೆ ಹಿಂತಿರುಗಿ"
+    "message": "ಮೊದಲಿನ ಅಳತೆಗೆ ತನ್ನಿ"
   },
   "ax.free": {
     "message": "1000 MB ವರೆಗೆ ಉಚಿತ"
   },
   "ax.login": {
-    "message": "ಲಾಗಿನ್"
+    "message": "ಲಾಗಿನ್ ಆಗಿ"
   },
   "ax.bar.open": {
-    "message": "ಮೆನು ತೆರೆಯಿರಿ"
+    "message": "ಪಟ್ಟಿ ತೆರೆಯಿರಿ"
   },
   "ax.bar.shut": {
-    "message": "ಮೆನು ಮುಚ್ಚಿ"
+    "message": "ಪಟ್ಟಿ ಮುಚ್ಚಿ"
   },
   "ax.bar.upgrade": {
-    "message": "ಅಪ್‌ಗ್ರೇಡ್"
+    "message": "ಹೆಚ್ಚು ಜಾಗ ಪಡೆಯಿರಿ"
   },
   "ax.bar.store": {
-    "message": "ಸ್ಟೋರೇಜ್"
+    "message": "ಫೈಲುಗಳಿಗೆ ಇರುವ ಜಾಗ"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "ಭಾಷೆಗಳು",
     "description": "The label for the mobile language switcher dropdown"
   },
   "ax.lang.title": {
-    "message": "ಭಾಷೆ ಆರಿಸಿ"
+    "message": "ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ"
   },
   "ax.lang.search": {
     "message": "ಭಾಷೆ ಹುಡುಕಿ"
   },
   "ax.lang.none": {
-    "message": "ಹೊಂದುವ ಭಾಷೆ ಯಾವುದೂ ಇಲ್ಲ"
+    "message": "ಆ ಹೆಸರಿನ ಭಾಷೆ ಇಲ್ಲಿಲ್ಲ"
   },
   "ax.lost.title": {
     "message": "ಈ ಪುಟ ಸಿಗಲಿಲ್ಲ"
   },
   "ax.lost.text": {
-    "message": "ಇದನ್ನು ಬೇರೆ ಕಡೆಗೆ ಸರಿಸಿರಬಹುದು ಅಥವಾ ವಿಳಾಸ ತಪ್ಪಾಗಿರಬಹುದು. ಮೊದಲ ಪುಟದಿಂದ ಹುಡುಕಿ ನೋಡಿ."
+    "message": "ಪುಟ ಬೇರೆ ಕಡೆಗೆ ಹೋಗಿರಬಹುದು, ಅಥವಾ ವಿಳಾಸ ತಪ್ಪಾಗಿರಬಹುದು. ಮೊದಲ ಪುಟಕ್ಕೆ ಹೋಗಿ ಅಲ್ಲಿಂದ ಹುಡುಕಿ ನೋಡಿ."
   },
   "ax.lost.home": {
-    "message": "ಮೊದಲ ಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+    "message": "ಮೊದಲ ಪುಟಕ್ಕೆ ಹೋಗಿ"
   },
   "theme.ErrorPageContent.title": {
-    "message": "This page crashed.",
+    "message": "ಈ ಪುಟದಲ್ಲಿ ಏನೋ ತೊಂದರೆ ಆಗಿದೆ",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Scroll back to top",
+    "message": "ಪುಟದ ಮೇಲಕ್ಕೆ ಹೋಗಿ",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Archive",
+    "message": "ಹಳೆಯ ಬರಹಗಳು",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Archive",
+    "message": "ಹಳೆಯ ಬರಹಗಳು",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Blog list page navigation",
+    "message": "ಬರಹಗಳ ಪಟ್ಟಿಯ ಬೇರೆ ಪುಟಗಳು",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Newer entries",
+    "message": "ಹೊಸ ಬರಹಗಳು",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Older entries",
+    "message": "ಹಳೆಯ ಬರಹಗಳು",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Blog post page navigation",
+    "message": "ಹಿಂದಿನ ಮತ್ತು ಮುಂದಿನ ಬರಹ",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Newer post",
+    "message": "ಇದಕ್ಕಿಂತ ಹೊಸ ಬರಹ",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "Older post",
+    "message": "ಇದಕ್ಕಿಂತ ಹಳೆಯ ಬರಹ",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "View all tags",
+    "message": "ಎಲ್ಲ ವಿಷಯಗಳನ್ನು ನೋಡಿ",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "ನಿಮ್ಮ ಫೋನ್ ಅಥವಾ ಕಂಪ್ಯೂಟರಿನಲ್ಲಿ ಇರುವಂತೆ",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "light mode",
+    "message": "ತಿಳಿ ಬಣ್ಣ",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "dark mode",
+    "message": "ಕಡು ಬಣ್ಣ",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Switch between dark and light mode (currently {mode})",
+    "message": "ತಿಳಿ ಬಣ್ಣ ಅಥವಾ ಕಡು ಬಣ್ಣಕ್ಕೆ ಬದಲಿಸಿ (ಈಗ ಇರುವುದು: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Breadcrumbs",
+    "message": "ನೀವು ಈಗ ಇರುವ ಜಾಗ",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Docs pages",
+    "message": "ಹಿಂದಿನ ಮತ್ತು ಮುಂದಿನ ಪುಟ",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
-    "message": "Previous",
+    "message": "ಹಿಂದಿನ ಪುಟ",
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "Next",
+    "message": "ಮುಂದಿನ ಪುಟ",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "One doc tagged|{count} docs tagged",
+    "message": "{count} ಪುಟ",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} with \"{tagName}\"",
+    "message": "“{tagName}” ಬಗ್ಗೆ {nDocsTagged}",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
-    "message": "Version: {versionLabel}"
+    "message": "ಆವೃತ್ತಿ: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "This is unreleased documentation for {siteTitle} {versionLabel} version.",
+    "message": "ಇದು {siteTitle} {versionLabel} ಬಗೆಗಿನ ಸಹಾಯದ ಪುಟ. ಆ ಆವೃತ್ತಿ ಇನ್ನೂ ಬಳಕೆಗೆ ಬಂದಿಲ್ಲ.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "This is documentation for {siteTitle} {versionLabel}, which is no longer actively maintained.",
+    "message": "ಇದು {siteTitle} {versionLabel} ಬಗೆಗಿನ ಹಳೆಯ ಸಹಾಯದ ಪುಟ. ಇದನ್ನು ಈಗ ತಿದ್ದುತ್ತಿಲ್ಲ.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "For up-to-date documentation, see the {latestVersionLink} ({versionLabel}).",
+    "message": "ಹೊಸ ಮಾಹಿತಿಗೆ {latestVersionLink} ({versionLabel}) ನೋಡಿ.",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "latest version",
+    "message": "ಎಲ್ಲಕ್ಕಿಂತ ಹೊಸ ಆವೃತ್ತಿ",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "Edit this page",
+    "message": "ಈ ಪುಟವನ್ನು ತಿದ್ದಿ",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "{heading} ಗೆ ನೇರ ಲಿಂಕ್",
+    "message": "“{heading}” ಇರುವ ಜಾಗಕ್ಕೆ ಲಿಂಕ್",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
-    "message": " on {date}",
+    "message": ": {date}",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": " by {user}",
+    "message": " ({user})",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Last updated{atDate}{byUser}",
+    "message": "ಕೊನೆಯ ಬದಲಾವಣೆ{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versions",
+    "message": "ಆವೃತ್ತಿಗಳು",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.NotFound.title": {
-    "message": "Page Not Found",
+    "message": "ಈ ಪುಟ ಸಿಗಲಿಲ್ಲ",
     "description": "The title of the 404 page"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tags:",
+    "message": "ವಿಷಯಗಳು:",
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
-    "message": "caution",
+    "message": "ಜಾಗ್ರತೆ",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
-    "message": "danger",
+    "message": "ಅಪಾಯ",
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "ಮಾಹಿತಿ",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "note",
+    "message": "ಗಮನಿಸಿ",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
-    "message": "tip",
+    "message": "ಸಲಹೆ",
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "warning",
+    "message": "ಎಚ್ಚರಿಕೆ",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
-    "message": "Close",
+    "message": "ಮುಚ್ಚಿ",
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Blog recent posts navigation",
+    "message": "ಇತ್ತೀಚಿನ ಬರಹಗಳ ಪಟ್ಟಿ",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expand sidebar category '{label}'",
+    "message": "“{label}” ಒಳಗಿನ ಪಟ್ಟಿ ತೆರೆಯಿರಿ",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Collapse sidebar category '{label}'",
+    "message": "“{label}” ಒಳಗಿನ ಪಟ್ಟಿ ಮುಚ್ಚಿ",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)",
+    "message": "(ಹೊಸ ಪುಟದಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "ಮುಖ್ಯ ಮೆನು",
+    "message": "ಮುಖ್ಯ ಪಟ್ಟಿ",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "We could not find what you were looking for.",
+    "message": "ನೀವು ಹುಡುಕುತ್ತಿರುವುದು ಇಲ್ಲಿ ಸಿಗಲಿಲ್ಲ.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Please contact the owner of the site that linked you to the original URL and let them know their link is broken.",
+    "message": "ಯಾವ ವೆಬ್‌ಸೈಟಿನ ಲಿಂಕ್ ಒತ್ತಿ ಇಲ್ಲಿಗೆ ಬಂದಿರೋ, ಅದನ್ನು ನಡೆಸುವವರಿಗೆ “ಈ ಲಿಂಕ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ” ಎಂದು ತಿಳಿಸಿ.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "On this page",
+    "message": "ಈ ಪುಟದಲ್ಲಿ ಏನೇನಿದೆ",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
-    "message": "Read more",
+    "message": "ಮುಂದೆ ಓದಿ",
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "Read more about {title}",
+    "message": "“{title}” ಪೂರ್ತಿ ಓದಿ",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "One min read|{readingTime} min read",
+    "message": "ಓದಲು {readingTime} ನಿಮಿಷ ಸಾಕು",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
-    "message": "Copy",
+    "message": "ಕಾಪಿ ಮಾಡಿ",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
-    "message": "Copied",
+    "message": "ಕಾಪಿ ಆಯಿತು",
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Copy code to clipboard",
+    "message": "ಈ ಬರಹವನ್ನು ಕಾಪಿ ಮಾಡಿ",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Toggle word wrap",
+    "message": "ಉದ್ದ ಸಾಲುಗಳನ್ನು ಮಡಚಿ ತೋರಿಸಿ",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Home page",
+    "message": "ಮೊದಲ ಪುಟ",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Collapse sidebar",
+    "message": "ಎಡಗಡೆಯ ಪಟ್ಟಿ ಮುಚ್ಚಿ",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Collapse sidebar",
+    "message": "ಎಡಗಡೆಯ ಪಟ್ಟಿ ಮುಚ್ಚಿ",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "ಪಕ್ಕದ ಮೆನು",
+    "message": "ಎಡಗಡೆಯ ಪಟ್ಟಿ",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Close navigation bar",
+    "message": "ಪಟ್ಟಿ ಮುಚ್ಚಿ",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "ಮೆನು ತೆರೆಯಿರಿ ಅಥವಾ ಮುಚ್ಚಿ",
+    "message": "ಪಟ್ಟಿ ತೆರೆಯಿರಿ ಅಥವಾ ಮುಚ್ಚಿ",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← Back to main menu",
+    "message": "← ಮುಖ್ಯ ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "ಪಟ್ಟಿ ತೆರೆಯಿರಿ",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "ಪಟ್ಟಿ ಮುಚ್ಚಿ",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Expand sidebar",
+    "message": "ಎಡಗಡೆಯ ಪಟ್ಟಿ ತೋರಿಸಿ",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Expand sidebar",
+    "message": "ಎಡಗಡೆಯ ಪಟ್ಟಿ ತೋರಿಸಿ",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "One post|{count} posts",
+    "message": "{count} ಬರಹ",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} tagged with \"{tagName}\"",
+    "message": "“{tagName}” ಬಗ್ಗೆ {nPosts}",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,47 +322,47 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Authors",
+    "message": "ಬರೆದವರು",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "View all authors",
+    "message": "ಬರೆದವರೆಲ್ಲರ ಪಟ್ಟಿ ನೋಡಿ",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "This author has not written any posts yet.",
+    "message": "ಇವರು ಇನ್ನೂ ಏನನ್ನೂ ಬರೆದಿಲ್ಲ.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Unlisted page",
+    "message": "ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದ ಪುಟ",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
+    "message": "ಈ ಪುಟ ಯಾವ ಪಟ್ಟಿಯಲ್ಲೂ ಇಲ್ಲ, ಹುಡುಕಿದರೂ ಸಿಗುವುದಿಲ್ಲ. ಇದರ ಲಿಂಕ್ ಇರುವವರು ಮಾತ್ರ ನೋಡಬಹುದು.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Draft page",
+    "message": "ಇನ್ನೂ ಬರೆದು ಮುಗಿಯದ ಪುಟ",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "message": "ಈ ಪುಟವನ್ನು ಇನ್ನೂ ಬರೆಯುತ್ತಿದ್ದಾರೆ. ಇದು ತಯಾರಿಸುವವರಿಗೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ, ಉಳಿದವರಿಗೆ ಕಾಣುವುದಿಲ್ಲ.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 item|{count} items",
+    "message": "{count} ಪುಟ",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Try again",
+    "message": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ",
+    "message": "ಮುಖ್ಯ ಬರಹಕ್ಕೆ ಹೋಗಿ",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tags",
+    "message": "ವಿಷಯಗಳು",
     "description": "The title of the tag list page"
   }
 }

@@ -2,10 +2,15 @@
         "name": "@ai-ax/hono-executor",
         "type": "module",
         "exports": "./src/index.tsx",
+        "imports": {
+                "#hono-executor.wasm": {
+                        "workerd": "./src/step.wasm",
+                        "default": "./src/node.ts"
+                }
+        },
         "devDependencies": {
-                "@ai-ax/hono-share": "workspace:*",
+                "@ai-ax/share": "workspace:*",
                 "@ai-ax/hono-executor-auth": "workspace:*",
-                "@ai-ax/hono-executor-relay": "workspace:*",
-                "@ai-ax/hono-executor-share": "workspace:*"
+                "@ai-ax/hono-executor-relay": "workspace:*"
         }
 }

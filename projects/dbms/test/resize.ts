@@ -5,9 +5,8 @@ import { createGrid } from 'ai-ax/client/db'
 import { createDB, memStore } from 'ai-ax/server/db'
 import { clockOf, reached } from 'ai-ax/share'
 import { test } from 'ai-ax/test'
-import { widthsOf } from '@ai-ax/client-db-share'
 
-const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite-async.wasm')))
+const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite.wasm')))
 const t = test({}).start({ send: () => null, title: '操作の返事と view の更新がどちらの順で届いても、列の幅は 1 回で変わる' })
 const pause = (ms: number) => t.pause(ms)
 
@@ -34,7 +33,7 @@ const widths = async (wrap: typeof waiting, link: number, reply: number) => {
         await db.run({ type: 'open' })
         await db.run({ type: 'import', page: 'p', names: ['a', 'b'], rows: [['1', '2']] })
         const grid = createGrid({ doc: near, id: 'me', send: wrap(near, post) })
-        const shown = () => widthsOf(grid.snap())[0]
+        const shown = () => grid.snap().lefts[1]
         await pause(300)
         seen.push(shown())
         grid.subscribe(() => void (seen[seen.length - 1] !== shown() && seen.push(shown())))

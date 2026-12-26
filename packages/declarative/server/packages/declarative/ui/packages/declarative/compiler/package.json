@@ -1,0 +1,14 @@
+{
+        "name": "@ai-ax/server-ui-compiler",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "imports": {
+                "#server-ui-compiler.wasm": {
+                        "workerd": "./src/pass.wasm",
+                        "default": "./src/node.ts"
+                }
+        },
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*"
+        }
+}

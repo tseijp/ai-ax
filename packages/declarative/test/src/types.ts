@@ -1,0 +1,17 @@
+export interface Kit {
+        name: string
+        bucket: any
+        now: () => number
+        hash: (value: any) => string
+        pause: (ms: number) => Promise<void>
+}
+
+export interface Given {
+        ai: any
+        Server: any
+        room?: string
+        devices?: Record<string, (op: any, kit: Kit) => any>
+        remote?: (kit: Kit) => { fetch: (request: Request) => any; destroy?: () => any }
+        world?: { known?: Record<string, string>; skip?: string[] }
+        to?: string
+}

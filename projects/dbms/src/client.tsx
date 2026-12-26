@@ -94,9 +94,9 @@ const Band = () => {
 
 const Popup = ({ kind }: { kind: string }) => (
         <Sheet.Menu kind={kind} className="w-56 rounded-xl border border-[#d9d9d9] bg-white py-2 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
-                {MENUS[kind === 'head' ? 'col' : kind].map(([label, event]) => (
+                {([rows, cols]: number[]) => MENUS[kind === 'head' ? 'col' : kind].map(([label, event]) => (
                         <button key={label} className="flex h-9 w-full items-center px-4 text-left hover:bg-[#f1f1f1]" onClick={() => (event ? void grid.dispatch(event) : paste())}>
-                                {t(label)}
+                                {t(label).replace('1 行', `${rows} 行`).replace('1 列', `${cols} 列`)}
                         </button>
                 ))}
         </Sheet.Menu>
@@ -107,7 +107,7 @@ const Paper = () => (
                 <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRID, backgroundSize: `${SQUARE}px ${SQUARE}px` }} />
                 <Sheet.Letters className={LABEL} />
                 <Sheet.Heads className={`${CELL} bg-[#f1f1f1] font-medium text-[#5f6368]`} handle="z-10 w-[5px] cursor-col-resize hover:bg-[#4185f4]" />
-                <Sheet.Cells className={`${CELL} bg-white`} mark="font-bold" />
+                <Sheet.Cells className={`${CELL} bg-white`} />
                 <Sheet.Numbers className={`${LABEL} bg-[#f7f7f7]`} />
                 <Sheet.Select className="z-10 border-2 border-black" />
                 <Sheet.Editor className="z-20 border-2 border-[#4185f4] bg-white px-1 outline-none" />

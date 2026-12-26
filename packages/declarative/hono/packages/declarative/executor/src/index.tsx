@@ -1,63 +1,84 @@
 import { env } from 'hono/adapter'
-import { MCP_PATH, decode } from '@ai-ax/share'
-import { OPS, SESSION } from '@ai-ax/hono-share'
+import core from '#hono-executor.wasm'
+import { createEngine, createPump, settled } from '@ai-ax/share'
 import { createAuth } from '@ai-ax/hono-executor-auth'
 import { createRelay } from '@ai-ax/hono-executor-relay'
-import { isDone, toTrace } from '@ai-ax/hono-executor-share'
-import type { Config, Tools } from '@ai-ax/hono-share'
+import type { AuthConfig } from '@ai-ax/hono-executor-auth'
+import type { RelayConfig } from '@ai-ax/hono-executor-relay'
 
-interface Reg {
-        sub: string
-        path: any
-        room: string
+export interface Hook {
+        path: string
+        isOpen?: boolean
+        run: (c: any, tools: Tools) => any
 }
 
+export interface Tools {
+        sub: string
+        url: string
+        own: (path: string) => Promise<string>
+        mint: (path: string) => Promise<string>
+        call: (path: string, name: string, input: any) => Promise<any>
+}
+
+export interface Config extends AuthConfig, RelayConfig {
+        endpoint?: string
+        hooks?: Hook[]
+        host?: (env: any) => string
+        open?: (c: any) => Promise<boolean> | boolean
+        login?: (c: any) => string
+}
+
+type Next = () => Promise<void>
+
+const _KIND = { start: 0, answer: 1, reject: 2 }
+
 export const createExecutor = (config: Config, tools: () => { name: string; description: string; input: any }[]) => {
+        const _engine = createEngine(core)
+        const _pump = createPump()
         const _auth = createAuth(config)
         const _relay = createRelay(config)
-        const _trace: any[][] = []
+        let _lane = 0
         const _tools = async (c: any): Promise<Tools> => {
-                const sub = await _auth.sub(c)
-                const key = await _auth.key(c)
-                const own = (path: string) => _auth.owner(c, sub, path)
-                const call = async (path: string, name: string, input: any) => {
-                        const room = await own(path)
-                        return room ? _relay.call(c, room, key, name, input) : { ok: false, error: 'forbidden' }
+                const _sub = await _auth.sub(c)
+                const _key = await _auth.key(c)
+                const _own = (path: string) => _auth.owner(c, _sub, path)
+                const _host = (config.host?.(env(c)) || new URL(c.req.url).host).replace(/^https?:\/\//, '').replace(/\/+$/, '')
+                return {
+                        sub: _sub,
+                        own: _own,
+                        url: `https://${_host}${config.endpoint}`,
+                        mint: (path) => _auth.mint(c, _sub, path),
+                        async call(path: string, name: string, input: any) {
+                                const _room = await _own(path)
+                                return _room ? _relay.call(c, _room, _key, name, input) : { ok: false, error: 'forbidden' }
+                        },
                 }
-                const host = (config.host?.(env(c)) || new URL(c.req.url).host).replace(/^https?:\/\//, '').replace(/\/+$/, '')
-                return { sub, own, call, url: `https://${host}${config.endpoint ?? MCP_PATH}`, mint: (path) => _auth.mint(c, sub, path) }
         }
-        const _CODES: Record<string, (c: any, reg: Reg, next: () => Promise<void>, p4: any) => any> = {
-                auth: (c) => _auth.init(c),
-                guard: (c, _, __, isPage) => _auth.guard(c, isPage === true),
-                async grant(c, reg) {
-                        Object.assign(reg, await _auth.grant(c))
-                        return reg.sub ? undefined : c.text('Unauthorized', 401)
-                },
-                async own(c, reg, _, source) {
-                        if (source === SESSION) Object.assign(reg, { sub: await _auth.sub(c), path: _relay.alias(c) })
-                        if (reg.path === null) return c.text('Not Found', 404)
-                        reg.room = await _auth.owner(c, reg.sub, reg.path)
-                        return reg.room ? undefined : c.text(reg.sub ? 'Forbidden' : 'Unauthorized', reg.sub ? 403 : 401)
-                },
-                party: (c, reg) => _relay.party(c, reg.room),
-                mcp: async (c, reg) => _relay.mcp(c, reg.room, await _auth.key(c), tools()),
-                hook: async (c, _, __, at) => config.hooks![at].run(c, await _tools(c)),
-                pass: async (_, __, next) => void (await next()),
+        const _DEVICES: Record<string, (args: any[], own: [c: any, next: Next]) => Promise<any>> = {
+                init: async (_, [c]) => _auth.init(c),
+                open: async (_, [c]) => !!(await config.open?.(c)),
+                sub: async (_, [c]) => _auth.sub(c),
+                grant: async (_, [c]) => _auth.grant(c),
+                own: async ([sub, path], [c]) => _auth.owner(c, sub, path),
+                mcp: async ([room], [c]) => _relay.mcp(c, room, await _auth.key(c), tools()),
+                party: async ([room], [c]) => _relay.party(c, room),
+                hook: async ([at], [c]) => config.hooks![at].run(c, await _tools(c)),
+                pass: async (_, [, next]) => next(),
+                login: async ([path], [c]) => c.redirect(config.login?.(c) ?? `${path}signin?callbackUrl=${encodeURIComponent(c.req.url)}`),
+                reply: async ([text, status], [c]) => c.text(text, status),
         }
         return {
                 sub: _auth.sub,
-                async run(bytes: Uint8Array, c: any, next: () => Promise<void>) {
-                        const codes = decode(bytes)
-                        const reg: Reg = { sub: '', path: '', room: '' }
-                        for (let pc = 0; pc < codes.length; pc++) {
-                                const [op, , , , p4] = codes[pc]
-                                const out = await _CODES[OPS[op]](c, reg, next, p4)
-                                if (config.name === 'debug') _trace.push(toTrace(pc, OPS[op], [p4], isDone(out)))
-                                if (isDone(out)) return out
+                async run(bytes: Uint8Array, c: any, next: Next) {
+                        const _line = _lane++
+                        const _held: any[] = []
+                        const _told = ({ error, value }: { error?: string; value?: any }) => {
+                                if (error !== undefined) return _engine.ask(_KIND.reject, [_line, error])
+                                return _engine.ask(_KIND.answer, value === undefined ? [_line] : [_line, value], _held)
                         }
-                        return undefined
+                        return settled(await _pump.until(_DEVICES, _engine.ask(_KIND.start, [_line, bytes]), _told, [c, next]))
                 },
-                trace: () => _trace.splice(0),
+                debug: _pump.debug,
+                trace: _pump.trace,
         }
 }

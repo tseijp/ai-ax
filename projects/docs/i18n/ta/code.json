@@ -1,33 +1,33 @@
 {
   "ax.back": {
-    "message": "பழைய அளவுக்குத் திரும்புங்கள்"
+    "message": "பழைய அளவில் காட்ட"
   },
   "ax.free": {
     "message": "1000 MB வரை இலவசம்"
   },
   "ax.login": {
-    "message": "உள்நுழைக"
+    "message": "உள்நுழைய"
   },
   "ax.bar.open": {
-    "message": "மெனுவைத் திறங்கள்"
+    "message": "இடதுபுறப் பட்டியலைக் காட்ட"
   },
   "ax.bar.shut": {
-    "message": "மெனுவை மூடுங்கள்"
+    "message": "இடதுபுறப் பட்டியலை மறைக்க"
   },
   "ax.bar.upgrade": {
-    "message": "மேம்படுத்துங்கள்"
+    "message": "கூடுதல் இடம் பெற"
   },
   "ax.bar.store": {
-    "message": "சேமிப்பிடம்"
+    "message": "சேமிப்பு இடம்"
   },
   "ax.lost.title": {
     "message": "இந்தப் பக்கம் கிடைக்கவில்லை"
   },
   "ax.lost.text": {
-    "message": "இது வேறு இடத்துக்கு மாற்றப்பட்டிருக்கலாம் அல்லது முகவரி தவறாக இருக்கலாம். முதல் பக்கத்திலிருந்து தேடிப் பாருங்கள்."
+    "message": "இது வேறு இடத்துக்கு மாற்றப்பட்டிருக்கலாம்; அல்லது முகவரியில் ஏதாவது தவறு இருக்கலாம். முதல் பக்கத்திலிருந்து தேடிப் பாருங்கள்."
   },
   "ax.lost.home": {
-    "message": "முதல் பக்கத்துக்குத் திரும்புங்கள்"
+    "message": "முதல் பக்கத்துக்குச் செல்ல"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "மொழிகள்",
@@ -37,332 +37,332 @@
     "message": "மொழியைத் தேர்ந்தெடுங்கள்"
   },
   "ax.lang.search": {
-    "message": "மொழியைத் தேடுங்கள்"
+    "message": "மொழியைத் தேட"
   },
   "ax.lang.none": {
-    "message": "பொருந்தும் மொழி எதுவும் இல்லை"
+    "message": "அப்படி ஒரு மொழி இங்கே இல்லை"
   },
   "theme.ErrorPageContent.title": {
-    "message": "This page crashed.",
+    "message": "இந்தப் பக்கத்தைக் காட்ட முடியவில்லை",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Scroll back to top",
+    "message": "பக்கத்தின் மேல்பகுதிக்குச் செல்ல",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Archive",
+    "message": "பழைய கட்டுரைகள்",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Archive",
+    "message": "பழைய கட்டுரைகள்",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Blog list page navigation",
+    "message": "கட்டுரைப் பட்டியலின் பக்கங்கள்",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Newer entries",
+    "message": "இதைவிடப் புதிய கட்டுரைகள்",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Older entries",
+    "message": "இதைவிடப் பழைய கட்டுரைகள்",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Blog post page navigation",
+    "message": "முந்தைய, அடுத்த கட்டுரைகள்",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Newer post",
+    "message": "இதைவிடப் புதிய கட்டுரை",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "Older post",
+    "message": "இதைவிடப் பழைய கட்டுரை",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "View all tags",
+    "message": "எல்லா வகைகளையும் பார்க்க",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "உங்கள் கணினி அல்லது போனில் உள்ளபடி",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "light mode",
+    "message": "வெளிச்சமான திரை",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "dark mode",
+    "message": "இருண்ட திரை",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Switch between dark and light mode (currently {mode})",
+    "message": "திரையை வெளிச்சமாக அல்லது இருட்டாக மாற்ற (இப்போது: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Breadcrumbs",
+    "message": "இந்தப் பக்கம் இருக்கும் இடம்",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Docs pages",
+    "message": "முந்தைய, அடுத்த பக்கங்கள்",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
-    "message": "Previous",
+    "message": "முந்தைய பக்கம்",
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "Next",
+    "message": "அடுத்த பக்கம்",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "One doc tagged|{count} docs tagged",
+    "message": "{count} பக்கம்|{count} பக்கங்கள்",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} with \"{tagName}\"",
+    "message": "“{tagName}” என்ற வகையில் {nDocsTagged}",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
-    "message": "Version: {versionLabel}"
+    "message": "பதிப்பு: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "This is unreleased documentation for {siteTitle} {versionLabel} version.",
+    "message": "இது {siteTitle} பற்றிய உதவி. இதில் சொல்லப்படும் {versionLabel} என்ற பதிப்பு இன்னும் வெளிவரவில்லை.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "This is documentation for {siteTitle} {versionLabel}, which is no longer actively maintained.",
+    "message": "இது {siteTitle} பற்றிய பழைய உதவி. {versionLabel} என்ற இந்தப் பதிப்பில் இனி எதுவும் மாற்றப்படாது.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "For up-to-date documentation, see the {latestVersionLink} ({versionLabel}).",
+    "message": "புதிய தகவல்களுக்கு, {latestVersionLink} ({versionLabel}) என்பதைப் பாருங்கள்.",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "latest version",
+    "message": "மிகப் புதிய பதிப்பு",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "Edit this page",
+    "message": "இந்தப் பக்கத்தைத் திருத்த",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "{heading} க்கான நேரடி இணைப்பு",
+    "message": "“{heading}” என்ற தலைப்புக்கான லிங்க்",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
-    "message": " on {date}",
+    "message": " {date} அன்று",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": " by {user}",
+    "message": " {user} என்பவரால்",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Last updated{atDate}{byUser}",
+    "message": "கடைசியாக{atDate}{byUser} மாற்றப்பட்டது",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
-    "message": "Page Not Found",
+    "message": "இந்தப் பக்கம் கிடைக்கவில்லை",
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versions",
+    "message": "பதிப்புகள்",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tags:",
+    "message": "வகைகள்:",
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
-    "message": "caution",
+    "message": "கவனம்",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
-    "message": "danger",
+    "message": "ஆபத்து",
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "தகவல்",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "note",
+    "message": "குறிப்பு",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
-    "message": "tip",
+    "message": "யோசனை",
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "warning",
+    "message": "எச்சரிக்கை",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
-    "message": "Close",
+    "message": "மூட",
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Blog recent posts navigation",
+    "message": "சமீபத்திய கட்டுரைகள்",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expand sidebar category '{label}'",
+    "message": "“{label}” என்பதை விரிக்க",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Collapse sidebar category '{label}'",
+    "message": "“{label}” என்பதைச் சுருக்க",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(புதிய தாவலில் திறக்கும்)",
+    "message": "(தனியாகப் புதிய பக்கத்தில் திறக்கும்)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "முதன்மை மெனு",
+    "message": "முக்கியப் பட்டியல்",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "We could not find what you were looking for.",
+    "message": "நீங்கள் தேடிய பக்கம் இங்கே இல்லை.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Please contact the owner of the site that linked you to the original URL and let them know their link is broken.",
+    "message": "நீங்கள் அழுத்திய லிங்க் வேலை செய்யவில்லை என்று, அந்த லிங்க் இருந்த இணையதளத்தை நடத்துபவரிடம் சொல்லுங்கள்.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "On this page",
+    "message": "இந்தப் பக்கத்தில் உள்ளவை",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
-    "message": "Read more",
+    "message": "மேலும் படிக்க",
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "Read more about {title}",
+    "message": "“{title}” என்பதை மேலும் படிக்க",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "One min read|{readingTime} min read",
+    "message": "{readingTime} நிமிடத்தில் படிக்கலாம்|{readingTime} நிமிடங்களில் படிக்கலாம்",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
-    "message": "Copy",
+    "message": "நகலெடுக்க",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
-    "message": "Copied",
+    "message": "நகலெடுக்கப்பட்டது",
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Copy code to clipboard",
+    "message": "இதில் உள்ள எழுத்தை நகலெடுக்க",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Toggle word wrap",
+    "message": "நீண்ட வரிகளை மடித்துக் காட்ட அல்லது நேராகக் காட்ட",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Home page",
+    "message": "முதல் பக்கம்",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Collapse sidebar",
+    "message": "இடதுபுறப் பட்டியலை மறைக்க",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Collapse sidebar",
+    "message": "இடதுபுறப் பட்டியலை மறைக்க",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "பக்கவாட்டு மெனு",
+    "message": "இடதுபுறப் பட்டியல்",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Close navigation bar",
+    "message": "பட்டியலை மூட",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "மெனுவைத் திறக்க அல்லது மூட",
+    "message": "பட்டியலைத் திறக்க அல்லது மூட",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← Back to main menu",
+    "message": "← முக்கியப் பட்டியலுக்குத் திரும்ப",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "பட்டியலை விரிக்க",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "பட்டியலைச் சுருக்க",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Expand sidebar",
+    "message": "இடதுபுறப் பட்டியலைக் காட்ட",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Expand sidebar",
+    "message": "இடதுபுறப் பட்டியலைக் காட்ட",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "One post|{count} posts",
+    "message": "{count} கட்டுரை|{count} கட்டுரைகள்",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} tagged with \"{tagName}\"",
+    "message": "“{tagName}” என்ற வகையில் {nPosts}",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
-    "message": "{authorName} - {nPosts}",
+    "message": "{authorName} எழுதியவை: {nPosts}",
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Authors",
+    "message": "எழுதியவர்கள்",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "View all authors",
+    "message": "எழுதியவர்கள் எல்லோரையும் பார்க்க",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "This author has not written any posts yet.",
+    "message": "இவர் இன்னும் கட்டுரை எதுவும் எழுதவில்லை.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Unlisted page",
+    "message": "பட்டியலில் இல்லாத பக்கம்",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
+    "message": "இந்தப் பக்கம் பட்டியலில் இல்லை. இணையத்தில் தேடினாலும் கிடைக்காது; இதன் லிங்க் உள்ளவர்கள் மட்டுமே இதைப் பார்க்க முடியும்.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Draft page",
+    "message": "இன்னும் முடிக்காத பக்கம்",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "message": "இந்தப் பக்கம் இன்னும் எழுதி முடிக்கப்படவில்லை. இதை உருவாக்குபவர்களுக்கு மட்டுமே தெரியும்; வெளியிட்ட இணையதளத்தில் தெரியாது.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 item|{count} items",
+    "message": "{count} பக்கம்|{count} பக்கங்கள்",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Try again",
+    "message": "மீண்டும் முயன்று பார்க்க",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "முக்கிய உள்ளடக்கத்துக்குச் செல்லுங்கள்",
+    "message": "முக்கியப் பகுதிக்குச் செல்ல",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tags",
+    "message": "வகைகள்",
     "description": "The title of the tag list page"
   }
 }

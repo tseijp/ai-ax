@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/share-view-drag": [
+                                "./packages/procedural/drag/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

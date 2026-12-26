@@ -1,6 +1,4 @@
-export { excel, Excel } from '@ai-ax/client-ui-excel'
-export { form, Form } from '@ai-ax/client-ui-form'
-export { slide, Slide } from '@ai-ax/client-ui-slide'
-export { PAPERS, Paper, paperOf, printOut } from '@ai-ax/client-ui-print'
+export { Excel, Form, excel, form } from '@ai-ax/client-ui-entry'
+export { PAPERS, Paper, Slide, paperOf, printOut, slide } from '@ai-ax/client-ui-slide'
 export { AtomValue, Util, atom, connect, cx, part, setAtom, useAtom, useAtomValue, useSnap, useValue } from '@ai-ax/client-share'
 export type { Atom, Source } from '@ai-ax/client-share'

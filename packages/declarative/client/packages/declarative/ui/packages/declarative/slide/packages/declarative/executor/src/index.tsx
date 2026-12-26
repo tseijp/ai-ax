@@ -1,17 +1,8 @@
-import { run } from '@ai-ax/client-share'
-import { mount, rest, setRotated, showGuide } from '@ai-ax/client-ui-slide-executor-gesture'
+import { Board } from '@ai-ax/client-ui-slide-executor-board'
+import { Fit, Float, Frame, Masonry, Side } from '@ai-ax/client-ui-slide-executor-stage'
 
-export { Slide } from '@ai-ax/client-ui-slide-executor-dom'
+export { AREA, DEVICES } from '@ai-ax/client-ui-slide-executor-board'
 
-const _EMITS: Record<string, (detail: any) => void> = {
-        mount: () => mount(),
-        guide: (detail) => showGuide(detail),
-        rest: () => rest(),
-        lens: (isRotated) => setRotated(!!isRotated),
-}
+const _STAGE = { Float, Side, Frame, Fit, Masonry }
 
-export const execute = (bytes: Uint8Array) => {
-        const emits = run(bytes)
-        emits.forEach(({ type, detail }) => _EMITS[type]?.(detail))
-        return emits.length
-}
+export const Slide: typeof Board & typeof _STAGE = Object.assign(Board, _STAGE)

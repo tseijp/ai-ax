@@ -1,6 +1,6 @@
 {
   "ax.back": {
-    "message": "പഴയ വലുപ്പത്തിലേക്ക് മടങ്ങുക"
+    "message": "പഴയ വലുപ്പത്തിലാക്കുക"
   },
   "ax.free": {
     "message": "1000 MB വരെ സൗജന്യം"
@@ -19,302 +19,302 @@
     "message": "ഭാഷ തിരയുക"
   },
   "ax.lang.none": {
-    "message": "ചേരുന്ന ഭാഷയൊന്നും ഇല്ല"
+    "message": "ആ പേരിൽ ഒരു ഭാഷയും ഇല്ല"
   },
   "ax.lost.title": {
     "message": "ഈ പേജ് കണ്ടെത്താനായില്ല"
   },
   "ax.lost.text": {
-    "message": "ഇത് മറ്റൊരിടത്തേക്ക് മാറ്റിയിരിക്കാം, അല്ലെങ്കിൽ വിലാസം തെറ്റായിരിക്കാം. ആദ്യ പേജിൽ നിന്ന് തിരഞ്ഞുനോക്കൂ."
+    "message": "പേജ് വേറൊരിടത്തേക്ക് മാറ്റിയതാകാം, അല്ലെങ്കിൽ വിലാസം തെറ്റിയതാകാം. ആദ്യ പേജിൽ പോയി അവിടെനിന്ന് നോക്കൂ."
   },
   "ax.lost.home": {
-    "message": "ആദ്യ പേജിലേക്ക് മടങ്ങുക"
+    "message": "ആദ്യ പേജിലേക്ക് പോകുക"
   },
   "ax.bar.open": {
-    "message": "മെനു തുറക്കുക"
+    "message": "പേജുകളുടെ ലിസ്റ്റ് തുറക്കുക"
   },
   "ax.bar.shut": {
-    "message": "മെനു അടയ്ക്കുക"
+    "message": "പേജുകളുടെ ലിസ്റ്റ് അടയ്ക്കുക"
   },
   "ax.bar.upgrade": {
-    "message": "അപ്‌ഗ്രേഡ്"
+    "message": "സ്ഥലം കൂട്ടുക"
   },
   "ax.bar.store": {
-    "message": "സ്റ്റോറേജ്"
+    "message": "ഫയലിനുള്ള സ്ഥലം"
   },
   "theme.ErrorPageContent.title": {
-    "message": "This page crashed.",
+    "message": "ഈ പേജിന് എന്തോ കുഴപ്പം പറ്റി",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Scroll back to top",
+    "message": "പേജിന്റെ മുകളിലേക്ക് പോകുക",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Archive",
+    "message": "പഴയ ലേഖനങ്ങൾ",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Archive",
+    "message": "പഴയ ലേഖനങ്ങൾ",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Blog list page navigation",
+    "message": "ലേഖനങ്ങളുടെ മറ്റു പേജുകൾ",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Newer entries",
+    "message": "പുതിയ ലേഖനങ്ങൾ",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Older entries",
+    "message": "പഴയ ലേഖനങ്ങൾ",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Blog post page navigation",
+    "message": "മുമ്പത്തെ ലേഖനവും അടുത്ത ലേഖനവും",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Newer post",
+    "message": "ഇതിനു ശേഷമുള്ള ലേഖനം",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "Older post",
+    "message": "ഇതിനു മുമ്പുള്ള ലേഖനം",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "View all tags",
+    "message": "എല്ലാ വിഷയങ്ങളും കാണുക",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "ഫോണിലോ കമ്പ്യൂട്ടറിലോ ഉള്ളതുപോലെ",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "light mode",
+    "message": "വെളുത്ത സ്ക്രീൻ",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "dark mode",
+    "message": "ഇരുണ്ട സ്ക്രീൻ",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Switch between dark and light mode (currently {mode})",
+    "message": "സ്ക്രീൻ വെളുത്തതോ ഇരുണ്ടതോ ആക്കുക (ഇപ്പോൾ: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Breadcrumbs",
+    "message": "നിങ്ങൾ ഇപ്പോൾ എവിടെയാണ്",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Docs pages",
+    "message": "മുമ്പത്തെ പേജും അടുത്ത പേജും",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
-    "message": "Previous",
+    "message": "മുമ്പത്തെ പേജ്",
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "Next",
+    "message": "അടുത്ത പേജ്",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "One doc tagged|{count} docs tagged",
+    "message": "{count} പേജ്",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} with \"{tagName}\"",
+    "message": "“{tagName}” എന്ന വിഷയത്തിൽ {nDocsTagged}",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
-    "message": "Version: {versionLabel}"
+    "message": "പതിപ്പ്: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "This is unreleased documentation for {siteTitle} {versionLabel} version.",
+    "message": "{siteTitle} {versionLabel} എന്ന പതിപ്പിനെക്കുറിച്ചുള്ള പേജാണിത്. ആ പതിപ്പ് ഇനിയും ഇറങ്ങിയിട്ടില്ല.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "This is documentation for {siteTitle} {versionLabel}, which is no longer actively maintained.",
+    "message": "{siteTitle} {versionLabel} എന്ന പഴയ പതിപ്പിനെക്കുറിച്ചുള്ള പേജാണിത്. ഇത് ഇപ്പോൾ പുതുക്കാറില്ല.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "For up-to-date documentation, see the {latestVersionLink} ({versionLabel}).",
+    "message": "പുതിയ വിവരങ്ങൾക്ക് {latestVersionLink} ({versionLabel}) നോക്കുക.",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "latest version",
+    "message": "ഏറ്റവും പുതിയ പതിപ്പ്",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "Edit this page",
+    "message": "ഈ പേജ് തിരുത്തുക",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "{heading} എന്നതിലേക്കുള്ള നേരിട്ടുള്ള ലിങ്ക്",
+    "message": "“{heading}” എന്ന തലക്കെട്ടിലേക്കുള്ള ലിങ്ക്",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
-    "message": " on {date}",
+    "message": ": {date}",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": " by {user}",
+    "message": " ({user})",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Last updated{atDate}{byUser}",
+    "message": "അവസാനം മാറ്റിയത്{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
-    "message": "Page Not Found",
+    "message": "ഈ പേജ് കണ്ടെത്താനായില്ല",
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versions",
+    "message": "പതിപ്പുകൾ",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tags:",
+    "message": "വിഷയങ്ങൾ:",
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
-    "message": "caution",
+    "message": "ശ്രദ്ധിക്കുക",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
-    "message": "danger",
+    "message": "അപകടം",
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "വിവരം",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "note",
+    "message": "കുറിപ്പ്",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
-    "message": "tip",
+    "message": "എളുപ്പവഴി",
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "warning",
+    "message": "മുന്നറിയിപ്പ്",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
-    "message": "Close",
+    "message": "അടയ്ക്കുക",
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Blog recent posts navigation",
+    "message": "ഈയിടെ വന്ന ലേഖനങ്ങൾ",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expand sidebar category '{label}'",
+    "message": "“{label}” എന്നതിനുള്ളിലെ പേജുകൾ കാണിക്കുക",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Collapse sidebar category '{label}'",
+    "message": "“{label}” എന്നതിനുള്ളിലെ പേജുകൾ മറയ്ക്കുക",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(പുതിയ ടാബിൽ തുറക്കും)",
+    "message": "(വേറെ പേജായി തുറക്കും)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "പ്രധാന മെനു",
+    "message": "പേജുകളുടെ ലിസ്റ്റ്",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "We could not find what you were looking for.",
+    "message": "നിങ്ങൾ തിരഞ്ഞത് ഇവിടെ കണ്ടെത്താനായില്ല.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Please contact the owner of the site that linked you to the original URL and let them know their link is broken.",
+    "message": "ഏതു വെബ്‌സൈറ്റിലെ ലിങ്ക് അമർത്തിയാണോ ഇവിടെ എത്തിയത്, ആ ലിങ്ക് തെറ്റാണെന്ന് അതിന്റെ നടത്തിപ്പുകാരെ അറിയിക്കുക.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "On this page",
+    "message": "ഈ പേജിൽ എന്തൊക്കെ",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
-    "message": "Read more",
+    "message": "ബാക്കി വായിക്കുക",
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "Read more about {title}",
+    "message": "“{title}” മുഴുവൻ വായിക്കുക",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "One min read|{readingTime} min read",
+    "message": "വായിക്കാൻ {readingTime} മിനിറ്റ്",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
-    "message": "Copy",
+    "message": "പകർത്തുക",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
-    "message": "Copied",
+    "message": "പകർത്തി",
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Copy code to clipboard",
+    "message": "ഇത് മുഴുവൻ പകർത്തുക",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Toggle word wrap",
+    "message": "നീണ്ട വരികൾ മുറിച്ചു കാണിക്കുക / കാണിക്കാതിരിക്കുക",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Home page",
+    "message": "ആദ്യ പേജ്",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Collapse sidebar",
+    "message": "ഇടതുവശത്തെ ലിസ്റ്റ് മറയ്ക്കുക",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Collapse sidebar",
+    "message": "ഇടതുവശത്തെ ലിസ്റ്റ് മറയ്ക്കുക",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "വശത്തെ മെനു",
+    "message": "ഇടതുവശത്തെ ലിസ്റ്റ്",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Close navigation bar",
+    "message": "പേജുകളുടെ ലിസ്റ്റ് അടയ്ക്കുക",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← Back to main menu",
+    "message": "← പേജുകളുടെ ലിസ്റ്റിലേക്ക് മടങ്ങുക",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "മെനു തുറക്കുക അല്ലെങ്കിൽ അടയ്ക്കുക",
+    "message": "പേജുകളുടെ ലിസ്റ്റ് തുറക്കുക അല്ലെങ്കിൽ അടയ്ക്കുക",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "ലിസ്റ്റ് തുറക്കുക",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "ലിസ്റ്റ് അടയ്ക്കുക",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Expand sidebar",
+    "message": "ഇടതുവശത്തെ ലിസ്റ്റ് കാണിക്കുക",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Expand sidebar",
+    "message": "ഇടതുവശത്തെ ലിസ്റ്റ് കാണിക്കുക",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "One post|{count} posts",
+    "message": "{count} ലേഖനം",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} tagged with \"{tagName}\"",
+    "message": "“{tagName}” എന്ന വിഷയത്തിൽ {nPosts}",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,47 +322,47 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Authors",
+    "message": "എഴുതിയവർ",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "View all authors",
+    "message": "എഴുതിയവരെയെല്ലാം കാണുക",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "This author has not written any posts yet.",
+    "message": "ഈ ആൾ ഇതുവരെ ലേഖനമൊന്നും എഴുതിയിട്ടില്ല.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Unlisted page",
+    "message": "ലിസ്റ്റിൽ ഇല്ലാത്ത പേജ്",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
+    "message": "ഈ പേജ് ഒരു ലിസ്റ്റിലും ഇല്ല, തിരഞ്ഞാൽ കിട്ടുകയുമില്ല. ഇതിന്റെ ലിങ്ക് കൈയിലുള്ളവർക്ക് മാത്രമേ തുറക്കാൻ കഴിയൂ.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Draft page",
+    "message": "എഴുതിത്തീരാത്ത പേജ്",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "message": "ഈ പേജ് എഴുതിത്തീർന്നിട്ടില്ല. ഉണ്ടാക്കുന്നവർക്ക് മാത്രമേ ഇപ്പോൾ ഇത് കാണാൻ കഴിയൂ.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 item|{count} items",
+    "message": "{count} പേജ്",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Try again",
+    "message": "വീണ്ടും ശ്രമിക്കുക",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
+    "message": "പേജിലെ പ്രധാന ഭാഗത്തേക്ക് പോകുക",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tags",
+    "message": "വിഷയങ്ങൾ",
     "description": "The title of the tag list page"
   }
 }

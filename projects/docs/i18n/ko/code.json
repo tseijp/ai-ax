@@ -1,6 +1,6 @@
 {
   "ax.back": {
-    "message": "원래 크기로 돌아가기"
+    "message": "원래 크기로 되돌리기"
   },
   "ax.free": {
     "message": "1000 MB까지 무료"
@@ -15,71 +15,71 @@
     "message": "메뉴 닫기"
   },
   "ax.bar.upgrade": {
-    "message": "업그레이드"
+    "message": "저장 공간 늘리기"
   },
   "ax.bar.store": {
-    "message": "저장 용량"
+    "message": "저장 공간"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "언어",
     "description": "The label for the mobile language switcher dropdown"
   },
   "ax.lang.title": {
-    "message": "언어를 선택하세요"
+    "message": "언어를 고르세요"
   },
   "ax.lang.search": {
     "message": "언어 검색"
   },
   "ax.lang.none": {
-    "message": "해당하는 언어가 없습니다"
+    "message": "찾으시는 언어가 없습니다"
   },
   "ax.lost.title": {
     "message": "이 페이지를 찾을 수 없습니다"
   },
   "ax.lost.text": {
-    "message": "옮겨졌거나 주소가 잘못되었을 수 있습니다. 첫 페이지에서 찾아보세요."
+    "message": "페이지가 다른 곳으로 옮겨졌거나 주소가 틀렸을 수 있습니다. 첫 페이지에서 찾아보세요."
   },
   "ax.lost.home": {
     "message": "첫 페이지로 돌아가기"
   },
   "theme.ErrorPageContent.title": {
-    "message": "페이지에 오류가 발생하였습니다.",
+    "message": "이 페이지에 문제가 생겼습니다",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "맨 위로 스크롤하기",
+    "message": "맨 위로 올라가기",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "게시물 목록",
+    "message": "지난 글",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "게시물 목록",
+    "message": "지난 글",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "블로그 게시물 목록 탐색",
+    "message": "글 목록 넘기기",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "이전 페이지",
+    "message": "더 새로운 글",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "다음 페이지",
+    "message": "더 오래된 글",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "블로그 게시물 탐색",
+    "message": "앞뒤 글로 가기",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "이전 게시물",
+    "message": "더 새로운 글",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "다음 게시물",
+    "message": "더 오래된 글",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
@@ -87,27 +87,27 @@
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "쓰는 기기의 설정대로",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "밝은 모드",
+    "message": "밝은 화면",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "어두운 모드",
+    "message": "어두운 화면",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "어두운 모드와 밝은 모드 전환하기 (현재 {mode})",
+    "message": "밝은 화면과 어두운 화면 바꾸기 (지금: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "탐색 경로",
+    "message": "지금 보는 페이지의 위치",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "문서 페이지",
+    "message": "앞뒤 페이지로 가기",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
@@ -119,26 +119,26 @@
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "{count}개 문서가",
+    "message": "페이지 {count}개",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} \"{tagName}\" 태그에 분류되었습니다",
+    "message": "‘{tagName}’ 태그가 붙은 {nDocsTagged}",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
     "message": "버전: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "{siteTitle} {versionLabel} 문서는 아직 정식 공개되지 않았습니다.",
+    "message": "{siteTitle} {versionLabel} 문서는 아직 정식으로 공개되지 않았습니다.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "{siteTitle} {versionLabel} 문서는 더 이상 업데이트되지 않습니다.",
+    "message": "{siteTitle} {versionLabel} 문서는 이제 새 내용으로 고치지 않습니다.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "최신 문서는 {latestVersionLink} ({versionLabel})을 확인하세요.",
+    "message": "가장 새로운 문서는 {latestVersionLink}({versionLabel})에서 볼 수 있습니다.",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
@@ -146,27 +146,27 @@
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "페이지 편집",
+    "message": "이 페이지 고치기",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "{heading}에 대한 직접 링크",
+    "message": "‘{heading}’ 제목으로 바로 가는 링크",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
-    "message": " {date}에",
+    "message": " {date}",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": " {user}가",
+    "message": " ({user})",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "최종 수정: {atDate}{byUser}",
+    "message": "마지막으로 수정한 날짜:{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
-    "message": "페이지를 찾을 수 없습니다.",
+    "message": "페이지를 찾을 수 없습니다",
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
@@ -186,15 +186,15 @@
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "정보",
+    "message": "알아 두기",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "노트",
+    "message": "참고",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
-    "message": "팁",
+    "message": "요령",
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
@@ -206,35 +206,35 @@
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "최근 블로그 문서 둘러보기",
+    "message": "최근에 쓴 글 둘러보기",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "사이드바 분류 '{label}' 펼치기",
+    "message": "왼쪽 메뉴에서 ‘{label}’ 펼치기",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "사이드바 분류 '{label}' 접기",
+    "message": "왼쪽 메뉴에서 ‘{label}’ 접기",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(opens in new tab)",
+    "message": "(새 창에서 열립니다)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "메인",
+    "message": "맨 위 메뉴",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "원하는 페이지를 찾을 수 없습니다.",
+    "message": "찾으시는 페이지가 없습니다.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "사이트 관리자에게 링크가 깨진 것을 알려주세요.",
+    "message": "이 링크를 눌렀던 사이트의 주인에게 링크가 잘못되었다고 알려 주세요.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "이 페이지에서",
+    "message": "이 페이지의 차례",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
@@ -242,11 +242,11 @@
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "{title} 에 대해 더 읽어보기",
+    "message": "‘{title}’ 자세히 보기",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "약 {readingTime}분",
+    "message": "읽는 데 약 {readingTime}분",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
@@ -258,63 +258,63 @@
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "클립보드에 코드 복사",
+    "message": "코드 복사",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "줄 바꿈 전환",
+    "message": "긴 줄 접기 켜기 / 끄기",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "홈",
+    "message": "첫 페이지",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "사이드바 숨기기",
+    "message": "왼쪽 메뉴 숨기기",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "사이드바 숨기기",
+    "message": "왼쪽 메뉴 숨기기",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "문서 사이드바",
+    "message": "도움말의 왼쪽 메뉴",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "사이드바 닫기",
+    "message": "왼쪽 메뉴 닫기",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← 메인 메뉴로 돌아가기",
+    "message": "← 처음 메뉴로 돌아가기",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "사이드바 펼치거나 접기",
+    "message": "왼쪽 메뉴 열기 / 닫기",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "목록 펼치기",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "목록 접기",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "사이드바 열기",
+    "message": "왼쪽 메뉴 보기",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "사이드바 열기",
+    "message": "왼쪽 메뉴 보기",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "{count}개 게시물",
+    "message": "글 {count}개",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "\"{tagName}\" 태그로 연결된 {nPosts}개의 게시물이 있습니다.",
+    "message": "‘{tagName}’ 태그가 붙은 {nPosts}",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,43 +322,43 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "저자",
+    "message": "글쓴이",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "모든 저자 보기",
+    "message": "모든 글쓴이 보기",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "작성자가 아직 게시글을 작성하지 않았습니다.",
+    "message": "이 사람이 쓴 글은 아직 없습니다.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "색인되지 않은 문서",
+    "message": "검색에 나오지 않는 페이지",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "이 문서는 색인되지 않습니다. 검색 엔진이 이 문서를 색인하지 않으며, 주소를 알고 있는 사용자만 접근할 수 있습니다.",
+    "message": "이 페이지는 검색해도 나오지 않습니다. 주소를 아는 사람만 볼 수 있습니다.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "작성 중인 페이지",
+    "message": "아직 쓰고 있는 페이지",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "이 페이지는 아직 작성 중입니다. 개발 환경에서만 보이며 프로덕션 빌드에서는 제외됩니다.",
+    "message": "아직 다 쓰지 않은 페이지입니다. 만드는 사람에게만 보이고, 공개한 사이트에는 나오지 않습니다.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "{count} 항목",
+    "message": "페이지 {count}개",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "다시 시도해 보세요",
+    "message": "다시 해 보기",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "본문으로 건너뛰기",
+    "message": "본문으로 바로 가기",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {

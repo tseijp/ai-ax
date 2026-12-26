@@ -1,0 +1,17 @@
+{
+        "name": "@ai-ax/client-ui-entry-excel",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "imports": {
+                "#client-ui-entry-excel.wasm": {
+                        "workerd": "./src/compiler.wasm",
+                        "browser": "./src/web.ts",
+                        "default": "./src/node.ts"
+                }
+        },
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/client-share": "workspace:*",
+                "@ai-ax/client-ui-entry-excel-executor": "workspace:*"
+        }
+}

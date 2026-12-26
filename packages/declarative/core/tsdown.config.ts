@@ -1,4 +1,21 @@
+import { globSync, readFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { defineConfig } from 'tsdown/config'
+
+const _ROOT = `${import.meta.dirname}/../../..`
+
+const _FILES = globSync('packages/**/package.json', { cwd: _ROOT, exclude: (name) => name === 'node_modules' })
+
+const _WASMS: [name: string, dir: string, paths: Record<string, string>][] = _FILES.flatMap((file) =>
+        Object.entries(JSON.parse(readFileSync(`${_ROOT}/${file}`, 'utf8')).imports ?? {}).map(([name, paths]: any) => [name, dirname(file), paths]),
+)
+
+const _dirOf = (name: string) => `wasm/${name.slice(1).replace('.wasm', '')}`
+
+// @MEMO import の名前 (#<key>.wasm) の末尾の .wasm を消さないこと。vite は依存を先に束ねるとき名前の末尾で wasm と判断して外に残す。消すと、公開した ai-ax を使う worker の dev server が起動時に落ちる
+const _distOf = (name: string, path: string) => path.replace('./src/', `./${_dirOf(name)}/`).replace(/ts$/, 'js')
+
+const _IMPORTS = Object.fromEntries(_WASMS.map(([name, , paths]) => [name, Object.fromEntries(Object.entries(paths).map(([key, path]) => [key, _distOf(name, path)]))]))
 
 export default defineConfig({
         cwd: process.cwd(),
@@ -13,10 +30,10 @@ export default defineConfig({
                 'client/db': '../client/packages/declarative/db/src/index.tsx',
                 'client/r2': '../client/packages/declarative/r2/src/index.tsx',
                 'client/ui': '../client/packages/declarative/ui/src/index.tsx',
-                'server/ai': '../server/packages/ai/src/index.ts',
-                'server/db': '../server/packages/db/src/index.ts',
-                'server/r2': '../server/packages/r2/src/index.ts',
-                'server/ui': '../server/packages/ui/src/index.ts',
+                'server/ai': '../server/packages/declarative/ai/src/index.tsx',
+                'server/db': '../server/packages/declarative/db/src/index.tsx',
+                'server/r2': '../server/packages/declarative/r2/src/index.tsx',
+                'server/ui': '../server/packages/declarative/ui/src/index.tsx',
                 test: '../test/src/index.tsx',
                 chore: '../../procedural/chore/src/index.ts',
                 share: '../../procedural/share/src/index.ts',
@@ -26,6 +43,15 @@ export default defineConfig({
         dts: true,
         minify: true,
         clean: true,
+        copy: _WASMS.map(([name, dir]) => ({ from: `${_ROOT}/${dir}/src/{*.wasm,node.ts,web.ts}`, to: `dist/${_dirOf(name)}`, rename: (file, ext) => `${file}.${ext.replace('ts', 'js')}` })),
+        plugins: [
+                {
+                        name: 'imports',
+                        generateBundle() {
+                                this.emitFile({ type: 'asset', fileName: 'package.json', source: JSON.stringify({ type: 'module', sideEffects: false, imports: _IMPORTS }) })
+                        },
+                },
+        ],
         deps: {
                 // @MEMO npm の package 名の形をした import を全て外部扱いにする (yjs や react を dist に入れない)
                 neverBundle: true,
@@ -43,6 +69,7 @@ export default defineConfig({
         }),
         inputOptions: (options) => ({
                 ...options,
+                external: /^#/,
                 // @MEMO entry の export に追加を許し、share の code を share.js に置く。既定だと共有 chunk (src-*.js) に分かれる
                 preserveEntrySignatures: 'allow-extension',
         }),

@@ -1,10 +1,10 @@
 {
   "title": {
-    "message": "ஃபோல்டர்",
+    "message": "கோப்புப் பெட்டி",
     "description": "The title in the navbar"
   },
   "item.label.Log in": {
-    "message": "உள்நுழைக",
+    "message": "உள்நுழைய",
     "description": "Navbar item with label Log in"
   }
 }

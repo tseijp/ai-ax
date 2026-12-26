@@ -3,7 +3,7 @@
         "type": "module",
         "exports": "./src/index.tsx",
         "devDependencies": {
-                "@ai-ax/core-executor-share": "workspace:*",
+                "@ai-ax/share": "workspace:*",
                 "@ai-ax/core-executor-tree-wire": "workspace:*"
         }
 }

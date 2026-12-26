@@ -1,30 +1,30 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "ฉบับถัดไป",
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
-    "message": "โฟลเดอร์",
+    "message": "แฟ้ม",
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "ดีไซเนอร์",
+    "message": "ใบปลิว",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "แพลนเนอร์",
+    "message": "สมุดนัด",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "เพลเยอร์",
+    "message": "ตู้เพลง",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "รีคอร์เดอร์",
+    "message": "สมุดบันทึก",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "รีพอร์เตอร์",
+    "message": "รายงาน",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

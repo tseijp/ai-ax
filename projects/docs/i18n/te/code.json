@@ -1,33 +1,33 @@
 {
   "ax.back": {
-    "message": "అసలు పరిమాణానికి తిరిగి వెళ్లండి"
+    "message": "మామూలు సైజుకు మార్చు"
   },
   "ax.free": {
     "message": "1000 MB వరకు ఉచితం"
   },
   "ax.login": {
-    "message": "లాగిన్"
+    "message": "లాగిన్ అవ్వండి"
   },
   "ax.bar.open": {
-    "message": "మెనూ తెరవండి"
+    "message": "మెనూ తెరువు"
   },
   "ax.bar.shut": {
-    "message": "మెనూ మూసివేయండి"
+    "message": "మెనూ మూసేయి"
   },
   "ax.bar.upgrade": {
-    "message": "అప్‌గ్రేడ్"
+    "message": "చోటు పెంచుకోండి"
   },
   "ax.bar.store": {
-    "message": "స్టోరేజ్"
+    "message": "దాచుకునే చోటు"
   },
   "ax.lost.title": {
-    "message": "ఈ పేజీ దొరకలేదు"
+    "message": "ఈ పేజీ కనిపించలేదు"
   },
   "ax.lost.text": {
-    "message": "దీన్ని వేరే చోటికి మార్చి ఉండవచ్చు, లేదా చిరునామా తప్పు అయి ఉండవచ్చు. మొదటి పేజీ నుంచి వెతికి చూడండి."
+    "message": "దీన్ని వేరే చోటికి మార్చి ఉండవచ్చు, లేదా చిరునామా తప్పుగా ఉండవచ్చు. మొదటి పేజీ నుంచి వెతికి చూడండి."
   },
   "ax.lost.home": {
-    "message": "మొదటి పేజీకి తిరిగి వెళ్లండి"
+    "message": "మొదటి పేజీకి వెళ్లండి"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "భాషలు",
@@ -40,281 +40,281 @@
     "message": "భాషను వెతకండి"
   },
   "ax.lang.none": {
-    "message": "సరిపోలే భాష ఏదీ లేదు"
+    "message": "అలాంటి భాష ఏదీ కనిపించలేదు"
   },
   "theme.ErrorPageContent.title": {
-    "message": "This page crashed.",
+    "message": "ఈ పేజీ తెరుచుకోలేదు.",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Scroll back to top",
+    "message": "మళ్లీ పైకి వెళ్లండి",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Archive",
+    "message": "పాత వ్యాసాలు",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Archive",
+    "message": "పాత వ్యాసాలు",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Blog list page navigation",
+    "message": "వ్యాసాల జాబితా పేజీలు",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Newer entries",
+    "message": "కొత్త వ్యాసాలు",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Older entries",
+    "message": "పాత వ్యాసాలు",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Blog post page navigation",
+    "message": "వెనకటి, తర్వాతి వ్యాసాలు",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Newer post",
+    "message": "దీని కంటే కొత్త వ్యాసం",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "Older post",
+    "message": "దీని కంటే పాత వ్యాసం",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "View all tags",
+    "message": "అన్ని విషయాలు చూపించు",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "ఫోన్‌లో, కంప్యూటర్‌లో ఉన్నట్టే",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "light mode",
+    "message": "తెల్లని తెర",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "dark mode",
+    "message": "నల్లని తెర",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Switch between dark and light mode (currently {mode})",
+    "message": "తెరను తెల్లగా లేదా నల్లగా మార్చు (ఇప్పుడు: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Breadcrumbs",
+    "message": "మీరు ఇప్పుడు ఉన్న చోటు",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Docs pages",
+    "message": "వెనకటి, తర్వాతి పేజీలు",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
-    "message": "Previous",
+    "message": "వెనకటి పేజీ",
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "Next",
+    "message": "తర్వాతి పేజీ",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "One doc tagged|{count} docs tagged",
+    "message": "{count} పేజీ|{count} పేజీలు",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} with \"{tagName}\"",
+    "message": "“{tagName}” గురించి {nDocsTagged}",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
-    "message": "Version: {versionLabel}"
+    "message": "విడుదల: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "This is unreleased documentation for {siteTitle} {versionLabel} version.",
+    "message": "ఇంకా విడుదల కాని {siteTitle} {versionLabel} గురించి రాసిన పేజీ ఇది.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "This is documentation for {siteTitle} {versionLabel}, which is no longer actively maintained.",
+    "message": "ఇది {siteTitle} {versionLabel} గురించి రాసిన పాత పేజీ. ఇందులో ఇక మార్పులు చేయడం లేదు.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "For up-to-date documentation, see the {latestVersionLink} ({versionLabel}).",
+    "message": "ఇప్పటి వివరాల కోసం {latestVersionLink} ({versionLabel}) చూడండి.",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "latest version",
+    "message": "తాజా విడుదల",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "Edit this page",
+    "message": "ఈ పేజీని మార్చండి",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "{heading} కు నేరుగా లింక్",
+    "message": "“{heading}” దగ్గరికి నేరుగా వెళ్లే లింకు",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
-    "message": " on {date}",
+    "message": " {date}",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": " by {user}",
+    "message": " ({user})",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Last updated{atDate}{byUser}",
+    "message": "చివరిగా మార్చింది:{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
-    "message": "Page Not Found",
+    "message": "ఈ పేజీ కనిపించలేదు",
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versions",
+    "message": "విడుదలలు",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tags:",
+    "message": "విషయాలు:",
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
-    "message": "caution",
+    "message": "జాగ్రత్త",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
-    "message": "danger",
+    "message": "ప్రమాదం",
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "సమాచారం",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "note",
+    "message": "గమనిక",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
-    "message": "tip",
+    "message": "చిట్కా",
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "warning",
+    "message": "హెచ్చరిక",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
-    "message": "Close",
+    "message": "మూసేయి",
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Blog recent posts navigation",
+    "message": "ఈమధ్య వచ్చిన వ్యాసాలు",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expand sidebar category '{label}'",
+    "message": "“{label}” కింద ఉన్నవి విప్పి చూపించు",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Collapse sidebar category '{label}'",
+    "message": "“{label}” కింద ఉన్నవి మడిచి పెట్టు",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది)",
+    "message": "(కొత్త పేజీలో తెరుచుకుంటుంది)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "ప్రధాన మెనూ",
+    "message": "ముఖ్యమైన మెనూ",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "We could not find what you were looking for.",
+    "message": "మీరు వెతుకుతున్న పేజీ ఇక్కడ కనిపించలేదు.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Please contact the owner of the site that linked you to the original URL and let them know their link is broken.",
+    "message": "మీరు నొక్కిన లింకు పనిచేయడం లేదు. ఆ లింకు ఏ సైట్‌లో ఉందో, ఆ సైట్ వాళ్లకు ఈ విషయం చెప్పండి.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "On this page",
+    "message": "ఈ పేజీలో ఉన్నవి",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
-    "message": "Read more",
+    "message": "ఇంకా చదవండి",
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "Read more about {title}",
+    "message": "“{title}” గురించి ఇంకా చదవండి",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "One min read|{readingTime} min read",
+    "message": "{readingTime} నిమిషంలో చదవవచ్చు|{readingTime} నిమిషాల్లో చదవవచ్చు",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
-    "message": "Copy",
+    "message": "కాపీ చేయి",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
-    "message": "Copied",
+    "message": "కాపీ అయింది",
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Copy code to clipboard",
+    "message": "కోడ్‌ను కాపీ చేయి",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Toggle word wrap",
+    "message": "పొడవైన వరుసలను మడిచి చూపించు, లేదా మామూలుగా చూపించు",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Home page",
+    "message": "మొదటి పేజీ",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Collapse sidebar",
+    "message": "ఎడమ మెనూ దాచు",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Collapse sidebar",
+    "message": "ఎడమ మెనూ దాచు",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "పక్క మెనూ",
+    "message": "ఎడమ మెనూ",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Close navigation bar",
+    "message": "మెనూ మూసేయి",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← Back to main menu",
+    "message": "← ముఖ్యమైన మెనూకు తిరిగి వెళ్లండి",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "మెనూ తెరవండి లేదా మూసివేయండి",
+    "message": "మెనూ తెరువు, లేదా మూసేయి",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Expand sidebar",
+    "message": "ఎడమ మెనూ చూపించు",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Expand sidebar",
+    "message": "ఎడమ మెనూ చూపించు",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "జాబితా తెరువు",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "జాబితా మూసేయి",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.blog.post.plurals": {
-    "message": "One post|{count} posts",
+    "message": "{count} వ్యాసం|{count} వ్యాసాలు",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} tagged with \"{tagName}\"",
+    "message": "“{tagName}” గురించి {nPosts}",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,47 +322,47 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Authors",
+    "message": "రాసినవారు",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "View all authors",
+    "message": "రాసినవారందరినీ చూపించు",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "This author has not written any posts yet.",
+    "message": "వీరు ఇంకా ఏ వ్యాసమూ రాయలేదు.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Unlisted page",
+    "message": "జాబితాలో చూపించని పేజీ",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
+    "message": "ఈ పేజీని ఏ జాబితాలోనూ చూపించడం లేదు. Google లాంటి వాటిలో వెతికినా కనిపించదు. లింకు ఉన్నవారు మాత్రమే చూడగలరు.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Draft page",
+    "message": "ఇంకా పూర్తి కాని పేజీ",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "message": "ఈ పేజీ రాయడం ఇంకా పూర్తి కాలేదు. తయారు చేసేవారికి మాత్రమే కనిపిస్తుంది, అందరూ చూసే సైట్‌లో ఉండదు.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 item|{count} items",
+    "message": "{count} పేజీ|{count} పేజీలు",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Try again",
+    "message": "మళ్లీ ప్రయత్నించండి",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "ప్రధాన విషయానికి వెళ్లండి",
+    "message": "నేరుగా అసలు విషయానికి వెళ్లండి",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tags",
+    "message": "విషయాలు",
     "description": "The title of the tag list page"
   }
 }
