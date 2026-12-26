@@ -1,0 +1,7 @@
+[[bin]]
+name = "bench"
+path = "src/bench.rs"
+
+[[bin]]
+name = "dst"
+path = "src/dst.rs"

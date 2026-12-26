@@ -1,0 +1,13 @@
+[package]
+name = "ai-ax-server-db-compiler-pass-parse-turn-edit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-server-db-compiler-pass-parse-share = { path = "../../../../../procedural/share" }
+ai-ax-server-db-compiler-pass-parse-turn-edit-image = { path = "packages/declarative/image" }
+ai-ax-server-db-compiler-pass-parse-turn-edit-cast = { path = "packages/procedural/cast" }
+
+[lints]
+workspace = true

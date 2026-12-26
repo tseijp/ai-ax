@@ -1,1 +1,1 @@
-export default await WebAssembly.compileStreaming(fetch(new URL('./core.wasm', import.meta.url)))
+export default await WebAssembly.compileStreaming(fetch(new URL('./step.wasm', import.meta.url)))

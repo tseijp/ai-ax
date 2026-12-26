@@ -1,0 +1,11 @@
+[package]
+name = "ai-ax-client-db-share-compiler-share-text"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-client-share-patch = { path = "../../../../../../../../../../../../../../procedural/share/packages/procedural/patch" }
+
+[lints]
+workspace = true

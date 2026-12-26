@@ -8,89 +8,11 @@
                         "@ai-ax/share": [
                                 "../../procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/test-compiler": [
-                                "./packages/declarative/compiler/src/index.tsx"
-                        ],
-                        "@ai-ax/test-share": [
-                                "./packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-compiler-parse": [
-                                "./packages/declarative/compiler/packages/declarative/parse/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-share": [
-                                "./packages/declarative/compiler/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-compiler-parse-space": [
-                                "./packages/declarative/compiler/packages/declarative/parse/packages/declarative/space/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-parse-share": [
-                                "./packages/declarative/compiler/packages/declarative/parse/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-compiler-parse-storm": [
-                                "./packages/declarative/compiler/packages/declarative/parse/packages/declarative/storm/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-parse-story": [
-                                "./packages/declarative/compiler/packages/declarative/parse/packages/declarative/story/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-plan": [
-                                "./packages/declarative/compiler/packages/declarative/plan/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-plan-act": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-plan-share": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-compiler-plan-act-boot": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/packages/declarative/boot/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-plan-act-save": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/act/packages/declarative/save/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-plan-book": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-plan-book-boot": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/packages/declarative/boot/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-plan-book-land": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/book/packages/declarative/land/src/index.tsx"
-                        ],
-                        "@ai-ax/test-compiler-plan-rule": [
-                                "./packages/declarative/compiler/packages/declarative/plan/packages/declarative/rule/src/index.tsx"
-                        ],
-                        "@ai-ax/test-executor": [
-                                "./packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/test-executor-judge": [
-                                "./packages/declarative/executor/packages/declarative/judge/src/index.tsx"
-                        ],
-                        "@ai-ax/test-executor-share": [
-                                "./packages/declarative/executor/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/test-executor-judge-cost": [
-                                "./packages/declarative/executor/packages/declarative/judge/packages/procedural/cost/src/index.ts"
-                        ],
-                        "@ai-ax/test-executor-store": [
-                                "./packages/declarative/executor/packages/declarative/store/src/index.tsx"
-                        ],
-                        "@ai-ax/test-executor-store-object": [
-                                "./packages/declarative/executor/packages/declarative/store/packages/procedural/object/src/index.ts"
-                        ],
-                        "@ai-ax/test-executor-world": [
-                                "./packages/declarative/executor/packages/declarative/world/src/index.tsx"
-                        ],
-                        "@ai-ax/test-executor-world-pool": [
-                                "./packages/declarative/executor/packages/declarative/world/packages/procedural/pool/src/index.ts"
+                        "@ai-ax/test-sim": [
+                                "./packages/declarative/sim/src/index.tsx"
                         ],
                         "@ai-ax/test-node": [
                                 "./packages/procedural/node/src/index.ts"
-                        ],
-                        "@ai-ax/test-node-host": [
-                                "./packages/procedural/node/packages/procedural/host/src/index.ts"
-                        ],
-                        "@ai-ax/test-node-peer": [
-                                "./packages/procedural/node/packages/procedural/peer/src/index.ts"
                         ]
                 }
         },

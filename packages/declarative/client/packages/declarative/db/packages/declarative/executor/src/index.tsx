@@ -1,5 +1,6 @@
 import { COMPILER } from '@ai-ax/client-db-share'
 import { createState } from '@ai-ax/client-db-executor-state'
+import { clipped } from '@ai-ax/client-db-executor-dom'
 import type { Event, Input, State } from '@ai-ax/client-db-share'
 
 export { Cells, Editor, Heads, Letters, Menu, Numbers, Rich, Select, Text, Tool, View, format, useGrid } from '@ai-ax/client-db-executor-dom'
@@ -12,15 +13,16 @@ export const createExecutor = (input: Input) => {
         let _isDebug = false
         const _CODES: Record<string, (...args: any[]) => void> = {
                 state: (patch: Partial<State>) => _state.patch(patch),
-                send: (op: Event, key: string | null, value: any) => _state.send(op, key, value),
+                send: (op: Event, key: string | null, value: any) => void _state.send(op, key, value),
                 clip: (text: string) => void globalThis.navigator?.clipboard?.writeText(text),
+                take: (op: Event) => clipped(_state.send(op, null, null).then((found) => found && COMPILER.seen('sheet', found, _state.snap().cols))),
         }
         return {
                 run(bytes: Uint8Array) {
-                        const rows = COMPILER.explain(bytes)
-                        if (_isDebug) _trace.push(...rows)
-                        rows.forEach(([, op, ...args]) => _CODES[op](...args))
-                        return rows.length
+                        const _rows = COMPILER.explain(bytes)
+                        if (_isDebug) _trace.push(..._rows)
+                        _rows.forEach(([, op, ...args]) => _CODES[op](...args))
+                        return _rows.length
                 },
                 snap: _state.snap,
                 subscribe: _state.subscribe,

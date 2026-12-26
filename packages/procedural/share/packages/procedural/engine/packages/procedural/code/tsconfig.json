@@ -4,7 +4,11 @@
                 "types": [
                         "vite/client"
                 ],
-                "paths": {}
+                "paths": {
+                        "@ai-ax/share-engine-code-record": [
+                                "./packages/procedural/record/src/index.ts"
+                        ]
+                }
         },
         "include": [
                 "src"

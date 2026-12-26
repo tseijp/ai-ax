@@ -5,29 +5,17 @@
                         "vite/client"
                 ],
                 "paths": {
+                        "@ai-ax/share": [
+                                "../../../../../procedural/share/src/index.ts"
+                        ],
                         "@ai-ax/client-share": [
                                 "../../procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-db-executor": [
-                                "./packages/declarative/executor/src/index.tsx"
                         ],
                         "@ai-ax/client-db-share": [
                                 "./packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/client-db-executor-dom": [
-                                "./packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-db-executor-share": [
-                                "./packages/declarative/executor/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-db-executor-dom-touch": [
-                                "./packages/declarative/executor/packages/declarative/dom/packages/procedural/touch/src/index.ts"
-                        ],
-                        "@ai-ax/client-db-executor-state": [
-                                "./packages/declarative/executor/packages/declarative/state/src/index.tsx"
-                        ],
-                        "@ai-ax/client-db-executor-state-wire": [
-                                "./packages/declarative/executor/packages/declarative/state/packages/declarative/wire/src/index.tsx"
+                        "@ai-ax/client-db-executor": [
+                                "./packages/declarative/executor/src/index.tsx"
                         ]
                 }
         },

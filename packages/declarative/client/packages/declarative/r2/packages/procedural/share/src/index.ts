@@ -1,4 +1,4 @@
-import wasm from '#client-r2'
+import wasm from '#client-r2-share.wasm'
 import { createCompiler } from '@ai-ax/client-share'
 
 export interface Entry {
@@ -31,6 +31,11 @@ export interface Local {
         isReady: boolean
         isWaiting: boolean
         checked: string[]
+        anchor: string
+        sending: [done: number, total: number, isDown?: boolean] | null
+        lost: string
+        gone: string
+        held: [id: string, site: string | null] | []
         last: Route
 }
 
@@ -41,22 +46,16 @@ export interface Event {
 
 export const AREA = 'drive'
 
-export const FILES = 'files/'
-
 export const COMPILER = createCompiler(wasm)
 
-export const PAGES: string[] = COMPILER.seen('pages', null)
+const _PAGES: string[] = COMPILER.seen('pages', null)
 
 export const localOf = (snap: Record<string, any>): Local => snap[AREA] ?? COMPILER.fresh
 
-export const isDrive = (mode: string) => !PAGES.includes(mode)
-
-export const isFolder = (entry: Entry) => entry.kind === 'folder'
-
-export const entriesOf = (snap: Record<string, any>): Entry[] => Object.keys(snap).filter((key) => key.startsWith(FILES)).map((key) => snap[key])
-
-export const routeOf = ({ mode, folder, file }: Record<string, any>): Route => ({ mode: mode ?? '', folder: folder ?? '', file: file ?? '' })
+export const isDrive = (mode: string) => !_PAGES.includes(mode)
 
 export const encodePath = (path: string) => path.split('/').filter(Boolean).map(encodeURIComponent).join('/')
 
 export const storageUrl = (path: string) => `/api/storage/${encodePath(path)}`
+
+export const initUrl = (name: string) => `/api/init/${encodePath(name)}`

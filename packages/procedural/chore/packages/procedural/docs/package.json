@@ -1,0 +1,8 @@
+{
+        "name": "@ai-ax/chore-docs",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*"
+        }
+}

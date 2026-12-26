@@ -3,8 +3,9 @@
         "type": "module",
         "exports": "./src/index.tsx",
         "devDependencies": {
+                "@ai-ax/share": "workspace:*",
                 "@ai-ax/client-share": "workspace:*",
-                "@ai-ax/client-ai-executor": "workspace:*",
-                "@ai-ax/client-ai-share": "workspace:*"
+                "@ai-ax/client-ai-share": "workspace:*",
+                "@ai-ax/client-ai-executor": "workspace:*"
         }
 }

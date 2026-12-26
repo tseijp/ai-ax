@@ -8,131 +8,20 @@
                         "@ai-ax/share": [
                                 "../../procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/client-ai": [
-                                "./packages/declarative/ai/src/index.tsx"
-                        ],
                         "@ai-ax/client-share": [
                                 "./packages/procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/client-ai-executor": [
-                                "./packages/declarative/ai/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ai-share": [
-                                "./packages/declarative/ai/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ai-executor-dom": [
-                                "./packages/declarative/ai/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ai-executor-voice": [
-                                "./packages/declarative/ai/packages/declarative/executor/packages/declarative/voice/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ai-executor-wire": [
-                                "./packages/declarative/ai/packages/declarative/executor/packages/declarative/wire/src/index.tsx"
+                        "@ai-ax/client-ai": [
+                                "./packages/declarative/ai/src/index.tsx"
                         ],
                         "@ai-ax/client-db": [
                                 "./packages/declarative/db/src/index.tsx"
                         ],
-                        "@ai-ax/client-db-executor": [
-                                "./packages/declarative/db/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-db-share": [
-                                "./packages/declarative/db/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-db-executor-dom": [
-                                "./packages/declarative/db/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-db-executor-share": [
-                                "./packages/declarative/db/packages/declarative/executor/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-db-executor-dom-touch": [
-                                "./packages/declarative/db/packages/declarative/executor/packages/declarative/dom/packages/procedural/touch/src/index.ts"
-                        ],
-                        "@ai-ax/client-db-executor-state": [
-                                "./packages/declarative/db/packages/declarative/executor/packages/declarative/state/src/index.tsx"
-                        ],
-                        "@ai-ax/client-db-executor-state-wire": [
-                                "./packages/declarative/db/packages/declarative/executor/packages/declarative/state/packages/declarative/wire/src/index.tsx"
-                        ],
                         "@ai-ax/client-r2": [
                                 "./packages/declarative/r2/src/index.tsx"
                         ],
-                        "@ai-ax/client-r2-executor": [
-                                "./packages/declarative/r2/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-r2-share": [
-                                "./packages/declarative/r2/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-r2-executor-dom": [
-                                "./packages/declarative/r2/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-r2-executor-dom-rows": [
-                                "./packages/declarative/r2/packages/declarative/executor/packages/declarative/dom/packages/procedural/rows/src/index.ts"
-                        ],
-                        "@ai-ax/client-r2-executor-route": [
-                                "./packages/declarative/r2/packages/declarative/executor/packages/declarative/route/src/index.tsx"
-                        ],
-                        "@ai-ax/client-r2-executor-gesture": [
-                                "./packages/declarative/r2/packages/declarative/executor/packages/procedural/gesture/src/index.ts"
-                        ],
                         "@ai-ax/client-ui": [
                                 "./packages/declarative/ui/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-excel": [
-                                "./packages/declarative/ui/packages/declarative/excel/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-excel-executor": [
-                                "./packages/declarative/ui/packages/declarative/excel/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-excel-share": [
-                                "./packages/declarative/ui/packages/declarative/excel/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-excel-executor-dom": [
-                                "./packages/declarative/ui/packages/declarative/excel/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-form": [
-                                "./packages/declarative/ui/packages/declarative/form/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-form-executor": [
-                                "./packages/declarative/ui/packages/declarative/form/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-form-share": [
-                                "./packages/declarative/ui/packages/declarative/form/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-form-executor-dom": [
-                                "./packages/declarative/ui/packages/declarative/form/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-slide": [
-                                "./packages/declarative/ui/packages/declarative/slide/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-slide-executor": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-slide-share": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-slide-executor-dom": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-slide-executor-dom-float": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/float/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-slide-executor-dom-float-place": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/float/packages/procedural/place/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-slide-executor-dom-side": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/side/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ui-slide-executor-dom-side-place": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/declarative/side/packages/procedural/place/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-slide-executor-dom-frame": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/declarative/dom/packages/procedural/frame/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-slide-executor-gesture": [
-                                "./packages/declarative/ui/packages/declarative/slide/packages/declarative/executor/packages/procedural/gesture/src/index.ts"
-                        ],
-                        "@ai-ax/client-ui-print": [
-                                "./packages/declarative/ui/packages/procedural/print/src/index.ts"
                         ]
                 }
         },

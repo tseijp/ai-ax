@@ -1,10 +1,7 @@
-import wasm from '#client-db'
+import wasm from '#client-db-share.wasm'
 import { createCompiler } from '@ai-ax/client-share'
 
 export const COMPILER = createCompiler(wasm)
 
-export * from './const.ts'
-
-export * from './rich.ts'
-
+export { GUTTER, SQUARE } from './const.ts'
 export type * from './types.ts'

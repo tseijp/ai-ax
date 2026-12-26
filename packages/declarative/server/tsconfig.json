@@ -9,61 +9,16 @@
                                 "../../procedural/share/src/index.ts"
                         ],
                         "@ai-ax/server-ai": [
-                                "./packages/ai/src/index.ts"
-                        ],
-                        "@ai-ax/server-ai-executor": [
-                                "./packages/ai/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ai-share": [
-                                "./packages/ai/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/server-ai-executor-claude": [
-                                "./packages/ai/packages/declarative/executor/packages/declarative/claude/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ai-executor-sandbox": [
-                                "./packages/ai/packages/declarative/executor/packages/declarative/sandbox/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ai-executor-sandbox-wrap": [
-                                "./packages/ai/packages/declarative/executor/packages/declarative/sandbox/packages/procedural/wrap/src/index.ts"
+                                "./packages/declarative/ai/src/index.tsx"
                         ],
                         "@ai-ax/server-db": [
-                                "./packages/db/src/index.ts"
-                        ],
-                        "@ai-ax/server-db-executor": [
-                                "./packages/db/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/server-db-share": [
-                                "./packages/db/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/server-db-executor-sqlite": [
-                                "./packages/db/packages/declarative/executor/packages/declarative/sqlite/src/index.tsx"
-                        ],
-                        "@ai-ax/server-db-executor-tree": [
-                                "./packages/db/packages/declarative/executor/packages/declarative/tree/src/index.tsx"
+                                "./packages/declarative/db/src/index.tsx"
                         ],
                         "@ai-ax/server-r2": [
-                                "./packages/r2/src/index.ts"
-                        ],
-                        "@ai-ax/server-r2-executor": [
-                                "./packages/r2/packages/declarative/executor/src/index.tsx"
-                        ],
-                        "@ai-ax/server-r2-share": [
-                                "./packages/r2/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/server-r2-executor-text": [
-                                "./packages/r2/packages/declarative/executor/packages/procedural/text/src/index.ts"
+                                "./packages/declarative/r2/src/index.tsx"
                         ],
                         "@ai-ax/server-ui": [
-                                "./packages/ui/src/index.ts"
-                        ],
-                        "@ai-ax/server-ui-compiler": [
-                                "./packages/ui/packages/declarative/compiler/src/index.tsx"
-                        ],
-                        "@ai-ax/server-ui-share": [
-                                "./packages/ui/packages/procedural/share/src/index.ts"
-                        ],
-                        "@ai-ax/server-ui-executor": [
-                                "./packages/ui/packages/declarative/executor/src/index.tsx"
+                                "./packages/declarative/ui/src/index.tsx"
                         ]
                 }
         },

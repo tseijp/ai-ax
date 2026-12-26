@@ -1,0 +1,13 @@
+[package]
+name = "ai-ax-server-db-executor-step-tree"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-server-db-share = { path = "../../../../../../../../procedural/share" }
+ai-ax-server-db-executor-step-tree-undo = { path = "packages/procedural/undo" }
+ai-ax-server-db-executor-step-tree-view = { path = "packages/procedural/view" }
+
+[lints]
+workspace = true

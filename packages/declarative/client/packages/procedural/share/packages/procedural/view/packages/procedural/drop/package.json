@@ -1,0 +1,8 @@
+{
+        "name": "@ai-ax/client-share-view-drop",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*"
+        }
+}

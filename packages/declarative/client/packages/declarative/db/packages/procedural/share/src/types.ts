@@ -11,6 +11,8 @@ export interface Edit {
         marks: any[][]
         start: number
         stop: number
+        row?: number
+        col?: string
 }
 
 export interface Menu {
@@ -38,7 +40,11 @@ export interface State {
         left: number
         wide: number
         tall: number
-        sel: [slot: number, index: number] | null
+        at: any[] | null
+        far: any[] | null
+        ends: any[] | null
+        seat: number | true | null
+        keep: number[] | null
         edit: Edit | null
         drag: [index: number, width: number] | null
         menu: Menu | null
@@ -48,10 +54,14 @@ export interface State {
         got: string
         result: any[][] | null
         note: string
+        moved: any[][][]
 }
 
 export interface Snap extends State {
         lefts: number[]
+        sel: [slot: number, index: number] | null
+        picked: [rows: number, cols: number]
+        range: [slot: number, index: number, slot: number, index: number] | null
         held: Record<string, { text?: string; marks?: any[][] }>
         id: string
         open: Event[]
@@ -64,7 +74,13 @@ export interface Snap extends State {
         marks: Record<string, any[][]>
         meta: Record<string, string>
         last: number
+        first: number
+        above: number[]
+        tail: number[]
         shown: string
+        from: number
+        count: number
+        lost: '' | 'at' | 'far'
 }
 
 export interface Event {

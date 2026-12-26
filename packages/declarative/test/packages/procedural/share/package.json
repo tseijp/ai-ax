@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/test-share",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

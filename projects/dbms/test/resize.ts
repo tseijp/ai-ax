@@ -6,7 +6,7 @@ import { createDB, memStore } from 'ai-ax/server/db'
 import { clockOf, reached } from 'ai-ax/share'
 import { test } from 'ai-ax/test'
 
-const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite-async.wasm')))
+const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite.wasm')))
 const t = test({}).start({ send: () => null, title: '操作の返事と view の更新がどちらの順で届いても、列の幅は 1 回で変わる' })
 const pause = (ms: number) => t.pause(ms)
 

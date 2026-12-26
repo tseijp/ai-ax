@@ -1,28 +1,29 @@
 import { YServer } from 'y-partyserver'
-import { TRUST, trustOf } from '@ai-ax/share'
+import { TREE, TRUST, trustOf } from '@ai-ax/share'
 
-const OPEN = 1
+const _OPEN = 1
 
-const PUT = 4.5
+const _PUT = 4.5
 
-const SECOND = 1.6
+const _SECOND = 1.6
 
-const WAIT = Math.round((PUT / SECOND) * 1000)
+const _WAIT = Math.round((_PUT / _SECOND) * 1000)
 
 export class Server extends YServer {
         static options = { hibernate: true }
-        static callbackOptions = { debounceWait: WAIT, debounceMaxWait: WAIT * 10 }
+        static callbackOptions = { debounceWait: _WAIT, debounceMaxWait: _WAIT * 10 }
         declare env: any
         declare ctx: any
         ai: any = null
         node: any = null
         ready: Promise<any> | null = null
+        isKept = true
         queue: Promise<any> = Promise.resolve()
         devices(): Record<string, (payload: any, node: any) => any> {
                 return {}
         }
         live(): any[] {
-                return [...this.getConnections()].filter((it: any) => it.readyState === OPEN)
+                return [...this.getConnections()].filter((it: any) => it.readyState === _OPEN)
         }
         wire() {
                 if (this.node) return this.node
@@ -35,8 +36,23 @@ export class Server extends YServer {
                 this.queue = done.catch(() => {})
                 return done
         }
+        async keep() {
+                if (this.isKept) return
+                this.isKept = true
+                await this.wire().call('keep')
+        }
+        watch() {
+                this.document.getMap(TREE).observe(() => {
+                        if (this.isKept) this.line(() => this.keep()).catch(() => {})
+                        this.isKept = false
+                })
+        }
         call(name: string, input?: any) {
-                return this.line(() => this.wire().call(name, input))
+                return this.line(async () => {
+                        const out = await this.wire().call(name, input)
+                        await this.keep()
+                        return out
+                })
         }
         inner(name: string, input?: any): Promise<any> {
                 const allow: string[] = this.ai.settings.allow ?? []
@@ -55,6 +71,7 @@ export class Server extends YServer {
                 await (this.ready ??= super.onStart())
                 this.wire()
                 if (this.ai.layer().statements.open) await this.call('open')
+                if (this.ai.layer().statements.keep) this.watch()
         }
         async onSave() {
                 await this.flush()
@@ -77,3 +94,5 @@ export class Server extends YServer {
 }
 
 export { configure } from '@ai-ax/share'
+
+export { createBook } from './book.ts'

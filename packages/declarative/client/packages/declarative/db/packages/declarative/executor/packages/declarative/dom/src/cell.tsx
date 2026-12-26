@@ -1,9 +1,9 @@
 import { createContext, useContext, useMemo } from 'react'
-import { dragEvent } from '@ai-ax/share'
+import { dragEvent, stampedOf } from '@ai-ax/client-share'
 import { SQUARE } from '@ai-ax/client-db-share'
 import { rectOf } from '@ai-ax/client-db-executor-dom-touch'
-import { boxOf, spanOf, textAt } from '@ai-ax/client-db-executor-share'
-import { Text } from './rich.tsx'
+import { Text } from './text.tsx'
+import { boxOf, rangeBox, spanOf, textAt } from './box.ts'
 import type { ReactNode } from 'react'
 import type { Dispatch, Snap } from '@ai-ax/client-db-share'
 
@@ -26,7 +26,9 @@ export interface Spot extends Field {
 
 type Props = Record<string, any>
 
-export const Scope = createContext<{ snap: Snap; dispatch: Dispatch; touch: { current: number[] | null } }>({ snap: {} as Snap, dispatch: () => false, touch: { current: null } })
+const _BARE: any[][] = []
+
+export const Scope = createContext<{ snap: Snap; dispatch: Dispatch; touch: { current: number[] | null }; isKeyed: boolean }>({ snap: {} as Snap, dispatch: () => false, touch: { current: null }, isKeyed: false })
 
 export const useGrid = () => useContext(Scope)
 
@@ -35,11 +37,13 @@ const _fieldOf = (snap: Snap, index: number): Field => ({ name: snap.cols[index]
 const _spotOf = (snap: Snap, slot: number, index: number): Spot => {
         const field = _fieldOf(snap, index)
         const row: number = snap.rows[slot][0]
-        return { ...field, row, slot, text: textAt(snap, slot, field.name), marks: snap.held[`${row}/${field.name}`]?.marks ?? snap.marks[`${row}/${field.name}`] ?? [], fill: snap.styles[`${row}/${field.name}/fill`] ?? '', isPicked: snap.sel?.[0] === slot && snap.sel?.[1] === index }
+        return { ...field, row, slot, text: textAt(snap, slot, field.name), marks: snap.held[`${row}/${field.name}`]?.marks ?? snap.marks[`${row}/${field.name}`] ?? _BARE, fill: snap.styles[`${row}/${field.name}/fill`] ?? '', isPicked: snap.sel?.[0] === slot && snap.sel?.[1] === index }
 }
 
+const _wornOf = (text: string, marks: any[][], shown: string) => (text === shown ? marks : marks.filter(([, stop]) => stop >= text.length).map(([, , ...rest]) => [0, shown.length, ...rest]))
+
 const _events = ({ dispatch, touch }: { dispatch: Dispatch; touch: { current: number[] | null } }, kind: string, slot: number, index: number, isPicked = false) => ({
-        onPointerDown: (e: any) => void (e.button === 0 && e.pointerType !== 'touch' && dispatch({ type: 'pick', slot, index })),
+        onPointerDown: (e: any) => void (e.button === 0 && e.pointerType !== 'touch' && dispatch({ type: 'pick', slot, index, reach: e.shiftKey })),
         onClick: () => void (touch.current?.[2] === 0 && dispatch(isPicked ? { type: 'edit' } : { type: 'pick', slot, index })),
         onDoubleClick: () => void dispatch({ type: 'edit' }),
         onContextMenu: (e: any) => (e.preventDefault(), void dispatch({ type: 'menu', kind, slot, index, x: e.clientX, y: e.clientY })),
@@ -47,7 +51,7 @@ const _events = ({ dispatch, touch }: { dispatch: Dispatch; touch: { current: nu
 
 // @MEMO table head の click で pick を送らないこと。head を選択すると装飾 toolbar が head に出る。click は tap として送り、popup にするかは compiler (parse) が決める
 const _heads = ({ dispatch, touch }: { dispatch: Dispatch; touch: { current: number[] | null } }, index: number) => ({
-        onClick: (e: any) => void dispatch({ type: 'tap', kind: 'head', slot: -1, index, box: rectOf(e.currentTarget), moved: touch.current?.[2] ?? 0 }),
+        onClick: (e: any) => void dispatch(e.shiftKey ? { type: 'whole', kind: 'col', index, reach: true } : { type: 'tap', kind: 'head', slot: -1, index, box: rectOf(e.currentTarget), moved: touch.current?.[2] ?? 0 }),
         onDoubleClick: () => void dispatch({ type: 'edit' }),
         onContextMenu: (e: any) => (e.preventDefault(), void dispatch({ type: 'menu', kind: 'head', slot: -1, index, x: e.clientX, y: e.clientY })),
 })
@@ -88,33 +92,29 @@ export const Heads = ({ className, handle, children }: Props & { children?: (fie
         )
 }
 
-export const Cells = ({ className, mark, children }: Props & { children?: (spot: Spot) => ReactNode }) => {
+export const Cells = ({ className, children }: Props & { children?: (spot: Spot) => ReactNode }) => {
         const grid = useGrid()
         const { snap } = grid
         const span = spanOf(snap, snap.left, snap.wide)
         const cell = (spot: Spot) => (
                 <div key={`${spot.row}/${spot.name}`} data-part="cell" data-kind={spot.kind} data-picked={spot.isPicked} className={className} style={{ ...boxOf(snap, spot.slot, spot.index), background: spot.fill || undefined, textAlign: (snap.styles[`${spot.row}/${spot.name}/align`] as any) || undefined }} {..._events(grid, 'cell', spot.slot, spot.index, spot.isPicked)}>
-                        {children?.(spot) ?? <Text text={spot.text} marks={spot.marks} className={mark} />}
+                        {children?.(spot) ?? <Text live text={stampedOf(spot.text, spot.kind)} marks={_wornOf(spot.text, spot.marks, stampedOf(spot.text, spot.kind))} />}
                 </div>
         )
         return <>{snap.rows.slice(0, snap.tall).map((_, slot) => span.map((index) => cell(_spotOf(snap, slot, index))))}</>
 }
 
 export const Select = ({ className, children }: Props) => {
-        const { snap } = useGrid()
+        const { snap, isKeyed } = useGrid()
         const isSeen = !!snap.sel && !!snap.cols[snap.sel[1]] && snap.sel[0] < snap.tall
-        if (!isSeen) return null
         return (
-                <div data-part="select" className={className} style={{ ...boxOf(snap, snap.sel![0], snap.sel![1]), pointerEvents: 'none' }}>
-                        {typeof children === 'function' ? children({ slot: snap.sel![0], index: snap.sel![1] }) : children}
-                </div>
+                <>
+                        {snap.range && <div data-part="range" style={{ ...rangeBox(snap, snap.range), zIndex: 9, pointerEvents: 'none', background: 'rgba(65, 133, 244, 0.12)', outline: '1px solid #4185f4', outlineOffset: -1 }} />}
+                        {isSeen && (
+                                <div data-part="select" className={className} style={{ ...boxOf(snap, snap.sel![0], snap.sel![1]), pointerEvents: 'none' }}>
+                                        {typeof children === 'function' ? children({ slot: snap.sel![0], index: snap.sel![1], isKeyed: isKeyed || !!snap.range }) : children}
+                                </div>
+                        )}
+                </>
         )
-}
-
-// @MEMO Editor の font-size は利用側で 16px 以上にし、小さく見せるときは scale を渡すこと (16px 未満の input は iOS が focus 時に画面を拡大する。zoom や小さい font-size で縮めない)
-export const Editor = ({ className, scale = 1 }: Props) => {
-        const { snap, dispatch } = useGrid()
-        const onType = (e: any) => void dispatch({ type: 'type', text: e.currentTarget.value, start: e.currentTarget.selectionStart ?? 0, stop: e.currentTarget.selectionEnd ?? 0 })
-        if (!snap.sel || !snap.edit || !snap.cols[snap.sel[1]]) return null
-        return <input autoFocus data-part="editor" value={snap.edit.text} onChange={onType} onSelect={onType} onBlur={() => void dispatch({ type: 'commit', dx: 0, dy: 0 })} className={className} style={{ ...boxOf(snap, snap.sel[0], snap.sel[1]), width: boxOf(snap, snap.sel[0], snap.sel[1]).width / scale, height: SQUARE / scale, transform: `scale(${scale})`, transformOrigin: 'top left', background: snap.styles[`${snap.rows[snap.sel[0]]?.[0]}/${snap.cols[snap.sel[1]][0]}/fill`] || undefined }} />
 }

@@ -1,0 +1,76 @@
+const _HELD: &[&str] = &[
+        "id", "page", "at", "far", "sel", "edit", "menu", "cols", "rows", "head", "marks", "held", "look", "shown",
+        "fields", "top", "skip", "from", "above", "tail", "first", "last", "keep", "tall", "wide", "left", "lefts",
+        "asked", "picked", "open", "styles", "pages",
+];
+
+const _NAMED: &[&str] = &[
+        "id", "page", "at", "far", "sel", "menu", "cols", "rows", "pages", "look", "shown", "fields", "from", "above",
+        "keep", "tall", "last",
+];
+
+const _WANT: &[&str] = &[
+        "moved", "edit", "menu", "at", "far", "sel", "id", "page", "pages", "want", "got", "shown", "top", "skip",
+        "from", "above", "tail", "first", "last", "keep", "tall", "left", "wide", "look", "asked", "fields", "cols",
+        "head", "lefts", "count", "seat", "lost", "ends",
+];
+
+const _SETTLED: &[&str] = &[
+        "moved", "edit", "menu", "at", "far", "sel", "id", "page", "pages", "want", "got", "shown", "top", "skip",
+        "from", "above", "tail", "first", "last", "keep", "tall", "left", "wide", "look", "asked", "fields", "cols",
+        "head", "lefts", "count", "seat", "lost", "ends", "rows",
+];
+
+pub(crate) const READS: [(&str, &[&str]); 51] = [
+        ("boot", _WANT),
+        ("settle", _SETTLED),
+        ("sync", &[]),
+        ("page", _HELD),
+        ("pick", _HELD),
+        ("whole", _HELD),
+        ("leave", _HELD),
+        ("edit", _HELD),
+        ("type", &["edit"]),
+        ("commit", _HELD),
+        ("cancel", &[]),
+        ("move", _HELD),
+        ("scroll", _HELD),
+        ("slide", _HELD),
+        ("fit", &["wide", "tall"]),
+        ("look", _HELD),
+        ("sort", _HELD),
+        ("menu", _HELD),
+        ("close", &["menu"]),
+        ("drag", &[]),
+        ("meta", &[]),
+        ("undo", &["id"]),
+        ("redo", &["id"]),
+        ("save", &[]),
+        ("open", &[]),
+        ("sql", &[]),
+        ("exec", &[]),
+        ("clear", _HELD),
+        ("put", _HELD),
+        ("add", _NAMED),
+        ("insert", _HELD),
+        ("remove", _NAMED),
+        ("wipe", _HELD),
+        ("copy", _HELD),
+        ("cut", _HELD),
+        ("down", _HELD),
+        ("right", _HELD),
+        ("spread", _HELD),
+        ("paste", _HELD),
+        ("resize", &["id", "page", "cols", "drag"]),
+        ("kind", &["id", "page", "cols"]),
+        ("mark", _HELD),
+        ("paint", _HELD),
+        ("load", &["pages"]),
+        ("key", _HELD),
+        ("wheel", _HELD),
+        ("press", _HELD),
+        ("tap", _HELD),
+        ("file", &["pages"]),
+        ("bold", _HELD),
+        ("fill", _HELD),
+];

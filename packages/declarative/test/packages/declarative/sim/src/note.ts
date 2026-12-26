@@ -1,0 +1,49 @@
+import { RULES } from '@ai-ax/test-sim-play'
+import type { Outcome, Region } from '@ai-ax/test-sim-play'
+
+export interface Fail {
+        axis: string
+        note: string
+        known: string
+        at: number
+        step: string
+        seen: string
+}
+
+export interface Report {
+        title: string
+        steps: number
+        region: Region | null
+        axes: Record<string, [kept: number, broken: number]>
+        used: Record<string, [done: number, refused: number]>
+        fails: Fail[]
+        log: string[]
+}
+
+const _FEW = 400
+
+export const createNote = (title: string, known: Record<string, string>) => {
+        const _axes: Report['axes'] = {}
+        const _used: Report['used'] = {}
+        const _fails: Fail[] = []
+        const _log: string[] = []
+        const told = (step: string) => void _log.push(step.slice(0, _FEW))
+        return {
+                told,
+                async used(name: string, form: string, input: any, job: Promise<Outcome>) {
+                        const _out = await job
+                        const _row = (_used[form] ??= [0, 0])
+                        _row[_out.error ? 1 : 0]++
+                        told(`${name} ${form} ${JSON.stringify(input ?? {})}${_out.error ? ` → ${_out.error}` : ''}`)
+                        return _out
+                },
+                check(axis: string, isKept: boolean, note = RULES[axis] ?? axis, seen: any = null) {
+                        const _row = (_axes[axis] ??= [0, 0])
+                        _row[isKept ? 0 : 1]++
+                        if (!isKept) _fails.push({ axis, note, known: known[note] ?? '', at: _log.length, step: _log.at(-1) ?? '', seen: (JSON.stringify(seen) ?? '').slice(0, _FEW * 2) })
+                        return isKept
+                },
+                last: () => _log.slice(-3).join('\n'),
+                report: (region: Region | null): Report => ({ title, steps: _log.length, region, axes: _axes, used: _used, fails: _fails, log: _log }),
+        }
+}

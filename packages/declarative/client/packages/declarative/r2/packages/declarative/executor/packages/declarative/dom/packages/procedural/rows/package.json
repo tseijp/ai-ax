@@ -2,5 +2,9 @@
         "name": "@ai-ax/client-r2-executor-dom-rows",
         "type": "module",
         "exports": "./src/index.ts",
-        "devDependencies": {}
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/client-share": "workspace:*",
+                "@ai-ax/client-r2-share": "workspace:*"
+        }
 }

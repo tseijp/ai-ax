@@ -1,10 +1,8 @@
-import { mount, rest, setRotated, showGuide } from '@ai-ax/client-ui-slide-executor-gesture'
+import { Board } from '@ai-ax/client-ui-slide-executor-board'
+import { Fit, Float, Frame, Masonry, Side } from '@ai-ax/client-ui-slide-executor-stage'
 
-export { Slide } from '@ai-ax/client-ui-slide-executor-dom'
+export { AREA, DEVICES } from '@ai-ax/client-ui-slide-executor-board'
 
-export const DEVICES: Record<string, (detail: any) => void> = {
-        mount: () => mount(),
-        guide: (detail) => showGuide(detail),
-        rest: () => rest(),
-        lens: (isRotated) => setRotated(!!isRotated),
-}
+const _STAGE = { Float, Side, Frame, Fit, Masonry }
+
+export const Slide: typeof Board & typeof _STAGE = Object.assign(Board, _STAGE)

@@ -1,0 +1,9 @@
+{
+        "name": "@ai-ax/server-ai-executor-sandbox",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/server-ai-executor-sandbox-wrap": "workspace:*"
+        }
+}

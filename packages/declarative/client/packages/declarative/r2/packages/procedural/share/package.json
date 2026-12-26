@@ -3,11 +3,14 @@
         "type": "module",
         "exports": "./src/index.ts",
         "imports": {
-                "#client-r2": {
-                        "workerd": "./src/r2.wasm",
+                "#client-r2-share.wasm": {
+                        "workerd": "./src/compiler.wasm",
                         "browser": "./src/web.ts",
                         "default": "./src/node.ts"
                 }
         },
-        "devDependencies": {}
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/client-share": "workspace:*"
+        }
 }

@@ -1,0 +1,11 @@
+[package]
+name = "ai-ax-server-ai-share"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-share-engine-port = { path = "../../../../../../../../procedural/share/packages/procedural/engine/packages/procedural/port" }
+
+[lints]
+workspace = true

@@ -21,3 +21,7 @@ export const BLOB = 12
 export const TEXT = 13
 
 export const SHORT = 48
+
+export const DEEP = 100
+
+export const WIDE = 65536

@@ -2,5 +2,15 @@
         "name": "@ai-ax/client-ui-slide-share",
         "type": "module",
         "exports": "./src/index.ts",
-        "devDependencies": {}
+        "imports": {
+                "#client-ui-slide-share.wasm": {
+                        "workerd": "./src/compiler.wasm",
+                        "browser": "./src/web.ts",
+                        "default": "./src/node.ts"
+                }
+        },
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/client-share": "workspace:*"
+        }
 }

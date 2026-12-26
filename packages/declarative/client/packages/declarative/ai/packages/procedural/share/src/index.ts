@@ -1,4 +1,4 @@
-import wasm from '#client-ai'
+import wasm from '#client-ai-share.wasm'
 import { createCompiler } from '@ai-ax/client-share'
 
 export interface Tool {
@@ -62,27 +62,10 @@ export interface Event {
 export const AREA = 'chat'
 
 export const MODELS = [
-        { id: 'claude-fable-5-2', label: 'Fable 5', desc: '最も困難な課題に' },
-        { id: 'claude-opus-5-5', label: 'Opus 5', desc: '複雑なタスク向け' },
-        { id: 'claude-sonnet-5-5', label: 'Sonnet 5', desc: '日常のタスクに最適' },
-        { id: 'claude-haiku-5-5', label: 'Haiku 5', desc: '素早い回答に最適' },
+        { id: 'claude-fable-5-2', label: 'Fable 5' },
+        { id: 'claude-opus-5-5', label: 'Opus 5' },
+        { id: 'claude-sonnet-5-5', label: 'Sonnet 5' },
+        { id: 'claude-haiku-5-5', label: 'Haiku 5' },
 ]
 
 export const COMPILER = createCompiler(wasm)
-
-const _seen = (name: string, { deck, list, draft, pick, isBusy, isListening, talk, chats }: Chat, args?: any) =>
-        COMPILER.seen(name, { deck, list, draft, pick, isBusy, isListening, talk: name === 'hints' ? talk.map(() => 0) : [], chats: chats.slice(0, 1) }, args)
-
-const _listed = (name: string, chat: Chat, args?: any): Command[] => _seen(name, chat, args).map((at: number) => (chat.list && name === 'cands' ? chat.list : chat.deck)[at])
-
-export const chatOf = (snap: Record<string, any>): Chat => snap[AREA] ?? COMPILER.fresh
-
-export const candsOf = (chat: Chat) => _listed('cands', chat)
-
-export const hintsOf = (chat: Chat) => _listed('hints', chat)
-
-export const startersOf = (chat: Chat, skip: string[], max: number) => _listed('starters', chat, [skip, max])
-
-export const pickOf = (chat: Chat): number => _seen('pick', chat)
-
-export const stateOf = (chat: Chat): string => _seen('state', chat)

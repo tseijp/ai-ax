@@ -1,9 +1,0 @@
-{
-        "name": "@ai-ax/server-db",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {
-                "@ai-ax/server-db-executor": "workspace:*",
-                "@ai-ax/server-db-share": "workspace:*"
-        }
-}

@@ -2,7 +2,14 @@
         "name": "@ai-ax/chore",
         "type": "module",
         "exports": "./src/index.ts",
+        "imports": {
+                "#chore.wasm": {
+                        "workerd": "./src/gate.wasm",
+                        "default": "./src/node.ts"
+                }
+        },
         "devDependencies": {
-                "@ai-ax/share": "workspace:*"
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/chore-docs": "workspace:*"
         }
 }
