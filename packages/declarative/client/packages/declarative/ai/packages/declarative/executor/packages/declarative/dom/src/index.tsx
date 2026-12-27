@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { dragEvent, vec2 } from '@ai-ax/share'
 import { fire, part, snap, useSnap } from '@ai-ax/client-share'
-import { AREA, chatOf, stateOf } from '@ai-ax/client-ai-share'
+import { AREA } from '@ai-ax/client-ai-share'
 import { Hints, Model, Models, Palette, Starters, Talk } from './list.tsx'
+import { chatOf, stateOf } from './state.ts'
 
 type Props = Record<string, any>
 
@@ -63,8 +64,9 @@ const _Input = ({ children, line = 20, max = 6, ...rest }: Props) => {
         const { draft, isBusy } = chatOf(useSnap())
         const ref = useRef<HTMLTextAreaElement>(null)
         const onKeyDown = (e: any) => {
-                const isUsed = _send({ type: 'key', key: e.key, shift: e.shiftKey, composing: e.nativeEvent.isComposing })
-                const isEnter = e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing
+                const isComposing = e.nativeEvent.isComposing || e.keyCode === 229
+                const isUsed = _send({ type: 'key', key: e.key, shift: e.shiftKey, composing: isComposing })
+                const isEnter = e.key === 'Enter' && !e.shiftKey && !isComposing
                 if (isUsed || isEnter) e.preventDefault()
         }
         useLayoutEffect(() => {

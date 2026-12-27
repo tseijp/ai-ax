@@ -1,6 +1,6 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "다음 버전",
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
@@ -8,23 +8,23 @@
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "디자이너",
+    "message": "안내장",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "플래너",
+    "message": "일정표",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "플레이어",
+    "message": "음악 플레이어",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "레코더",
+    "message": "기록장",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "리포터",
+    "message": "보고서",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

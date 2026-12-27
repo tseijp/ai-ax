@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { fire, patch, useSnap } from '@ai-ax/client-share'
-import { AREA, MODELS, candsOf, chatOf, hintsOf, pickOf, startersOf } from '@ai-ax/client-ai-share'
+import { AREA, MODELS } from '@ai-ax/client-ai-share'
+import { candsOf, chatOf, hintsOf, pickOf, startersOf } from './state.ts'
 import type { ReactNode } from 'react'
 import type { Command, Talk as Turn } from '@ai-ax/client-ai-share'
 

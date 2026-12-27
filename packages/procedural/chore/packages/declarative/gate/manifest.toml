@@ -1,0 +1,2 @@
+[build-dependencies]
+ai-ax-chore-gate-rule = { path = "packages/declarative/rule" }

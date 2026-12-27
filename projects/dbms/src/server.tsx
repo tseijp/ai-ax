@@ -1,5 +1,5 @@
 import { YServer } from 'y-partyserver'
-import wasm from 'wa-sqlite/dist/wa-sqlite-async.wasm'
+import wasm from 'wa-sqlite/dist/wa-sqlite.wasm'
 import { createDB, r2Store } from 'ai-ax/server/db'
 import { clockOf } from 'ai-ax/share'
 

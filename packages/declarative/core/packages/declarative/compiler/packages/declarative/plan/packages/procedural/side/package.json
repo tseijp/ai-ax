@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/core-compiler-plan-side",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

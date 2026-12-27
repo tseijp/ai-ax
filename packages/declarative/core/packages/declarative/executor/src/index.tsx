@@ -1,75 +1,76 @@
-import { branch, decode, encode, keep, resolve } from '@ai-ax/share'
-import { OPS, SIDE, SIDES, rebase } from '@ai-ax/core-share'
+import core from '#core-executor.wasm'
+import { createEngine, createPump, settled } from '@ai-ax/share'
 import { createTree } from '@ai-ax/core-executor-tree'
-import { createLocks } from '@ai-ax/core-executor-lock'
-import { filled, keyOf, refsOf } from '@ai-ax/core-executor-share'
-import type { NodeInput } from '@ai-ax/core-share'
-import type { Lock } from '@ai-ax/core-executor-lock'
+import type { NodeInput } from '@ai-ax/core-executor-tree'
+
+const _KIND = { start: 0, answer: 1, reject: 2, resume: 3, settle: 4 }
+
+type Device = (payload: any, turn: number, from: string) => any
 
 export const createExecutor = (input: NodeInput) => {
+        const _engine = createEngine(core)
         const _tree = createTree(input)
-        const _locks = createLocks()
-        const _devices = new Map<string, (payload: any) => any>()
-        const _trace: any[][] = []
-        let _isDebug = false
-        const _CODES: Record<string, (p4: any, lock: Lock) => any> = {
-                say: (value) => value,
-                set: ([key, value]) => _tree.set(keyOf(key), value),
-                del: (key) => _tree.del(keyOf(key)),
-                wipe: (head) => _tree.wipe(keyOf(head)),
-                dev: ([name, payload]) => (_devices.has(name) ? _devices.get(name)!(payload) : Promise.reject(new Error(`no device: ${name}`))),
-                unless: () => undefined,
-                dump: (heads) => _tree.dump(heads),
-                load: (text) => _tree.load(text),
-                if: () => undefined,
-                jump: () => undefined,
-                hold: (names, lock) => lock.hold(names).then(() => undefined),
-                free: (_, lock) => lock.free(),
-        }
-        const _args = (p4: any, regs: any[]) => resolve(filled(p4, Object.fromEntries(refsOf(p4).map((key) => [key, _tree.get(key)]))), regs)
-        const _hop = (lock: Lock, to: string, code: Uint8Array, regs: any[]) => {
-                lock.free()
-                return _tree.send(to, code, regs)
-        }
-        const _each = async (bytes: Uint8Array, seed: any[], lock: Lock, back: string) => {
-                const codes = decode(bytes)
-                const regs = seed.slice()
-                for (let pc = 0; pc < codes.length; pc++) {
-                        const [op, p1, p2, p3, p4, p5] = codes[pc]
-                        if (p5 !== 0 && p5 !== SIDE[input.side]) return _hop(lock, back || SIDES[p5], encode(rebase(codes.slice(pc), -pc)), regs)
-                        const args = _args(p4, regs)
-                        const next = branch(OPS[op], p2, args, regs[0])
-                        if (_isDebug) _trace.push([pc, OPS[op], p1, p2, p3, p4, p5])
-                        if (next >= 0) pc = next - 1
-                        if (next >= 0) continue
-                        const value = await _CODES[OPS[op]](args, lock)
-                        keep(regs, p3, value)
+        const _pump = createPump()
+        const _devices = new Map<string, Device>()
+        const _waits = new Map<number, () => void>()
+        const _own = input.side === 'client' ? input.id : ''
+        let _lane = 0
+        _engine.ask(_KIND.settle, [input.side])
+        const _turned = (kind: number, value: any[], held: any[] | null) => {
+                const [_ask, _writes, _woken] = _engine.ask(kind, value, held)
+                if (_writes.length) _tree.write(_writes)
+                for (const lane of _woken) {
+                        _waits.get(lane)?.()
+                        _waits.delete(lane)
                 }
-                return regs[0]
+                return _ask
         }
-        const run = (bytes: Uint8Array, seed: any[] = [], back = '') => {
-                const lock = _locks()
-                return _each(bytes, seed, lock, back).finally(lock.free)
+        const _DEVICES: Record<string, (args: any[], own: [lane: number, back: string, who: string]) => any> = {
+                dev: async ([[name, payload]], [lane, _, who]) => {
+                        const _device = _devices.get(name)
+                        return _device ? _device(payload, lane, who) : Promise.reject(new Error(`no device: ${name}`))
+                },
+                get: ([keys]) => ({ value: keys.map(_tree.get) }),
+                wipe: ([head]) => ({ value: _tree.wipe(head) }),
+                dump: ([[heads]]) => ({ value: _tree.dump(heads) }),
+                load: async ([[text, heads]]) => _tree.load(text, heads),
+                wait: (_, [lane]) => new Promise<void>((free) => _waits.set(lane, free)),
+                send: ([to, code, at, regs], [, back, who]) => _tree.send({ to: back || to, code, at, regs, who }),
+        }
+        const _run = async (kind: number, args: any[], back: string, who: string) => {
+                const _line = _lane++
+                const _held: any[] = []
+                const _told = ({ error, value }: { error?: string; value?: any }) => {
+                        if (error !== undefined) return _turned(_KIND.reject, [_line, error], null)
+                        return _turned(_KIND.answer, value === undefined ? [_line] : [_line, value], _held)
+                }
+                return settled(await _pump.until(_DEVICES, _turned(kind, [_line, ...args], _held), _told, [_line, back, who]))
         }
         const pump = () => {
                 _tree.scan()
-                for (const [key, code, regs] of _tree.inbox()) void run(code, regs, key.slice(0, key.lastIndexOf(':'))).then((value) => _tree.reply(key, value), (error) => _tree.reply(key, null, String(error?.message ?? error)))
+                for (const [key, { code, at, regs, who }] of _tree.inbox()) {
+                        const _done = Promise.resolve().then(() => _run(_KIND.resume, [code, at, regs], key.slice(0, key.lastIndexOf(':')), who))
+                        void _done.then((value) => _tree.reply(key, value), (error) => _tree.reply(key, null, String(error?.message ?? error)))
+                }
         }
         input.doc.on('afterTransaction', pump)
         return {
-                run,
+                run: (bytes: Uint8Array, given: Record<string, any> = {}, from = '') => _run(_KIND.start, [bytes, given], from === _own ? '' : from, from || _own),
                 pump,
-                attach: (name: string, handler: (payload: any) => any) => void _devices.set(name, handler),
+                attach: (name: string, handler: Device) => void _devices.set(name, handler),
                 get: _tree.get,
                 set: _tree.set,
                 snap: _tree.snap,
                 subscribe: _tree.subscribe,
                 peers: _tree.peers,
-                debug: (isOn: boolean) => void (_isDebug = isOn),
-                trace: () => _trace.splice(0),
+                leave: _tree.leave,
+                debug: _pump.debug,
+                trace: _pump.trace,
                 close() {
                         input.doc.off('afterTransaction', pump)
                         _tree.close()
                 },
         }
 }
+
+export { newest } from '@ai-ax/core-executor-tree'

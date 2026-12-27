@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/hono-compiler-share",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

@@ -1,0 +1,13 @@
+[package]
+name = "ai-ax-chore-lite-test"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-chore-lite-test-scene = { path = "packages/declarative/scene" }
+ai-ax-chore-lite-test-store = { path = "packages/procedural/store" }
+ai-ax-share-engine-port = { path = "../../../../../../../share/packages/procedural/engine/packages/procedural/port" }
+
+[lints]
+workspace = true

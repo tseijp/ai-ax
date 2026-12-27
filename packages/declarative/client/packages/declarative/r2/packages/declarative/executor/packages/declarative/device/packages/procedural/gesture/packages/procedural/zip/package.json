@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/client-r2-executor-device-gesture-zip",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/client-share": "workspace:*",
+                "@ai-ax/client-r2-share": "workspace:*"
+        }
+}

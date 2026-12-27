@@ -1,840 +1,190 @@
-# DST の世界、状態空間、不変条件
+# DST の規則と状態空間
 
 コードから生成した file。直接は編集しない。
 
-## node の種類
+## database の世界の規則
 
-| kind | vm | store | 宛先 | 数 | store 以外の状態 | 起動時 | 保存時 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| do | db | main | - | 1〜1 | なし | {form: "open", input: {}} | {form: "save", input: {}} |
-
-## 時間 (秒) と費用 (GET 換算) の重み
-
-| idle | max | evict | lag | get | head | put | list | delete | unit | second |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2.813 | 28.13 | 12.813 | 0 | 1 | 1 | 12.5 | 12.5 | 0 | 8388608 | 4.444 |
-
-## 既知として宣言した不一致
-
-| 不変条件 | 観測 |
+| axis | 規則 |
 | --- | --- |
-| 起動の GET の回数は、宣言した上限を超えない | schema の page が先頭の chunk の外にある database は、起動で chunk を 1 つ多く読む |
-
-## 入力の形
-
-型は word = 文字列、count = 数、flag = 真偽、words = 文字列の列、table = 行の列、none = null、one:[…] = 列挙、skip = 作れない、先頭の ? = 省略可。状態が done の入力だけを seed が使う。
-
-| kind/vm | 入力 | field: 型 | 状態 |
-| --- | --- | --- | --- |
-| do/db | open | - | done |
-| do/db | save | light: flag | done |
-| do/db | window | isFirst: word、page: word、first: count、cols: words、isSorted: word、id: word、top: count、isAll: word、value: word、find: word、size: count、col: word、by: word、scan: words、desc: flag、num: flag、skip: count | done |
-| do/db | verify | - | done |
-| do/db | publish | - | done |
-| do/db | sql | text: word | done |
-| do/db | exec | text: word | done |
-| do/db | query | text: word、params: words、names: none | done |
-| do/db | apply | steps: skip | dead |
-| do/db | leave | id: word | done |
-| do/db | undo | id: word | done |
-| do/db | redo | id: word | done |
-| do/db | page.add | page: word | done |
-| do/db | page.del | page: word | done |
-| do/db | page.name | page: word、name: word | done |
-| do/db | page.copy | page: word、name: word | done |
-| do/db | col.add | page: word、col: word、before: word | done |
-| do/db | col.del | page: word、col: word | done |
-| do/db | col.name | col: word、name: word、page: word | done |
-| do/db | col.clear | page: word、col: word | done |
-| do/db | row.add | at: count、page: word、id: word | done |
-| do/db | row.del | page: word、row: count、id: word | done |
-| do/db | row.clear | page: word、row: count | done |
-| do/db | cell | row: count、page: word、col: word、text: word、marks: none、id: word | done |
-| do/db | style | row: count、page: word、col: word、name: word、value: word、id: word | done |
-| do/db | meta | value: word、key: word | done |
-| do/db | import | page: word、names: words、rows: table | done |
-| do/db | absorb | page: word、names: words、rows: table | done |
-| do/db | echo.cell | text: word、row: count、page: word、col: word、marks: none | done |
-| do/db | echo.style | value: word、page: word、row: count、col: word、name: word | done |
-| do/db | echo.row | row: skip、page: word、isAlive: word、values: word、names: word | dead |
-
-## 不変条件
-
-| axis | step | 不変条件 | 成立の条件 |
-| --- | --- | --- | --- |
-| compile | send | 同じ入力は、2 回 compile しても同じ binary になる | @ha = @hb |
-| replay | audit | 内容は、障害無しで同じ入力を与えた instance の内容と一致する | @sum = @pend |
-| replay | audit | store の内容は、twin の store と byte 単位で一致する | @d1 = @d2 |
-| replay | boot | 起動した内容は、store を使わずに同じ入力を与えた instance の内容と一致する | @sum = @pure |
-| replay | recv | 同じ入力は、障害の無い twin と同じ結果を返す | @ha = @hb |
-| replay | recv | store の内容は、twin の store と byte 単位で一致する | @d1 = @d2 |
-| durable | landing | 保存後に store の copy から起動した内容は、保存した時点の内容と一致する | @sum = memo[$node.pend] |
-| atomic | boot | store だけから起動した内容は、障害の無い世界の store か、進行中の保存のどちらかと一致する | @tmp = true |
-| atomic | boot | 起動した内容は、確定済みの保存か、進行中の保存のどちらかと一致する | @tmp = true |
-| atomic | recv | 障害で失敗した入力の後の内容は、適用前か適用後のどちらかと一致する | @now = @pend |
-| writer | landing | 他の node の書き込みをまだ読んでいない node の PUT は、store に入らない | memo[$node.seen] = @ver |
-| intact | audit | 動いている node は、verify を通る | @fit.error = "" |
-| intact | landing | 保存後の store の copy から起動できる | @probe.error = "" |
-| intact | landing | 保存後の store の copy から起動した node は、verify を通る | @fit.error = "" |
-| robust | landing | TypeError などの内部の例外が、呼び出し側にそのまま出ない | @bad = false |
-| robust | recv | TypeError などの内部の例外が、呼び出し側にそのまま出ない | @bad = false |
-| available | boot | 障害を入れていなければ、起動は成功する | @out.error = "" |
-| available | landing | 保存は、制限時間内に成功か失敗のどちらかで返る | @out.error != "pending" |
-| available | landing | 障害を入れておらず、node が最新の store を読んでいる時、保存は成功する | @out.error = "" |
-| available | recv | 送った入力は、制限時間内に成功か失敗のどちらかで返る | @out.error != "pending" |
-| count | boot | 起動は store に何も書かない | @io.wrote = 0 |
-| count | boot | 起動は store の同じ範囲を 2 回読まない | @io.repeat = 0 |
-| count | boot | 起動の GET の回数は、宣言した上限を超えない | @io.get <= $bootMax |
-| count | landing | 保存は store の同じ範囲を 2 回読まない | @io.repeat = 0 |
-| count | landing | 保存 1 回の PUT の回数は、宣言した上限を超えない | @io.put <= $saveMax |
-| count | landing | 前の保存から成功した入力が無い時、保存は PUT しない | @io.put = 0 |
-| count | landing | 内容が直前の保存と同じ時、保存は PUT しない | @io.put = 0 |
-| count | recv | 保存以外の入力による PUT の回数は、宣言した上限を超えない | @io.wrote <= $feedMax |
+| open | 開いた database は、必ず読める |
+| half | 断られた入力は、何も変えない |
+| said | 断られた理由は、sqlite の内部の文ではない |
+| kept | 受け付けた入力の値は、table に有る |
+| dated | 足した行の作成と更新、値が変わった行の更新は入力の時刻になり、有った行の作成は変わらない |
+| lined | 列を足す、消す、名前を変えると、足した列は指定した列の前に入り、他の列の並び順は変わらない |
+| batch | まとめて送った変更は、1 つずつ送った結果と同じになる |
+| undo | 取り消すと編集の前と、やり直すと編集の後と一致する |
+| round | 続けて取り消してから同じ数だけやり直すと、元と一致する。取り消した後に新しく編集したら、やり直しは何もしない |
+| two | 自分の編集を取り消しても、相手の編集は残る |
+| both | 同じ cell を 2 人が別々に変えると両方が残り、取り消しとやり直しは自分の変更だけを動かす |
+| view | 開いている窓は、同じ条件の SQL の答えと一致する |
+| ink | 窓に見えている書式は、保存されている書式と一致する |
+| lost | 読み込みに失敗した入力は、何も変えない |
+| save | 保存の答えは、store の成否と一致する |
+| count | 保存は store に 1 回だけ書き、変更が無ければ書かない |
+| durable | 開き直した内容は、最後に保存できた内容と一致する |
+| public | 公開した写しは、公開した時の内容と一致する |
+| writer | 後から開いた方だけが書け、先の方は断られる |
+| intact | database の検査は、ok を返す |
 
 ## 状態空間
 
-| 次元 | 値 | 数 |
-| --- | --- | --- |
-| use | calm、crowd、long、bulk | 4 |
-| event | none、crash、fault、rival、restart | 5 |
-| bulk | 0 (1 入力 4 行まで、store を 0 B まで埋めてから始める)、1 (1 入力 400 行まで、store を 1048576 B まで埋めてから始める)、2 (1 入力 3000 行まで、store を 6291456 B まで埋めてから始める) | 3 |
-| text | ascii、japanese、lengthy、symbol | 4 |
-
-組み合わせは 4 × 5 × 3 × 4 = 240 通り。
-
-| seed | use | event | bulk | text | node |
-| --- | --- | --- | --- | --- | --- |
-| 0 | calm | none | 0 | japanese | node×1 |
-| 1 | crowd | none | 0 | symbol | node×1 |
-| 2 | long | none | 0 | lengthy | node×1 |
-| 3 | bulk | none | 0 | ascii | node×1 |
-| 4 | calm | crash | 0 | symbol | node×1 |
-| 5 | crowd | crash | 0 | lengthy | node×1 |
-| 6 | long | crash | 0 | ascii | node×1 |
-| 7 | bulk | crash | 0 | japanese | node×1 |
-| 8 | calm | fault | 0 | lengthy | node×1 |
-| 9 | crowd | fault | 0 | lengthy | node×1 |
-| 10 | long | fault | 0 | japanese | node×1 |
-| 11 | bulk | fault | 0 | ascii | node×1 |
-| 12 | calm | rival | 0 | ascii | node×1 |
-| 13 | crowd | rival | 0 | japanese | node×1 |
-| 14 | long | rival | 0 | ascii | node×1 |
-| 15 | bulk | rival | 0 | symbol | node×1 |
-| 16 | calm | restart | 0 | japanese | node×1 |
-| 17 | crowd | restart | 0 | japanese | node×1 |
-| 18 | long | restart | 0 | ascii | node×1 |
-| 19 | bulk | restart | 0 | ascii | node×1 |
-| 20 | calm | none | 1 | japanese | node×1 |
-| 21 | crowd | none | 1 | lengthy | node×1 |
-| 22 | long | none | 1 | japanese | node×1 |
-| 23 | bulk | none | 1 | symbol | node×1 |
-| 24 | calm | crash | 1 | lengthy | node×1 |
-| 25 | crowd | crash | 1 | lengthy | node×1 |
-| 26 | long | crash | 1 | lengthy | node×1 |
-| 27 | bulk | crash | 1 | japanese | node×1 |
-| 28 | calm | fault | 1 | symbol | node×1 |
-| 29 | crowd | fault | 1 | japanese | node×1 |
-| 30 | long | fault | 1 | ascii | node×1 |
-| 31 | bulk | fault | 1 | japanese | node×1 |
-| 32 | calm | rival | 1 | lengthy | node×1 |
-| 33 | crowd | rival | 1 | lengthy | node×1 |
-| 34 | long | rival | 1 | symbol | node×1 |
-| 35 | bulk | rival | 1 | symbol | node×1 |
-| 36 | calm | restart | 1 | ascii | node×1 |
-| 37 | crowd | restart | 1 | ascii | node×1 |
-| 38 | long | restart | 1 | ascii | node×1 |
-| 39 | bulk | restart | 1 | ascii | node×1 |
-| 40 | calm | none | 2 | japanese | node×1 |
-| 41 | crowd | none | 2 | lengthy | node×1 |
-| 42 | long | none | 2 | symbol | node×1 |
-| 43 | bulk | none | 2 | lengthy | node×1 |
-| 44 | calm | crash | 2 | ascii | node×1 |
-| 45 | crowd | crash | 2 | japanese | node×1 |
-| 46 | long | crash | 2 | lengthy | node×1 |
-| 47 | bulk | crash | 2 | symbol | node×1 |
-| 48 | calm | fault | 2 | ascii | node×1 |
-| 49 | crowd | fault | 2 | lengthy | node×1 |
-| 50 | long | fault | 2 | lengthy | node×1 |
-| 51 | bulk | fault | 2 | lengthy | node×1 |
-| 52 | calm | rival | 2 | ascii | node×1 |
-| 53 | crowd | rival | 2 | ascii | node×1 |
-| 54 | long | rival | 2 | lengthy | node×1 |
-| 55 | bulk | rival | 2 | japanese | node×1 |
-| 56 | calm | restart | 2 | japanese | node×1 |
-| 57 | crowd | restart | 2 | japanese | node×1 |
-| 58 | long | restart | 2 | japanese | node×1 |
-| 59 | bulk | restart | 2 | symbol | node×1 |
-
-## use ごとの 1 turn
-
-### calm
-
-```text
-["send", "node1", {form: "put", input: {key: "項目163"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: "項目173"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: ""}}]
-["recv", "node1"]
-["flushing", "node1"]
-["landing", "node1"]
-```
-
-### crowd
-
-```text
-["send", "node1", {form: "put", input: {key: "q\"c 163%"}}, "loose"]
-["recv", "node1"]
-["settle", "node1"]
-```
-
-### long
-
-```text
-["send", "node1", {form: "put", input: {key: "long 163 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}]
-["recv", "node1"]
-["tick", 94]
-```
-
-### bulk
-
-```text
-["send", "node1", {form: "put", input: {key: "w163"}}]
-["recv", "node1"]
-["flushing", "node1"]
-["landing", "node1"]
-```
-
-## event が起きる turn
-
-### none
-
-```text
-["send", "node1", {form: "put", input: {key: "項目163"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: "項目173"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: ""}}]
-["recv", "node1"]
-["flushing", "node1"]
-["landing", "node1"]
-```
-
-### crash
-
-```text
-["send", "node1", {form: "put", input: {key: "q\"c 1043%"}}]
-["recv", "node1"]
-["hold", "store", "put", ""]
-["flushing", "node1"]
-["kill", "node1"]
-["release", "arrive"]
-["boot", "node1", "node"]
-["send", "node1", {form: "put", input: {key: "q\"c 963%"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: "q\"c 973%"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: "q\"c 983%"}}]
-["recv", "node1"]
-```
-
-### fault
-
-```text
-["fail", "store", "get", 1, ""]
-["send", "node1", {form: "put", input: {key: ""}}]
-["recv", "node1"]
-["flushing", "node1"]
-["landing", "node1"]
-["send", "node1", {form: "put", input: {key: "long 573 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}]
-["recv", "node1"]
-["flushing", "node1"]
-["landing", "node1"]
-["kill", "node1"]
-["boot", "node1", "node"]
-["send", "node1", {form: "put", input: {key: "long 483 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: "long 493 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: "long 503 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}]
-["recv", "node1"]
-```
-
-### rival
-
-```text
-["boot", "node9", "node"]
-["send", "node9", {form: "put", input: {key: "dl8gh3f4b14wa1qakfi4jzu7o3r6d1l9fj2gx0giszjzqc3h6a2pnho8r8kkl0xyvm6q8e2p20h8pkoy567t9ea404ipc7bye1fv061hvrhie2tzynzcrsf5uolt40ri6ht2a4uqkkiq7ti4dnwv6gh2hghxux8qlk87daqu9kdbd98f36i188ludalyl2ew8lqcvy04ma7qgrhaajv2f8cbofk10cmqey9wof9hkz2ve6p7v4lrm4fd4afijs8cxvpbbp7pjjfg2gq13il0hk1sg23n2cm5tn81esunzo3ptsxdeaj18yfl4uxbtoxs6hnkb7vuayf39qx2ansx5e1g5ngjfzxig4paw5zc4st4fnj9sdc4817wo12rpwxcvfk1es07lfng0a93"}}]
-["recv", "node9"]
-["send", "node1", {form: "put", input: {key: "w583"}}]
-["recv", "node1"]
-["hold", "store", "put", ""]
-["flushing", "node1"]
-["flushing", "node9"]
-["landing", "node9"]
-["release", "arrive"]
-["landing", "node1"]
-["kill", "node9"]
-["kill", "node1"]
-["boot", "node1", "node"]
-["send", "node1", {form: "put", input: {key: "w483"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: ""}}]
-["recv", "node1"]
-```
-
-### restart
-
-```text
-["send", "node1", {form: "put", input: {key: "項目563"}}]
-["recv", "node1"]
-["kill", "node1"]
-["boot", "node1", "node"]
-["send", "node1", {form: "put", input: {key: "項目483"}}]
-["recv", "node1"]
-["send", "node1", {form: "put", input: {key: "項目493"}}]
-["recv", "node1"]
-["flushing", "node1"]
-["landing", "node1"]
-```
-
-## bulk ごとの準備 (store が埋まるまで繰り返す 1 回分)
-
-### bulk 0
-
-```text
-なし
-```
-
-### bulk 1
-
-```text
-["send", "node1", {form: "put", input: {key: "long 1000003 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}]
-["recv", "node1"]
-["flushing", "node1"]
-["landing", "node1"]
-```
-
-### bulk 2
-
-```text
-["send", "node1", {form: "put", input: {key: "long 1000003 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}]
-["recv", "node1"]
-["flushing", "node1"]
-["landing", "node1"]
-```
-
-## 最後の turn
-
-### tail
-
-```text
-["flushing", "node1"]
-["landing", "node1"]
-["audit", "node1"]
-["kill", "node1"]
-["boot", "node1", "node"]
-["audit", "node1"]
-```
-
-## step の中身
-
-### boot
-
-```text
-00 boot    [$node, $kind]
-01 span    [$node]
-02 forget  [$node]
-03 say     [{ok: null, error: ""}] ⇒ @out
-04 if      [$load, "!=", null] → 06
-05 call    [$node, $vm, "apply", $load] ⇒ @out
-06 tally   [$store, $node, $actor] ⇒ @io
-07 list    [$store] ⇒ @ls
-08 bump    [[$home, ".version"], 0] ⇒ @ver
-09 if      [memo[forms/$kind/$vm], "=", null] → 12
-10 call    [$node, $vm, "forms", null] ⇒ @form
-11 set     [["forms/", $kind, "/", $vm], @form.ok]
-12 if      [@out.error, "=", ""] → 59
-13 if      [$isVolatile, "=", true] → 29
-14 if      [$hasHome, "=", true] → 29
-15 fork    [$twinHome, $probeHome]
-16 kill    [$probe]
-17 boot    [$probe, $kind]
-18 if      [$load, "!=", null] → 20
-19 call    [$probe, $vm, "apply", $load]
-20 call    [$probe, $vm, "dump", null] ⇒ @tmp
-21 hash    [@tmp.ok] ⇒ @mate
-22 fork    [$home, $probeHome]
-23 kill    [$probe]
-24 boot    [$probe, $kind]
-25 if      [$load, "!=", null] → 27
-26 call    [$probe, $vm, "apply", $load]
-27 call    [$probe, $vm, "dump", null] ⇒ @tmp
-28 hash    [@tmp.ok] ⇒ @firm
-29 fork    [$home, $twinHome]
-30 fork    [$homeMirror, $twinHomeMirror]
-31 kill    [$twin]
-32 boot    [$twin, $kind]
-33 if      [$load, "!=", null] → 35
-34 call    [$twin, $vm, "apply", $load]
-35 if      [$hasTwin, "=", true] → 39
-36 call    [$twin, $vm, "dump", null] ⇒ @dump
-37 hash    [@dump.ok] ⇒ @sum
-38 jump    → 43
-39 call    [$node, $vm, "dump", null] ⇒ @dump
-40 if      [@dump.error, "!=", ""] → 42
-41 call    [$node, $vm, "dump", null] ⇒ @dump
-42 hash    [@dump.ok] ⇒ @sum
-43 find    [memo[$home.saved], @sum] ⇒ @at
-44 pick    [memo[$home.tails], @at] ⇒ @tmp
-45 join    [[$home, ".log"], @tmp]
-46 if      [$hasPure, "=", true] → 59
-47 call    [$pure, $vm, "dump", null] ⇒ @tmp
-48 hash    [@tmp.ok] ⇒ @pure
-49 if      [@pure, "!=", @sum] → 59
-50 fork    ["", $pureHome]
-51 kill    [$pure]
-52 boot    [$pure, $kind]
-53 if      [$load, "!=", null] → 55
-54 call    [$pure, $vm, "apply", $load]
-55 batch   [$pure, "apply", memo[$home.log]]
-56 call    [$pure, $vm, "dump", null] ⇒ @tmp
-57 hash    [@tmp.ok] ⇒ @pure
-58 differ  [@dump.ok, @tmp.ok] ⇒ @diff
-59 if      [@io.fail, "=", 0] → 61
-60 check   ["available", [@out.error, "=", ""], "障害を入れていなければ、起動は成功する", "", @out.error]
-61 if      [@out.error, "=", ""] → 79
-62 check   ["count", [@io.wrote, "=", 0], "起動は store に何も書かない", "", @io]
-63 check   ["count", [@io.repeat, "=", 0], "起動は store の同じ範囲を 2 回読まない", "", @io]
-64 if      [$bootMax, ">=", 0] → 66
-65 check   ["count", [@io.get, "<=", $bootMax], "起動の GET の回数は、宣言した上限を超えない", "", @io]
-66 if      [$hasHome, "=", true] → 77
-67 if      [memo[$home.saved], "!=", null] → 77
-68 if      [$isVolatile, "=", true] → 102
-69 if      [memo[$node.sync], "!=", false] → 77
-70 has     [memo[$home.saved], @firm] ⇒ @tmp
-71 if      [@firm, "=", @mate] → 73
-72 say     [true] ⇒ @tmp
-73 check   ["atomic", [@tmp, "=", true], "store だけから起動した内容は、障害の無い世界の store か、進行中の保存のどちらかと一致する", "", [@firm, @mate, memo[$home.saved]]]
-74 jump    → 77
-75 has     [memo[$home.saved], @sum] ⇒ @tmp
-76 check   ["atomic", [@tmp, "=", true], "起動した内容は、確定済みの保存か、進行中の保存のどちらかと一致する", "", [@sum, memo[$home.saved]]]
-77 if      [$hasPure, "=", true] → 79
-78 check   ["replay", [@sum, "=", @pure], "起動した内容は、store を使わずに同じ入力を与えた instance の内容と一致する", "", @diff]
-79 bill    ["boot", @io, @ls]
-80 reach   [@io.faults]
-81 set     [[$node, ".flying"], false]
-82 set     [[$node, ".sent"], []]
-83 if      [@out.error, "=", ""] → 111
-84 reach   [[["boot:ok"], ["kind:", $kind]]]
-85 reach   [@ls.shape]
-86 set     [[$node, ".open"], true]
-87 set     [[$node, ".seen"], @ver]
-88 if      [$hasHome, "=", true] → 110
-89 set     [[$node, ".lost"], memo[$node.sync]]
-90 set     [[$node, ".sync"], true]
-91 if      [$isVolatile, "=", true] → 94
-92 if      [memo[$node.lost], "=", false] → 94
-93 set     [[$node, ".sync"], false]
-94 set     [[$node, ".tail"], []]
-95 set     [[$node, ".wrote"], 0]
-96 set     [[$home, ".saved"], [@sum]]
-97 set     [[$home, ".firm"], @sum]
-98 set     [[$home, ".tails"], [[]]]
-99 if      [$isVolatile, "=", true] → 102
-100 set     [[$home, ".saved"], [@firm]]
-101 set     [[$home, ".firm"], @firm]
-102 if      [@ls.bytes, "=", 0] → 105
-103 set     [[$node, ".wrote"], 1]
-104 set     [[$home, ".firm"], null]
-105 if      [$evict, ">", 0] → 107
-106 alarm   [[$node, ":evict"], $evict, [["kill", $node]], "reset"]
-107 if      [$hasPure, "=", true] → 110
-108 if      [@sum, "!=", @pure] → 110
-109 set     [[$node, ".sync"], false]
-110 jump    → 113
-111 reach   [[["boot:error"]]]
-112 set     [[$node, ".open"], false]
-113 say     [@out]
-```
-
-### kill
-
-```text
-00 span    [$node]
-01 kill    [$node]
-02 kill    [$twin]
-03 tally   [$store, $node, $actor] ⇒ @io
-04 bill    ["wait.end", {now: $now, dirty: null, fed: memo[$node.fed], wrote: 0}]
-05 bill    ["feed", @io]
-06 bump    [[$store, ".version"], @io.wrote]
-07 if      [@io.wrote, ">", 0] → 09
-08 set     [[$owner, ".seen"], memo[$store.version]]
-09 set     [[$node, ".open"], false]
-10 set     [[$node, ".flying"], false]
-11 set     [[$node, ".dirty"], null]
-12 set     [[$node, ".fed"], null]
-13 disarm  [[$node, ":"]]
-14 reach   [[["kill"]]]
-```
-
-### send
-
-```text
-00 if      [memo[$node.open], "=", true] → 12
-01 if      [memo[$owner.open], "=", true] → 12
-02 call    [$node, $vm, "compile", $payload] ⇒ @a
-03 call    [$node, $vm, "compile", $payload] ⇒ @b
-04 hash    [@a] ⇒ @ha
-05 hash    [@b] ⇒ @hb
-06 span    [$node]
-07 cast    [$node, $vm, "apply", $payload]
-08 push    [[$node, ".sent"], $payload]
-09 set     [[$node, ".loose"], $mode]
-10 if      [$lag, ">", 0] → 12
-11 pause   [$lag]
-12 if      [memo[$node.open], "=", true] → 15
-13 if      [memo[$owner.open], "=", true] → 15
-14 check   ["compile", [@ha, "=", @hb], "同じ入力は、2 回 compile しても同じ binary になる", "", [@a, @b]]
-```
-
-### recv
-
-```text
-00 shift   [[$node, ".sent"]] ⇒ @form
-01 if      [memo[$node.open], "=", true] → 29
-02 if      [memo[$owner.open], "=", true] → 29
-03 if      [@form, "!=", ""] → 29
-04 settle  [$node] ⇒ @out
-05 tally   [$store, $node, $actor] ⇒ @io
-06 smell   [@out.error] ⇒ @bad
-07 say     [0] ⇒ @at
-08 if      [memo[$owner.sync], "=", true] → 29
-09 if      [@out.error, "!=", "pending"] → 29
-10 if      [@io.fail, "=", 0] → 16
-11 call    [$twin, $vm, "apply", @form] ⇒ @twin
-12 call    [$pure, $vm, "apply", @form]
-13 digest  [$mirror] ⇒ @d1
-14 digest  [$twinMirror] ⇒ @d2
-15 jump    → 29
-16 call    [$owner, $vm, "dump", null] ⇒ @dump
-17 if      [@dump.error, "!=", ""] → 19
-18 call    [$owner, $vm, "dump", null] ⇒ @dump
-19 hash    [@dump.ok] ⇒ @now
-20 call    [$ownerRef, $vm, "dump", null] ⇒ @tmp
-21 hash    [@tmp.ok] ⇒ @pend
-22 if      [@now, "!=", @pend] → 29
-23 call    [$twin, $vm, "apply", @form] ⇒ @twin
-24 call    [$pure, $vm, "apply", @form]
-25 call    [$ownerRef, $vm, "dump", null] ⇒ @tmp
-26 hash    [@tmp.ok] ⇒ @pend
-27 say     [1] ⇒ @at
-28 mark    ["fault:applied"]
-29 if      [memo[$node.open], "=", true] → 48
-30 if      [memo[$owner.open], "=", true] → 48
-31 if      [@form, "!=", ""] → 48
-32 check   ["available", [@out.error, "!=", "pending"], "送った入力は、制限時間内に成功か失敗のどちらかで返る", "", @form]
-33 check   ["robust", [@bad, "=", false], "TypeError などの内部の例外が、呼び出し側にそのまま出ない", "", @out.error]
-34 if      [$feedMax, ">=", 0] → 36
-35 check   ["count", [@io.wrote, "<=", $feedMax], "保存以外の入力による PUT の回数は、宣言した上限を超えない", "", @io]
-36 if      [memo[$owner.sync], "=", true] → 48
-37 if      [@out.error, "!=", "pending"] → 48
-38 if      [@io.fail, "=", 0] → 47
-39 if      [$hasTwin, "=", true] → 44
-40 if      [memo[$node.loose], "=", ""] → 44
-41 hash    [@out] ⇒ @ha
-42 hash    [@twin] ⇒ @hb
-43 check   ["replay", [@ha, "=", @hb], "同じ入力は、障害の無い twin と同じ結果を返す", "", [@form, @out, @twin]]
-44 if      [$hasMirror, "=", true] → 48
-45 check   ["replay", [@d1, "=", @d2], "store の内容は、twin の store と byte 単位で一致する", "", [@d1, @d2]]
-46 jump    → 48
-47 check   ["atomic", [@now, "=", @pend], "障害で失敗した入力の後の内容は、適用前か適用後のどちらかと一致する", "", [@form, @out.error]]
-48 if      [memo[$node.open], "=", true] → 75
-49 if      [memo[$owner.open], "=", true] → 75
-50 if      [@form, "!=", ""] → 75
-51 learn   [$vm, @form, @out]
-52 bill    ["feed", @io]
-53 reach   [@io.faults]
-54 if      [@out.error, "=", "pending"] → 58
-55 set     [[$owner, ".sync"], false]
-56 reach   [[["feed:pending"]]]
-57 jump    → 75
-58 if      [@at, "=", 0] → 61
-59 if      [@out.error, "=", ""] → 69
-60 reach   [[["feed:ok"]]]
-61 bump    [[$owner, ".wrote"], 1]
-62 push    [[$owner, ".tail"], [$vm, @form]]
-63 if      [$saves, "=", true] → 69
-64 bill    ["wait.feed", {now: $now, dirty: memo[$owner.dirty], fed: memo[$owner.fed], wrote: 0}]
-65 set     [[$owner, ".dirty"], $now]
-66 set     [[$owner, ".fed"], $now]
-67 alarm   [[$owner, ":idle"], $idle, [["flushing", $owner], ["landing", $owner]], "reset"]
-68 alarm   [[$owner, ":max"], $max, [["flushing", $owner], ["landing", $owner]], "keep"]
-69 if      [$evict, ">", 0] → 71
-70 alarm   [[$owner, ":evict"], $evict, [["kill", $owner]], "reset"]
-71 if      [@io.fail, ">", 0] → 75
-72 if      [memo[$owner.sync], "=", true] → 75
-73 if      [@now, "!=", @pend] → 75
-74 set     [[$owner, ".sync"], false]
-75 say     [@out]
-```
-
-### flushing
-
-```text
-00 if      [memo[$node.open], "=", true] → 41
-01 if      [memo[$owner.open], "=", true] → 41
-02 if      [$flush, "!=", null] → 41
-03 if      [$isVolatile, "=", true] → 12
-04 fork    [$twinHome, $probeHome]
-05 kill    [$probe]
-06 boot    [$probe, $kind]
-07 if      [$load, "!=", null] → 09
-08 call    [$probe, $vm, "apply", $load]
-09 call    [$probe, $vm, "dump", null] ⇒ @tmp
-10 hash    [@tmp.ok] ⇒ @firm
-11 set     [[$home, ".saved"], [@firm]]
-12 call    [$twin, $vm, "apply", $flush] ⇒ @twin
-13 call    [$pure, $vm, "apply", $flush]
-14 call    [$ref, $vm, "dump", null] ⇒ @tmp
-15 hash    [@tmp.ok] ⇒ @pend
-16 if      [$isVolatile, "=", true] → 24
-17 fork    [$twinHome, $probeHome]
-18 kill    [$probe]
-19 boot    [$probe, $kind]
-20 if      [$load, "!=", null] → 22
-21 call    [$probe, $vm, "apply", $load]
-22 call    [$probe, $vm, "dump", null] ⇒ @tmp
-23 hash    [@tmp.ok] ⇒ @pend
-24 set     [[$node, ".pend"], @pend]
-25 set     [[$node, ".same"], false]
-26 if      [memo[$home.firm], "=", @pend] → 28
-27 set     [[$node, ".same"], true]
-28 set     [[$node, ".keep"], memo[$owner.tail]]
-29 push    [[$node, ".keep"], [$vm, $flush]]
-30 if      [memo[$owner.sync], "=", true] → 34
-31 push    [[$home, ".saved"], @pend]
-32 push    [[$home, ".tails"], memo[$node.keep]]
-33 jump    → 35
-34 set     [[$home, ".saved"], null]
-35 span    [$node]
-36 cast    [$node, $vm, "apply", $flush]
-37 park    [$node] ⇒ @tmp
-38 set     [[$node, ".flying"], true]
-39 if      [@tmp, "=", ""] → 41
-40 free    ["arrive"]
-```
-
-### landing
-
-```text
-00 if      [memo[$node.flying], "=", true] → 17
-01 settle  [$node] ⇒ @out
-02 tally   [$store, $node, $actor] ⇒ @io
-03 list    [$store] ⇒ @ls
-04 bump    [[$home, ".version"], 0] ⇒ @ver
-05 smell   [@out.error] ⇒ @bad
-06 if      [@io.wrote, ">", 0] → 17
-07 fork    [$home, $probeHome]
-08 kill    [$probe]
-09 boot    [$probe, $kind]
-10 call    [$probe, $vm, "apply", $load] ⇒ @probe
-11 call    [$probe, $vm, "verify", null] ⇒ @fit
-12 call    [$probe, $vm, "dump", null] ⇒ @dump
-13 hash    [@dump.ok] ⇒ @sum
-14 if      [@sum, "!=", memo[$node.pend]] → 17
-15 call    [$ref, $vm, "dump", null] ⇒ @tmp
-16 differ  [@dump.ok, @tmp.ok] ⇒ @diff
-17 if      [memo[$node.flying], "=", true] → 40
-18 check   ["available", [@out.error, "!=", "pending"], "保存は、制限時間内に成功か失敗のどちらかで返る", "", @out]
-19 check   ["robust", [@bad, "=", false], "TypeError などの内部の例外が、呼び出し側にそのまま出ない", "", @out.error]
-20 check   ["count", [@io.repeat, "=", 0], "保存は store の同じ範囲を 2 回読まない", "", @io]
-21 if      [$saveMax, ">=", 0] → 23
-22 check   ["count", [@io.put, "<=", $saveMax], "保存 1 回の PUT の回数は、宣言した上限を超えない", "", @io]
-23 if      [$isVolatile, "=", false] → 27
-24 if      [memo[$owner.wrote], "=", 0] → 27
-25 if      [@out.error, "=", ""] → 27
-26 check   ["count", [@io.put, "=", 0], "前の保存から成功した入力が無い時、保存は PUT しない", "", @io]
-27 if      [memo[$node.same], "=", true] → 31
-28 if      [memo[$owner.sync], "=", true] → 31
-29 if      [@out.error, "=", ""] → 31
-30 check   ["count", [@io.put, "=", 0], "内容が直前の保存と同じ時、保存は PUT しない", "", @io]
-31 if      [@io.fail, "=", 0] → 34
-32 if      [memo[$node.seen], "=", @ver] → 34
-33 check   ["available", [@out.error, "=", ""], "障害を入れておらず、node が最新の store を読んでいる時、保存は成功する", "", @out.error]
-34 if      [@io.wrote, ">", 0] → 40
-35 check   ["writer", [memo[$node.seen], "=", @ver], "他の node の書き込みをまだ読んでいない node の PUT は、store に入らない", "", [memo[$node.seen], @ver]]
-36 check   ["intact", [@probe.error, "=", ""], "保存後の store の copy から起動できる", "", @probe.error]
-37 check   ["intact", [@fit.error, "=", ""], "保存後の store の copy から起動した node は、verify を通る", "", @fit]
-38 if      [memo[$owner.sync], "=", true] → 40
-39 check   ["durable", [@sum, "=", memo[$node.pend]], "保存後に store の copy から起動した内容は、保存した時点の内容と一致する", "", @diff]
-40 if      [memo[$node.flying], "=", true] → 75
-41 set     [[$node, ".flying"], false]
-42 bill    ["flush", @io, @ls]
-43 bill    ["wait.save", {now: $now, dirty: memo[$owner.dirty], fed: null, wrote: @io.wrote}]
-44 if      [memo[$owner.dirty], "!=", null] → 46
-45 set     [[$owner, ".dirty"], $now]
-46 reach   [@io.faults]
-47 reach   [@ls.shape]
-48 bump    [[$home, ".version"], @io.wrote]
-49 if      [@io.wrote, ">", 0] → 51
-50 set     [[$node, ".seen"], memo[$home.version]]
-51 if      [@out.error, "=", "pending"] → 53
-52 set     [[$owner, ".sync"], false]
-53 if      [@out.error, "=", ""] → 73
-54 if      [@io.wrote, "=", 0] → 58
-55 reach   [[["flush:idle"]]]
-56 if      [memo[$node.seen], "=", @ver] → 75
-57 jump    → 60
-58 reach   [[["flush:wrote"]]]
-59 set     [[$node, ".seen"], memo[$home.version]]
-60 join    [[$home, ".log"], memo[$node.keep]]
-61 set     [[$owner, ".tail"], []]
-62 set     [[$owner, ".wrote"], 0]
-63 set     [[$owner, ".dirty"], null]
-64 set     [[$home, ".tails"], [[]]]
-65 disarm  [[$node, ":idle"]]
-66 disarm  [[$node, ":max"]]
-67 set     [[$home, ".saved"], null]
-68 set     [[$home, ".firm"], null]
-69 if      [memo[$owner.sync], "=", true] → 75
-70 set     [[$home, ".saved"], [memo[$node.pend]]]
-71 set     [[$home, ".firm"], memo[$node.pend]]
-72 jump    → 75
-73 reach   [[["flush:error"]]]
-74 set     [[$home, ".firm"], null]
-75 say     [@out]
-```
-
-### audit
-
-```text
-00 if      [memo[$node.open], "=", true] → 14
-01 if      [memo[$owner.open], "=", true] → 14
-02 call    [$node, $vm, "verify", null] ⇒ @fit
-03 if      [@fit.error, "!=", ""] → 05
-04 call    [$node, $vm, "verify", null] ⇒ @fit
-05 call    [$node, $vm, "dump", null] ⇒ @dump
-06 if      [@dump.error, "!=", ""] → 08
-07 call    [$node, $vm, "dump", null] ⇒ @dump
-08 hash    [@dump.ok] ⇒ @sum
-09 call    [$ref, $vm, "dump", null] ⇒ @tmp
-10 hash    [@tmp.ok] ⇒ @pend
-11 differ  [@dump.ok, @tmp.ok] ⇒ @diff
-12 digest  [$mirror] ⇒ @d1
-13 digest  [$twinMirror] ⇒ @d2
-14 if      [memo[$node.open], "=", true] → 22
-15 if      [memo[$owner.open], "=", true] → 22
-16 check   ["intact", [@fit.error, "=", ""], "動いている node は、verify を通る", "", @fit]
-17 if      [memo[$owner.sync], "=", true] → 22
-18 if      [$ref, "!=", ""] → 20
-19 check   ["replay", [@sum, "=", @pend], "内容は、障害無しで同じ入力を与えた instance の内容と一致する", "", @diff]
-20 if      [$hasMirror, "=", true] → 22
-21 check   ["replay", [@d1, "=", @d2], "store の内容は、twin の store と byte 単位で一致する", "", [@d1, @d2]]
-```
-
-### settle
-
-```text
-00 if      [memo[$node.open], "=", true] → 08
-01 if      [memo[$owner.open], "=", true] → 08
-02 call    [$owner, $vm, "dump", null] ⇒ @dump
-03 if      [@dump.error, "!=", ""] → 05
-04 call    [$owner, $vm, "dump", null] ⇒ @dump
-05 hash    [@dump.ok] ⇒ @sum
-06 call    [$ownerRef, $vm, "dump", null] ⇒ @tmp
-07 hash    [@tmp.ok] ⇒ @pend
-08 if      [memo[$node.open], "=", true] → 14
-09 if      [memo[$owner.open], "=", true] → 14
-10 if      [memo[$owner.sync], "=", true] → 14
-11 if      [@sum, "!=", @pend] → 14
-12 set     [[$owner, ".sync"], false]
-13 reach   [[["crowd:diverged"]]]
-```
-
-### ask
-
-```text
-00 call    [$node, $vm, "apply", $payload] ⇒ @out
-01 say     [@out]
-```
-
-### learn
-
-```text
-00 batch   [$node, "compile", $entries] ⇒ @tmp
-01 admit   [["forms/", $kind, "/", $vm], $cases, @tmp]
-```
-
-### check
-
-```text
-00 check   [$axis, $cond, $note, "", $seen]
-```
-
-### tick
-
-```text
-00 tick    [$seconds]
-```
-
-### until
-
-```text
-00 until   [$end]
-```
-
-### clock
-
-```text
-00 clock   [$at]
-```
-
-### fail
-
-```text
-00 fail    [$store, $verb, $nth, $key]
-01 reach   [[["armed:", $verb]]]
-```
-
-### hold
-
-```text
-00 hold    [$store, $verb, $key]
-01 reach   [[["armed:hold"]]]
-```
-
-### release
-
-```text
-00 free    [$mode] ⇒ @free
-01 if      [@free, "!=", ""] → 06
-02 reach   [[["release:", $mode]]]
-03 if      [@free.isApplied, "=", true] → 06
-04 if      [@free.isAlive, "=", false] → 06
-05 bump    [[@free.store, ".version"], 1]
-```
-
-### copy
-
-```text
-00 fork    [$store, $name]
-```
-
-### paste
-
-```text
-00 fork    [$name, $store, $keys]
-```
-
-### note
-
-```text
-00 note    [$text]
-```
-
-### mark
-
-```text
-00 mark    [$name]
-```
+| use | event |
+| --- | --- |
+| calm、crowd、long、bulk | none、crash、fault、rival、restart |
+
+## service の世界の規則
+
+| axis | 規則 |
+| --- | --- |
+| done | 受け付けた入力の値は table か layout に有り、名前を変えた後と消した後の参照は付いていく |
+| half | 断られた入力は、table と layout を変えない |
+| known | 有る item を指した入力は、見つからないとは断られない |
+| state | 画面の状態は、どの項目も service が宣言した初期値と同じ形を保つ |
+| near | 開いている全ての client の tree が、server の tree と一致する |
+| pair | layout の page と table は一対一になる |
+| home | ホームページは、file に 1 つまで |
+| copy | 行と列の写しは、table と一致する |
+| refs | 参照は全て、有る page、行、列、item を指す |
+| stack | 縦並びは、2 つ以上の item を持つ |
+| seat | 記入欄を置いた page に足した列は、layout にも記入欄ができる |
+| fence | 自分の file と自分の公開先の外は、読まず、書かず、消さない。隣の人の公開 id を知っていても、自分の file には付けられない |
+| link | 公開中の表示と、外から開ける公開物は一致する。消した file や page の公開は残らない |
+| undo | 自分の編集を取り消すと、編集の前と一致する |
+| redo | 取り消した編集をやり直すと、編集の後と一致する。取り消した後に編集し直したら、やり直しは何もしない |
+| vain | 何も変えなかった入力は、取り消しの 1 段を使わない |
+| shelf | file の一覧は store の中身と一致し、pin は有る file を指す |
+| both | 同じ文を 2 人が同時に打つと、両方の入力が残る (数値・日付・選択の列は後から書いた値になる) |
+| two | 自分の編集を取り消しても相手の編集は残り、相手が編集した後でも自分の取り消しはやり直せる。相手が page や列の名前を変えた後でも、2 人とも取り消すと 2 人の編集の前と一致する |
+| open | 開いている行は、他の行の追加と削除や page の改名を取り消した後も、同じ行のまま |
+| woken | server が眠っている間も開いていた画面の操作は、server を起こした物でも残る |
+| back | 切れていた画面が戻っても、その間に変わった table と layout と file は元に戻らない |
+| durable | 開き直した内容は、最後に保存した内容か、その後に画面に出た内容のどれかと一致する |
+| once | 変更の無い保存は、store に書かない |
+| still | 開いたまま何もしない間は、通信も store の読み書きも 0 回で、server に待ち時間の予約が残らない |
+| frame | page を指した入力は、その page の外の table と layout を変えない |
+| blind | 値か layout を変えた入力には、その入力専用の判定がある |
+| stamp | 更新日時は、値が変わった行だけで今になる |
+| guest | form から届いた回答は、公開した後に列や page を改名しても、取り込むと 1 行だけになり、今の列に入る。form に無い列への回答は断る |
+| intact | database の検査は、ok を返す |
+
+## 入口の規則
+
+| axis | 規則 |
+| --- | --- |
+| room | 届く部屋は、login した本人の file の部屋だけ |
+| hook | login の要る入口は、本人の名前でだけ動く |
+| page | login が無ければ、公開 page と配る file の外は開かない |
+| said | 部屋へ渡る依頼は、部屋の名前と内部用の鍵を client の言い値で運ばない |
+| shut | 内部用の鍵と secret は、返事に出ない |
+| open | 本人の file は、本人なら必ず開く |
+
+## 接続のやり直しの規則
+
+| axis | 規則 |
+| --- | --- |
+| calm | つながらない server を呼ぶ間隔は空いていき、見ている画面は 1 時間に 61 回まで、見ていない画面は 1 時間に 2 回まで |
+| quick | つながっていた画面は、1 度切れても 1 秒以内に戻る |
+| back | server が直ると、画面か network が戻った時は 1 秒以内に、何もしなくても見ている画面は 61 秒以内に、見ていない画面は 1 時間以内につながる |
+| shut | 開けないと断られた file は、その後 1 度も呼ばない |
+
+## 列と記入欄の取り消しの規則
+
+| axis | 規則 |
+| --- | --- |
+| undo | 列、行、page、記入欄のどの操作も、取り消すと layout と table が操作の前と、やり直すと後と一致する |
+| seat | 記入欄のある page に足した列は、どの操作で足しても記入欄ができ、元からある列の置き方は変わらない |
+| gone | 消えた列と古い名前を使う item は、どの操作の後にも残らない |
+| half | 断った操作は、layout も table も変えない |
+| far | 相手が別の操作をした後に自分の操作を取り消しても、自分の操作で作った記入欄の他は、相手が残した記入欄と、相手が置いた文字の項目が全て残り、相手が作った section の中身は変わらない |
+| again | 相手が別の操作をした後に自分の操作を取り消してやり直すと、相手の操作の後の layout と table に戻る |
+| free | 相手が変えたのが、自分の操作で変わっていない cell だけなら、自分の取り消しは断られない |
+| named | 相手が cell を書いた後や、page や列の名前を変えた後に自分の操作を取り消すと、相手だけが操作した時と同じ layout と table になる (解いていた縦並びのラベルは、解く前の文字で戻る) |
+
+## 表の操作の規則
+
+| axis | 規則 |
+| --- | --- |
+| cursor | 枠と範囲は、押した key と click のとおりの行と列に出る |
+| shown | 表に出ている行は、同じ条件で選び、数、文字、空の順に並べた行と一致する |
+| typed | 入力は、選んでいる cell と範囲だけを変える |
+| copy | copy した内容は、選んだ範囲の全ての行と列と一致する |
+| ink | 太字と塗りは、選んだ範囲の全ての cell に付き、入力し直しても残る |
+| undo | 元に戻すと編集の前と、やり直すと編集の後と一致する |
+| taken | 表の画面から出た操作は、行の数、絞り込み、選択がどの組でも断られない |
+| hidden | 絞り込みで見えていない行は、どの操作でも変わらない |
+
+## 値の書き込みの規則
+
+| axis | 規則 |
+| --- | --- |
+| ways | 同じ値は、どの書き込み口から入れても同じ内容で保存される |
+| still | 保存した値をもう一度書いても変わらない |
+| typed | 空でない文字は、保存しても空にならない |
+| alone | 他の人が変えていなければ、自分の値がそのまま入る |
+| other | 文を混ぜる種類の列で、自分が変えていなければ、他の人の値がそのまま残る |
+
+## 文字の入力の規則
+
+| axis | 規則 |
+| --- | --- |
+| same | 全員の画面と保存した文が、打ち終わると一致する |
+| kept | 保存すると、足した文字は 1 回だけ入り、消した文字だけが消え、他の人の文字は変わらない |
+| auto | 行頭の - や 1. の後の空白は list に、打った URL は link になる |
+| held | 他の人の変更が届いても、保存前の自分の入力は残る |
+| mine | 元に戻す操作は、自分が足した文字と消した文字だけを変える |
+| caret | 他の人の変更が届いても、cursor の左の文字は変わらない |
+| ink | 文字を選ばずに書式を押すと、次に打つ文字に付く |
+| again | 元に戻した数だけやり直すと、戻す前の文と装飾に戻る |
+| back | 保存した順の逆に元に戻すと、最初の文と装飾に戻る |
+
+## 配置の操作の規則
+
+| axis | 規則 |
+| --- | --- |
+| leaf | 項目は、移動しても増減せず、削除と複製では頼んだ分だけ変わる |
+| order | 項目は、頼んだ位置に入る |
+| tidy | 並び番号は 0 から続き、空の section と 1 つだけの縦並びは残らない |
+| lane | section の項目は 12 列の 1 段に収まる |
+| reply | 返した id の項目がある |
+| half | 断った操作は何も変えない |
+| taken | 画面で掴んで落とす操作と、端を引く操作は断られない |
+| told | 落とした項目と幅を変えた項目は、予告の枠と同じ位置と幅になる |
+| still | ほとんど動かさずに離した項目は、位置も幅も変わらない |
+| idle | 幅を頼まない移動で見た目が変わらなければ、何も書かない |
+
+## file 一覧の操作の規則
+
+| axis | 規則 |
+| --- | --- |
+| target | 操作は、選んでいる行だけに届く |
+| shown | 選んでいる行は、画面に見えている行の中に収まる |
+| calm | 選んでいない file は、名前も場所も中身も変わらない |
+| shelf | 操作の後の一覧は、storage にある file と一致し、親の無い項目が無い |
+| undo | 元に戻すと、前の一覧と中身に戻る |
+| kept | storage の何回目の呼び出しが失敗しても、中身は無くならず、一覧は実体と一致する |
+| empty | 失敗の後でごみ箱を空にしても、ごみ箱の外に見えている file は開ける |
+
+## 公開 form の回答の規則
+
+| axis | 規則 |
+| --- | --- |
+| once | 届いた回答は、storage の何回目の呼び出しが失敗しても、取り込み直すと 1 回だけ入る |
+| saved | 取り込んだ回答は、開き直しても 1 回だけ入っている |
+| clean | 取り込んだ回答と、行き先の無い回答は、受け取り箱に残らない |
+| own | 取り込みが失敗しても、元からある行は変わらない |
+
+## chat の操作の規則
+
+| axis | 規則 |
+| --- | --- |
+| halt | 止めると、返答の通信も止まる |
+| aloud | 読み上げは、人が操作するか話しかけるまで、途中で消えない |
+| wire | 返答を待っている表示は、通信中と一致する |
+| ear | 読み上げている間は mic が入らず、閉じた window の mic と読み上げは止まっている |
+| mic | mic の表示は、最後に頼んだ通りの装置の状態と一致する |
+| shut | 閉じた window のまま、AI へ送信しない |
+| typed | 入力中の文字は、送信した時、文字で command を選んだ時、自分で消した時だけ消える |
+| asked | 送った質問は、会話を替えるまで画面から消えない |
+| same | 画面の会話は、保存した同じ会話と一致し、別の会話が混ざらない |
+| list | 一覧の取得に失敗しても、前の一覧は消えない |

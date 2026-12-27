@@ -3,8 +3,10 @@
         "type": "module",
         "exports": "./src/index.tsx",
         "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/client-share": "workspace:*",
                 "@ai-ax/client-ui-slide-share": "workspace:*",
-                "@ai-ax/client-ui-slide-executor-dom": "workspace:*",
-                "@ai-ax/client-ui-slide-executor-gesture": "workspace:*"
+                "@ai-ax/client-ui-slide-executor-board": "workspace:*",
+                "@ai-ax/client-ui-slide-executor-stage": "workspace:*"
         }
 }

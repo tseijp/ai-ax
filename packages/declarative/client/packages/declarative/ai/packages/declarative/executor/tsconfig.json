@@ -5,17 +5,20 @@
                         "vite/client"
                 ],
                 "paths": {
+                        "@ai-ax/share": [
+                                "../../../../../../../../procedural/share/src/index.ts"
+                        ],
+                        "@ai-ax/client-share": [
+                                "../../../../../procedural/share/src/index.ts"
+                        ],
                         "@ai-ax/client-ai-share": [
                                 "../../procedural/share/src/index.ts"
                         ],
+                        "@ai-ax/client-ai-executor-device": [
+                                "./packages/declarative/device/src/index.tsx"
+                        ],
                         "@ai-ax/client-ai-executor-dom": [
                                 "./packages/declarative/dom/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ai-executor-voice": [
-                                "./packages/declarative/voice/src/index.tsx"
-                        ],
-                        "@ai-ax/client-ai-executor-wire": [
-                                "./packages/declarative/wire/src/index.tsx"
                         ]
                 }
         },

@@ -6,7 +6,7 @@
     "message": "1000 MB পর্যন্ত বিনামূল্যে"
   },
   "ax.login": {
-    "message": "লগ ইন"
+    "message": "প্রবেশ করুন"
   },
   "ax.bar.open": {
     "message": "মেনু খুলুন"
@@ -15,13 +15,13 @@
     "message": "মেনু বন্ধ করুন"
   },
   "ax.bar.upgrade": {
-    "message": "আপগ্রেড"
+    "message": "জায়গা বাড়ান"
   },
   "ax.bar.store": {
-    "message": "স্টোরেজ"
+    "message": "ফাইল রাখার জায়গা"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
-    "message": "Languages",
+    "message": "ভাষা",
     "description": "The label for the mobile language switcher dropdown"
   },
   "ax.lang.title": {
@@ -31,126 +31,126 @@
     "message": "ভাষা খুঁজুন"
   },
   "ax.lang.none": {
-    "message": "মিল আছে এমন কোনো ভাষা নেই"
+    "message": "এই নামে কোনো ভাষা নেই"
   },
   "ax.lost.title": {
-    "message": "এই পেজটি পাওয়া যায়নি"
+    "message": "এই পাতাটি পাওয়া যায়নি"
   },
   "ax.lost.text": {
-    "message": "পেজটি সরানো হয়ে থাকতে পারে, অথবা ঠিকানা ভুল হতে পারে। প্রথম পেজ থেকে খুঁজে দেখুন।"
+    "message": "পাতাটি সরানো হয়ে থাকতে পারে, অথবা ঠিকানা ভুল হতে পারে। প্রথম পাতা থেকে খুঁজে দেখুন।"
   },
   "ax.lost.home": {
-    "message": "প্রথম পেজে ফিরে যান"
+    "message": "প্রথম পাতায় ফিরে যান"
   },
   "theme.ErrorPageContent.title": {
-    "message": "This page crashed.",
+    "message": "এই পাতায় একটি সমস্যা হয়েছে।",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Scroll back to top",
+    "message": "আবার ওপরে যান",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Archive",
+    "message": "আগের সব লেখা",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Archive",
+    "message": "আগের সব লেখা",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "ব্লগ তালিকা পেজ নেভিগেশন",
+    "message": "লেখার তালিকার আগের ও পরের পাতা",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "নতুন এন্ট্রি",
+    "message": "নতুন লেখা",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "পুরানো এন্ট্রি",
+    "message": "পুরোনো লেখা",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "ব্লগ পোস্ট পেজ নেভিগেশন",
+    "message": "আগের ও পরের লেখা",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "নতুন পোস্ট",
+    "message": "পরের লেখা",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "পুরানো পোস্ট",
+    "message": "আগের লেখা",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "সমস্ত ট্যাগ্স দেখুন",
+    "message": "সব বিষয় দেখুন",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "যন্ত্রে যেমন ঠিক করা আছে",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "light mode",
+    "message": "সাদা পর্দা",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "dark mode",
+    "message": "কালো পর্দা",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Switch between dark and light mode (currently {mode})",
+    "message": "সাদা ও কালো পর্দার মধ্যে বদলান (এখন: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Breadcrumbs",
+    "message": "আপনি এখন কোথায় আছেন",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "ডক্স পেজ",
+    "message": "আগের ও পরের পাতা",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
-    "message": "পূর্ববর্তী",
+    "message": "আগের পাতা",
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "পরবর্তী",
+    "message": "পরের পাতা",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "One doc tagged|{count} docs tagged",
+    "message": "{count}টি পাতা",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} with \"{tagName}\"",
+    "message": "“{tagName}” বিষয়ে {nDocsTagged}",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
-    "message": "Version: {versionLabel}"
+    "message": "সংস্করণ: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "এটি {siteTitle} {versionLabel} এর জন্যে অপ্রকাশিত ডকুমেন্টেশন।",
+    "message": "এটি {siteTitle}-এর {versionLabel} সংস্করণের সাহায্যের পাতা। এই সংস্করণ এখনো প্রকাশিত হয়নি।",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "এটি {siteTitle} {versionLabel} এর জন্যে ডকুমেন্টেশন, যা আর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা হয় না।",
+    "message": "এটি {siteTitle}-এর {versionLabel} সংস্করণের সাহায্যের পাতা। এই পাতায় এখন আর নতুন কিছু যোগ করা হয় না।",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "আপ-টু-ডেট ডকুমেন্টেশনের জন্য, {latestVersionLink} ({versionLabel}) দেখুন।",
+    "message": "সবচেয়ে নতুন তথ্যের জন্য {latestVersionLink} ({versionLabel}) দেখুন।",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "লেটেস্ট ভার্সন",
+    "message": "সবচেয়ে নতুন সংস্করণ",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "এই পেজটি এডিট করুন",
+    "message": "এই পাতাটি বদলান",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "{heading} এর সঙ্গে সরাসরি লিংকড",
+    "message": "“{heading}” অংশের সরাসরি লিংক",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
@@ -158,23 +158,23 @@
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": "{user} দ্বারা",
+    "message": ", করেছেন {user}",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "সর্বশেষ সংষ্করণ{atDate}{byUser}",
+    "message": "শেষ বদল{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
-    "message": "পেজটি খুঁজে পাওয়া যায়নি",
+    "message": "পাতাটি পাওয়া যায়নি",
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versions",
+    "message": "সংস্করণ",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "ট্যাগ্স:",
+    "message": "বিষয়:",
     "description": "The label alongside a tag list"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
@@ -182,59 +182,59 @@
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.admonition.caution": {
-    "message": "caution",
+    "message": "সাবধান",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
-    "message": "danger",
+    "message": "বিপদ",
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "জেনে রাখুন",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "note",
+    "message": "মনে রাখুন",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
-    "message": "tip",
+    "message": "পরামর্শ",
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "warning",
+    "message": "সতর্ক থাকুন",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "সাম্প্রতিক ব্লগ পোস্ট নেভিগেশন",
+    "message": "সাম্প্রতিক লেখার তালিকা",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expand sidebar category '{label}'",
+    "message": "“{label}” অংশটি খুলুন",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Collapse sidebar category '{label}'",
+    "message": "“{label}” অংশটি বন্ধ করুন",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(opens in new tab)",
+    "message": "(আলাদা পাতায় খোলে)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "Main",
+    "message": "প্রধান মেনু",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "আপনি যা খুঁজছিলেন তা আমরা খুঁজে পাইনি।",
+    "message": "আপনি যা খুঁজছেন, তা পাওয়া যায়নি।",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "দয়া করে সাইটের মালিকের সাথে যোগাযোগ করুন যা আপনাকে মূল URL এর সাথে যুক্ত করেছে এবং তাদের লিঙ্কটি ভাঙ্গা রয়েছে তা তাদের জানান।",
+    "message": "যে ওয়েবসাইটের লিংক থেকে এখানে এসেছেন, তার মালিককে জানান যে লিংকটি কাজ করছে না।",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "এই পেজ এ রয়েছে",
+    "message": "এই পাতায় যা আছে",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
@@ -242,79 +242,79 @@
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "Read more about {title}",
+    "message": "“{title}” নিয়ে আরও পড়ুন",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "এক মিনিট পড়া|{readingTime} মিনিট পড়া",
+    "message": "পড়তে {readingTime} মিনিট লাগবে",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
-    "message": "কপি",
+    "message": "কপি করুন",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
-    "message": "কপিড",
+    "message": "কপি হয়েছে",
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "ক্লিপবোর্ডে কোড কপি করুন",
+    "message": "এই লেখা কপি করুন",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Toggle word wrap",
+    "message": "লম্বা লাইন ভেঙে দেখান বা সোজা রাখুন",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Home page",
+    "message": "প্রথম পাতা",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "সাইডবারটি সঙ্কুচিত করুন",
+    "message": "পাশের তালিকা বন্ধ করুন",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "সাইডবারটি সঙ্কুচিত করুন",
+    "message": "পাশের তালিকা বন্ধ করুন",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "Docs sidebar",
+    "message": "পাশের তালিকা",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Close navigation bar",
+    "message": "মেনু বন্ধ করুন",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← মেন মেনুতে যান",
+    "message": "← মূল মেনুতে ফিরে যান",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "Toggle navigation bar",
+    "message": "মেনু খুলুন বা বন্ধ করুন",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "তালিকা খুলুন",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "তালিকা বন্ধ করুন",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "সাইডবারটি প্রসারিত করুন",
+    "message": "পাশের তালিকা খুলুন",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "সাইডবারটি প্রসারিত করুন",
+    "message": "পাশের তালিকা খুলুন",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "একটি পোস্ট|{count} পোস্টস",
+    "message": "{count}টি লেখা",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} সঙ্গে ট্যাগ্গেড \"{tagName}\" ",
+    "message": "“{tagName}” বিষয়ে {nPosts}",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,47 +322,47 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Authors",
+    "message": "লেখকেরা",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "View All Authors",
+    "message": "সব লেখককে দেখুন",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "This author has not written any posts yet.",
+    "message": "এই লেখক এখনো কিছু লেখেননি।",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Unlisted page",
+    "message": "তালিকায় না থাকা পাতা",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
+    "message": "এই পাতাটি কোনো তালিকায় নেই। খুঁজলে এটি পাওয়া যাবে না, শুধু যাঁদের কাছে লিংক আছে তাঁরাই খুলতে পারবেন।",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Draft page",
+    "message": "খসড়া পাতা",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "message": "এই পাতাটি এখনো খসড়া। এটি শুধু তৈরির সময় দেখা যায়, প্রকাশিত ওয়েবসাইটে থাকবে না।",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 item|{count} items",
+    "message": "{count}টি পাতা",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Try again",
+    "message": "আবার চেষ্টা করুন",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "স্কিপ করে মূল কন্টেন্ট এ যান",
+    "message": "সরাসরি মূল লেখায় যান",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "ট্যাগ্স",
+    "message": "বিষয়",
     "description": "The title of the tag list page"
   }
 }

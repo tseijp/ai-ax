@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/server-ai-compiler-plan-body",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

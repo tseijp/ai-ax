@@ -7,6 +7,9 @@
                 "paths": {
                         "@ai-ax/share": [
                                 "../share/src/index.ts"
+                        ],
+                        "@ai-ax/chore-docs": [
+                                "./packages/procedural/docs/src/index.ts"
                         ]
                 }
         },

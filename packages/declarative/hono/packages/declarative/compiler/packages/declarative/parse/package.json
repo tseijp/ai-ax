@@ -1,9 +1,0 @@
-{
-        "name": "@ai-ax/hono-compiler-parse",
-        "type": "module",
-        "exports": "./src/index.tsx",
-        "devDependencies": {
-                "@ai-ax/hono-compiler-share": "workspace:*",
-                "@ai-ax/hono-compiler-parse-path": "workspace:*"
-        }
-}

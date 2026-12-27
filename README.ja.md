@@ -253,7 +253,7 @@ import { createRequire } from 'node:module'
 import * as Y from 'yjs'
 import { createDB, memStore } from 'ai-ax/server/db'
 
-const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite-async.wasm')))
+const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite.wasm')))
 const store = memStore()
 const open = async () => {
         const db = createDB({ wasm, store, doc: new Y.Doc() })
@@ -317,7 +317,7 @@ import { database, service } from 'ai-ax/test'
 
 register()
 
-const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite-async.wasm')))
+const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite.wasm')))
 const passed = (report) => JSON.stringify(Object.fromEntries(Object.keys(report.axes).map((axis) => [axis, `${report.axes[axis].pass}/${report.axes[axis].pass + report.axes[axis].fail}`])))
 const db = database({ ...product, wasm })
 

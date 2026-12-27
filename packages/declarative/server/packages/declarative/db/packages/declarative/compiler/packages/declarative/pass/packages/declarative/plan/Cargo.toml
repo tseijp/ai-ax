@@ -1,0 +1,12 @@
+[package]
+name = "ai-ax-server-db-compiler-pass-plan"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-server-db-share = { path = "../../../../../../../../procedural/share" }
+ai-ax-server-db-compiler-pass-plan-emit = { path = "packages/procedural/emit" }
+
+[lints]
+workspace = true

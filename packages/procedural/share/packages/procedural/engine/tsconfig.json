@@ -1,0 +1,16 @@
+{
+        "extends": "../../../../../../tsconfig.json",
+        "compilerOptions": {
+                "types": [
+                        "vite/client"
+                ],
+                "paths": {
+                        "@ai-ax/share-engine-code": [
+                                "./packages/procedural/code/src/index.ts"
+                        ]
+                }
+        },
+        "include": [
+                "src"
+        ]
+}

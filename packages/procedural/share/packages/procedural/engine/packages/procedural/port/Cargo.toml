@@ -1,0 +1,12 @@
+[package]
+name = "ai-ax-share-engine-port"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-share-engine-port-code = { path = "packages/procedural/code" }
+ai-ax-share-engine-port-lock = { path = "packages/procedural/lock" }
+
+[lints]
+workspace = true

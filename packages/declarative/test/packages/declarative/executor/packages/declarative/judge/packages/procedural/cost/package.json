@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/test-executor-judge-cost",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

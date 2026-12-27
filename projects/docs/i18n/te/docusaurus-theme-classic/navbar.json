@@ -4,7 +4,7 @@
     "description": "The title in the navbar"
   },
   "item.label.Log in": {
-    "message": "లాగిన్",
+    "message": "లాగిన్ అవ్వండి",
     "description": "Navbar item with label Log in"
   }
 }

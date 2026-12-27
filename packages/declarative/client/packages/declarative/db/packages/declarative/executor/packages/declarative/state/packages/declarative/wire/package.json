@@ -2,5 +2,9 @@
         "name": "@ai-ax/client-db-executor-state-wire",
         "type": "module",
         "exports": "./src/index.tsx",
-        "devDependencies": {}
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/client-share": "workspace:*",
+                "@ai-ax/client-db-share": "workspace:*"
+        }
 }

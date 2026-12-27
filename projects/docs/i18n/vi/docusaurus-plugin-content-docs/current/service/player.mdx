@@ -1,45 +1,45 @@
 ---
-title: Player
-description: Phân tích bản nhạc để biết nhịp độ, dạng sóng và bố cục, rồi tách thành âm thanh từng phần. Đặt hai bản nhạc cạnh nhau là nhịp khớp với nhau.
+title: Máy nghe nhạc
+description: Phân tích bài hát để biết tốc độ, thấy hình sóng âm và các đoạn của bài, rồi tách riêng từng loại âm thanh. Hai bài đã phân tích đặt cạnh nhau là nhịp khớp với nhau.
 ---
 
 <Hero>
 
-# Thêm bản nhạc vào là có sẵn nhịp độ và bố cục
+# Thêm bài hát rồi phân tích, bạn sẽ biết tốc độ và các đoạn của bài
 
-Player là dịch vụ để xếp và nối những bản nhạc bạn có. Khi phân tích, bạn biết nhịp độ, dạng sóng và bố cục của bản nhạc, và âm thanh được tách thành từng phần.
+Với Máy nghe nhạc, bạn nghe những bài hát mình có, bài này nối sang bài kia không ngắt quãng. Bấm “Bắt đầu phân tích” ở một bài, bạn sẽ biết tốc độ, thấy hình sóng âm và các đoạn của bài. Từng loại âm thanh trong bài cũng được tách riêng.
 
-<Login label="Đăng nhập để dùng Player" />
+<Login label="Đăng nhập để dùng Máy nghe nhạc" />
 
 </Hero>
 
-<Part shot="player" alt="Danh sách phát của Player với dạng sóng và nhịp độ của từng bản nhạc">
+<Part shot="player" alt="Một danh sách bài hát trong Máy nghe nhạc, mỗi bài có hình sóng âm và tốc độ">
 
-## Mỗi bản nhạc có dạng sóng và nhịp độ
+## Hình sóng âm và tốc độ của từng bài hát
 
-Chọn các tệp nhạc bạn có, tên bài và nghệ sĩ được lấy từ thông tin đi kèm bản nhạc. Nhìn dạng sóng, bạn so được chỗ nào êm, chỗ nào cao trào. Trống, bass, giọng hát và các âm thanh khác có thể bật tắt từng phần bằng nút.
+Bạn chọn các tệp nhạc mình có, tên bài hát và nghệ sĩ sẽ được điền sẵn theo thông tin lưu trong tệp. Nhìn hình sóng âm, bạn biết bài hát êm dịu ở chỗ nào, sôi động ở chỗ nào. Với bài đã phân tích, bạn có thể bật tắt riêng tiếng trống, tiếng trầm, giọng hát và những tiếng còn lại, mỗi thứ một nút.
 
 </Part>
 
-<Part shot="player2" alt="Màn hình Player đặt dạng sóng của hai bản nhạc trên dưới và phát với nhịp đã khớp">
+<Part shot="player2" alt="Màn hình Máy nghe nhạc đang phát hai bài đã khớp nhịp, hình sóng âm của bài này nằm trên bài kia">
 
-## Đặt hai bản nhạc cạnh nhau là nhịp khớp với nhau
+## Hai bài đã phân tích, đặt cạnh nhau là khớp nhịp
 
-Khi phát các bản nhạc cạnh nhau, nhịp độ được đưa về cùng một tốc độ. Dấu đánh chỗ nối bài được đặt lúc phân tích, sau đó bạn tự dời được.
+Khi bạn đặt những bài đã phân tích cạnh nhau rồi phát, tất cả được chỉnh về cùng một tốc độ. Dấu cho biết chỗ nối bài được đặt sẵn lúc phân tích, sau đó bạn có thể tự dời đi.
 
 </Part>
 
 <Cols>
-<Item title="Phân tích hay nối bài đều giao được">Bạn có thể nhờ chat phân tích cùng lúc các bản nhạc chưa xem, hoặc nối lần lượt từ những bản có nhịp độ gần nhau.</Item>
-<Item title="Sửa danh sách phát ngay trong bảng">Mỗi bản nhạc là một hàng. Tên bài, nghệ sĩ, thể loại và nhịp độ đều sửa được trong bảng.</Item>
-<Item title="Mang âm thanh đã tách đi dùng">Với bản nhạc đã phân tích, bạn tải được âm thanh gốc và âm thanh từng phần.</Item>
-<Item title="Bản nhạc đã phát được lưu trong lịch sử">Các bản nhạc đã phát xếp trong lịch sử theo thứ tự mới nhất trước.</Item>
+<Item title="Nhờ AI phân tích và nối nhạc">Trong khung trò chuyện, bạn có thể nhờ AI phân tích hết những bài chưa phân tích, hoặc nối lần lượt từ những bài có tốc độ gần nhau.</Item>
+<Item title="Sửa danh sách bài hát ngay trong bảng">Mỗi bài hát là một hàng. Tên bài hát, nghệ sĩ, thể loại và tốc độ đều sửa được trong bảng.</Item>
+<Item title="Tải về từng loại âm thanh đã tách">Với bài đã phân tích, bạn tải về được cả bài gốc lẫn từng loại âm thanh đã tách riêng.</Item>
+<Item title="Bài nào đã phát đều được ghi lại">Những bài đã phát nằm trong “Đã phát”, bài mới nhất ở trên cùng.</Item>
 </Cols>
 
 <Hero>
 
-## Hãy thử thêm từ bản nhạc bạn sắp phát
+## Hãy bắt đầu từ bài bạn muốn nghe tiếp theo
 
-<Login label="Đăng nhập để dùng Player" />
+<Login label="Đăng nhập để dùng Máy nghe nhạc" />
 
 </Hero>

@@ -1,19 +1,26 @@
 import { useEffect } from 'react'
-import { Scope, fire, part, useSnap } from '@ai-ax/client-share'
+import { fire, part, snap, useSnap } from '@ai-ax/client-share'
 import { AREA, localOf } from '@ai-ax/client-r2-share'
 import { kindRows, treeRows, usageOf } from '@ai-ax/client-r2-executor-dom-rows'
 import type { ReactNode } from 'react'
 import type { Node } from '@ai-ax/client-r2-share'
 
-import { Row } from './row.tsx'
+import { Row, drawn, idsOf, spanOf } from './row.tsx'
 
 export { Main, Preview } from './main.tsx'
 
 type Props = Record<string, any>
 
+const _FIELDS = 'input, textarea, [contenteditable=true]'
+
 const _Layout = ({ children, onClick, ...rest }: Props) => {
         const { isDrawer } = localOf(useSnap())
-        const onKey = (e: KeyboardEvent) => void fire(AREA, { type: 'key', key: e.key, meta: e.metaKey || e.ctrlKey, shift: e.shiftKey })
+        const isTyping = (e: KeyboardEvent) => e.key !== 'Escape' && !!(e.target as HTMLElement).closest?.(e.key === 'Enter' ? `${_FIELDS}, button, a` : _FIELDS)
+        const onKey = (e: KeyboardEvent) => {
+                const [{ picked = '', file = '' }, isSave] = [snap(), (e.metaKey || e.ctrlKey) && e.key === 's']
+                const isMade = !isTyping(e) && fire(AREA, { type: 'key', key: e.key, meta: e.metaKey || e.ctrlKey, shift: e.shiftKey, alt: e.altKey, id: picked, rows: file === '' ? idsOf() : [], span: spanOf() })
+                if (isSave || (isMade && e.key !== 'Escape')) e.preventDefault()
+        }
         useEffect(() => (window.addEventListener('keydown', onKey), () => window.removeEventListener('keydown', onKey)), [])
         return (
                 <div data-part="layout" data-drawer={isDrawer} onClick={(e) => (void fire(AREA, { type: 'close' }), onClick?.(e))} {...rest}>
@@ -39,15 +46,7 @@ const _Usage = ({ children }: { children: (usage: ReturnType<typeof usageOf>) =>
 const _Tree = ({ root = '', kind = '', children }: { root?: string; kind?: string; children: (node: Node) => ReactNode }) => {
         const snap = useSnap()
         const rows = kind ? kindRows(snap, Date.now(), kind) : treeRows(snap, Date.now(), root, 1)
-        return (
-                <>
-                        {rows.map((node) => (
-                                <Scope.Provider key={node.id} value={{ node }}>
-                                        {children(node)}
-                                </Scope.Provider>
-                        ))}
-                </>
-        )
+        return <>{drawn(rows, children)}</>
 }
 
 export const Layout = Object.assign(_Layout, { Scrim: _Scrim })

@@ -1,10 +1,10 @@
 {
   "title": {
-    "message": "Folder",
+    "message": "Klasör",
     "description": "The title in the navbar"
   },
   "item.label.Log in": {
-    "message": "Oturum aç",
+    "message": "Giriş yap",
     "description": "Navbar item with label Log in"
   }
 }

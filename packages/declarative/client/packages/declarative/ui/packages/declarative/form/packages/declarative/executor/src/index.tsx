@@ -1,15 +1,24 @@
-import { patch, run } from '@ai-ax/client-share'
+import { patch } from '@ai-ax/client-share'
 
-export { Form } from '@ai-ax/client-ui-form-executor-dom'
+export { AREA, Form } from '@ai-ax/client-ui-form-executor-dom'
+
+const _done = (cause: string) => {
+        patch(cause ? { sending: false, sent: false } : { sending: false, sent: true, draft: {} }, true)
+        if (cause) throw new Error(`入力を保存できませんでした: ${cause}`)
+}
 
 const _post = ({ path, body }: { path: string; body: object }) =>
-        fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(
-                (res) => patch(res.ok ? { sending: false, sent: true, draft: {} } : { sending: false, sent: false }, true),
-                () => patch({ sending: false, sent: false }, true),
-        )
+        fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+                .then((res) => (res.ok ? '' : `HTTP ${res.status}`), (cause) => String(cause?.message ?? cause))
+                .then(_done)
 
-export const execute = (bytes: Uint8Array) => {
-        const emits = run(bytes)
-        emits.filter(({ type }) => type === 'post').forEach(({ detail }) => void _post(detail))
-        return emits.length
+const _FIELDS = 'input, textarea, select, [contenteditable=true], [tabindex]'
+
+const _reveal = (name: string) => {
+        const found = document.querySelector<HTMLElement>(`[data-part=form] [data-part=form-field][data-name="${CSS.escape(name)}"]`)
+        const field = found?.matches(_FIELDS) ? found : found?.querySelector<HTMLElement>(_FIELDS)
+        found?.scrollIntoView({ block: 'center' })
+        field?.focus({ preventScroll: true })
 }
+
+export const DEVICES = { post: (detail: any) => void _post(detail), reveal: (name: string) => _reveal(name) }

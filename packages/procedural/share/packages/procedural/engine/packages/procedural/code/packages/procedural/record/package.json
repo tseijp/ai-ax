@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/share-engine-code-record",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

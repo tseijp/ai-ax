@@ -1,10 +1,10 @@
 {
   "title": {
-    "message": "Folder",
+    "message": "Pasta",
     "description": "The title in the navbar"
   },
   "item.label.Log in": {
-    "message": "Fazer login",
+    "message": "Entrar",
     "description": "Navbar item with label Log in"
   }
 }

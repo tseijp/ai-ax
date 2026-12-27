@@ -1,10 +1,10 @@
 {
   "title": {
-    "message": "ಫೋಲ್ಡರ್",
+    "message": "ಫೈಲ್ ಪೆಟ್ಟಿಗೆ",
     "description": "The title in the navbar"
   },
   "item.label.Log in": {
-    "message": "ಲಾಗಿನ್",
+    "message": "ಲಾಗಿನ್ ಆಗಿ",
     "description": "Navbar item with label Log in"
   }
 }

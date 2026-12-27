@@ -1,0 +1,7 @@
+[dependencies.rusqlite]
+version = "0.44"
+default-features = false
+features = ["bundled", "cache", "hooks", "limits"]
+
+[dependencies.sqlite-vfs]
+version = "0.2"

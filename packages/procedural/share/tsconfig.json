@@ -4,7 +4,14 @@
                 "types": [
                         "vite/client"
                 ],
-                "paths": {}
+                "paths": {
+                        "@ai-ax/share-engine": [
+                                "./packages/procedural/engine/src/index.ts"
+                        ],
+                        "@ai-ax/share-view": [
+                                "./packages/procedural/view/src/index.ts"
+                        ]
+                }
         },
         "include": [
                 "src"

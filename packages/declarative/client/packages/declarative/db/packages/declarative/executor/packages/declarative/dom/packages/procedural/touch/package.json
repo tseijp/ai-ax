@@ -2,5 +2,10 @@
         "name": "@ai-ax/client-db-executor-dom-touch",
         "type": "module",
         "exports": "./src/index.ts",
-        "devDependencies": {}
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/client-share": "workspace:*",
+                "@ai-ax/client-db-share": "workspace:*",
+                "@ai-ax/client-db-executor-dom-touch-ink": "workspace:*"
+        }
 }

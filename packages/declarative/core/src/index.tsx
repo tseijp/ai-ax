@@ -1,13 +1,9 @@
 import * as Y from 'yjs'
-import { z } from 'zod'
-import { SLOT, acc, bind, explain, extend, ins, into, label, mute, reg, to } from '@ai-ax/share'
-import { compile, cost } from '@ai-ax/core-compiler'
-import { createExecutor } from '@ai-ax/core-executor'
-import { OP, OPS } from '@ai-ax/core-share'
-import type { Item } from '@ai-ax/share'
-import type { Layer } from '@ai-ax/core-share'
+import { QUERY, SLOT, bind, check, compile, cost, explain, shapeOf } from '@ai-ax/core-compiler'
+import { createExecutor, newest } from '@ai-ax/core-executor'
+import type { Item, Layer } from '@ai-ax/core-compiler'
 
-export type Handler = (payload: any, node: any) => any
+export type Handler = (payload: any, node: any, turn: number, from: string) => any
 
 export type Build = (q: any, $: any) => Item[]
 
@@ -15,50 +11,44 @@ export type Programs = Record<string, Record<string, any[][]>>
 
 export const side = typeof window === 'undefined' ? 'server' : 'client'
 
-const _BASE: Record<string, (...args: any[]) => any> = {
-        say: (value: any) => ins(OP.say, value),
-        set: (key: any, value: any) => ins(OP.set, [key, value]),
-        del: (key: any) => ins(OP.del, key),
-        wipe: (head: any) => ins(OP.wipe, head),
-        dump: (heads: string[]) => ins(OP.dump, heads),
-        load: (text: any) => ins(OP.load, text),
-        call: (name: string, input: any = {}) => ins(OP.dev, ['call', { name, input }]),
-        get: (key: string) => ({ $get: key }),
-        acc,
-        reg,
-        into,
-        label,
-        mute,
-        unless: (name: string) => to(ins(OP.unless), name),
-        when: (cond: any[], name: string) => to(ins(OP.if, cond), name),
-        jump: (name: string) => to(ins(OP.jump), name),
-}
-
-const _QUERY: any = new Proxy(_BASE, { get: (base, name) => base[String(name)] ?? ((payload: any = null) => ins(OP.dev, [String(name), payload])) })
+const _NONE = {}
 
 const _vars = (input: any): Record<string, any> => (input && typeof input === 'object' && !Array.isArray(input) ? input : {})
 
-const _listed = (code: Uint8Array, programs: Programs) => explain(code, OPS).map((row) => (row[1] === 'dev' && programs[row[5]?.[0]]?.[row[5]?.[1]?.type] ? [...row, programs[row[5][0]][row[5][1].type]] : row))
+const _listed = (code: Uint8Array, programs: Programs) => explain(code).map((row) => (row[1] === 'dev' && programs[row[5]?.[0]]?.[row[5]?.[1]?.type] ? [...row, programs[row[5][0]][row[5][1].type]] : row))
+
+const _isRecord = (value: any) => !!value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype
+
+const _merge = (base: any, part: any): any => {
+        if (part === undefined) return base
+        if (Array.isArray(base) && Array.isArray(part)) return [...base, ...part.filter((item) => !base.includes(item))]
+        if (!_isRecord(base) || !_isRecord(part)) return part
+        const keys = [...new Set([...Object.keys(base), ...Object.keys(part)])]
+        return Object.fromEntries(keys.map((key) => [key, _merge(base[key], part[key])]))
+}
+
+export const extend = <T,>(base: T, ...parts: any[]): T => parts.reduce(_merge, base)
 
 export const x = <S extends object = {}>(state: S = {} as S, config: Record<string, any> = {}): any => {
         const _handlers = new Map<string, Handler>()
         let _layer: Layer = { state, config, statements: {}, inputs: {}, sides: { call: 'both' } }
         let _texts: string[] = []
         let _node: any = null
-        const _bound = (name: string, input: any = {}) => {
+        const _found = (name: string, input: any): [Uint8Array, Record<string, any>] => {
                 const found = _layer.statements[name]
                 const shape = _layer.inputs[name]
                 if (!found) throw new Error(`unknown statement: ${name}`)
-                return bind(found.code, shape ? z.object(shape).parse(input ?? {}) : _vars(input))
+                return [found.code, shape ? check(name, shape, input) : _vars(input)]
         }
-        const node = (input: { doc?: Y.Doc; side?: string; id?: string } = {}) => {
+        const node = (input: { doc?: Y.Doc; side?: string; id?: string; isAlone?: () => boolean } = {}) => {
                 const doc = input.doc ?? new Y.Doc()
-                const executor = createExecutor({ doc, side: input.side ?? side, id: input.id ?? String(doc.clientID) })
-                const call = (name: string, payload?: any) => Promise.resolve().then(() => executor.run(_bound(name, payload)))
-                const attach = (name: string, handler: Handler) => executor.attach(name, (payload) => handler(payload, self))
+                doc.clientID = newest()
+                const executor = createExecutor({ doc, side: input.side ?? side, id: input.id ?? String(doc.clientID), isAlone: input.isAlone })
+                const call = (name: string, payload?: any, from?: string) => Promise.resolve().then(() => executor.run(..._found(name, payload), from))
+                const attach = (name: string, handler: Handler) => executor.attach(name, (payload, turn, from) => handler(payload, self, turn, from))
                 const self = { ...executor, doc, call, attach, side: input.side ?? side }
                 _handlers.forEach((handler, name) => attach(name, handler))
-                attach('call', ({ name, input: payload }) => call(name, payload))
+                attach('call', ({ name, input: payload }, _, __, from) => call(name, payload, from))
                 return self
         }
         const _open = () => (_node ??= node())
@@ -87,16 +77,17 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                 prepare(name: string, text: string, ...rest: any[]) {
                         const build: Build = rest.find((part) => typeof part === 'function')
                         const shape = rest.find((part) => part && typeof part === 'object')
-                        const code = compile(build(_QUERY, SLOT), _layer.sides)
-                        _layer = extend(_layer, { statements: { [name]: { text: text === '' ? '' : [..._texts, text].join(' '), code } }, inputs: shape ? { [name]: shape } : {} })
+                        _layer.statements[name] = { text: text === '' ? '' : [..._texts, text].filter(Boolean).join(' '), code: compile(build(QUERY, SLOT), _layer.sides) }
+                        if (text !== '') _texts = _texts.map(() => '')
+                        if (shape || text !== '') _layer.inputs[name] = shape ?? _NONE
                         return ai
                 },
-                tools: () => Object.keys(_layer.statements).filter((name) => _layer.statements[name].text !== '').map((name) => ({ name, description: _layer.statements[name].text, input: _layer.inputs[name] ?? {} })),
+                tools: () => Object.keys(_layer.statements).filter((name) => _layer.statements[name].text !== '').map((name) => ({ name, description: _layer.statements[name].text, input: shapeOf(_layer.inputs[name] ?? _NONE) })),
                 open(input?: { doc?: Y.Doc; side?: string; id?: string }) {
                         _node ??= node(input)
                         return ai
                 },
-                compile: _bound,
+                compile: (name: string, input?: any) => bind(..._found(name, input)),
                 cost: (name: string) => cost(_layer.statements[name].code),
                 explain(name?: string | Uint8Array, programs: Programs = {}) {
                         if (name instanceof Uint8Array) return _listed(name, programs)
@@ -127,6 +118,4 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
         return ai
 }
 
-export { extend } from '@ai-ax/share'
-
-export type { Layer, Statement } from '@ai-ax/core-share'
+export type { Layer, Statement } from '@ai-ax/core-compiler'

@@ -1,13 +1,15 @@
 allowBuilds:
-        esbuild: true
-        sharp: true
-        workerd: true
+  '@swc/core': false
+  core-js: false
+  esbuild: true
+  sharp: true
+  workerd: true
 packages:
-        - 'packages/**'
-        - 'projects/*'
+  - 'packages/**'
+  - 'projects/*'
 minimumReleaseAgeExclude:
-        - ai-ax
+  - ai-ax
 peerDependencyRules:
-        ignoreMissing:
-                - "@cloudflare/workers-types"
+  ignoreMissing:
+    - "@cloudflare/workers-types"
 shamefullyHoist: true

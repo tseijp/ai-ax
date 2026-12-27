@@ -1,0 +1,17 @@
+[package]
+name = "ai-ax-chore-gate-rule"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-chore-gate-rule-judge = { path = "packages/declarative/judge" }
+ai-ax-chore-gate-rule-write = { path = "packages/declarative/write" }
+ai-ax-chore-gate-rule-share = { path = "packages/procedural/share" }
+
+[[bin]]
+name = "wasm"
+path = "src/wasm.rs"
+
+[lints]
+workspace = true

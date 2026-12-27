@@ -1,0 +1,16 @@
+{
+        "name": "@ai-ax/server-ai-executor",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "imports": {
+                "#server-ai-executor.wasm": {
+                        "workerd": "./src/step.wasm",
+                        "default": "./src/node.ts"
+                }
+        },
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/server-ai-executor-claude": "workspace:*",
+                "@ai-ax/server-ai-executor-sandbox": "workspace:*"
+        }
+}

@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/server-db-executor-sqlite-page-store-codec",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

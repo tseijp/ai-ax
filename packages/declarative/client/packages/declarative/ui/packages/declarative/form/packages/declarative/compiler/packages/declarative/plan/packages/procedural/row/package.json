@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/client-ui-form-compiler-plan-row",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

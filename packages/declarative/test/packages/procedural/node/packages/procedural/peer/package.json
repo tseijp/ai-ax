@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/test-node-peer",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

@@ -1,6 +1,6 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "आने वाला रूप",
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
@@ -8,23 +8,23 @@
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "डिज़ाइनर",
+    "message": "पर्चा",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "प्लानर",
+    "message": "डायरी",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "प्लेयर",
+    "message": "गीतमाला",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "रिकॉर्डर",
+    "message": "रजिस्टर",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "रिपोर्टर",
+    "message": "रिपोर्ट",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

@@ -1,6 +1,0 @@
-{
-        "name": "@ai-ax/core-compiler-plan-lock",
-        "type": "module",
-        "exports": "./src/index.ts",
-        "devDependencies": {}
-}

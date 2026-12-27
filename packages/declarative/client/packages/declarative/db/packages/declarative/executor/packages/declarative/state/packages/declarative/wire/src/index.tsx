@@ -5,11 +5,11 @@ export const createWire = (send: Input['send']) => {
         const _open: Event[] = []
         let _queue: Promise<any> = Promise.resolve()
         return {
-                send(op: Event) {
-                        const done = _queue.then(() => (_sent.push(op), send(op))).finally(() => void _open.splice(_open.indexOf(op), 1))
+                send(op: Event, filled: (op: Event) => Event) {
+                        const _done = _queue.then(() => (_sent.push(op), send(filled(op)))).finally(() => void _open.splice(_open.indexOf(op), 1))
                         _open.push(op)
-                        _queue = done.catch(() => {})
-                        return done
+                        _queue = _done.catch(() => {})
+                        return _done
                 },
                 open: () => [..._open],
                 idle: () => _queue,

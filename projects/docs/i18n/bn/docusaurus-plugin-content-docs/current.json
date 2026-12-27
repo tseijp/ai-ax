@@ -1,6 +1,6 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "নতুন সংস্করণ",
     "description": "The label for version current"
   },
   "sidebar.site.doc.Folder": {
@@ -8,23 +8,23 @@
     "description": "The label for the doc item 'Folder' in sidebar 'site', linking to the doc index"
   },
   "sidebar.site.doc.Designer": {
-    "message": "ডিজাইনার",
+    "message": "পোস্টার",
     "description": "The label for the doc item 'Designer' in sidebar 'site', linking to the doc service/designer"
   },
   "sidebar.site.doc.Planner": {
-    "message": "প্ল্যানার",
+    "message": "সময়সূচি",
     "description": "The label for the doc item 'Planner' in sidebar 'site', linking to the doc service/planner"
   },
   "sidebar.site.doc.Player": {
-    "message": "প্লেয়ার",
+    "message": "গানের আসর",
     "description": "The label for the doc item 'Player' in sidebar 'site', linking to the doc service/player"
   },
   "sidebar.site.doc.Recorder": {
-    "message": "রেকর্ডার",
+    "message": "খাতা",
     "description": "The label for the doc item 'Recorder' in sidebar 'site', linking to the doc service/recorder"
   },
   "sidebar.site.doc.Reporter": {
-    "message": "রিপোর্টার",
+    "message": "রিপোর্ট",
     "description": "The label for the doc item 'Reporter' in sidebar 'site', linking to the doc service/reporter"
   }
 }

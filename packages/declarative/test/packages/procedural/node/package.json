@@ -3,8 +3,6 @@
         "type": "module",
         "exports": "./src/index.ts",
         "devDependencies": {
-                "@ai-ax/test-share": "workspace:*",
-                "@ai-ax/test-node-host": "workspace:*",
-                "@ai-ax/test-node-peer": "workspace:*"
+                "@ai-ax/share": "workspace:*"
         }
 }

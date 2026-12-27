@@ -1,9 +1,9 @@
 {
   "ax.back": {
-    "message": "Tilbake til opprinnelig størrelse"
+    "message": "Tilbake til vanlig størrelse"
   },
   "ax.free": {
-    "message": "Gratis opptil 1000 MB"
+    "message": "Opptil 1000 MB gratis"
   },
   "ax.login": {
     "message": "Logg inn"
@@ -15,10 +15,10 @@
     "message": "Lukk menyen"
   },
   "ax.bar.upgrade": {
-    "message": "Oppgrader"
+    "message": "Få mer plass"
   },
   "ax.bar.store": {
-    "message": "LAGRING"
+    "message": "LAGRINGSPLASS"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Språk",
@@ -31,35 +31,35 @@
     "message": "Søk etter språk"
   },
   "ax.lang.none": {
-    "message": "Ingen språk samsvarer"
+    "message": "Fant ingen språk som passer"
   },
   "ax.lost.title": {
     "message": "Fant ikke denne siden"
   },
   "ax.lost.text": {
-    "message": "Den kan ha blitt flyttet, eller adressen kan være feil. Prøv å lete fra forsiden."
+    "message": "Den kan være flyttet, eller det kan være en feil i adressen. Prøv å lete fra forsiden."
   },
   "ax.lost.home": {
     "message": "Tilbake til forsiden"
   },
   "theme.ErrorPageContent.title": {
-    "message": "Denne siden krasjet.",
+    "message": "Noe gikk galt på denne siden",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Rull tilbake til toppen",
+    "message": "Til toppen av siden",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Arkiv",
+    "message": "Alle innlegg",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Arkiv",
+    "message": "Alle innlegg",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Navigering av bloggliste",
+    "message": "Bla i listen over innlegg",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
@@ -71,7 +71,7 @@
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Navigering på blogginnlegg",
+    "message": "Bla mellom innlegg",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
@@ -83,31 +83,31 @@
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "Vis alle tagger",
+    "message": "Vis alle emner",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "samme som på enheten",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "lys utseende",
+    "message": "lyst",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "mørk utseende",
+    "message": "mørkt",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Bytt mellom mørk og lys utseende (nå {mode})",
+    "message": "Bytt mellom lyst og mørkt utseende (nå: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Søkvei",
+    "message": "Her er du nå",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Dokumenter side",
+    "message": "Bla mellom sidene",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
@@ -119,42 +119,42 @@
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "Ett dokument merket|{count} dokumenter merket",
+    "message": "{count} side|{count} sider",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} med \"{tagName}\"",
+    "message": "{nDocsTagged} om «{tagName}»",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
     "message": "Versjon: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "Dette er uutgitt dokumentasjon for {siteTitle} {versionLabel} versjon.",
+    "message": "Dette er hjelpesidene til en versjon av {siteTitle} som ikke er ute ennå ({versionLabel}).",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "Dette er dokumentasjon for {siteTitle} {versionLabel}, som ikke lenger vedlikeholdes aktivt.",
+    "message": "Dette er hjelpesidene til en eldre versjon av {siteTitle} ({versionLabel}). De blir ikke oppdatert lenger.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "For oppdatert dokumentasjon, se {latestVersionLink} ({versionLabel}).",
+    "message": "De nyeste hjelpesidene finner du her: {latestVersionLink} ({versionLabel}).",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "siste Versjon",
+    "message": "nyeste versjon",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "Rediger denne siden",
+    "message": "Endre denne siden",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "Direkte lenke til {heading}",
+    "message": "Lenke rett til «{heading}»",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
-    "message": " den {date}",
+    "message": " {date}",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
@@ -162,7 +162,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Sist oppdatert{atDate}{byUser}",
+    "message": "Sist endret{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
@@ -170,11 +170,11 @@
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.NotFound.title": {
-    "message": "Siden ble ikke funnet",
+    "message": "Fant ikke siden",
     "description": "The title of the 404 page"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tagger:",
+    "message": "Emner:",
     "description": "The label alongside a tag list"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
@@ -182,7 +182,7 @@
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.admonition.caution": {
-    "message": "forsiktig",
+    "message": "vær forsiktig",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
@@ -190,11 +190,11 @@
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "godt å vite",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "merknad",
+    "message": "merk",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
@@ -202,35 +202,35 @@
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "warning",
+    "message": "advarsel",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Navigering av siste blogginnlegg",
+    "message": "De nyeste innleggene",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expand sidebar category '{label}'",
+    "message": "Fold ut «{label}» i menyen",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Collapse sidebar category '{label}'",
+    "message": "Fold sammen «{label}» i menyen",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(opens in new tab)",
+    "message": "(åpnes i en ny fane)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "Hoved",
+    "message": "Hovedmeny",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "Vi kunne ikke finne det du lette etter.",
+    "message": "Vi fant ikke det du lette etter.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Kontakt eieren av nettstedet som koblet deg til den opprinnelige nettadressen og la dem få vite at koblingen deres er ødelagt.",
+    "message": "Kom du hit fra en lenke på en annen nettside? Si gjerne fra til dem som har nettsiden, om at lenken ikke virker.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
@@ -246,11 +246,11 @@
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "Ett min lesetid|{readingTime} min lesetid",
+    "message": "{readingTime} minutt å lese|{readingTime} minutter å lese",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.copy": {
-    "message": "Kopiere",
+    "message": "Kopier",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
@@ -258,31 +258,31 @@
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Kopier koden til utklippstavlen",
+    "message": "Kopier koden",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Slå tekstbryting av/på",
+    "message": "Vis lange linjer på én eller flere linjer",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Hjemmeside",
+    "message": "Forsiden",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Collapse sidebar",
+    "message": "Skjul menyen til venstre",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Skjul sidefeltet",
+    "message": "Skjul menyen til venstre",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "Dokumenter sidefelt",
+    "message": "Menyen til venstre",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Lukk navigasjonslinjen",
+    "message": "Lukk menyen",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
@@ -290,79 +290,79 @@
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "Vis/skjul navigasjonslinjen",
+    "message": "Åpne eller lukk menyen",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "Fold ut listen",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "Fold sammen listen",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Utvid sidefeltet",
+    "message": "Vis menyen til venstre",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Utvid sidefeltet",
+    "message": "Vis menyen til venstre",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "Ett innlegg|{count} innlegg",
+    "message": "{count} innlegg",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} merket med \"{tagName}\"",
+    "message": "{nPosts} om «{tagName}»",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
-    "message": "{authorName} - {nPosts}",
+    "message": "{authorName} – {nPosts}",
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Authors",
+    "message": "Forfattere",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "View All Authors",
+    "message": "Vis alle forfattere",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "This author has not written any posts yet.",
+    "message": "Denne forfatteren har ikke skrevet noen innlegg ennå.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Uoppført side",
+    "message": "Side som ikke vises i lister",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "Denne siden er ikke oppført. Søkemotorer vil ikke indeksere den, og bare brukere som har en direkte lenke kan få tilgang til den.",
+    "message": "Denne siden vises ikke i menyen eller når noen søker på nettet. Bare de som har lenken, kan åpne den.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Draft page",
+    "message": "Utkast",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "message": "Denne siden er et utkast. Bare de som lager nettsiden, kan se den.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 artikkel|{count} artikler",
+    "message": "{count} side|{count} sider",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Prøv på nytt",
+    "message": "Prøv igjen",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "Gå til hovedinnhold",
+    "message": "Gå rett til innholdet",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tagger",
+    "message": "Emner",
     "description": "The title of the tag list page"
   }
 }

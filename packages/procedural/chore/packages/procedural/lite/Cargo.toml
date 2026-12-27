@@ -1,0 +1,21 @@
+[package]
+name = "ai-ax-chore-lite"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-chore-lite-test = { path = "packages/declarative/test" }
+ai-ax-chore-lite-native = { path = "packages/procedural/native" }
+ai-ax-share-engine-port = { path = "../../../../share/packages/procedural/engine/packages/procedural/port" }
+
+[[bin]]
+name = "bench"
+path = "src/bench.rs"
+
+[[bin]]
+name = "dst"
+path = "src/dst.rs"
+
+[lints]
+workspace = true

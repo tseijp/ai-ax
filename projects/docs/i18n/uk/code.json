@@ -1,113 +1,113 @@
 {
   "ax.back": {
-    "message": "Повернути початковий розмір"
+    "message": "Повернути звичайний розмір"
   },
   "ax.free": {
-    "message": "Безкоштовно до 1000 МБ"
+    "message": "Безкоштовно до 1000 MB"
   },
   "ax.login": {
     "message": "Увійти"
   },
   "ax.bar.open": {
-    "message": "Відкрити меню"
+    "message": "Показати меню"
   },
   "ax.bar.shut": {
-    "message": "Закрити меню"
+    "message": "Сховати меню"
   },
   "ax.bar.upgrade": {
-    "message": "Більше місця"
+    "message": "Отримати більше місця"
   },
   "ax.bar.store": {
-    "message": "СХОВИЩЕ"
+    "message": "МІСЦЕ ДЛЯ ФАЙЛІВ"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
-    "message": "Мови",
+    "message": "Інші мови",
     "description": "The label for the mobile language switcher dropdown"
   },
   "ax.lang.title": {
     "message": "Виберіть мову"
   },
   "ax.lang.search": {
-    "message": "Пошук мови"
+    "message": "Знайти мову"
   },
   "ax.lang.none": {
-    "message": "Відповідної мови не знайдено"
+    "message": "Такої мови в списку немає"
   },
   "ax.lost.title": {
-    "message": "Сторінку не знайдено"
+    "message": "Цю сторінку не знайдено"
   },
   "ax.lost.text": {
-    "message": "Можливо, її перенесли або в адресі помилка. Спробуйте пошукати з головної сторінки."
+    "message": "Можливо, її перенесли або в адресі є помилка. Спробуйте почати з головної сторінки."
   },
   "ax.lost.home": {
     "message": "На головну сторінку"
   },
   "theme.ErrorPageContent.title": {
-    "message": "На сторінці стався збій.",
+    "message": "Сталася помилка",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Прокрутити до початку",
+    "message": "Повернутися вгору",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Архів",
+    "message": "Усі записи",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Архів",
+    "message": "Усі записи",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Навігація по сторінці списку блогів",
+    "message": "Новіші й давніші записи",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Наступні записи",
+    "message": "Новіші записи",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Попередні записи",
+    "message": "Давніші записи",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Навігація по сторінці посту блогу",
+    "message": "Сусідні записи",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Наступний пост",
+    "message": "Новіший запис",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "Попередній пост",
+    "message": "Давніший запис",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "Переглянути всі теги",
+    "message": "Показати всі позначки",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "Автоматичний режим",
+    "message": "як на пристрої",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "Світлий режим",
+    "message": "світлий",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "Темний режим",
+    "message": "темний",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Перемикання між темним та світлим режимом (зараз використовується {mode})",
+    "message": "Змінити вигляд: світлий або темний (зараз {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Навігаційний ланцюжок поточної сторінки",
+    "message": "Шлях до цієї сторінки",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "сторінка документації",
+    "message": "Сусідні сторінки",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
@@ -119,26 +119,26 @@
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "Одна сторінка|{count} сторінки|{count} сторінок",
+    "message": "{count} сторінка|{count} сторінки|{count} сторінок",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} з тегом \"{tagName}\"",
+    "message": "{nDocsTagged} з позначкою «{tagName}»",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
     "message": "Версія: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "Це документація для майбутньої версії {siteTitle} {versionLabel}.",
+    "message": "{siteTitle}: тут описано версію, яка ще не вийшла ({versionLabel}).",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "Це документація {siteTitle} для версії {versionLabel}, яка вже не підтримується.",
+    "message": "{siteTitle}: тут описано стару версію, яку більше не оновлюють ({versionLabel}).",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "Актуальна документація знаходиться на сторінці {latestVersionLink} ({versionLabel}).",
+    "message": "Найновіший опис тут: {latestVersionLink} ({versionLabel}).",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
@@ -146,11 +146,11 @@
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "Відредагувати цю сторінку",
+    "message": "Змінити цю сторінку",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "Пряме посилання на {heading}",
+    "message": "Посилання на розділ «{heading}»",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
@@ -158,11 +158,11 @@
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": " від {user}",
+    "message": " ({user})",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Останнє оновлення{atDate}{byUser}",
+    "message": "Востаннє змінено{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
@@ -170,11 +170,11 @@
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Версії",
+    "message": "Інші версії",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Теги:",
+    "message": "Позначки:",
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
@@ -182,11 +182,11 @@
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
-    "message": "небезпека",
+    "message": "небезпечно",
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "інформація",
+    "message": "до відома",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
@@ -198,7 +198,7 @@
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "попередження",
+    "message": "увага",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
@@ -206,35 +206,35 @@
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Навігація за останніми постами у блозі",
+    "message": "Нещодавні записи",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Розгорнути категорію в сайдбарі '{label}'",
+    "message": "Розгорнути розділ «{label}»",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Згорнути категорію в сайдбарі '{label}'",
+    "message": "Згорнути розділ «{label}»",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(opens in new tab)",
+    "message": "(відкриється в новій вкладці)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "Головна",
+    "message": "Головне меню",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "На жаль, ми не змогли знайти сторінку, яку ви запитували.",
+    "message": "Не вдалося знайти сторінку, яку ви шукаєте.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Будь ласка, зверніться до власника сайту, з якого ви перейшли на це посилання, щоб повідомити, що посилання не працює.",
+    "message": "Якщо ви перейшли сюди з іншого сайту, повідомте, будь ласка, його власнику, що посилання не працює.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "Зміст цієї сторінки",
+    "message": "Що є на цій сторінці",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
@@ -242,15 +242,15 @@
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "Докладніше про {title}",
+    "message": "Читати далі: {title}",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "{readingTime} хв. читання|{readingTime} хв. читання|{readingTime} хв. читання",
+    "message": "{readingTime} хвилина читання|{readingTime} хвилини читання|{readingTime} хвилин читання",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Перемикання обведення слів",
+    "message": "Переносити довгі рядки",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
@@ -266,47 +266,47 @@
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Копіювати в буфер обміну",
+    "message": "Копіювати цей текст",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Згорнути сайдбар",
+    "message": "Сховати меню ліворуч",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Згорнути сайдбар",
+    "message": "Сховати меню ліворуч",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "Сайдбар документації",
+    "message": "Меню ліворуч",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Закрити сайдбар",
+    "message": "Сховати меню",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← Перейти до головного меню",
+    "message": "← До головного меню",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "Перемкнути сайдбар",
+    "message": "Показати або сховати меню",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Розгорнути випадаючий список",
+    "message": "Розгорнути список",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Згорнути випадаючий список",
+    "message": "Згорнути список",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Розгорнути сайдбар",
+    "message": "Показати меню ліворуч",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Розгорнути сайдбар",
+    "message": "Показати меню ліворуч",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
@@ -314,11 +314,11 @@
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} з тегом \"{tagName}\"",
+    "message": "{nPosts} з позначкою «{tagName}»",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
-    "message": "{authorName} - {nPosts}",
+    "message": "{authorName} — {nPosts}",
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
@@ -326,19 +326,19 @@
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "Переглянути всіх авторів",
+    "message": "Показати всіх авторів",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "Цей автор ще не написав жодної публікації.",
+    "message": "Записів цього автора ще немає.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Непублічна сторінка",
+    "message": "Прихована сторінка",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "Ця сторінка є непублічною. Пошукові системи її не індексуватимуть, і доступ до неї матимуть лише користувачі з прямим посиланням.",
+    "message": "Цієї сторінки немає ні в меню, ні в пошуку. Її бачать лише ті, хто має посилання на неї.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
@@ -346,23 +346,23 @@
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "Це чернетка. Ця сторінка видима лише в режимі розробки й буде виключена з фінальної збірки.",
+    "message": "Це чернетка. Її бачать лише ті, хто готує сайт. На опублікованому сайті її не буде.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "{count} елемент|{count} елементи|{count} елементів",
+    "message": "{count} пункт|{count} пункти|{count} пунктів",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Спробуйте ще раз",
+    "message": "Спробувати ще раз",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "Перейти до основного вмісту",
+    "message": "Перейти до основного тексту",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Теги",
+    "message": "Позначки",
     "description": "The title of the tag list page"
   }
 }

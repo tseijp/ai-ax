@@ -9,13 +9,13 @@
     "message": "ይግቡ"
   },
   "ax.bar.open": {
-    "message": "ምናሌውን ይክፈቱ"
+    "message": "ማውጫውን ይክፈቱ"
   },
   "ax.bar.shut": {
-    "message": "ምናሌውን ይዝጉ"
+    "message": "ማውጫውን ይዝጉ"
   },
   "ax.bar.upgrade": {
-    "message": "ያሻሽሉ"
+    "message": "ተጨማሪ ቦታ ያግኙ"
   },
   "ax.bar.store": {
     "message": "ማከማቻ"
@@ -37,284 +37,284 @@
     "message": "ይህ ገጽ አልተገኘም"
   },
   "ax.lost.text": {
-    "message": "ገጹ ወደ ሌላ ቦታ ተዛውሮ ወይም አድራሻው ተሳስቶ ሊሆን ይችላል። ከመጀመሪያው ገጽ ጀምረው ይፈልጉ።"
+    "message": "ገጹ ወደ ሌላ ቦታ ተዛውሮ ወይም አድራሻው ተሳስቶ ሊሆን ይችላል። ከመነሻ ገጽ ጀምረው ይፈልጉ።"
   },
   "ax.lost.home": {
-    "message": "ወደ መጀመሪያው ገጽ ይመለሱ"
+    "message": "ወደ መነሻ ገጽ ይመለሱ"
   },
   "theme.ErrorPageContent.title": {
-    "message": "This page crashed.",
+    "message": "በዚህ ገጽ ላይ ችግር አጋጥሟል።",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Scroll back to top",
+    "message": "ወደ ገጹ አናት ይመለሱ",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
-    "message": "Archive",
+    "message": "የቆዩ ጽሑፎች",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Archive",
+    "message": "የቆዩ ጽሑፎች",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Blog list page navigation",
+    "message": "በጽሑፎች ዝርዝር ገጾች መካከል መቀያየሪያ",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Newer entries",
+    "message": "አዳዲስ ጽሑፎች",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Older entries",
+    "message": "ቀደም ያሉ ጽሑፎች",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Blog post page navigation",
+    "message": "በጽሑፎች መካከል መቀያየሪያ",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Newer post",
+    "message": "ከዚህ በኋላ የወጣ ጽሑፍ",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "Older post",
+    "message": "ከዚህ በፊት የወጣ ጽሑፍ",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "View all tags",
+    "message": "ሁሉንም ርዕሰ ጉዳዮች ይመልከቱ",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "የመሣሪያው ምርጫ",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "light mode",
+    "message": "ብሩህ መልክ",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "dark mode",
+    "message": "ጨለማ መልክ",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Switch between dark and light mode (currently {mode})",
+    "message": "በጨለማ እና በብሩህ መልክ መካከል ይቀይሩ (አሁን፦ {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Breadcrumbs",
+    "message": "አሁን ያሉበት ቦታ",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Docs pages",
+    "message": "በገጾች መካከል መቀያየሪያ",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
-    "message": "Previous",
+    "message": "ቀዳሚ",
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "Next",
+    "message": "ቀጣይ",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "One doc tagged|{count} docs tagged",
+    "message": "{count} ገጽ|{count} ገጾች",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} with \"{tagName}\"",
+    "message": "ስለ “{tagName}” የሚናገሩ {nDocsTagged}",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
-    "message": "Version: {versionLabel}"
+    "message": "እትም፦ {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "This is unreleased documentation for {siteTitle} {versionLabel} version.",
+    "message": "ይህ ገና ላልወጣው የ{siteTitle} {versionLabel} እትም የተዘጋጀ ማብራሪያ ነው።",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "This is documentation for {siteTitle} {versionLabel}, which is no longer actively maintained.",
+    "message": "ይህ የ{siteTitle} {versionLabel} እትም ማብራሪያ ነው፤ ከእንግዲህ አይታደስም።",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "For up-to-date documentation, see the {latestVersionLink} ({versionLabel}).",
+    "message": "ወቅታዊውን ማብራሪያ ለማግኘት {latestVersionLink} ({versionLabel}) ይመልከቱ።",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "latest version",
+    "message": "የቅርብ ጊዜውን እትም",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.headingLinkTitle": {
-    "message": "ወደ {heading} ቀጥተኛ አገናኝ",
+    "message": "የ“{heading}” ቀጥተኛ አድራሻ",
     "description": "Title for link to heading"
   },
   "theme.common.editThisPage": {
-    "message": "Edit this page",
+    "message": "ይህን ገጽ ያስተካክሉ",
     "description": "The link label to edit the current page"
   },
   "theme.lastUpdated.atDate": {
-    "message": " on {date}",
+    "message": " በ{date}",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": " by {user}",
+    "message": " (የቀየረው፦ {user})",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Last updated{atDate}{byUser}",
+    "message": "ለመጨረሻ ጊዜ የተቀየረው{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.NotFound.title": {
-    "message": "Page Not Found",
+    "message": "ገጹ አልተገኘም",
     "description": "The title of the 404 page"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versions",
+    "message": "እትሞች",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tags:",
+    "message": "ርዕሰ ጉዳዮች፦",
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
-    "message": "caution",
+    "message": "ጥንቃቄ",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
-    "message": "danger",
+    "message": "አደጋ",
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "መረጃ",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "note",
+    "message": "ማስታወሻ",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
-    "message": "tip",
+    "message": "ጠቃሚ ምክር",
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "warning",
+    "message": "ማስጠንቀቂያ",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
-    "message": "Close",
+    "message": "ይዝጉ",
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Blog recent posts navigation",
+    "message": "በቅርቡ የወጡ ጽሑፎች ዝርዝር",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expand sidebar category '{label}'",
+    "message": "በጎን ማውጫው ላይ “{label}”ን ይክፈቱ",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Collapse sidebar category '{label}'",
+    "message": "በጎን ማውጫው ላይ “{label}”ን ይዝጉ",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(በአዲስ ትር ይከፈታል)",
+    "message": "(በአዲስ መስኮት ይከፈታል)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "ዋና ምናሌ",
+    "message": "ዋና ማውጫ",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "We could not find what you were looking for.",
+    "message": "የሚፈልጉትን ገጽ ማግኘት አልቻልንም።",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Please contact the owner of the site that linked you to the original URL and let them know their link is broken.",
+    "message": "እባክዎ ወደዚህ የመራዎትን ድረ ገጽ ባለቤት ያነጋግሩና የሰጡት አድራሻ እንደማይሠራ ያሳውቁ።",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "On this page",
+    "message": "በዚህ ገጽ ላይ ያሉ ርዕሶች",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
-    "message": "Read more",
+    "message": "ተጨማሪ ያንብቡ",
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "Read more about {title}",
+    "message": "ስለ “{title}” ተጨማሪ ያንብቡ",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "One min read|{readingTime} min read",
+    "message": "ለማንበብ {readingTime} ደቂቃ|ለማንበብ {readingTime} ደቂቃዎች",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Toggle word wrap",
+    "message": "ረጅም መስመሮችን ወደ ታች ማጠፍ ያብሩ ወይም ያጥፉ",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.CodeBlock.copy": {
-    "message": "Copy",
+    "message": "ይቅዱ",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
-    "message": "Copied",
+    "message": "ተቀድቷል",
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Copy code to clipboard",
+    "message": "ሌላ ቦታ ለመለጠፍ ይህን ጽሑፍ ይቅዱ",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Home page",
+    "message": "መነሻ ገጽ",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "የጎን ምናሌ",
+    "message": "የጎን ማውጫ",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Collapse sidebar",
+    "message": "የጎን ማውጫውን ይደብቁ",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Collapse sidebar",
+    "message": "የጎን ማውጫውን ይደብቁ",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Close navigation bar",
+    "message": "ማውጫውን ይዝጉ",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← Back to main menu",
+    "message": "← ወደ ዋናው ማውጫ ይመለሱ",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "ምናሌውን ይክፈቱ ወይም ይዝጉ",
+    "message": "ማውጫውን ይክፈቱ ወይም ይዝጉ",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "ዝርዝሩን ይክፈቱ",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "ዝርዝሩን ይዝጉ",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Expand sidebar",
+    "message": "የጎን ማውጫውን ያሳዩ",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Expand sidebar",
+    "message": "የጎን ማውጫውን ያሳዩ",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "One post|{count} posts",
+    "message": "{count} ጽሑፍ|{count} ጽሑፎች",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} tagged with \"{tagName}\"",
+    "message": "ስለ “{tagName}” የተጻፉ {nPosts}",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,39 +322,39 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Authors",
+    "message": "ጸሐፊዎች",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "View all authors",
+    "message": "ሁሉንም ጸሐፊዎች ይመልከቱ",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "This author has not written any posts yet.",
+    "message": "ይህ ጸሐፊ እስካሁን ምንም ጽሑፍ አላወጣም።",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Unlisted page",
+    "message": "በዝርዝር የማይወጣ ገጽ",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
+    "message": "ይህ ገጽ በዝርዝር ውስጥ አይወጣም። በኢንተርኔት ፍለጋ አይገኝም፤ ማየት የሚችሉት ቀጥተኛ አድራሻው ያላቸው ሰዎች ብቻ ናቸው።",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Draft page",
+    "message": "ረቂቅ ገጽ",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "message": "ይህ ገጽ ገና ረቂቅ ነው። የሚታየው በዝግጅት ላይ ብቻ ነው፤ ይፋ በሚወጣው ድረ ገጽ ላይ አይካተትም።",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 item|{count} items",
+    "message": "{count} ገጽ|{count} ገጾች",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Try again",
+    "message": "እንደገና ይሞክሩ",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
@@ -362,7 +362,7 @@
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tags",
+    "message": "ርዕሰ ጉዳዮች",
     "description": "The title of the tag list page"
   }
 }

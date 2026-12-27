@@ -1,7 +1,7 @@
-import { Scope, Util, cx, fire, part, useSnap } from '@ai-ax/client-share'
+import { Util, cx, fire, part, useSnap } from '@ai-ax/client-share'
 import { AREA, isDrive } from '@ai-ax/client-r2-share'
 import { crumbsOf, listRows, optionsOf, suggestRows, tabsOf } from '@ai-ax/client-r2-executor-dom-rows'
-import { Row } from './row.tsx'
+import { Row, drawn } from './row.tsx'
 import type { ReactNode } from 'react'
 import type { Node } from '@ai-ax/client-r2-share'
 
@@ -14,13 +14,6 @@ interface Seg {
         path: string
         isLast: boolean
 }
-
-const _nodes = (rows: Node[], children: (node: Node) => ReactNode) =>
-        rows.map((node) => (
-                <Scope.Provider key={node.id} value={{ node }}>
-                        {children(node)}
-                </Scope.Provider>
-        ))
 
 const _Main = ({ children, ...rest }: Props) => {
         const { mode = '', folder = '', file = '' } = useSnap()
@@ -60,7 +53,7 @@ const _Steps = ({ steps, item, step, children, ...rest }: Props) => (
 )
 
 // @MEMO Tabs の先頭の空の要素 (幅 = 全ての tab を並べたときの幅) を消さないこと。Tabs を flex item の中に置くと、この幅を希望して、足りなければ縮む。利用側はその縮んだ幅を room として渡す (隣の要素の幅を測らずに、入るだけ tab を並べられる)
-const _Tabs = ({ id = 'tabs', names, value, room, spare = 0, pick, tab, more, panel, chip, after, children, ...rest }: Props) => {
+const _Tabs = ({ id = 'tabs', names, value, room, spare = 0, pick, move, tab, more, panel, chip, after, children, ...rest }: Props) => {
         const [[from, to, isWide, ideal, wide], widths] = tabsOf(names, value, room, spare)
         const popup = (trigger: ReactNode) => (
                 <Util.Popup id={id} align="left" panel={panel} style={{ position: 'relative', display: 'flex', height: '100%' }}>
@@ -76,9 +69,11 @@ const _Tabs = ({ id = 'tabs', names, value, room, spare = 0, pick, tab, more, pa
                                 {!!isWide && (
                                         <span data-part="tabs-strip" {...rest}>
                                                 {names.slice(from, to).map((name: string, order: number) => (
-                                                        <button key={name} data-part="tab" data-on={name === value} title={name} onClick={() => void pick(name)} className={tab} style={{ flex: 'none', width: widths[from + order] }}>
-                                                                {name}
-                                                        </button>
+                                                        <Util.Order key={name} id={name} next={names[from + order + 1]} kind="page" isRow onMove={move} draggable={!!move} style={{ flex: 'none', height: '100%', width: widths[from + order] }}>
+                                                                <button data-part="tab" data-on={name === value} title={name} onClick={() => void pick(name)} className={tab} style={{ width: '100%' }}>
+                                                                        {name}
+                                                                </button>
+                                                        </Util.Order>
                                                 ))}
                                                 {to - from < names.length && popup(<button data-part="tab-more" className={more} style={{ flex: 'none', width: wide }}>{`+${names.length - (to - from)}`}</button>)}
                                         </span>
@@ -89,9 +84,9 @@ const _Tabs = ({ id = 'tabs', names, value, room, spare = 0, pick, tab, more, pa
         )
 }
 
-const _Pinned = ({ children }: Each<Node>) => <>{_nodes(suggestRows(useSnap(), Date.now()), children)}</>
+const _Pinned = ({ children }: Each<Node>) => <>{drawn(suggestRows(useSnap(), Date.now()), children)}</>
 
-const _List = ({ children }: Each<Node>) => <>{_nodes(listRows(useSnap(), Date.now()), children)}</>
+const _List = ({ children }: Each<Node>) => <>{drawn(listRows(useSnap(), Date.now()), children)}</>
 
 const _Empty = (props: Props) => (listRows(useSnap(), Date.now()).length === 0 ? <p data-part="main-empty" {...props} /> : null)
 

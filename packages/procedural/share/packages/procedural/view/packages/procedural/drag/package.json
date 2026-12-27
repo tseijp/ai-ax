@@ -1,0 +1,6 @@
+{
+        "name": "@ai-ax/share-view-drag",
+        "type": "module",
+        "exports": "./src/index.ts",
+        "devDependencies": {}
+}

@@ -1,0 +1,10 @@
+{
+        "name": "@ai-ax/server-ui",
+        "type": "module",
+        "exports": "./src/index.tsx",
+        "devDependencies": {
+                "@ai-ax/share": "workspace:*",
+                "@ai-ax/server-ui-compiler": "workspace:*",
+                "@ai-ax/server-ui-executor": "workspace:*"
+        }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "ai-ax-share-engine-port-code"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-share-engine-port-code-record = { path = "packages/procedural/record" }
+ai-ax-share-engine-port-code-text = { path = "packages/procedural/text" }
+
+[lints]
+workspace = true

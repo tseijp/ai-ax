@@ -1,0 +1,13 @@
+[package]
+name = "ai-ax-client-db-share-compiler"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ai-ax-client-db-share-compiler-share = { path = "packages/procedural/share" }
+ai-ax-client-db-share-compiler-view = { path = "packages/declarative/view" }
+ai-ax-client-db-share-compiler-write = { path = "packages/declarative/write" }
+
+[lints]
+workspace = true

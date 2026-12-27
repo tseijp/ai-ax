@@ -1,320 +1,320 @@
 {
   "ax.back": {
-    "message": "Padà sí ìwọ̀n àtilẹ̀wá"
+    "message": "Dá a padà sí bó ṣe tóbi tẹ́lẹ̀"
   },
   "ax.free": {
-    "message": "Ọ̀fẹ́ títí dé 1000 MB"
+    "message": "Ọ̀fẹ́ ni títí dé 1000 MB"
   },
   "ax.login": {
     "message": "Wọlé"
   },
   "ax.bar.open": {
-    "message": "Ṣí àtòjọ"
+    "message": "Fi àtòjọ òsì hàn"
   },
   "ax.bar.shut": {
-    "message": "Pa àtòjọ dé"
+    "message": "Má fi àtòjọ òsì hàn"
   },
   "ax.bar.upgrade": {
-    "message": "Fi àyè kún un"
+    "message": "Gba àyè púpọ̀ sí i"
   },
   "ax.bar.store": {
     "message": "ÀYÈ ÌPAMỌ́"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
-    "message": "Àwọn èdè",
+    "message": "Àwọn èdè mìíràn",
     "description": "The label for the mobile language switcher dropdown"
   },
   "ax.lang.title": {
-    "message": "Yan èdè"
+    "message": "Ẹ yan èdè"
   },
   "ax.lang.search": {
     "message": "Wá èdè"
   },
   "ax.lang.none": {
-    "message": "Kò sí èdè tó bá a mu"
+    "message": "A kò rí èdè tí ẹ ń wá"
   },
   "ax.lost.title": {
-    "message": "A kò rí ojú-ìwé yìí"
+    "message": "A kò rí ojú ìwé yìí"
   },
   "ax.lost.text": {
-    "message": "Ó ṣeé ṣe kí wọ́n ti gbé e lọ síbòmíràn tàbí kí àdírẹ́sì náà má tọ̀nà. Gbìyànjú láti wá a láti ojú-ìwé àkọ́kọ́."
+    "message": "Ó lè jẹ́ pé a ti gbé e lọ síbòmíràn, tàbí pé àdírẹ́sì náà kò tọ̀nà. Ẹ gbìyànjú láti wá a láti ojú ìwé àkọ́kọ́."
   },
   "ax.lost.home": {
-    "message": "Padà sí ojú-ìwé àkọ́kọ́"
+    "message": "Padà sí ojú ìwé àkọ́kọ́"
   },
   "theme.ErrorPageContent.title": {
-    "message": "This page crashed.",
+    "message": "Nǹkan kan ṣẹlẹ̀, ojú ìwé yìí kò lè ṣí",
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.blog.archive.title": {
-    "message": "Archive",
+    "message": "Àpilẹ̀kọ àtẹ̀yìnwá",
     "description": "The page & hero title of the blog archive page"
   },
   "theme.blog.archive.description": {
-    "message": "Archive",
+    "message": "Àpilẹ̀kọ àtẹ̀yìnwá",
     "description": "The page & hero description of the blog archive page"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "Scroll back to top",
+    "message": "Padà sókè pátápátá",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.paginator.navAriaLabel": {
-    "message": "Blog list page navigation",
+    "message": "Àwọn ojú ìwé àtòjọ àpilẹ̀kọ",
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "Newer entries",
+    "message": "Àwọn àpilẹ̀kọ tó tuntun jù",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "Older entries",
+    "message": "Àwọn àpilẹ̀kọ tó ti pẹ́ jù",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
-    "message": "Blog post page navigation",
+    "message": "Lọ sí àpilẹ̀kọ mìíràn",
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "Newer post",
+    "message": "Àpilẹ̀kọ tó tuntun jù",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "Older post",
+    "message": "Àpilẹ̀kọ tó ti pẹ́ jù",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "View all tags",
+    "message": "Wo gbogbo kókó ọ̀rọ̀",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "bí kọ̀ǹpútà tàbí fóònù yín ṣe wà",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
-    "message": "light mode",
+    "message": "ojú ìbòjú funfun",
     "description": "The name for the light color mode"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "dark mode",
+    "message": "ojú ìbòjú dúdú",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "Switch between dark and light mode (currently {mode})",
+    "message": "Sọ ojú ìbòjú di dúdú tàbí funfun (báyìí: {mode})",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
-    "message": "Breadcrumbs",
+    "message": "Ibi tí ẹ wà báyìí",
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.paginator.navAriaLabel": {
-    "message": "Docs pages",
+    "message": "Lọ sí ojú ìwé mìíràn",
     "description": "The ARIA label for the docs pagination"
   },
   "theme.docs.paginator.previous": {
-    "message": "Previous",
+    "message": "Èyí tó ṣáájú",
     "description": "The label used to navigate to the previous doc"
   },
   "theme.docs.paginator.next": {
-    "message": "Next",
+    "message": "Èyí tó kàn",
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "One doc tagged|{count} docs tagged",
+    "message": "Ojú ìwé {count}",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} with \"{tagName}\"",
+    "message": "{nDocsTagged} lórí kókó ọ̀rọ̀ “{tagName}”",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
-    "message": "Version: {versionLabel}"
+    "message": "Àtẹ̀jáde: {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "This is unreleased documentation for {siteTitle} {versionLabel} version.",
+    "message": "Ìwé ìtọ́sọ́nà {siteTitle} yìí wà fún àtẹ̀jáde {versionLabel}, èyí tí kò tíì jáde.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "This is documentation for {siteTitle} {versionLabel}, which is no longer actively maintained.",
+    "message": "Ìwé ìtọ́sọ́nà {siteTitle} yìí wà fún àtẹ̀jáde {versionLabel}. A kì í ṣe àtúnṣe rẹ̀ mọ́.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "For up-to-date documentation, see the {latestVersionLink} ({versionLabel}).",
+    "message": "Láti ka èyí tó bá àkókò mu, ẹ wo {latestVersionLink} ({versionLabel}).",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
-    "message": "latest version",
+    "message": "àtẹ̀jáde tuntun",
     "description": "The label used for the latest version suggestion link label"
   },
   "theme.common.editThisPage": {
-    "message": "Edit this page",
+    "message": "Tún ojú ìwé yìí ṣe",
     "description": "The link label to edit the current page"
   },
   "theme.common.headingLinkTitle": {
-    "message": "Ìjápọ̀ tààrà sí {heading}",
+    "message": "Líǹkì tó lọ tààrà sí {heading}",
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
-    "message": " on {date}",
+    "message": " ní {date}",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": " by {user}",
+    "message": " láti ọwọ́ {user}",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Last updated{atDate}{byUser}",
+    "message": "A yí i padà kẹ́yìn{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versions",
+    "message": "Àwọn àtẹ̀jáde mìíràn",
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.NotFound.title": {
-    "message": "Page Not Found",
+    "message": "A kò rí ojú ìwé yìí",
     "description": "The title of the 404 page"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tags:",
+    "message": "Kókó ọ̀rọ̀:",
     "description": "The label alongside a tag list"
   },
   "theme.admonition.caution": {
-    "message": "caution",
+    "message": "ẹ ṣọ́ra",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
-    "message": "danger",
+    "message": "ewu",
     "description": "The default label used for the Danger admonition (:::danger)"
   },
   "theme.admonition.info": {
-    "message": "info",
+    "message": "ẹ jẹ́ kí a sọ fún yín",
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "note",
+    "message": "ẹ fiyè sí i",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
-    "message": "tip",
+    "message": "ìmọ̀ràn",
     "description": "The default label used for the Tip admonition (:::tip)"
   },
   "theme.admonition.warning": {
-    "message": "warning",
+    "message": "ìkìlọ̀",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
-    "message": "Close",
+    "message": "Pa á dé",
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.blog.sidebar.navAriaLabel": {
-    "message": "Blog recent posts navigation",
+    "message": "Àwọn àpilẹ̀kọ àìpẹ́",
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
-    "message": "Expand sidebar category '{label}'",
+    "message": "Tẹ́ àtòjọ “{label}” sílẹ̀",
     "description": "The ARIA label to expand the sidebar category"
   },
   "theme.DocSidebarItem.collapseCategoryAriaLabel": {
-    "message": "Collapse sidebar category '{label}'",
+    "message": "Ká àtòjọ “{label}” jọ",
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(yóò ṣí ní táàbù tuntun)",
+    "message": "(á ṣí nínú fèrèsé tuntun)",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
-    "message": "Àtòjọ àkọ́kọ́",
+    "message": "Àtòjọ òkè ojú ìwé",
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "We could not find what you were looking for.",
+    "message": "A kò rí ohun tí ẹ ń wá.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "Please contact the owner of the site that linked you to the original URL and let them know their link is broken.",
+    "message": "Ẹ jọ̀wọ́, ẹ sọ fún ẹni tó ni ìkànnì tó gbé yín wá síbí pé líǹkì rẹ̀ kò ṣiṣẹ́ mọ́.",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "On this page",
+    "message": "Ohun tó wà lójú ìwé yìí",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "One min read|{readingTime} min read",
+    "message": "ìṣẹ́jú {readingTime} láti kà á",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.post.readMore": {
-    "message": "Read more",
+    "message": "Kà á sí i",
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "Read more about {title}",
+    "message": "Ka púpọ̀ sí i nípa {title}",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.CodeBlock.copy": {
-    "message": "Copy",
+    "message": "Dà á kọ",
     "description": "The copy button label on code blocks"
   },
   "theme.CodeBlock.copied": {
-    "message": "Copied",
+    "message": "A ti dà á kọ",
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "Copy code to clipboard",
+    "message": "Da kóòdù yìí kọ, kí ẹ lè lẹ̀ ẹ́ síbòmíràn",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
-    "message": "Toggle word wrap",
+    "message": "Ṣẹ́ ìlà tó gùn, tàbí má ṣẹ́ ẹ",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
   "theme.docs.breadcrumbs.home": {
-    "message": "Home page",
+    "message": "Ojú ìwé àkọ́kọ́",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
   "theme.docs.sidebar.navAriaLabel": {
-    "message": "Àtòjọ ẹ̀gbẹ́",
+    "message": "Àtòjọ òsì",
     "description": "The ARIA label for the sidebar navigation"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Collapse sidebar",
+    "message": "Má fi àtòjọ òsì hàn",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Collapse sidebar",
+    "message": "Má fi àtòjọ òsì hàn",
     "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
-    "message": "Close navigation bar",
+    "message": "Pa àtòjọ dé",
     "description": "The ARIA label for close button of mobile sidebar"
   },
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
-    "message": "Ṣí tàbí pa àtòjọ dé",
+    "message": "Ṣí àtòjọ tàbí pa á dé",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← Back to main menu",
+    "message": "← Padà sí àtòjọ àkọ́kọ́",
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "Tẹ́ àtòjọ sílẹ̀",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "Ká àtòjọ jọ",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
-    "message": "Expand sidebar",
+    "message": "Fi àtòjọ òsì hàn",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonAriaLabel": {
-    "message": "Expand sidebar",
+    "message": "Fi àtòjọ òsì hàn",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "One post|{count} posts",
+    "message": "Àpilẹ̀kọ {count}",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} tagged with \"{tagName}\"",
+    "message": "{nPosts} lórí kókó ọ̀rọ̀ “{tagName}”",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -322,47 +322,47 @@
     "description": "The title of the page for a blog author"
   },
   "theme.blog.authorsList.pageTitle": {
-    "message": "Authors",
+    "message": "Àwọn òǹkọ̀wé",
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "View all authors",
+    "message": "Wo gbogbo òǹkọ̀wé",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "This author has not written any posts yet.",
+    "message": "Òǹkọ̀wé yìí kò tíì kọ àpilẹ̀kọ kankan.",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
-    "message": "Unlisted page",
+    "message": "Ojú ìwé tí kò sí nínú àtòjọ",
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
+    "message": "Ojú ìwé yìí kò sí nínú àtòjọ. Google àti àwọn yòókù kò ní rí i; ẹni tó ní líǹkì rẹ̀ nìkan ló lè ṣí i.",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
-    "message": "Draft page",
+    "message": "Ojú ìwé tí kò tíì parí",
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "message": "Ojú ìwé yìí kò tíì parí. Àwọn tó ń ṣe é nìkan ló lè rí i; kò ní sí nínú ìkànnì tó bá jáde.",
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 item|{count} items",
+    "message": "Nǹkan {count}",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
-    "message": "Try again",
+    "message": "Tún gbìyànjú",
     "description": "The label of the button to try again rendering when the React error boundary captures an error"
   },
   "theme.common.skipToMainContent": {
-    "message": "Fò lọ sí àkóónú pàtàkì",
+    "message": "Lọ tààrà sí ọ̀rọ̀ inú ojú ìwé",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tags",
+    "message": "Kókó ọ̀rọ̀",
     "description": "The title of the tag list page"
   }
 }
