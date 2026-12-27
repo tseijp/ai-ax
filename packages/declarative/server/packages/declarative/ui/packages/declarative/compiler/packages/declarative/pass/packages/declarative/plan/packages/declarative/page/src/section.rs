@@ -1,5 +1,5 @@
 use ai_ax_server_ui_compiler_pass_plan_share::{
-        Draft, Json, bare, cloned, inserted, item_path, kid_path, merged, numbered, opened, section_path, slot_of,
+        Draft, Json, bare, cloned, merged, moved, numbered, opened, seated, section_path, slot_of,
 };
 use alloc::format;
 use alloc::rc::Rc;
@@ -17,27 +17,13 @@ fn _told(id: &str, key: &str) -> Json {
         Json::map([("id", Json::word(id)), ("key", Json::word(key)), ("section", Json::word(id))])
 }
 
-fn _placed(draft: &mut Draft, page: &str, sid: &str, item: &Json, pos: usize) -> String {
-        let id = draft.next_id(page, "e");
-        let made = bare(item, &["items"]);
-        draft.put(item_path(page, sid, &id), made.with("id", id.clone()).with("pos", pos as f64));
-        for (at, kid) in item.part("items").list().iter().enumerate() {
-                let own = draft.next_id(page, "e");
-                draft.put(
-                        kid_path(page, sid, &id, &own),
-                        bare(kid, &[]).with("id", own.clone()).with("pos", at as f64),
-                );
-        }
-        id
-}
-
 pub(crate) fn add(draft: &mut Draft, op: &Json) -> Made {
         let page = op.str("page");
         let at = slot_of(&draft.sections(page), op.str("after"), true);
         let sid = opened(draft, page, at, op.part("section"));
         let mut keys: Vec<Json> = Vec::new();
         for (pos, item) in op.part("items").list().iter().enumerate() {
-                keys.push(format!("{sid}:{}", _placed(draft, page, &sid, item, pos)).into());
+                keys.push(format!("{sid}:{}", seated(draft, page, &sid, item, pos)).into());
         }
         let key = String::from(keys.first().and_then(Json::text).unwrap_or(&sid));
         Ok(_told(&sid, &key).with("keys", keys))
@@ -68,13 +54,9 @@ pub(crate) fn del(draft: &mut Draft, op: &Json) -> Made {
 }
 
 pub(crate) fn shift(draft: &mut Draft, op: &Json) -> Made {
-        let (page, id, next) = (op.str("page"), op.str("id"), op.str("before"));
-        let found = _found(draft, op)?;
-        if next != id {
-                let rest: Vec<_> = draft.sections(page).into_iter().filter(|it| it.str("id") != id).collect();
-                let at = slot_of(&rest, next, false);
-                numbered(draft, inserted(rest, found, at), &section_path(page, ""));
-        }
+        let id = op.str("id");
+        _found(draft, op)?;
+        moved(draft, op.str("page"), id, op.str("before"));
         Ok(bare(&_told(id, id), &["id"]))
 }
 

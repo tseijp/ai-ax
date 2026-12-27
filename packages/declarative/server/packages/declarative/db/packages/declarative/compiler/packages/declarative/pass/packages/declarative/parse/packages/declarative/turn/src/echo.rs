@@ -1,6 +1,6 @@
 use crate::back::{Back, Made, cell, paint, row, style};
 use crate::block::block;
-use crate::whole::{col, fill, name, rows, title, whole};
+use crate::whole::{col, name, placed, rows, title, whole};
 use ai_ax_server_db_compiler_pass_parse_share::{Json, Op, Scope, bad, make, next, page, put, say, seen, slide};
 use ai_ax_server_db_compiler_pass_parse_turn_edit::{edit, log, mixed, side, who};
 use alloc::string::String;
@@ -17,7 +17,6 @@ fn _back(note: &Json, scope: &mut Scope) -> Made {
                 "name" => name(key, sides, scope),
                 "page" => whole(key, sides, note.part("lost"), scope),
                 "col" => col(key, sides, note.part("lost"), scope),
-                "fill" => fill(key, sides, scope),
                 "rows" => rows(key, sides, scope),
                 "block" => block(key, sides, scope),
                 _ => bad("note"),
@@ -64,12 +63,13 @@ fn _echo(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         let mut out = Vec::from([make(Op::Keep, true)]);
         for (at, note) in op.part("notes").list().iter().enumerate() {
                 if note.part("key").str("0") == "tree" {
-                        out.push(slide([Json::from("tree"), note.part("from").clone(), note.part("to").clone()]));
+                        let [from, to, names] = [note.part("from"), note.part("to"), note.part("key").part("1")];
+                        out.push(slide(["tree".into(), from.clone(), to.clone(), names.clone()]));
                         continue;
                 }
-                let note = &_blended(note);
+                let (was, note) = (note, &placed(_blended(note), scope));
                 let Back { reads, now, from, then } = _back(note, scope)?;
-                if note.get("now").is_some() {
+                if ["from", "to"].iter().any(|it| was.part(it) != note.part(it)) {
                         out.insert(
                                 0,
                                 make(

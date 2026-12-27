@@ -23,11 +23,6 @@ fn _within<'a, T>(tree: &'a BTreeMap<String, T>, head: &'a str) -> impl Iterator
         tree.range(String::from(head)..).map(|it| it.0).take_while(move |key| key.starts_with(head))
 }
 
-fn _number(key: &str, kind: &str) -> u32 {
-        let id = key.rsplit('/').next().unwrap_or("");
-        id.strip_prefix(kind).and_then(|it| it.parse().ok()).unwrap_or(0)
-}
-
 impl<'a> Draft<'a> {
         pub fn new(base: &'a Tree) -> Draft<'a> {
                 Draft { _base: base, _made: BTreeMap::new(), _moved: Vec::new() }
@@ -47,9 +42,7 @@ impl<'a> Draft<'a> {
                 keys.chain([String::from(path)]).filter(|it| self.get(it).is_some()).collect()
         }
         pub fn cut(&mut self, path: &str) {
-                self.whole(path).into_iter().for_each(|it| {
-                        self._made.insert(it, None);
-                });
+                self._made.extend(self.whole(path).into_iter().map(|it| (it, None)));
         }
         pub fn copy(&mut self, from: &str, to: &str) {
                 for key in self.whole(from) {
@@ -80,15 +73,22 @@ impl<'a> Draft<'a> {
         pub fn kids(&self, page: &str, sid: &str, id: &str) -> List {
                 self._under(&kid_path(page, sid, id, ""))
         }
-        pub fn next_id(&self, page: &str, kind: &str) -> String {
-                let head = format!("{}/", page_path(page));
-                let live = _within(&self._made, &head).filter(|it| self._made[*it].is_some());
-                let kept = _within(self._base, &head).filter(|it| !self._made.contains_key(*it));
-                format!("{kind}{}", live.chain(kept).map(|it| _number(it, kind)).max().unwrap_or(0) + 1)
+        // @NOTE id の番号は page ごとに増えるだけで、消した項目の番号を使い回さない。取り消しの控えが古い id を指していても、後から置いた別の項目に当たらない
+        pub fn next_id(&mut self, page: &str, kind: &str) -> String {
+                let own = page_path(page);
+                let number = |it: &String| it.rsplit('/').next().and_then(|id| id.strip_prefix(kind)?.parse().ok());
+                let used: u32 = self.whole(&own).iter().filter_map(number).max().unwrap_or(0);
+                let entry = self.get(&own).map(|it| Json::clone(it)).unwrap_or_default();
+                let seq = entry.part("seq").clone();
+                let next = used.max(seq.part(kind).num().unwrap_or(0.0) as u32) + 1;
+                let head =
+                        (entry != Json::Null).then(|| entry.with("seq", seq.with(String::from(kind), f64::from(next))));
+                self._made.extend(head.map(|it| (own, Some(Rc::new(it)))));
+                format!("{kind}{next}")
         }
         fn _log(&self, changed: &[(String, Option<Rc<Json>>)], head: &str) -> Option<Json> {
                 let seen = |it: Option<&Rc<Json>>| match it.map(|it| &**it) {
-                        Some(it @ Json::Map(_)) => bare(it, &["open"]),
+                        Some(it @ Json::Map(_)) => bare(it, &["open", "seq"]),
                         it => it.cloned().unwrap_or_default(),
                 };
                 let own = changed.iter().filter(|it| it.0.starts_with(head));

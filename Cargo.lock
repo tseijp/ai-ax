@@ -172,14 +172,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "ai-ax-client-ui-entry-excel-compiler"
-version = "0.1.0"
-dependencies = [
- "ai-ax-client-share-patch",
-]
-
-[[package]]
-name = "ai-ax-client-ui-entry-form-compiler"
+name = "ai-ax-client-ui-form-compiler"
 version = "0.1.0"
 dependencies = [
  "ai-ax-client-share-patch",

@@ -59,8 +59,8 @@ export const on = (area: string, handler: (event: any) => any) => void _areas.se
 
 export const fire = (area: string, event: any) => _areas.get(area)?.(event)
 
-export const send = (name: string, input: any, reply: [area: string, type: string] | null) => {
-        const told = (result: any, error?: any) => reply && void fire(reply[0], error ? { type: reply[1], result, error } : { type: reply[1], result })
+export const send = (name: string, input: any, reply: [area: string, type: string, more?: Record<string, any>] | null) => {
+        const told = (result: any, error?: any) => reply && void fire(reply[0], error ? { ...reply[2], type: reply[1], result, error } : { ...reply[2], type: reply[1], result })
         void Promise.resolve(_source?.call(name, input)).then(told, (error) => told(null, String(error?.message ?? error)))
 }
 

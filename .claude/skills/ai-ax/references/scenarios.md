@@ -2,7 +2,7 @@
 
 コードから生成した file。直接は編集しない。
 
-### OK seed 0 Region { seed: 0, turns: 0, uses: "calm", event: "none", bulk: 0, text: 0, is_noted: false }
+### OK seed 0 Region { seed: 0, turns: 0, uses: "calm", event: "none", bulk: 0, text: 0 }
 
 ```text
 1 ok [{"type":"open"}]
@@ -67,9 +67,9 @@
 60 ok [{"type":"redo","id":"ann"}]
 ```
 
-judged [yes, no] {"batch": [7, 0], "both": [0, 0], "count": [37, 0], "durable": [1, 0], "half": [79, 0], "ink": [98, 0], "intact": [1, 0], "kept": [51, 0], "lost": [0, 0], "open": [184, 0], "public": [0, 0], "round": [14, 0], "said": [79, 0], "save": [25, 0], "two": [0, 0], "undo": [36, 0], "view": [251, 0], "writer": [0, 0]}
+judged [yes, no] {"batch": [5, 0], "both": [0, 0], "count": [26, 0], "dated": [2, 0], "durable": [1, 0], "half": [64, 0], "ink": [137, 0], "intact": [1, 0], "kept": [37, 0], "lined": [30, 0], "lost": [0, 0], "open": [228, 0], "public": [0, 0], "round": [19, 0], "said": [64, 0], "save": [17, 0], "two": [0, 0], "undo": [16, 0], "view": [318, 0], "writer": [0, 0]}
 
-### OK seed 5 Region { seed: 5, turns: 0, uses: "crowd", event: "crash", bulk: 0, text: 0, is_noted: false }
+### OK seed 5 Region { seed: 5, turns: 0, uses: "crowd", event: "crash", bulk: 0, text: 0 }
 
 ```text
 1 ok [{"type":"open"}]
@@ -134,9 +134,9 @@ judged [yes, no] {"batch": [7, 0], "both": [0, 0], "count": [37, 0], "durable": 
 60 ok [{"type":"open"}]
 ```
 
-judged [yes, no] {"batch": [5, 0], "both": [7, 0], "count": [39, 0], "durable": [13, 0], "half": [72, 0], "ink": [172, 0], "intact": [1, 0], "kept": [46, 0], "lost": [0, 0], "open": [195, 0], "public": [6, 0], "round": [14, 0], "said": [72, 0], "save": [23, 0], "two": [2, 0], "undo": [16, 0], "view": [396, 0], "writer": [0, 0]}
+judged [yes, no] {"batch": [4, 0], "both": [7, 0], "count": [39, 0], "dated": [0, 0], "durable": [12, 0], "half": [73, 0], "ink": [161, 0], "intact": [1, 0], "kept": [47, 0], "lined": [36, 0], "lost": [0, 0], "open": [204, 0], "public": [6, 0], "round": [15, 0], "said": [73, 0], "save": [23, 0], "two": [3, 0], "undo": [16, 0], "view": [379, 0], "writer": [0, 0]}
 
-### OK seed 10 Region { seed: 10, turns: 0, uses: "long", event: "fault", bulk: 0, text: 0, is_noted: false }
+### OK seed 10 Region { seed: 10, turns: 0, uses: "long", event: "fault", bulk: 0, text: 0 }
 
 ```text
 1 ok [{"type":"open"}]
@@ -189,21 +189,21 @@ judged [yes, no] {"batch": [5, 0], "both": [7, 0], "count": [39, 0], "durable": 
 48 ok [{"type":"window","id":"w1","page":"Sheet","size":32,"first":3,"scan":["name","日付","o'k"],"search":"7","equal":["_id","2"]}]
 49 ok [{"type":"query","text":"select \"_id\", \"name\" from \"Sheet\" where 1 and (instr(lower(\"name\"), lower('A')) or instr(lower(\"日付\"), lower('A')) o
 50 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"o'k\" from \"Sheet\" where 1 and (instr(lower(\"name\"), lower('7')) or instr(lower(\"日付\
-51 err (col exists: o'k) [{"type":"col.add","id":"ann","page":"Sheet","col":"o'k"},{"type":"style","id":"ann","page":"Sheet","row":0,"col":"日付","name":"kind
-52 ok [{"type":"query","text":"select \"_id\", \"name\" from \"Sheet\" where 1 and (instr(lower(\"name\"), lower('A')) or instr(lower(\"日付\"), lower('A')) o
-53 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"o'k\" from \"Sheet\" where 1 and (instr(lower(\"name\"), lower('7')) or instr(lower(\"日付\
-54 ok [{"type":"undo","id":"ann"}]
-55 ok [{"type":"undo","id":"ann"}]
-56 ok [{"type":"undo","id":"ann"}]
+51 ok [{"type":"col.add","id":"ann","page":"Sheet","col":"o'k"},{"type":"style","id":"ann","page":"Sheet","row":0,"col":"日付","name":"kind","value":"number"}
+52 ok [{"type":"query","text":"select \"_id\", \"name\" from \"Sheet\" where \"_id\" in () order by \"_id\""}]
+53 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"o'k\" from \"Sheet\" where \"_id\" in () order by \"_id\""}]
+54 ok [{"type":"cell","id":"ann","page":"Sheet","row":3,"col":"o'k","text":"[\"a\",\"it's\",\"x y\"]","was":null,"marks":null}]
+55 ok [{"type":"cell","id":"bob","page":"Sheet","row":3,"col":"o'k","text":"[\"a\",\"it's\",\"x y\",\"日本\"]","was":{"text":"[\"a\",\"it's\",\"x y\"]"},"mark
+56 ok [{"type":"cell","id":"ann","page":"Sheet","row":3,"col":"o'k","text":"[\"a\",\"it's\"]","was":{"text":"[\"a\",\"it's\",\"x y\"]"},"marks":null}]
 57 ok [{"type":"undo","id":"ann"}]
-58 ok [{"type":"undo","id":"ann"}]
-59 ok [{"type":"undo","id":"ann"}]
-60 ok [{"type":"undo","id":"ann"}]
+58 ok [{"type":"undo","id":"bob"}]
+59 ok [{"type":"redo","id":"ann"}]
+60 ok [{"type":"redo","id":"bob"}]
 ```
 
-judged [yes, no] {"batch": [5, 0], "both": [28, 0], "count": [36, 0], "durable": [6, 0], "half": [64, 0], "ink": [210, 0], "intact": [1, 0], "kept": [44, 0], "lost": [5, 0], "open": [220, 0], "public": [9, 0], "round": [16, 0], "said": [64, 0], "save": [30, 0], "two": [0, 0], "undo": [22, 0], "view": [399, 0], "writer": [0, 0]}
+judged [yes, no] {"batch": [2, 0], "both": [42, 0], "count": [37, 0], "dated": [0, 0], "durable": [7, 0], "half": [64, 0], "ink": [197, 0], "intact": [1, 0], "kept": [46, 0], "lined": [37, 0], "lost": [4, 0], "open": [245, 0], "public": [6, 0], "round": [16, 0], "said": [64, 0], "save": [30, 0], "two": [0, 0], "undo": [30, 0], "view": [365, 0], "writer": [0, 0]}
 
-### OK seed 15 Region { seed: 15, turns: 0, uses: "bulk", event: "rival", bulk: 0, text: 0, is_noted: false }
+### OK seed 15 Region { seed: 15, turns: 0, uses: "bulk", event: "rival", bulk: 0, text: 0 }
 
 ```text
 1 ok [{"type":"open"}]
@@ -235,42 +235,42 @@ judged [yes, no] {"batch": [5, 0], "both": [28, 0], "count": [36, 0], "durable":
 27 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"Sheet\""}]
 28 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in () order by \"_id\""}]
 29 ok [{"type":"row.clear","id":"ann","page":"Sheet","row":4}]
-30 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4) order by \"_id\""}]
-31 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"Sheet\""}]
-32 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in () order by \"_id\""}]
-33 ok [{"type":"row.add","id":"ann","page":"Sheet","at":2,"size":3,"cells":{}}]
+30 ok [{"type":"undo","id":"ann"}]
+31 ok [{"type":"save"}]
+32 ok [{"type":"open"}]
+33 ok [{"type":"redo","id":"ann"}]
 34 ok [{"type":"undo","id":"ann"}]
-35 ok [{"type":"redo","id":"ann"}]
-36 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 5, 6, 7) order by \"_id\""}]
-37 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"Sheet\""}]
-38 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 7) order by \"_id\""}]
-39 err (invalid col.name.name (a name has 1 to 64 letters, does not start with _ or sqlite_, is not constructor, and is not repeated)) [{"type":"col.name","
-40 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 5, 6, 7) order by \"_id\""}]
-41 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"Sheet\""}]
-42 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 7) order by \"_id\""}]
-43 ok [{"type":"style","id":"ann","page":"Sheet","row":5,"col":"","name":"at","value":"ALPHA","loose":true}]
-44 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 5, 6, 7) order by \"_id\""}]
-45 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"Sheet\""}]
-46 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 7) order by \"_id\""}]
-47 ok [{"type":"paint","id":"ann","page":"Sheet","cols":["more"],"name":"size","value":"1"}]
-48 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 5, 6, 7) order by \"_id\""}]
-49 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"Sheet\""}]
-50 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 7) order by \"_id\""}]
-51 ok [{"type":"meta","under":"site/","patch":{"k":"0 8-3","k1":"0 8-3"}}]
-52 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 5, 6, 7) order by \"_id\""}]
-53 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"Sheet\""}]
-54 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 7) order by \"_id\""}]
-55 ok [{"type":"publish"}]
-56 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 5, 6, 7) order by \"_id\""}]
-57 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"Sheet\""}]
-58 ok [{"type":"query","text":"select \"_id\", \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where \"_id\" in (3, 4, 7) order by \"_id\""}]
-59 ok [{"type":"query","text":"select \"_id\", \"x\"\"y\" || '' from \"Sheet\""}]
-60 ok [{"type":"query","text":"select \"name\", \"x\"\"y\", \"o'k\", \"more\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[5,1,6
+35 ok [{"type":"undo","id":"ann"}]
+36 ok [{"type":"undo","id":"ann"}]
+37 ok [{"type":"undo","id":"ann"}]
+38 ok [{"type":"redo","id":"ann"}]
+39 ok [{"type":"redo","id":"ann"}]
+40 ok [{"type":"redo","id":"ann"}]
+41 ok [{"type":"redo","id":"ann"}]
+42 err (no format: size "red" (bold, italic, underline, strike and code take "1". color and fill take a CSS color. size, spacing and indent take a number wi
+43 ok [{"type":"style","id":"ann","page":"Sheet","row":0,"col":"o'k","name":"width","value":"delta 8%"}]
+44 ok [{"type":"undo","id":"ann"}]
+45 ok [{"type":"redo","id":"ann"}]
+46 ok [{"type":"save"}]
+47 ok [{"type":"open"}]
+48 ok [{"type":"meta","patch":{"mine":"1"}}]
+49 err (store conflict) [{"type":"save"}]
+50 ok [{"type":"open"}]
+51 ok [{"type":"save"}]
+52 ok [{"type":"meta","patch":{"mine":"1"}}]
+53 err (store conflict) [{"type":"save"}]
+54 ok [{"type":"open"}]
+55 ok [{"type":"query","text":"select \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where 1 and (instr(lower(\"name\"), lower('8%')) or instr(lower
+56 ok [{"type":"read","page":"Sheet","view":{"top":4,"skip":0,"to":8,"scan":["name","x\"y","o'k","more"],"search":"8%"},"cols":["name","x\"y","o'k","more"]}
+57 ok [{"type":"query","text":"select \"_id\" from \"Sheet\" where 1 and (instr(lower(\"name\"), lower('8%')) or instr(lower(\"x\"\"y\"), lower('8%')) or in
+58 ok [{"type":"seat","page":"Sheet","view":{"top":4,"skip":0,"to":8,"scan":["name","x\"y","o'k","more"],"search":"8%"},"row":3}]
+59 ok [{"type":"window","id":"w1","page":"Sheet","size":17,"first":2,"top":4}]
+60 ok [{"type":"query","text":"select \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where 1 and \"_id\" >= 4 and \"_id\" <= 4 order by \"_id\" asc 
 ```
 
-judged [yes, no] {"batch": [12, 0], "both": [0, 0], "count": [68, 0], "durable": [11, 0], "half": [72, 0], "ink": [116, 0], "intact": [1, 0], "kept": [44, 0], "lost": [0, 0], "open": [258, 0], "public": [9, 0], "round": [13, 0], "said": [72, 0], "save": [43, 0], "two": [0, 0], "undo": [38, 0], "view": [307, 0], "writer": [50, 0]}
+judged [yes, no] {"batch": [8, 0], "both": [0, 0], "count": [67, 0], "dated": [1, 0], "durable": [16, 0], "half": [69, 0], "ink": [103, 0], "intact": [1, 0], "kept": [43, 0], "lined": [33, 0], "lost": [0, 0], "open": [207, 0], "public": [9, 0], "round": [13, 0], "said": [69, 0], "save": [37, 0], "two": [0, 0], "undo": [30, 0], "view": [319, 0], "writer": [75, 0]}
 
-### OK seed 16 Region { seed: 16, turns: 0, uses: "calm", event: "restart", bulk: 0, text: 0, is_noted: false }
+### OK seed 16 Region { seed: 16, turns: 0, uses: "calm", event: "restart", bulk: 0, text: 0 }
 
 ```text
 1 ok [{"type":"open"}]
@@ -335,4 +335,4 @@ judged [yes, no] {"batch": [12, 0], "both": [0, 0], "count": [68, 0], "durable":
 60 ok [{"type":"query","text":"select \"name\", \"日付\", \"o'k\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[1,2,4,3]')) cross j
 ```
 
-judged [yes, no] {"batch": [4, 0], "both": [42, 0], "count": [64, 0], "durable": [15, 0], "half": [62, 0], "ink": [120, 0], "intact": [1, 0], "kept": [46, 0], "lost": [0, 0], "open": [270, 0], "public": [3, 0], "round": [12, 0], "said": [62, 0], "save": [37, 0], "two": [0, 0], "undo": [36, 0], "view": [354, 0], "writer": [0, 0]}
+judged [yes, no] {"batch": [6, 0], "both": [91, 0], "count": [50, 0], "dated": [1, 0], "durable": [16, 0], "half": [53, 0], "ink": [96, 0], "intact": [1, 0], "kept": [40, 0], "lined": [36, 0], "lost": [0, 0], "open": [268, 0], "public": [9, 0], "round": [20, 0], "said": [53, 0], "save": [31, 0], "two": [0, 0], "undo": [16, 0], "view": [288, 0], "writer": [0, 0]}

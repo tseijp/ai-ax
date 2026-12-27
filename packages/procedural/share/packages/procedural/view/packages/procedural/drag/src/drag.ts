@@ -53,6 +53,7 @@ export const dragEvent = <El extends Element = Element>(onDrag?: () => void, can
                 isDragStart: false,
                 isDragging: false,
                 isDragEnd: false,
+                isLost: false,
                 drag() {
                         self.isDragStart = self.active && !_wasActive
                         self.isDragging = self.active && _wasActive
@@ -69,6 +70,7 @@ export const dragEvent = <El extends Element = Element>(onDrag?: () => void, can
                         self.event = e
                         _wasActive = false
                         self.active = true
+                        self.isLost = false
                         _reset()
                         _aim(e, self.value)
                         if (self.target.setPointerCapture && 'pointerId' in e) self.target.setPointerCapture(e.pointerId)
@@ -92,6 +94,7 @@ export const dragEvent = <El extends Element = Element>(onDrag?: () => void, can
                         if (_isOther(e)) return
                         if (_grabbing === self) _grabbing = null
                         self.event = e
+                        self.isLost = /cancel$/.test(e.type)
                         self.active = false
                         _reset()
                         self.pointerId = null

@@ -40,7 +40,7 @@ pub(crate) fn down(snap: &Snap) -> Vec<Json> {
                 _ => from - 1.0,
         };
         let top = if from < to { from } else { above };
-        if top < if snap.is_flat() { 1.0 } else { 0.0 } {
+        if top < snap.low() || top >= snap.num("last") {
                 return Vec::new();
         }
         let [id, page] = ["id", "page"].map(|it| (it, snap.facts.part(it).clone()));

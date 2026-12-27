@@ -1,4 +1,6 @@
+use crate::fact::Facts;
 use crate::shot::{Page, quoted};
+use crate::whole::is_in;
 use ai_ax_share_engine_port::Json;
 use alloc::format;
 use alloc::string::String;
@@ -46,4 +48,51 @@ pub fn sorted(op: &Json, page: &Page, head: &Json, ids: &[f64]) -> String {
                 num("size"),
                 num("skip")
         )
+}
+
+fn _spare(name: &str, is_used: impl Fn(&str) -> bool) -> String {
+        let mut all = [String::from(name)].into_iter().chain((2..).map(|at| format!("{name} {at}")));
+        all.find(|it| !is_used(it)).unwrap_or_default()
+}
+
+pub fn named(kind: &str, op: &Json, facts: &Facts) -> Json {
+        let [page, name, own] = ["page", "name", "col"].map(|it| op.str(it));
+        let is_page = |it: &str| is_in(facts, it, 1, it);
+        let free = |name: &str, own: &str, more: &[Json]| {
+                let is_more = |it: &str| more.iter().filter_map(Json::text).any(|to| to.eq_ignore_ascii_case(it));
+                _spare(name, |it| !it.eq_ignore_ascii_case(own) && (is_in(facts, page, 3, it) || is_more(it)))
+        };
+        let added = |mut made: Vec<Json>, it: &Json| {
+                let next = free(it.text().unwrap_or(""), "", &made);
+                made.push(next.into());
+                made
+        };
+        let cols = op.part("cols").list();
+        match (kind, op.part("names")) {
+                ("col.add", _) => op.clone().with("col", free(own, "", &[])),
+                ("cols.add", _) => op.clone().with("col", op.part("col").list().iter().fold(Vec::new(), added)),
+                ("col.name", _) => op.clone().with("name", free(name, own, &[])),
+                ("page.add", _) => op.clone().with("page", _spare(page, is_page)),
+                ("page.copy", _) => op.clone().with("name", _spare(name, is_page)),
+                ("page.name", _) => {
+                        op.clone().with("name", _spare(name, |it| !it.eq_ignore_ascii_case(page) && is_page(it)))
+                }
+                (_, Json::Map(names)) => {
+                        let titled = names
+                                .iter()
+                                .map(|it| (it.0.clone(), free(it.1.text().unwrap_or(""), &it.0, cols).into()));
+                        op.clone().with("names", Json::Map(titled.collect()))
+                }
+                _ => op.clone(),
+        }
+}
+
+pub fn is_said(kind: &str, op: &Json, reply: &Json) -> bool {
+        match kind {
+                "col.add" => reply.list() == [op.part("col").clone()],
+                "cols.add" => reply == op.part("col"),
+                "col.name" | "page.copy" | "page.name" => reply == op.part("name"),
+                "page.add" => reply == op.part("page"),
+                _ => true,
+        }
 }

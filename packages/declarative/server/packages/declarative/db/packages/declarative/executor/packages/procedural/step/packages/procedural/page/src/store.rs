@@ -1,8 +1,6 @@
-use crate::head::{body_at, brief, full, opened, part_at, shown, sum, tailed, words};
-use crate::lz::unpack;
+use crate::head::{body_at, brief, full, opened, part_at, shown, tailed};
 use crate::state::{Pages, SIZE, SPAN, Slot};
 use ai_ax_server_db_share::{HEADER, IMAGE, Json, PATCH};
-use alloc::collections::BTreeSet;
 use alloc::vec::Vec;
 
 fn _parsed(bytes: &[u8], tag: &Json) -> Json {
@@ -11,27 +9,6 @@ fn _parsed(bytes: &[u8], tag: &Json) -> Json {
         out.extend(head.iter().flat_map(shown));
         out.extend(head.map(|it| ("base", it.base.into())));
         Json::Map(out.into_iter().map(|it| (it.0.into(), it.1)).collect())
-}
-
-struct Jot {
-        stamp: [u32; 2],
-        low: usize,
-        count: usize,
-        frames: Vec<u8>,
-}
-
-fn _jot(bytes: &Json) -> Option<Jot> {
-        let Json::Bytes(bytes) = bytes else { return None };
-        let [check, gen_at, all, low, count] = words(bytes)?;
-        let is_whole = sum(&bytes[4..]) == check;
-        is_whole.then(|| {
-                Some(Jot {
-                        stamp: [gen_at, all],
-                        low: low as usize,
-                        count: count as usize,
-                        frames: unpack(&bytes[20..])?,
-                })
-        })?
 }
 
 impl Pages {
@@ -66,7 +43,6 @@ impl Pages {
                         (self.count, self.kept, self.commit) =
                                 (head.pages as usize, head.pages as usize, head.pages as usize);
                         self.ready = head.table.iter().map(|_| false).collect();
-                        self.stamp = [head.gen_at, head.sum];
                         self.tail = tailed(&head, &body).unwrap_or_default();
                         self.head = Some((slot, head.clone()));
                         self.image = Some((slot, head.clone()));
@@ -98,28 +74,10 @@ impl Pages {
                 self.commit = self.count;
                 self.kept = self.kept.min(self.count);
                 self.tail = tailed(&head, &body).unwrap_or_default();
-                self.stamp = [head.gen_at, head.sum];
                 self.head = Some((slot, head));
                 true
         }
         pub fn tail(&mut self) -> Vec<u8> {
                 core::mem::take(&mut self.tail)
-        }
-        pub fn replay(&mut self, given: &Json) -> bool {
-                let Json::List(list) = given else { return true };
-                let all = list.iter().map_while(_jot).skip_while(|it| it.stamp != self.stamp);
-                for it in all.collect::<Vec<_>>() {
-                        self.cut(it.low * SIZE);
-                        for frame in it.frames.as_chunks::<{ SIZE + 4 }>().0 {
-                                let at = frame.first_chunk::<4>().map_or(0, |it| u32::from_be_bytes(*it));
-                                self.write((at as usize - 1) * SIZE, &frame[4..]);
-                        }
-                        self.count = it.count;
-                }
-                if !self.is_idle() {
-                        self.tail.clear();
-                }
-                (self.fresh, self.low) = (Some(BTreeSet::new()), None);
-                true
         }
 }

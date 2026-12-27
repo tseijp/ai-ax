@@ -3,7 +3,7 @@ use crate::row::suited;
 use crate::style::kinds;
 use ai_ax_server_db_compiler_pass_parse_share::{
         Col, Json, MARK, MARKS, MUTE, Page, STYLE, STYLES, Scope, cols, free, is, is_same, listed, names_of, node,
-        page, rows, say, seen, select, shape, slide, texts, update, val,
+        page, rows, say, seen, select, shape, slide, spare, texts, update, val,
 };
 use ai_ax_server_db_compiler_pass_parse_turn_edit_image::{
         dated, log, page_gone, page_now, page_put, page_seen, rows_seen,
@@ -31,13 +31,11 @@ pub fn page_cut(scope: &mut Scope, on: &str) -> Vec<Json> {
 
 pub fn page_named(scope: &mut Scope, on: &str, to: &str) -> Result<Vec<Json>, String> {
         let on = page(scope, on)?.name.clone();
-        let mut out = Vec::new();
-        if is_same(to, &on) {
-                out.extend([shape("rename", [&on, _SWAP]), shape("rename", [_SWAP, to])]);
-        }
-        if !is_same(to, &on) {
-                out.push(shape("rename", [&on, &free(scope, to)?]));
-        }
+        let mut out = if is_same(to, &on) {
+                Vec::from([shape("rename", [&on, _SWAP]), shape("rename", [_SWAP, to])])
+        } else {
+                Vec::from([shape("rename", [&on, &free(scope, to)?])])
+        };
         let set = || [["page".into(), val(Json::word(to))].into()];
         out.extend([STYLE, MARK].map(|it| update(it, set(), [is("page", Json::word(&on))])));
         out.push(slide(["page", &on, to].map(Json::word)));
@@ -45,13 +43,13 @@ pub fn page_named(scope: &mut Scope, on: &str, to: &str) -> Result<Vec<Json>, St
         Ok(out)
 }
 
-pub(crate) fn add(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
+pub(crate) fn add(op: &Json, scope: &mut Scope) -> Result<(Vec<Json>, Json), String> {
         let names = names_of(op.part("names")).unwrap_or_default();
         let blank = || Vec::new().into();
         let image = [texts(names.iter().cloned()), blank(), blank(), blank()];
-        let mut out = page_made(scope, op.str("page"), names)?;
-        out.push(log(op, _key("page", op.str("page")), Json::Null, image));
-        Ok(out)
+        let on = spare(scope, op.str("page"), "");
+        let note = log(op, _key("page", &on), Json::Null, image);
+        Ok((listed([page_made(scope, &on, names)?, [note].into()]), Json::word(&on)))
 }
 
 pub(crate) fn del(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
@@ -60,19 +58,20 @@ pub(crate) fn del(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         Ok(listed([page_seen(&on.name, &on.names(), None), [note].into(), page_cut(scope, &on.name)]))
 }
 
-pub(crate) fn rename(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
-        let (on, to) = (page(scope, op.str("page"))?.name.clone(), op.str("name"));
-        if to == on {
-                return Ok(Vec::new());
+pub(crate) fn rename(op: &Json, scope: &mut Scope) -> Result<(Vec<Json>, Json), String> {
+        let on = page(scope, op.str("page"))?.name.clone();
+        let to = spare(scope, op.str("name"), &on);
+        let mut out = Vec::new();
+        if to != on {
+                out.extend(page_named(scope, &on, &to)?);
+                out.push(log(op, _key("title", &to), Json::word(&on), Json::word(&to)));
         }
-        let mut out = page_named(scope, &on, to)?;
-        out.push(log(op, _key("title", to), Json::word(&on), Json::word(to)));
-        Ok(out)
+        Ok((out, Json::word(&to)))
 }
 
-pub(crate) fn copy(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
+pub(crate) fn copy(op: &Json, scope: &mut Scope) -> Result<(Vec<Json>, Json), String> {
         let on = page(scope, op.str("page"))?.clone();
-        let (to, is_bare) = (free(scope, op.str("name"))?, op.part("bare").is_true());
+        let (to, is_bare) = (spare(scope, op.str("name"), ""), op.part("bare").is_true());
         let copied = |from: Json, to: Json, cols: Vec<Json>, by: Vec<Json>| {
                 node("copy", MUTE, [to, select(from, cols, by, [])])
         };
@@ -89,13 +88,13 @@ pub(crate) fn copy(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         out.extend(page_seen(&to, &on.names(), None));
         out.push(log(op, _key("page", &to), Json::Null, page_now(&on.names())));
         scope.iter_mut().filter(|it| it.name == to).for_each(|it| it.cols.clone_from(&on.cols));
-        Ok(out)
+        Ok((out, Json::word(&to)))
 }
 
 pub(crate) fn import(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         let (on, given) = (op.str("page"), names_of(op.part("names")).unwrap_or_default());
         let mut rows = rows(op, given.len())?;
-        let mut out = if page(scope, on).is_err() { add(op, scope)? } else { Vec::new() };
+        let mut out = if page(scope, on).is_err() { add(op, scope)?.0 } else { Vec::new() };
         let (more, mut names) = grown(op, scope, &given)?;
         out.extend(more);
         let page = page(scope, on)?;

@@ -1,8 +1,13 @@
 mod closure;
 mod line;
+mod seen;
+mod wake;
+
+pub use wake::served;
 
 use crate::closure::{bare, only_returned};
 use crate::line::name;
+use crate::wake::timed;
 use ai_ax_chore_gate_rule_share::Part;
 
 const _BANNED: [&str; 7] = ["console.log", "try {", "switch (", "enum ", "class ", "function ", "while (true)"];
@@ -27,5 +32,6 @@ pub fn text(it: &Part) -> Vec<String> {
                 let is_in = |word: &&&str| body.lines().filter(code).any(|line| line.trim_start().starts_with(**word));
                 out.extend(_BANNED.iter().filter(is_in).map(|word| format!("{path} has {}", word.trim())));
         }
+        out.extend(timed(it));
         out
 }

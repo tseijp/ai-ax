@@ -41,6 +41,7 @@ fn _beside(draft: &Draft, refs: &Json, on: &str, key: &str, name: &Json) -> Opti
 fn _kept(value: &Json, cols: &[Json]) -> Json {
         match value {
                 Json::List(all) => Json::List(all.iter().filter(|it| cols.contains(it)).cloned().collect()),
+                Json::Map(all) => Json::Map(all.iter().filter(|it| cols.contains(&it.1)).cloned().collect()),
                 Json::Text(_) if !cols.contains(value) && value.is_true() => Json::Null,
                 _ => value.clone(),
         }
@@ -83,6 +84,10 @@ pub(crate) fn fields(draft: &mut Draft, page: &str, refs: &Json, schema: &Json) 
                 count = keys.len();
                 keys.iter().rev().for_each(|it| _mended(draft, page, it, refs, &cols));
                 keys = keys_of(draft, page);
+        }
+        let entry = draft.get(&page_path(page)).map(|it| Json::clone(it)).filter(|it| it.part("form").is_true());
+        if let Some(entry) = entry.filter(|it| _kept(it.part("form"), &cols) != *it.part("form")) {
+                draft.put(page_path(page), entry.clone().with("form", _kept(entry.part("form"), &cols)));
         }
 }
 

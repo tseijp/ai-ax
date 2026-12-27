@@ -72,7 +72,6 @@ fn _value(it: &mut Machine, code: &mut Code) -> Option<Json> {
                         Some(Json::Bool(it.pages.load(at(args.get("0")), args.get("1").is_some_and(Json::is_true))))
                 }
                 Op::Patch => at(Some(args)).map(|slot| Json::Bool(it.pages.patch(slot))),
-                Op::Jot => None,
                 Op::Lose => {
                         it.pages.lose();
                         None

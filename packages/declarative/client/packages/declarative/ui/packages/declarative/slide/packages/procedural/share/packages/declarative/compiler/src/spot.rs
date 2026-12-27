@@ -5,6 +5,8 @@ use ai_ax_client_share_patch::Json;
 use ai_ax_share_engine_port::TRACKS;
 use alloc::format;
 
+const _SLOP: f64 = 8.0;
+
 fn _section_edge(scene: &Json, y: f64) -> Option<Json> {
         let (root, sec) = (scene.part("root"), scene.part("sec"));
         let (kids, at, room) = (root.part("kids").list(), rect(root), Rect::of(root.part("metrics")));
@@ -17,6 +19,15 @@ fn _section_edge(scene: &Json, y: f64) -> Option<Json> {
                 return Some(section(root.part("key"), sec, true));
         }
         (y > (at.bottom() + bottom) / 2.0).then(|| section(sec.part("next"), sec, false))
+}
+
+fn _settled(scene: &Json) -> (f64, f64, bool) {
+        let (home, now) = (Rect::of(scene.part("home")), Rect::of(scene.part("box")));
+        let held =
+                |at: f64, moved: f64, low: f64, high: f64| if moved.abs() > _SLOP { at } else { at.max(low).min(high) };
+        let x = held(num(scene, "x"), now.left - home.left, home.left, home.right());
+        let y = held(num(scene, "y"), now.top - home.top, home.top, home.bottom());
+        (x, y, home.left <= x && x <= home.right() && home.top <= y && y <= home.bottom())
 }
 
 fn _narrow_spot(scene: &Json, y: f64) -> Json {
@@ -46,14 +57,17 @@ pub(crate) fn section_spot(scene: &Json) -> Json {
 
 pub(crate) fn item_spot(scene: &Json) -> Json {
         let (root, inner) = (scene.part("root"), scene.part("inner"));
-        let (x, y) = (num(scene, "x"), num(scene, "y"));
+        let (x, y, is_home) = _settled(scene);
         let unit = Unit::of(root.part("metrics"));
         if !root.is_true() {
                 return if inner.is_true() { list_spot(inner, y) } else { section_spot(scene) };
         }
+        if is_home && (unit.tracks < TRACKS || scene.str("own") != root.str("key")) {
+                return told(Json::Null, None);
+        }
         if unit.tracks < TRACKS {
                 return _section_edge(scene, y).unwrap_or_else(|| _narrow_spot(scene, y));
         }
-        let edge = if inner.is_true() { None } else { _section_edge(scene, y) };
+        let edge = if inner.is_true() || is_home { None } else { _section_edge(scene, y) };
         edge.unwrap_or_else(|| grid_spot(scene, &unit, (x, y))).with("grid", unit.metrics.clone())
 }

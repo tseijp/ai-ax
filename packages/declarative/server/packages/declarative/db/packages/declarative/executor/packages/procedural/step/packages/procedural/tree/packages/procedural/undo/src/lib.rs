@@ -4,6 +4,7 @@ extern crate alloc;
 
 mod dump;
 mod image;
+mod names;
 mod note;
 mod spot;
 mod stack;

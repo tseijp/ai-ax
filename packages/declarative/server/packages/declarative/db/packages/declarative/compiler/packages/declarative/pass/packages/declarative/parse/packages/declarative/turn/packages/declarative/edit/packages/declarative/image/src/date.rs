@@ -35,17 +35,27 @@ pub fn dated(op: &Json, page: &Page, names: &mut Vec<String>, rows: &mut [Json])
         names.extend(more);
 }
 
-pub fn changed(op: &Json, page: &Page, row: &Json, [col, text]: [Json; 2]) -> Vec<Json> {
+pub fn twin(op: &Json, page: &Page) -> Vec<Json> {
+        let held = |(at, it): (usize, &Col)| (!is_dated(it)).then(|| seen(format!("1.0.{}", at + 1)));
+        let mut cells: Vec<Json> = page.cols.iter().enumerate().map(|it| held(it).unwrap_or_default()).collect();
+        born(op, page, &mut cells);
+        cells
+}
+
+fn _stamps(op: &Json, page: &Page, col: &Json) -> Vec<Json> {
         let now = op.part("now");
-        let kept = page
-                .cols
-                .iter()
-                .filter(|it| now.text().is_some() && col.text() != Some(&*it.name) && _is_kind(it, &_KINDS[..1]));
-        let put = |it: &Col| {
-                let set: Json = [Json::word(&it.name), val(now.clone())].into();
-                update(Json::word(&page.name), [set], [is("_id", row.clone()), cond("!=", col.clone(), text.clone())])
-        };
-        kept.map(put).collect()
+        let is_own = |it: &&Col| now.text().is_some() && col.text() != Some(&*it.name) && _is_kind(it, &_KINDS[..1]);
+        page.cols.iter().filter(is_own).map(|it| [Json::word(&it.name), val(now.clone())].into()).collect()
+}
+
+pub fn emptied(op: &Json, page: &Page) -> Vec<Json> {
+        let own = page.cols.iter().filter(|it| !is_dated(it));
+        own.map(|it| [Json::word(&it.name), val(Json::Null)].into()).chain(_stamps(op, page, &Json::Null)).collect()
+}
+
+pub fn changed(op: &Json, page: &Page, row: &Json, [col, text]: [Json; 2]) -> Vec<Json> {
+        let by = || [is("_id", row.clone()), cond("!=", col.clone(), text.clone())];
+        _stamps(op, page, &col).into_iter().map(|set| update(Json::word(&page.name), [set], by())).collect()
 }
 
 pub fn dates_seen(to: u8, page: &Page, row: &Json, col: &str) -> (Vec<Json>, Json) {

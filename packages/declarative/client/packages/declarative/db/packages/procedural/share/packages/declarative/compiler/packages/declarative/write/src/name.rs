@@ -49,14 +49,8 @@ pub(crate) fn to_more(base: &Json, names: &mut Vec<Json>, count: usize) -> Vec<J
 }
 
 pub(crate) fn to_unique(name: String, names: &[Json]) -> Json {
-        let mut at = 2;
-        if !_is_in(&name, names) {
-                return name.into();
-        }
-        while _is_in(&format!("{name} ({at})"), names) {
-                at += 1;
-        }
-        format!("{name} ({at})").into()
+        let made = |at: usize| if at < 2 { name.clone() } else { format!("{name} {at}") };
+        (1..).map(made).find(|it| !_is_in(it, names)).unwrap_or_default().into()
 }
 
 pub(crate) fn to_names(names: &[Json]) -> Vec<Json> {

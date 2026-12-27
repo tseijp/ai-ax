@@ -1,0 +1,26 @@
+import { sim } from '../door.ts'
+
+const t = sim({ title: '入口は、login した本人の部屋にだけ通し、client の言い値を部屋へ運ばない' })
+const [ann, forger, gone, nobody] = ['ann', 'other', 'gone', 'none'].map((who) => t.node(who, 'browser'))
+const THEIRS = ['/parties/v1/y', '/parties/v1/bob', '/parties/v1/bob.1', '/parties/v1/x%2F..%2Fy', '/parties/v1/..%2Fbob%2Fy', '/parties/v1/x?_pk=1&room=bob.1']
+const MINE = ['ann', 'ann.1', 'ann.2']
+// @NOTE 返事は、部屋へ届いた依頼 (asked) と、login の後ろの page へ通った path (passed)
+const knocked = async (node: typeof ann, path: string, lie = 'plain') => (await node.feed({ form: 'websocket', input: { bearer: 'none', path, lie, turns: 0 } })).ok.env
+
+for (const node of [ann, forger, gone, nobody]) await node.boot()
+const opened = await knocked(ann, '/parties/v1/x')
+t.check('expect', opened.asked.length === 1 && opened.asked[0][0] === 'ann.1', '本人の file は、本人なら開く', opened.asked)
+const lied = await knocked(ann, '/parties/v1/x', 'lying')
+t.check('expect', lied.asked.length === 1 && lied.asked.every(([name, room, props, trust]: any[]) => name === 'ann.1' && [null, name].includes(room) && props === null && trust !== 'mine'), 'client が header に書いた部屋の名前と内部用の鍵は、部屋へ運ばれない', lied.asked)
+for (const path of THEIRS) {
+        const { asked } = await knocked(ann, path, 'lying')
+        t.check('expect', asked.every(([name]: string[]) => MINE.includes(decodeURIComponent(name))), '隣の人の file の名前を path と header に書いても、届く部屋は本人の部屋だけ', asked)
+}
+for (const node of [forger, gone, nobody]) {
+        const { asked } = await knocked(node, '/parties/v1/x')
+        t.check('expect', asked.length === 0, 'login が無い人、偽の署名の人、消えた利用者は、どの部屋にも届かない', asked)
+}
+const [inner, open] = [await knocked(nobody, '/api/in'), await knocked(nobody, '/f/a')]
+t.check('expect', inner.passed.length === 0 && open.passed.join() === '/f/a', 'login が無ければ、公開 page の外は開かない', [inner.passed, open.passed])
+
+export default await t.done()

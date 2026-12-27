@@ -15,15 +15,18 @@ pub(crate) fn send(text: &Json, chat: &Json, path: &Json) -> Step {
         let next = [
                 ("asked", text.clone()),
                 ("isBusy", true.into()),
+                ("isOpen", true.into()),
                 ("isListening", false.into()),
                 ("mark", (size + 1.0).into()),
-                ("draft", "".into()),
+                ("wait", "".into()),
                 ("list", Json::Null),
                 ("pick", 0.0.into()),
                 ("spoken", 0.0.into()),
         ];
         let rows = [emit("hush", Json::Null), emit("listen", false.into()), emit("post", post)];
-        step(next, [cut(AREA, "talk", size, [user(text)].into())].into_iter().chain(rows))
+        let sent = step(next, [cut(AREA, "talk", size, [user(text)].into())].into_iter().chain(rows));
+        let is_typed = chat.str("draft").trim() == text.text().unwrap_or("").trim();
+        if is_typed { sent.and(step([("draft", "".into())], [])) } else { sent }
 }
 
 fn _keep(chat: &Json, items: &[Json]) -> (f64, Option<Json>) {
@@ -53,10 +56,12 @@ pub(crate) fn stream(event: &Json, chat: &Json) -> Step {
         let lines = if is_voice { lines_of(&text_of(items), is_done) } else { Vec::new() };
         let spoken = chat.part("spoken").num().unwrap_or(0.0) as usize;
         let (seq, keep) = if is_done { _keep(chat, items) } else { (chat.part("seq").num().unwrap_or(0.0), None) };
-        let speak = (lines.len() > spoken).then(|| emit("speak", parts_of(&lines[spoken..]).into()));
+        let is_said = lines.len() > spoken;
+        let speak = is_said.then(|| [emit("listen", false.into()), emit("speak", parts_of(&lines[spoken..]).into())]);
         let rest = (is_done && is_voice).then(|| emit("rest", Json::Null));
         let mark = chat.part("mark").num().unwrap_or(0.0);
         let next = [("isBusy", (!is_done).into()), ("spoken", (lines.len() as f64).into()), ("seq", seq.into())];
         let cut = cut(AREA, "talk", mark, event.part("items").clone());
-        step(next, [cut].into_iter().chain(speak).chain(keep).chain(rest))
+        let made = step(next, [cut].into_iter().chain(speak.into_iter().flatten()).chain(keep).chain(rest));
+        if is_said { made.and(step([("isListening", false.into())], [])) } else { made }
 }

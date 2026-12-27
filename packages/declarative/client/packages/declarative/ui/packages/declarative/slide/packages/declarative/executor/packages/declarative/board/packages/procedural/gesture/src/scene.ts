@@ -41,7 +41,7 @@ export const roomOf = (): [wide: number, gap: number] => {
         return root ? [width / scaleOf(root), gap / scaleOf(root)] : [0, 0]
 }
 
-export const sceneOf = (sx: number, sy: number, box: HTMLElement): Scene => {
+export const sceneOf = (sx: number, sy: number, box: HTMLElement, [dx, dy]: [x: number, y: number]): Scene => {
         const zone = document.querySelector('[data-zoom]')
         const stack = (document.elementsFromPoint(sx, sy) as HTMLElement[]).filter((node) => node !== box && !box.contains(node) && (!zone || zone.contains(node)))
         const container = stack.find((node) => node.matches('[data-container]')) ?? null
@@ -50,8 +50,8 @@ export const sceneOf = (sx: number, sy: number, box: HTMLElement): Scene => {
         const root = inner ? _rootOf(inner) : (container ?? (over?.querySelector('[data-container]') as HTMLElement | null) ?? null)
         const sec = (root?.closest('[data-sec]') as HTMLElement | null) ?? over
         const [x, y] = ptOf(sx, sy)
-        const own = _keyOf(box.closest('[data-container]'))
-        return { x, y, box: rectOf(box), own: own.includes(':') ? own : '', isGroup: !!box.querySelector('[data-container]'), sec: sec ? { id: sec.getAttribute('data-sec')!, rect: rectOf(sec), next: _next(sec) } : null, root: root ? { ..._nest(root, box), metrics: metricsOf(root) } : null, inner: inner ? _nest(inner, box) : null }
+        const [own, seat] = [_keyOf(box.closest('[data-container]')), rectOf(box)]
+        return { x, y, box: seat, home: { ...seat, left: seat.left - dx, top: seat.top - dy }, own, isGroup: !!box.querySelector('[data-container]'), sec: sec ? { id: sec.getAttribute('data-sec')!, rect: rectOf(sec), next: _next(sec) } : null, root: root ? { ..._nest(root, box), metrics: metricsOf(root) } : null, inner: inner ? _nest(inner, box) : null }
 }
 
 const _frameOf = (node: HTMLElement | null): HTMLElement => (!node || ['auto', 'scroll'].includes(getComputedStyle(node).overflowY) ? (node ?? document.documentElement) : _frameOf(node.parentElement))

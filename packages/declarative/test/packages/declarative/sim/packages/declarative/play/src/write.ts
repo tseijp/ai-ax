@@ -1,6 +1,6 @@
-import { heldOf, isMixed, shownOf } from './rule.ts'
+import { heldOf, isMixed, same, shownOf } from './rule.ts'
 import type { createRand } from './rand.ts'
-import type { Facts, Form, Json, Write } from './types.ts'
+import type { Facts, Form, Json, Verdict, Write } from './types.ts'
 
 type Rand = ReturnType<typeof createRand>
 
@@ -13,6 +13,24 @@ interface Text {
         looks?: any[][]
         raw?: string
 }
+
+interface Sheet {
+        page: string
+        cols: string[][]
+}
+
+export interface Heirs {
+        page: string
+        cols: Record<string, string>
+}
+
+interface Said {
+        page: string
+        names: string[]
+        rows: string[][]
+}
+
+const _FREE = ['text', 'long']
 
 const _ITEM = /^pages\/(.+)\/sections\/([^/]+)\/grid\/([^/]+)(?:\/items\/([^/]+))?$/
 
@@ -57,4 +75,30 @@ export const written = (facts: Facts, forms: Form[], rand: Rand, nodes: number[]
                 const [own, at] = [both[nth], rand.below([...both[nth].text].length + 1)]
                 return { kind: 'write', node: nodes[nth], form: own.form, input: _inputOf(own, at, word), spot: own.spot, word, alone: _heldOf(own, _cut(own.text, at).join(word)), isWhole: own.form === 'set_cell' && !isMixed(own.looks ?? [], own.spot.col) }
         })
+}
+
+export const answered = ({ page, cols }: Sheet, at: number): Said | null => {
+        const names = cols.filter(([, kind]) => _FREE.includes(kind)).map(([name]) => name)
+        return names.length > 0 ? { page, names, rows: [names.map((_, nth) => `客${at}-${nth}`)] } : null
+}
+
+const _heir = (name: string, [old, now]: string[][]) => {
+        const at = old.indexOf(name)
+        const isNamed = at >= 0 && now.length >= old.length && !old.includes(now[at])
+        return now.includes(name) ? name : isNamed ? now[at] : ''
+}
+
+export const followed = ({ page, cols }: Heirs, from: Facts['tables'], to: Facts['tables']): Heirs => {
+        const [gone, made] = [[from, to], [to, from]].map(([some, other]) => Object.keys(some).filter((it) => !(it in other)))
+        const next = page in to ? page : gone.length === 1 && made.length === 1 ? made[0] : ''
+        const sides = [from[page]?.cols ?? [], to[next]?.cols ?? []]
+        return { page: next, cols: Object.fromEntries(Object.entries(cols).map(([name, it]) => [name, _heir(it, sides)])) }
+}
+
+export const arrived = ({ tree, tables }: Facts, heirs: Heirs | null, { names, rows }: Said): Verdict => {
+        const isFree = (col: string) => tree[`cols/${heirs?.page}`]?.some(([it, kind]: string[]) => it === col && _FREE.includes(kind))
+        const isAt = (word: string) => Object.entries(tables).flatMap(([on, { cols, rows: held }]) => held.flatMap((row) => cols.filter((_, nth) => row[nth + 1] === word).map((col) => `${on}/${col}`)))
+        const found = rows[0].map(isAt)
+        const want = names.map((name, nth) => (heirs && isFree(heirs.cols[name]) ? [`${heirs.page}/${heirs.cols[name]}`] : found[nth].slice(0, 1)))
+        return same('guest', want, found)
 }

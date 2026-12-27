@@ -19,6 +19,11 @@ pub(crate) fn snap_height(raw: f64) -> f64 {
         _LOW.max(round(raw / _STEP) * _STEP)
 }
 
+pub(crate) fn taller(was: f64, now: f64) -> Option<f64> {
+        let made = snap_height(now);
+        ((now - was).abs() >= _STEP / 2.0 && made != was).then_some(made)
+}
+
 pub(crate) fn fitted(item: &Json, room: &Json, count: f64) -> Json {
         let of = |it: &Json, key: &str| it.part(key).num().unwrap_or(0.0);
         let (size, wide, gap) = (item.part("size"), of(room, "0"), of(room, "1"));
@@ -64,7 +69,11 @@ pub(crate) fn sized_of(reach: &Json, edge: f64, x: f64) -> Json {
         let other =
                 near.zip(cut).filter(|_| is_cut).map(|(it, at)| _hint(at.0, at.1).with("id", it.part("id").clone()));
         let made = _hint(from, to).with("others", other.into_iter().collect::<Vec<Json>>());
-        if !group.is_true() || from >= outer.0 && to <= outer.1 {
+        if !group.is_true() {
+                return made;
+        }
+        let made = made.with("start", from.min(outer.0));
+        if from >= outer.0 && to <= outer.1 {
                 return made;
         }
         let grown = _hint(from.min(outer.0), to.max(outer.1)).with("id", group.part("id").clone());

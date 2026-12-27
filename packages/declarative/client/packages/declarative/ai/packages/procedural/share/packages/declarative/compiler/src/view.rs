@@ -30,7 +30,7 @@ impl Step {
 
 pub(crate) fn fresh() -> Json {
         let lists = ["talk", "deck", "chats", "habits"].map(|it| (it, [].into()));
-        let words = ["draft", "id", "last", "asked"].map(|it| (it, "".into()));
+        let words = ["draft", "id", "last", "asked", "wait"].map(|it| (it, "".into()));
         let sizes = ["pick", "seq", "mark", "spoken"].map(|it| (it, 0.0.into()));
         let flags = ["isOpen", "isBusy", "isVoice", "isListening"].map(|it| (it, false.into()));
         let rest = [

@@ -25,6 +25,8 @@ const _end = (): any => {
                 close(code = 1000, reason = '') {
                         if (self.readyState === CLOSED) return
                         self.readyState = CLOSED
+                        if (self.other.readyState !== OPEN) return
+                        self.other.readyState = CLOSED
                         self.other.onclose?.(code, reason)
                 },
         }

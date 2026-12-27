@@ -2,8 +2,8 @@
 
 extern crate alloc;
 
+mod cast;
 mod follow;
-mod label;
 mod mend;
 mod named;
 mod refs;
@@ -62,17 +62,29 @@ fn _told(draft: &mut Draft, op: &Json) -> Result<Json, String> {
         if op.part("only").is_true() {
                 mend::only(draft, op);
         }
+        let had = mend::held(draft, op);
         let told = laid(draft, op).or_else(|| paged(draft, op)).unwrap_or(Ok(Json::Null))?;
         if op.part("refs").is_true() {
                 refs::states(draft, op.part("refs"), op.part("schema"));
         }
-        Ok(told)
+        Ok(if had.is_empty() { told } else { told.with("cols", mend::freed(draft, op, &had)) })
+}
+
+fn _recorded(step: Json, op: &Json) -> Option<Json> {
+        if op.str("type") != "follow" || *step.part("0") != Json::from(5u8) {
+                return Some(step);
+        }
+        turned::noted(step.part("1"), op).map(|it| [5u8.into(), it].into())
 }
 
 pub fn plan(op: &Json, tree: &Tree) -> Vec<Json> {
         let mut draft = Draft::new(tree);
         match _told(&mut draft, op) {
-                Ok(told) => draft.steps(told, if op.str("type") == "value.set" { op.str("head") } else { "pages/" }),
+                Ok(told) => {
+                        let steps = draft
+                                .steps(told, if op.str("type") == "value.set" { op.str("head") } else { "pages/" });
+                        steps.into_iter().filter_map(|it| _recorded(it, op)).collect()
+                }
                 Err(text) => [[4u8.into(), text.into()].into()].into(),
         }
 }

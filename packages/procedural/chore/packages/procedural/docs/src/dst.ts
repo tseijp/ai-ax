@@ -39,7 +39,7 @@ export const handed = async (dir: string, pick: RegExp): Promise<Part[]> => {
 }
 
 export const played = async (sim: Sim, seed: number, turns: number) => {
-        const t = sim({ title: `seed ${seed}` })
+        const t = sim({ title: `seed ${seed}`, seed })
         await t.explore({ seed, turns })
         return t.done()
 }

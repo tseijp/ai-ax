@@ -34,9 +34,9 @@ pub fn merged(base: &Json, mine: &Json, next: &Json) -> Json {
         let ends = ["start", "stop"].map(|it| mine.part(it).num().unwrap_or(0.0) as usize);
         let (made, ends) = blended([base, mine, next].map(side).each_ref(), ends, |it| it.text().is_some_and(is_block));
         let [start, stop] = ends.map(|it| Json::Num(it as f64));
-        let is_still = |it: &Json| ["text", "marks"].iter().all(|key| it.part(key) == base.part(key));
-        let kept =
-                [(mine, next), (next, mine)].into_iter().find(|it| is_still(it.0)).map(|it| it.1.part("marks").clone());
+        let is_same = |it: &[&Json; 3]| ["text", "marks"].iter().all(|key| it[0].part(key) == it[1].part(key));
+        let sides = [[mine, base, next], [next, base, mine], [mine, next, mine]];
+        let kept = sides.iter().find(|it| is_same(it)).map(|it| it[2].part("marks").clone());
         let marks = kept.unwrap_or_else(|| _given(made.marks).into());
         let text = String::from_utf16_lossy(&made.text).into();
         Json::map([("text", text), ("marks", marks), ("start", start), ("stop", stop)])

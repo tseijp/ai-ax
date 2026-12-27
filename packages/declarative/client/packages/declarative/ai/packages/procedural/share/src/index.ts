@@ -45,6 +45,7 @@ export interface Chat {
         pick: number
         place: [x: number, y: number]
         id: string
+        wait: string
         seq: number
         mark: number
         spoken: number

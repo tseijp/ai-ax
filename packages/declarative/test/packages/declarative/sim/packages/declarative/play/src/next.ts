@@ -1,7 +1,7 @@
 import { bentOf } from '@ai-ax/test-sim-play-model'
 import { drawnOf } from '@ai-ax/test-sim-play-shelf'
 import { drawn } from './pick.ts'
-import { createRand } from './rand.ts'
+import { createRand, walkOf } from './rand.ts'
 import { written } from './write.ts'
 import type { Facts, Form, Move, Region } from './types.ts'
 
@@ -13,33 +13,54 @@ const _TRIES = 12
 
 const _DICE = 8
 
+const _HALF = 32
+
+const _PAIRS = 8
+
 const _HEAVY = ['page', 'row', 'col', 'rows', 'cells', 'name', 'patch']
 
-const _KINDS: Record<string, string[]> = { none: ['flush', 'sleep', 'sleep', 'away', 'away'], restart: ['sleep', 'sleep', 'away', 'away', 'restart'], crash: ['flush', 'sleep', 'crash'], fault: ['fault', 'flush', 'away'] }
+const _KINDS: Record<string, string[]> = { none: ['flush', 'rest', 'sleep', 'sleep', 'away', 'away'], restart: ['rest', 'sleep', 'sleep', 'away', 'away', 'restart'], crash: ['flush', 'rest', 'sleep', 'crash'], fault: ['fault', 'rest', 'flush', 'away'] }
 
 export const PICKS = /^(pick|select|open|set)_/
+
+// @NOTE 改名は他の key の中の名前も変えるので、key ごとに比べる pair には入れず、cross で確かめる
+const _RIVAL = /^rename_(page|column)$/
+
+const _NEAR: Record<string, RegExp> = { sleep: PICKS, guest: /^(rename|remove|publish|unpublish|patch_field|copy_page)/ }
 
 const _move = (kind: string, node = 0, form = '', input: any = {}): Move => ({ kind, node, form, input })
 
 const _weighed = (forms: Form[]) => forms.flatMap((form) => Array<Form>(1 + 2 * _HEAVY.filter((it) => it in form.fields).length).fill(form))
 
-export const next = ({ seed, text, event }: Region, at: number, count: number, forms: Form[], facts: Facts): Move[] => {
+const _walked = ({ seed, turns }: Region, at: number, forms: Form[]) => (seed & _HALF ? forms[walkOf((Math.floor(seed / _HALF / 2) * _HALF + (seed % _HALF)) * (turns - 1) + at, forms.length)] : undefined)
+
+export const next = (region: Region, at: number, count: number, forms: Form[], facts: Facts, isReady = false): Move[] => {
+        const { seed, text, event } = region
         const rand = createRand(seed * 10007 + at, text)
-        const kind = rand.below(_EVENT) === 0 ? rand.pick(_KINDS[event]) : 'edit'
-        const isSlept = kind === 'sleep'
-        if (kind !== 'edit' && !isSlept) return [_move(kind)]
-        const cell = isSlept ? undefined : forms.find((it) => it.name === 'set_cell')
-        const both = cell && count > 1 && rand.below(8) === 0 ? [0, 1].map((node) => _move('pair', node, cell.name, drawn(cell, facts, rand))) : []
+        const walked = _walked(region, at, forms)
+        const some = facts.tree.published && event !== 'fault' ? [..._KINDS[event], 'guest', 'guest'] : _KINDS[event]
+        const kinds = seed & _HALF ? ['sleep'] : some
+        const kind = rand.below(_EVENT) === 0 ? rand.pick(kinds) : 'edit'
+        const [isEdit, isSlept] = [kind === 'edit', kind === 'sleep']
+        if (!isEdit && !isSlept && kind !== 'guest') return [_move(kind)]
+        const own = forms.filter((it) => !it.isBare)
+        const calm = own.filter(({ name }) => !_RIVAL.test(name))
+        const dice = isEdit && count > 1 ? (walked ? at : rand.below(_PAIRS)) % _PAIRS : _PAIRS
+        const [mates, rivals] = dice ? [own, own.filter((it) => !calm.includes(it))] : [calm, _weighed(calm)]
+        const mine = dice < 2 && rivals.length > 0 ? (walked ?? rand.pick(_weighed(mates))) : undefined
+        const both = mine && mates.includes(mine) ? [mine, rand.pick(rivals)].map((form, node) => _move(dice ? 'cross' : 'pair', node, form.name, drawn(form, facts, rand))) : []
         if (both.length > 0 && both.every((it) => it.input)) return both
-        const texts = rand.below(8) === 0 && !isSlept ? written(facts, forms, rand, count > 1 ? [0, 1] : [-1, 0]) : []
+        const texts = rand.below(8) === 0 && isEdit && !walked ? written(facts, forms, rand, count > 1 ? [0, 1] : [-1, 0]) : []
         if (texts.length > 0) return texts
-        const named = isSlept && rand.below(2) > 0 ? forms.filter(({ name }) => PICKS.test(name)) : []
-        const [heavy, node, isWild] = [named.length > 0 ? named : _weighed(forms), rand.below(count + 1) - 1, rand.below(_WILD) === 0 && !isSlept]
+        const named = isEdit || rand.below(4) === 0 ? [] : forms.filter(({ name }) => _NEAR[kind].test(name))
+        const [heavy, node, isWild] = [named.length > 0 ? named : _weighed(forms), rand.below(count + 1) - 1, rand.below(_WILD) === 0 && isEdit && !walked]
         for (let left = _TRIES; left > 0; left--) {
-                const form = rand.pick(heavy)
+                const form = walked ?? rand.pick(heavy)
                 const [dice, words] = [Array.from({ length: _DICE }, () => rand.below(1000) / 1000), Array.from({ length: 4 }, rand.word)]
                 const made: any = (isWild ? null : drawnOf(form.name, facts, dice, words)) ?? drawn(form, facts, rand, isWild)
                 if (made) return [_move(kind, node, form.name, isWild ? made : bentOf(form.name, made, facts.tree, dice))]
         }
-        return [_move('flush')]
+        const ready = walked && !isReady ? forms.find((it) => it.name === 'add_row') : undefined
+        const row = ready && drawn(ready, facts, rand)
+        return [row ? _move('ready', 0, ready.name, row) : _move('flush')]
 }

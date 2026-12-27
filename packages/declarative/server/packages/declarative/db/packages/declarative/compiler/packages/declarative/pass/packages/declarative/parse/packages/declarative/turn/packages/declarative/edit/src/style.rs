@@ -1,6 +1,7 @@
+use crate::upsert;
 use ai_ax_server_db_compiler_pass_parse_share::{
         Json, META, MUTE, STYLE, STYLES, Scope, bad, cols, count, delete, is, need, node, page, pick, seen, select,
-        texts, typed, update, upsert, val,
+        texts, typed, update, val,
 };
 use ai_ax_server_db_compiler_pass_parse_turn_edit_image::{ORDER, col_put, log, spot};
 use alloc::format;
@@ -113,8 +114,7 @@ fn _kept(key: String, value: &Json) -> Result<Json, String> {
         if key.is_empty() {
                 return bad("meta.key");
         }
-        let is_cut = *value == Json::Null;
-        Ok(if is_cut {
+        Ok(if *value == Json::Null {
                 delete(META, [is("key", key)])
         } else {
                 upsert(META, ["key"], [key.into(), value.clone()].into())

@@ -14,7 +14,7 @@ use ai_ax_client_share_patch::{Json, kept};
 use ai_ax_share_engine_port::{TRACKS, flow};
 use alloc::vec::Vec;
 
-const _READS: [(&str, &[&str]); 11] = [
+const _READS: [(&str, &[&str]); 12] = [
         ("boot", &[]),
         ("lens", &[]),
         ("select", &[]),
@@ -24,6 +24,7 @@ const _READS: [(&str, &[&str]); 11] = [
         ("drop", &["slide"]),
         ("stretch", &[]),
         ("stretched", &["slide"]),
+        ("cancel", &[]),
         ("landed", &[]),
         ("paste", &["slide"]),
 ];

@@ -1,5 +1,5 @@
 use crate::list::{Edge, edge_of, free_of, list_spot, rect, told, wrap};
-use crate::unit::{Rect, Unit, floor, num};
+use crate::unit::{Rect, Unit, num};
 use ai_ax_client_share_patch::Json;
 use ai_ax_share_engine_port::{TRACKS, compress};
 use alloc::vec::Vec;
@@ -63,26 +63,29 @@ fn _line(row: &[&Json], slot: usize, gap: f64) -> Option<Rect> {
         Some(Rect { left: mid - _THICK / 2.0, top, width: _THICK, height })
 }
 
-fn _place(root: &Json, unit: &Unit, x: f64, width: f64) -> Json {
+fn _place(scene: &Json, unit: &Unit, x: f64) -> Json {
+        let (root, own, home) = (scene.part("root"), Rect::of(scene.part("box")), Rect::of(scene.part("home")));
         let kids: Vec<Json> = root.part("kids").list().iter().map(|it| _lane(it, unit)).collect();
         let mut row: Vec<&Json> = kids.iter().collect();
         row.sort_by(|a, b| num(a, "start").total_cmp(&num(b, "start")));
         let slot = row.iter().filter(|it| rect(it).left + rect(it).width / 2.0 < x).count();
         let sum = |list: &[&Json]| list.iter().map(|it| _span(it)).sum::<f64>();
         let (before, after) = (sum(&row[..slot]), sum(&row[slot..]));
-        let span = unit.span_of(width);
+        let span = unit.span_of(own.width);
         let is_tight = before + after + span > TRACKS;
-        let wanted = unit.col_at(x) - floor(span / 2.0);
-        let start = if is_tight { 0.0 } else { wanted.min(TRACKS - after - span).max(before) };
+        let start = if is_tight { 0.0 } else { unit.line_at(own.left).min(TRACKS - after - span).max(before) };
         let pushed = || ((start, span), _pushed(&row, slot, start, span));
         let ((start, span), puts) = if is_tight { _packed(&row, slot, span) } else { pushed() };
         let hint = |at: (f64, f64)| Json::map([("start", at.0.into()), ("span", at.1.into())]);
         let others: Vec<Json> = puts.iter().map(|it| hint(it.now).with("id", it.id.clone())).collect();
         let moved = puts.iter().filter(|it| it.was != it.now).map(|it| hint(it.now).with("isPush", true));
         let hints: Vec<Json> = [hint((start, span))].into_iter().chain(moved).collect();
+        let was = (scene.str("own") == root.str("key")).then(|| (unit.line_at(home.left), unit.span_of(home.width)));
+        let is_same = hints.len() == 1 && was == Some((start, span));
         let line = if hints.len() > 1 { _line(&row, slot, unit.gap) } else { None };
         let kind = [("kind", "place".into()), ("container", root.part("key").clone()), ("others", others.into())];
-        told(Json::map(kind).with("start", start).with("span", span), line).with("hints", hints)
+        let spot = if is_same { Json::Null } else { Json::map(kind).with("start", start).with("span", span) };
+        told(spot, line).with("hints", hints)
 }
 
 fn _near(nest: &Json, y: f64) -> Option<&Json> {
@@ -111,6 +114,5 @@ fn _over(scene: &Json, (x, y): (f64, f64)) -> Option<Json> {
 }
 
 pub(crate) fn grid_spot(scene: &Json, unit: &Unit, (x, y): (f64, f64)) -> Json {
-        let width = num(scene.part("box"), "width");
-        _over(scene, (x, y)).unwrap_or_else(|| _place(scene.part("root"), unit, x, width))
+        _over(scene, (x, y)).unwrap_or_else(|| _place(scene, unit, x))
 }

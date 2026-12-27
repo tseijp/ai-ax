@@ -11,7 +11,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 fn _given(list: &Json, id: &str, key: &str) -> Option<f64> {
-        let found = list.list().iter().find(|it| it.str("id") == id);
+        let found = list.list().iter().find(|it| it.str("id").rsplit(':').next() == Some(id));
         found.and_then(|it| it.part(key).num()).filter(|it| it.is_finite())
 }
 
@@ -21,7 +21,7 @@ pub(crate) fn place(draft: &mut Draft, op: &Json) -> Result<Json, String> {
         let (id, into) = (it.item.str("id"), op.str("container"));
         let to = if into.is_empty() { it.sid } else { parts(into)[0] };
         draft.get(&section_path(page, to)).ok_or_else(|| format!("not found: {into}"))?;
-        let is_own = it.sid == to && it.kid.is_empty();
+        let (is_own, was) = (it.sid == to && it.kid.is_empty(), draft.items(page, to));
         lifted(draft, page, &it, it.sid != to);
         let rest = draft.items(page, to);
         let base: Places = if is_own { it.places.clone() } else { placed(&rest) };
@@ -56,7 +56,12 @@ pub(crate) fn place(draft: &mut Draft, op: &Json) -> Result<Json, String> {
                 let made = span.map_or(Json::clone(kid), |it| Json::clone(kid).with("span", it));
                 draft.put(kid_path(page, to, id, kid.str("id")), made);
         }
+        tidied(draft, page, &it, it.sid, true);
         squeezed(draft, page, to, own.map_or("", |_| id));
-        tidied(draft, page, &it, to, true);
+        tidied(draft, page, &it, to, false);
+        let is_bare = ["height", "span", "start"].iter().all(|key| number(key).is_none());
+        if is_own && is_bare && placed(&draft.items(page, to)) == it.places {
+                numbered(draft, was, &item_path(page, to, ""));
+        }
         Ok(told(format!("{to}:{id}"), to))
 }

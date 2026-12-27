@@ -1,4 +1,4 @@
-const _TABLES = `select m."name", i."name" from "sqlite_master" m, pragma_table_info(m."name") i where m."type" = 'table' and substr(m."name", 1, 1) <> '_' and m."name" not like 'sqlite!_%' escape '!' order by m."name", i."cid"`
+const _TABLES = `select m."name", i."name" from "sqlite_master" m, pragma_table_info(m."name") i left join "_style" o on o."page" = m."name" and o."row" = 0 and o."col" = i."name" and o."name" = 'order' where m."type" = 'table' and substr(m."name", 1, 1) <> '_' and m."name" not like 'sqlite!_%' escape '!' order by m."name", coalesce(cast(o."value" as real), i."cid"), i."cid"`
 
 const _LOOKS = `select "page", "row", "col", "name", "value" from "_style" where "name" <> 'order' union all select "page", "row", "col", "name" || ' ' || "start" || '-' || "stop", "value" from "_mark" order by 1, 2, 3, 4`
 

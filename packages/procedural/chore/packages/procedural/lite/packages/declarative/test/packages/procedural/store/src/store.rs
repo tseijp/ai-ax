@@ -27,11 +27,10 @@ pub struct Store {
         pub gets: usize,
         pub puts: usize,
         pub bytes: usize,
-        pub notes: Option<Vec<Json>>,
         _clock: usize,
 }
 
-pub fn store(is_noted: bool) -> Store {
+pub fn store() -> Store {
         Store {
                 slots: [[None, None], [None, None]],
                 fault: Fault::None,
@@ -41,7 +40,6 @@ pub fn store(is_noted: bool) -> Store {
                 gets: 0,
                 puts: 0,
                 bytes: 0,
-                notes: is_noted.then(Vec::new),
                 _clock: 0,
         }
 }
@@ -79,21 +77,7 @@ impl Store {
                 *slot = Some((next.clone(), body.clone()));
                 if fault == Fault::After { Err("network lost after".into()) } else { Ok(next.into()) }
         }
-        fn _note(&mut self, ask: &Json) -> Json {
-                let is_late = self._clock.is_multiple_of(3);
-                let Some(notes) = &mut self.notes else { return Json::Null };
-                match ask.str("0") {
-                        "jot" => notes.push(ask.part("1").clone()),
-                        "wipe" if !is_late => notes.clear(),
-                        "jots" => return Json::List(notes.clone()),
-                        _ => {}
-                }
-                Json::Null
-        }
         pub fn answer(&mut self, ask: &Json) -> Result<Json, String> {
-                if ["jot", "jots", "wipe"].contains(&ask.str("0")) {
-                        return Ok(self._note(ask));
-                }
                 if ask.get("0").and_then(Json::text) == Some("put") {
                         return self._put(ask);
                 }

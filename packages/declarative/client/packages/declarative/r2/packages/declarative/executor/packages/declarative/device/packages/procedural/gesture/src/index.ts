@@ -54,7 +54,7 @@ const _grab = (el: Element) => {
                 _over.move(g.value[0], g.value[1])
         }
         const finish = () => {
-                const drop = g.memo.isMoved ? _over.read() : null
+                const drop = g.memo.isMoved && !g.isLost ? _over.read() : null
                 _over.end()
                 _ghost.end()
                 _lock(false)

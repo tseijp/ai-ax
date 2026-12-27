@@ -2,7 +2,9 @@
 
 extern crate alloc;
 
-use ai_ax_share_engine_port::{Json, misworn};
+mod entry;
+
+use ai_ax_share_engine_port::Json;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -36,6 +38,8 @@ const _PATCH: Field = ("patch", Map, true);
 
 const _ITEMS: Field = ("items", List, false);
 
+const _KEEP: Field = ("keep", List, false);
+
 const _FORMS: [(&str, &[Field]); 22] = [
         ("page.add", &[_PAGE, ("parent", Text, false), ("patch", Map, false)]),
         ("page.del", &[_PAGE]),
@@ -45,12 +49,12 @@ const _FORMS: [(&str, &[Field]); 22] = [
         ("page.patch", &[_PAGE, _PATCH]),
         ("section.add", &[_PAGE, _AFTER, ("section", Map, false), _ITEMS]),
         ("section.copy", &[_PAGE, _ID]),
-        ("section.del", &[_PAGE, _ID]),
+        ("section.del", &[_PAGE, _ID, _KEEP]),
         ("section.move", &[_PAGE, _ID, _BEFORE]),
         ("section.patch", &[_PAGE, _ID, _PATCH]),
         ("item.add", &[_PAGE, ("item", Map, true), _INTO, ("into", Text, false), ("to", Text, false), _AFTER]),
         ("item.copy", &[_PAGE, _ID]),
-        ("item.del", &[_PAGE, _ID]),
+        ("item.del", &[_PAGE, _ID, _KEEP]),
         ("item.patch", &[_PAGE, _ID, _PATCH, ("was", Map, false)]),
         ("item.move", &[_PAGE, _ID, _INTO, _BEFORE]),
         ("item.wrap", &[_PAGE, _ID, ("target", Key, true), ("side", Side, true)]),
@@ -62,15 +66,6 @@ const _FORMS: [(&str, &[Field]); 22] = [
 ];
 
 const _SPOT: [Field; 3] = [("start", Count, false), ("span", Count, false), ("height", Count, false)];
-
-const _LINKS: [&str; 3] = ["href", "src", "url"];
-
-fn _is_active(link: &Json) -> bool {
-        let text = link.text().unwrap_or("").chars().filter(|it| *it > ' ').take(16).collect::<String>();
-        let text = text.to_ascii_lowercase();
-        let is_script = text.starts_with("javascript:") || text.starts_with("vbscript:");
-        is_script || text.starts_with("data:") && !text.starts_with("data:image/")
-}
 
 fn _is_fit((_, kind, is_must): &Field, value: &Json) -> bool {
         match (kind, value) {
@@ -88,10 +83,8 @@ pub fn check(op: &Json) -> Result<(), String> {
         let kind = op.str("type");
         let form = _FORMS.iter().find(|it| it.0 == kind).ok_or_else(|| format!("unknown op: {kind}"))?;
         let bad = form.1.iter().find(|it| !_is_fit(it, op.part(it.0)));
-        let worn = || ["patch", "item"].iter().find_map(|it| misworn(op.part(it).part("marks")));
-        let link = || _LINKS.iter().find(|it| ["patch", "item"].iter().any(|at| _is_active(op.part(at).part(it))));
-        let refused = || link().map(|it| format!("not a web link: {it} (use http or https)"));
-        bad.map(|it| format!("invalid {kind}.{}", it.0)).or_else(worn).or_else(refused).map_or(Ok(()), Err)
+        let parts = || ["patch", "item", "section"].map(|it| op.part(it)).into_iter().chain([op]);
+        bad.map(|it| format!("invalid {kind}.{}", it.0)).or_else(|| parts().find_map(entry::wrong)).map_or(Ok(()), Err)
 }
 
 pub fn types() -> Vec<Json> {

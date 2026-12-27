@@ -12,11 +12,11 @@ fn _taken(id: &str, kind: &Json, shelf: &Shelf, found: Json) -> Json {
         if is_over { true.into() } else { _first(found) }
 }
 
-fn _synced(shelf: &mut Shelf, found: &Json, quota: &Json) -> Json {
+fn _synced(shelf: &mut Shelf, reply: &Json) -> Json {
+        let [total, found] = [0, 1].map(|at| reply.list().get(at).cloned().unwrap_or_default());
         let used: f64 = found.list().iter().filter_map(|it| Row::Size.of(it).num()).sum();
-        let bare = Json::map([("used", used.into())]);
-        let made = if *quota == Json::Null { bare } else { bare.with("total", quota.clone()) };
-        shelf.mirror(found, true);
+        let made = Json::map([("used", used.into()), ("total", total)]);
+        shelf.mirror(&found, true);
         shelf.set("storage", made.clone());
         made
 }
@@ -37,7 +37,7 @@ pub(crate) fn settle(op: Op, args: Json, shelf: &mut Shelf, reply: Json) -> Json
                 Op::Purge => shelf.purge(&id),
                 Op::Mirror => shelf.mirror(part(0), false),
                 Op::Ready if reply == Json::Null => reply,
-                Op::Sync | Op::Ready => _synced(shelf, &reply, part(0)),
+                Op::Sync | Op::Ready => _synced(shelf, &reply),
                 Op::Find => shelf.find(&id).clone(),
                 Op::Free => shelf.free(text(0), &path(&args, 1)).into(),
                 Op::Past => shelf.past(),

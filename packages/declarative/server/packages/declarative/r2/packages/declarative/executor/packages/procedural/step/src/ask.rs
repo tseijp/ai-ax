@@ -24,7 +24,7 @@ pub(crate) fn ask(op: Op, args: &Json, shelf: &Shelf) -> Option<Json> {
         let id = path(args, 0);
         match op {
                 Op::Ready if shelf.is_listed() => None,
-                Op::Sync | Op::Ready => Some(["list".into(), "".into()].into()),
+                Op::Sync | Op::Ready => Some(["list".into()].into()),
                 Op::Head => _many("head", [id.into()].into()),
                 Op::Taken => _many("head", [[&id, "/"].concat().into(), id.into()].into()),
                 Op::Text => Some(["text".into(), id.into(), part(1)].into()),
@@ -33,7 +33,7 @@ pub(crate) fn ask(op: Op, args: &Json, shelf: &Shelf) -> Option<Json> {
                 Op::Copy => Some(["copy".into(), id.into(), path(args, 1).into()].into()),
                 Op::Move => Some(["move".into(), id.into(), path(args, 1).into()].into()),
                 Op::Drop => _many("drop", [id.into()].into()),
-                Op::Purge => _many("drop", shelf.sites(&id)),
+                Op::Purge => Some(["erase".into(), id.into()].into()),
                 Op::Scan => Some(["scan".into(), part(0), part(1)].into()),
                 Op::Grep => Some(["grep".into(), part(0), part(1), part(2), part(3)].into()),
                 _ => None,

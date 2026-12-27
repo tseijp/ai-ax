@@ -1,5 +1,6 @@
+use crate::{jump, label};
 use ai_ax_server_db_compiler_pass_parse_share::{
-        CHUNK, IMAGE, Json, MUTE, Op, PAGE, PATCH, jump, label, make, need, put, raw, seen, when,
+        CHUNK, IMAGE, Json, MUTE, Op, PAGE, PATCH, make, need, put, raw, seen, when,
 };
 use alloc::vec::Vec;
 
@@ -11,7 +12,7 @@ const _BOOT: [&str; 6] = [
         "pragma temp_store = memory",
         "pragma max_page_count = 8192",
         "pragma foreign_keys = off",
-        "pragma cache_spill = off",
+        "pragma cache_spill = on",
 ];
 
 const _TABLES: [&str; 3] = [
@@ -65,12 +66,7 @@ pub(crate) fn open() -> Vec<Json> {
         out.push(label("first"));
         out.extend(_from([("1", 0), ("2", 1)], ["first image", "first whole"]));
         out.extend([label("diverged"), make(Op::Fail, "store diverged"), label("empty")]);
-        out.extend([
-                make(Op::Load, Json::Null),
-                label("ready"),
-                make(Op::Jots, Json::Null),
-                make(Op::Open, Json::Null),
-        ]);
+        out.extend([make(Op::Load, Json::Null), label("ready"), make(Op::Open, Json::Null)]);
         out.extend(_BOOT.iter().chain(&_TABLES).map(|it| raw(MUTE, *it)));
         out.push(make(Op::Schema, Json::Null));
         out

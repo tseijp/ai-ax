@@ -15,13 +15,17 @@ const _VERSION = '1.0.0'
 
 const _ROOM = 3
 
+const _NAME = 'x-partykit-room'
+
+const _TOLD = ['x-partykit-props', TRUST]
+
 const _textOf = (value: any): string => (typeof value === 'string' ? value : JSON.stringify(value))
 
 export const createRelay = (config: RelayConfig) => {
         const call = async (c: any, room: string, key: string, name: string, input: any) => {
                 const _stub = await getServerByName(env<any>(c)[config.binding ?? BINDING], encodeURIComponent(room))
                 const _res = await _stub.fetch('https://internal/act', { method: 'POST', headers: { [TRUST]: key }, body: JSON.stringify({ name, input }) })
-                return _res.json()
+                return _res.ok ? _res.json() : { ok: false, error: (await _res.text()).split('\n')[0] }
         }
         return {
                 call,
@@ -30,7 +34,10 @@ export const createRelay = (config: RelayConfig) => {
                         const _segs = _url.pathname.split('/')
                         _segs[_ROOM] = encodeURIComponent(room)
                         _url.pathname = _segs.join('/')
-                        return (await routePartykitRequest(new Request(_url, c.req.raw), env(c))) ?? c.text('Not Found', 404)
+                        const _asked = new Request(_url, c.req.raw)
+                        _TOLD.forEach((name) => _asked.headers.delete(name))
+                        _asked.headers.set(_NAME, _segs[_ROOM])
+                        return (await routePartykitRequest(_asked, env(c))) ?? c.text('Not Found', 404)
                 },
                 async mcp(c: any, room: string, key: string, tools: { name: string; description: string; input: any }[]) {
                         const _server = new McpServer({ name: config.name ?? 'aiax', version: config.version ?? _VERSION })

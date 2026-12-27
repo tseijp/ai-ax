@@ -66,9 +66,6 @@ impl<'a> Unit<'a> {
         pub(crate) fn end_at(&self, x: f64) -> f64 {
                 clamp(self._at(x, self.gap), 0.0, self.tracks)
         }
-        pub(crate) fn col_at(&self, x: f64) -> f64 {
-                floor(self._at(x, self.gap / 2.0)).min(self.tracks - 1.0).max(0.0)
-        }
         pub(crate) fn span_of(&self, width: f64) -> f64 {
                 clamp((width + self.gap) / self._step, 1.0, self.tracks)
         }

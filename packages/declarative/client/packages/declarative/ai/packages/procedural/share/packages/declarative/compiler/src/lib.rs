@@ -8,6 +8,7 @@ mod parse;
 mod plan;
 mod turn;
 mod view;
+mod voice;
 
 use ai_ax_client_share_patch::Json;
 

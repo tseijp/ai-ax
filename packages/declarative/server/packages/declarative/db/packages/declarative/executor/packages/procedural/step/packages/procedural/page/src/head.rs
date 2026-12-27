@@ -9,6 +9,8 @@ const _START: usize = HEADER as usize;
 
 const _ROW: usize = 8;
 
+pub(crate) type Parts = Vec<Vec<u8>>;
+
 #[derive(Clone, Default)]
 pub(crate) struct Head {
         pub(crate) kind: u32,
@@ -34,7 +36,7 @@ fn _word(bytes: &[u8], at: usize) -> Option<u32> {
         bytes.get(at * 4..)?.first_chunk::<4>().map(|it| u32::from_be_bytes(*it))
 }
 
-pub(crate) fn words<const N: usize>(bytes: &[u8]) -> Option<[u32; N]> {
+fn _words<const N: usize>(bytes: &[u8]) -> Option<[u32; N]> {
         (bytes.len() >= N * 4).then(|| core::array::from_fn(|at| _word(bytes, at).unwrap_or(0)))
 }
 
@@ -56,7 +58,7 @@ pub(crate) fn part_at(head: &Head, index: usize) -> usize {
         body_at(head) + head.table[..index].iter().map(|it| it.0 as usize).sum::<usize>()
 }
 
-pub(crate) fn build([kind, gen_at, pages]: [u32; 3], base: &str, packed: Vec<Vec<u8>>, tail: &[u8]) -> (Head, Vec<u8>) {
+pub(crate) fn build([kind, gen_at, pages]: [u32; 3], base: &str, packed: Parts, tail: &[u8]) -> (Head, Parts) {
         let own = (!tail.is_empty()).then(|| lz::pack(tail));
         let row = |it: &Vec<u8>| (it.len() as u32, sum(it));
         let (tail, table) = (own.as_ref().map(row), packed.iter().map(row).collect());
@@ -66,11 +68,11 @@ pub(crate) fn build([kind, gen_at, pages]: [u32; 3], base: &str, packed: Vec<Vec
         let count = packed.len() + own.iter().len();
         let words = [_MAGIC, kind, gen_at, pages, count as u32, head.size, head.sum, base.len() as u32];
         let start = [&words.map(u32::to_be_bytes).concat(), base.as_bytes(), &_table(&head)].concat();
-        (head, [start].into_iter().chain(own).chain(packed).collect::<Vec<_>>().concat())
+        (head, [start].into_iter().chain(own).chain(packed).collect())
 }
 
 pub(crate) fn brief(bytes: &[u8]) -> Option<Head> {
-        let [magic, kind, gen_at, pages, _, size, sum, _] = words(bytes)?;
+        let [magic, kind, gen_at, pages, _, size, sum, _] = _words(bytes)?;
         let is_own = magic == _MAGIC && (kind == IMAGE || kind == PATCH);
         is_own.then(|| Head { kind, gen_at, pages, size, sum, ..Head::default() })
 }

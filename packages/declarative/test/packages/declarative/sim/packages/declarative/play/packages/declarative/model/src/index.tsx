@@ -1,4 +1,9 @@
 export { bentOf } from './bend.ts'
+export { namedOf, saidOf } from './name.ts'
+export { rowOf } from './row.ts'
+export { stacked } from './shape.ts'
+export { boxesOf, itemsOf, spotsOf } from './spot.ts'
+export { keptOf, oddOf, openOf, stateOf } from './state.ts'
 
 import { knownOf, plainOf, shapeOf } from './shape.ts'
 import { widthsOf } from './wide.ts'
@@ -85,7 +90,7 @@ const _fullOf = (all: Section[], id: string) => {
 
 const _countOf = (all: Section[], home = '') => all.filter(({ id }) => !home || id === home).flatMap(({ items }) => items.flatMap((it) => [it, ...(it.kids ?? [])])).length
 
-const _ADDS = ['add_item', 'add_field', 'add_block', 'add_section', 'paste_items']
+const _ADDS = ['add_item', 'add_field', 'add_chart', 'add_block', 'add_section', 'paste_items']
 
 export const modelOf = (form: string, input: Record<string, any>, was: Record<string, any>, now: Record<string, any>): [want: Json, found: Json] | null => {
         const [isAdd, page] = [_ADDS.includes(form), input.page ?? was.page]
@@ -98,6 +103,6 @@ export const modelOf = (form: string, input: Record<string, any>, was: Record<st
         const [key, isSelf] = [_partsOf(id), form === 'move_item' && input.before === id]
         const placed = form === 'place_item' ? _partsOf(input.before || input.container || id)[0] : ''
         const loose = input.container || input.before || input.start >= 0 || key[2] ? placed : ''
-        const wide = placed ? widthsOf(old, made, [placed, _lastOf(id)!], _found(old, key), input.span) : [[], []]
+        const wide = placed ? widthsOf(old, made, [placed, _lastOf(id)!], _found(old, key), input) : [[], []]
         return isSelf ? [plainOf(old), plainOf(made)] : [[plainOf(_MODELS[form](old, key, input), loose), wide[0]], [plainOf(made, loose), wide[1]]]
 }

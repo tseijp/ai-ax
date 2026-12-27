@@ -24,10 +24,9 @@ const _bodyOf = (held: Held, bytes: Uint8Array) => {
 
 export const createStore = (now: () => number) => {
         const _held = new Map<string, Held>()
-        let _fault = ''
-        let _puts = 0
+        let [_fault, _left, _calls, _puts] = ['', 1, 0, 0]
         const _met = (kind: string) => {
-                if (_fault !== kind) return
+                if (_fault !== kind || --_left > 0) return
                 _fault = ''
                 throw new Error(`store is down: ${kind}`)
         }
@@ -46,7 +45,7 @@ export const createStore = (now: () => number) => {
                 _met('read')
                 return _held.get(key)
         }
-        const bucket = {
+        const _raw = {
                 put: _put,
                 async get(key: string, { range }: any = {}) {
                         const _kept = _found(key)
@@ -64,15 +63,18 @@ export const createStore = (now: () => number) => {
                         return { objects: _got.map(_headOf), truncated: false, delimitedPrefixes: [] }
                 },
         }
+        // @NOTE call は nth 回目の呼び出しを何もせずに断り、done は済ませてから断る (before、after、read は次の put と読み出しだけ)
+        const bucket = Object.fromEntries(Object.entries(_raw).map(([name, run]: [string, (...args: any[]) => Promise<any>]) => [name, (...args: any[]) => Promise.resolve(void _calls++).then(() => _met('call')).then(() => run(...args)).then((out) => (_met('done'), out))])) as typeof _raw
         return {
                 bucket,
                 texts(files: string[]) {
-                        const _read = ({ key, bytes, meta }: Held) => [key.slice(key.indexOf('/') + 1), [new TextDecoder().decode(bytes), meta.httpMetadata?.contentType ?? '']]
+                        const _read = ({ key, bytes, etag, meta }: Held) => [key.slice(key.indexOf('/') + 1), [new TextDecoder().decode(bytes), meta.httpMetadata?.contentType ?? '', etag, Boolean(meta.customMetadata?.site)]]
                         const _isOwn = (key: string) => !key.endsWith('/') && !key.startsWith('.') && files.includes(key.slice(key.indexOf('/') + 1))
                         return Object.fromEntries([..._held.values()].filter(({ key, bytes }) => _isOwn(key) && !bytes.includes(0)).map(_read))
                 },
                 puts: () => _puts,
                 keys: () => [..._held.keys()].sort(),
-                fail: (kind: string) => void (_fault = kind),
+                calls: () => _calls,
+                fail: (kind: string, nth = 1) => void ([_fault, _left, _calls] = [kind, nth, 0]),
         }
 }

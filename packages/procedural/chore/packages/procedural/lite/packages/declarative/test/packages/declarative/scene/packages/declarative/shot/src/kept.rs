@@ -1,5 +1,5 @@
-use crate::fact::{Facts, copied, renamed, titled};
-use crate::told::{is_mixed, listed};
+use crate::fact::{Facts, blank, copied, renamed};
+use crate::told::{is_headed, is_mixed, listed, titled};
 use crate::whole::{is_aimed, is_cell, is_down, is_in, is_line, is_poured, is_whole, num};
 use ai_ax_share_engine_port::Json;
 use alloc::format;
@@ -61,13 +61,6 @@ fn _is_dressed(facts: &Facts, op: &Json, reply: &[Json]) -> bool {
                 || reply.iter().enumerate().take(_NEAR).all(|it| (0..cols.len()).all(|index| is_same(it, index)))
 }
 
-fn _is_headed(facts: &Facts, op: &Json, col: &str) -> bool {
-        let (page, Json::Map(styles)) = (op.str("page"), op.part("styles")) else { return false };
-        let key = |name: &str| ["style", page, "0", col, name].map(String::from).to_vec();
-        let seen = |name: &str| facts.get(&key(name)).unwrap_or(&Json::Null);
-        is_in(facts, page, 3, col) && styles.iter().all(|it| seen(&it.0) == &it.1)
-}
-
 pub fn is_kept(kind: &str, op: &Json, reply: &Json, [before, after]: [&Facts; 2]) -> bool {
         let [page, col, name] = ["page", "col", "name"].map(|it| op.str(it));
         let (op, row) = (&titled(&listed(op, before)), &num(op.part("row")));
@@ -109,10 +102,17 @@ pub fn is_kept(kind: &str, op: &Json, reply: &Json, [before, after]: [&Facts; 2]
                         let more = copied(after, page, name);
                         !more.is_empty() && more.iter().all(|it| after.get(it.0) == Some(it.1))
                 }
+                "row.copy" => {
+                        let id = num(reply.part("0").part("0"));
+                        let own = before.iter().filter(|it| it.0[0] == "cell" && it.0[1] == page && it.0[2] == *row);
+                        !id.is_empty() && own.clone().all(|it| is_cell(after, [page, &id, &it.0[3]], it.1))
+                }
+                "row.clear" => blank(before, page, 2, row) == *after,
+                "col.clear" => blank(before, page, 3, col) == *after,
                 "row.del" => !is_in(after, page, 2, row),
                 "col.del" => !is_in(after, page, 3, col),
                 "col.add" => is_in(after, page, 3, col),
-                "cols.add" => op.part("col").list().iter().all(|it| _is_headed(after, op, it.text().unwrap_or(""))),
+                "cols.add" => op.part("col").list().iter().all(|it| is_headed(after, op, it.text().unwrap_or(""))),
                 "page.del" => !is_in(after, page, 1, page),
                 "import" => is_in(after, page, 1, page) && is_poured(op, [before, after]),
                 "page.add" => is_in(after, page, 1, page),

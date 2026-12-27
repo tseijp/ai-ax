@@ -4,6 +4,8 @@ import { played, vacuous } from '@ai-ax/chore-docs'
 
 const _FEW = 160
 
+const _TRIES = 20
+
 const _out = (text: string) => void process.stdout.write(`${text}\n`)
 
 const _load = (file: string) => import(pathToFileURL(resolve(file)).href)
@@ -37,10 +39,23 @@ const _docs = async (files: string[]) => {
 
 const _added = (sum: Record<string, number[]>, more: Record<string, number[]>) => Object.keys(more).forEach((name) => (sum[name] = [0, 1].map((at) => (sum[name]?.[at] ?? 0) + more[name][at])))
 
+const _never = (used: Record<string, number[]>, known: Record<string, string>) => Object.keys(used).filter((name) => used[name][0] === 0 && used[name][1] >= _TRIES && !Object.hasOwn(known, name.split('.')[0]))
+
+const _bare = (forms: any[] = [], fields: Record<string, number[]>) => {
+        const all = forms.flatMap((form) => Object.keys(form.fields).map((it) => `${form.name}.${it}`))
+        const rest = all.filter((name) => !fields[name]?.[0])
+        return `fields ${all.length - rest.length}/${all.length} never accepted: ${rest.join(' ') || 'none'}`
+}
+
+const _paired = (pairs: Record<string, number[]>) => {
+        const [all, names] = [Object.keys(pairs), new Set(Object.keys(pairs).flatMap((it) => it.split(' ')))]
+        return `pairs ${all.length}/${names.size ** 2}`
+}
+
 const _seeds = async (file: string, range: string, turns: number) => {
         const [from, to = from] = range.split('-').map(Number)
-        const { sim } = await _load(file)
-        const sum = { axes: {}, used: {} }
+        const { sim, world } = await _load(file)
+        const sum = { axes: {}, used: {}, fields: {}, pairs: {} }
         const began = process.uptime()
         let [bad, steps] = [0, 0]
         for (let seed = from; seed <= to; seed++) {
@@ -49,12 +64,16 @@ const _seeds = async (file: string, range: string, turns: number) => {
                 _shown(`seed ${seed} ${use}/${event}/${text}`, report)
                 _added(sum.axes, report.axes)
                 _added(sum.used, report.used)
+                _added(sum.fields, report.fields ?? {})
+                _added(sum.pairs, report.pairs ?? {})
                 steps += report.steps
                 bad += Number(_unknown(report).length > 0)
         }
         _out(`--- seeds ${to - from + 1} ng ${bad} steps ${steps} ${Math.round(process.uptime() - began)}s`)
-        _out(`judged [yes/no] ${_counts(sum.axes)}\nused [ok/refused] ${_counts(sum.used)}\nvacuous ${vacuous(sum).join(' ') || 'none'}`)
-        _ended(bad)
+        _out(`judged [yes/no] ${_counts(sum.axes)}\nused [ok/refused] ${_counts(sum.used)}\nvacuous ${vacuous(sum).join(' ') || 'none'}\n${_bare(sim({ title: 'forms' }).forms, sum.fields)} ${_paired(sum.pairs)}`)
+        const never = _never({ ...sum.used, ...sum.fields }, world?.layer().world.known ?? {})
+        if (never.length > 0) _out(`NG never accepted: ${never.join(' ')}`)
+        _ended(bad + never.length)
 }
 
 const _stuck = () => {

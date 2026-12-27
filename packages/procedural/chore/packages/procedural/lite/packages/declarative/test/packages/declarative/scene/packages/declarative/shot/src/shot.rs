@@ -6,8 +6,9 @@ use alloc::vec::Vec;
 
 const _PAGES: &str = r#"select m."name", i."name" from "sqlite_master" m, pragma_table_info(m."name") i where m."type" = 'table' and m."name" not like 'sqlite!_%' escape '!' and substr(m."name", 1, 1) <> '_' order by m."rowid", i."cid""#;
 
-const _MORE: [(&str, &str); 3] = [
+const _MORE: [(&str, &str); 4] = [
         ("style", r#"select "page", "row", "col", "name", "value" from "_style" where "name" <> 'order'"#),
+        ("order", r#"select "page", "row", "col", "value" from "_style" where "name" = 'order' and "row" = 0"#),
         ("mark", r#"select "page", "row", "col", "start", "stop", "name", "value" from "_mark""#),
         ("meta", r#"select "key", "value" from "_meta""#),
 ];
@@ -76,6 +77,38 @@ fn _rows(page: &mut Page, rows: &Json, facts: &mut Facts) {
         page.rows = rows.list().iter().filter_map(|it| it.part("0").num()).map(|it| it as u32).collect();
 }
 
+fn _lined(page: &Page, facts: &mut Facts) {
+        let key = |col: &str| ["order", &page.name, "0", col].map(String::from).to_vec();
+        let rank = |it: Json| it.text().and_then(|it| it.parse().ok()).or(it.num());
+        let seat = |at: usize, held: Option<Json>| held.and_then(rank).unwrap_or(at as f64 + 1.0);
+        let places = page.cols.iter().enumerate();
+        let mut seats: Vec<(f64, &String)> = places.map(|(at, col)| (seat(at, facts.remove(&key(col))), col)).collect();
+        seats.sort_by(|left, right| left.0.total_cmp(&right.0));
+        facts.insert(key(""), seats.into_iter().map(|it| Json::word(it.1)).collect::<Vec<Json>>().into());
+}
+
+pub fn lined(kind: &str, op: &Json, [from, to]: [&Facts; 2]) -> Option<bool> {
+        let is = |it: &String, name: &str| it.eq_ignore_ascii_case(name);
+        let held = |facts: &Facts| {
+                let found = facts.iter().find(|it| it.0[0] == "order" && is(&it.0[1], op.str("page")))?;
+                Some(found.1.list().iter().filter_map(Json::text).map(String::from).collect::<Vec<String>>())
+        };
+        let ([before, name], mut want, now) = (["before", "name"].map(|it| op.str(it)), held(from)?, held(to)?);
+        for col in [op.part("col")].into_iter().chain(op.part("col").list()).filter_map(Json::text) {
+                let at = want.iter().position(|it| is(it, before)).unwrap_or(want.len());
+                match kind {
+                        "col.add" | "cols.add" => want.insert(at, col.into()),
+                        "col.del" | "cols.del" => want.retain(|it| !is(it, col)),
+                        "col.name" => want.iter_mut().filter(|it| is(it, col)).for_each(|it| *it = name.into()),
+                        _ => {}
+                }
+        }
+        let kept = |list: &[String], other: &[String]| -> Vec<String> {
+                list.iter().filter(|it| other.contains(it)).cloned().collect()
+        };
+        Some(if kind.starts_with("col") { now == want } else { kept(&now, &want) == kept(&want, &now) })
+}
+
 pub fn shot(mut pages: Vec<Page>, found: &[Json]) -> Shot {
         let mut facts = Facts::new();
         let (rows, more) = found.split_at(pages.len());
@@ -87,5 +120,7 @@ pub fn shot(mut pages: Vec<Page>, found: &[Json]) -> Shot {
                         facts.insert(key, value.clone());
                 }
         }
+        pages.iter().for_each(|it| _lined(it, &mut facts));
+        facts.retain(|key, _| key[0] != "order" || key[3].is_empty());
         Shot { pages, facts }
 }

@@ -33,7 +33,8 @@ pub fn side(it: &Json) -> Json {
 }
 
 pub fn mixed([base, mine, next]: [&Json; 3]) -> Json {
-        let is_blank = next.str("text").is_empty() && base.str("text").trim().is_empty();
+        let [was, own, late] = [base, mine, next].map(|it| it.str("text"));
+        let is_blank = late.is_empty() && was.trim().is_empty() && own != was;
         let made = picked([base, mine, next]).unwrap_or_else(|| merged(if is_blank { next } else { base }, mine, next));
         let text = filled(made.part("text"));
         [text.clone(), _marks(&made, &text)].into()

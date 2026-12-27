@@ -7,7 +7,6 @@ const _WORD: usize = 32;
 
 #[derive(Clone, Copy)]
 pub(crate) enum Field {
-        Raw,
         Text,
         Body,
         Word,
@@ -50,7 +49,6 @@ impl Field {
         pub(crate) fn read(self, value: &Json) -> Option<Json> {
                 let text = value.text().unwrap_or("");
                 match self {
-                        Field::Raw => Some(value.clone()),
                         Field::Text => Some(Json::word(text)),
                         Field::Body => Some(value.text().map_or(Json::Null, Json::word)),
                         Field::Word => _word(text),

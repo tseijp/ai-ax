@@ -25,6 +25,10 @@ const _TEXTS = /\.(rs|tsx?|toml|json)$/
 
 const _SKIPPED = /^(\.|node_modules$|target$|dist$|projects$)/
 
+const _APPS = ['src', 'projects']
+
+const _TYPED = /\.tsx?$/
+
 const _textOf = (file: string) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
 
 const _walk = (root: string, at: string): [string, string][] =>
@@ -39,6 +43,7 @@ export const gate = (root: string, scope: string, main: string): Judged => {
         const inner = Object.entries<string[]>(paths).map(([name, [path]]) => [name, join(baseUrl ?? '.', path)])
         const own = _textOf(join(root, 'Cargo.toml'))
         const files = _walk(root, 'packages')
-        const [parts, errors, made] = createEngine(core).ask(0, { scope, main, types, paths: inner, base: baseUrl ?? null, own, files })
+        const apps = _APPS.filter((at) => existsSync(join(root, at))).flatMap((at) => _walk(root, at)).filter(([path]) => _TYPED.test(path))
+        const [parts, errors, made] = createEngine(core).ask(0, { scope, main, types, paths: inner, base: baseUrl ?? null, own, files, apps })
         return { parts, errors, own: made }
 }

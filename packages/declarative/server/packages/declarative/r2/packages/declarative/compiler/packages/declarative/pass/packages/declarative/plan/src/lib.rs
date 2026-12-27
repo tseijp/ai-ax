@@ -5,6 +5,7 @@ extern crate alloc;
 mod file;
 mod item;
 mod past;
+mod scan;
 mod shift;
 mod text;
 
@@ -14,13 +15,13 @@ use item::Items;
 
 fn _items(given: &Json) -> Items {
         match given.str("type") {
-                "sync" => file::sync(given),
+                "sync" => file::sync(),
                 "mirror" => file::mirror(given),
                 "create" => file::create(given),
-                "empty" => file::empty(given),
+                "empty" => file::empty(),
                 "pin" => file::pin(given),
-                "undo" => file::replay(given, "undo", "redo"),
-                "redo" => file::replay(given, "redo", "undo"),
+                "undo" => file::replay("undo", "redo"),
+                "redo" => file::replay("redo", "undo"),
                 "move" => shift::moved(given),
                 "rename" => shift::renamed(given),
                 "remove" => shift::removed(given),
@@ -30,8 +31,8 @@ fn _items(given: &Json) -> Items {
                 "read" => text::read(given),
                 "write" => text::write(given),
                 "edit" => text::edit(given),
-                "glob" => text::glob(given),
-                _ => text::grep(given),
+                "glob" => scan::glob(given),
+                _ => scan::grep(given),
         }
 }
 

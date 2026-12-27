@@ -9,12 +9,20 @@ mod save;
 mod span;
 mod window;
 
-use ai_ax_server_db_compiler_pass_parse_share::{Json, Scope};
+use ai_ax_server_db_compiler_pass_parse_share::{Json, MUTE, Scope, node};
 use alloc::string::String;
 use alloc::vec::Vec;
 
 pub use span::spots;
 pub use window::track;
+
+pub(crate) fn jump(to: &'static str) -> Json {
+        node("jump", MUTE, [to.into()])
+}
+
+pub(crate) fn label(name: &'static str) -> Json {
+        node("label", MUTE, [name.into()])
+}
 
 pub fn look(op: &Json, scope: &Scope) -> Option<Result<Vec<Json>, String>> {
         Some(match op.str("type") {

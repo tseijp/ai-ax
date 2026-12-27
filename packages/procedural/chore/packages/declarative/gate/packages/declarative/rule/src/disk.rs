@@ -1,4 +1,4 @@
-use ai_ax_chore_gate_rule_judge::errors;
+use ai_ax_chore_gate_rule_judge::{errors, served};
 use ai_ax_chore_gate_rule_share::{Part, Root, Tree, wasm_of};
 use ai_ax_chore_gate_rule_write::{files, members};
 use std::fs;
@@ -9,6 +9,8 @@ const _SKIPPED: [&str; 4] = ["node_modules", "target", "dist", "projects"];
 const _KEPT: [&str; 5] = [".rs", ".ts", ".tsx", ".toml", ".json"];
 
 const _HAND: [&str; 2] = ["ai-ax", "package.json"];
+
+const _APPS: [&str; 2] = ["src", "projects"];
 
 fn _walk(root: &Path, at: &str, out: &mut Vec<(String, String)>) {
         let found = fs::read_dir(root.join(at)).into_iter().flatten().flatten();
@@ -45,8 +47,10 @@ pub fn places(root: &Path) -> Vec<PathBuf> {
 }
 
 pub fn check(root: &Path) -> Vec<String> {
-        let tree = read(root);
+        let (tree, mut apps) = (read(root), vec![]);
         let mut out = errors(&tree);
+        _APPS.iter().for_each(|at| _walk(root, at, &mut apps));
+        out.extend(served(&tree, &apps));
         for it in &tree.parts {
                 let stale = files(&tree, it)
                         .into_iter()

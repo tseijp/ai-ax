@@ -13,9 +13,6 @@ fn _name(op: Op) -> Option<&'static str> {
                 Op::Open => Some("open"),
                 Op::Get => Some("get"),
                 Op::Put => Some("put"),
-                Op::Jot => Some("jot"),
-                Op::Jots => Some("jots"),
-                Op::Wipe => Some("wipe"),
                 _ => None,
         }
 }
@@ -25,15 +22,12 @@ pub(crate) fn ask(it: &mut Machine, code: &mut Code) -> Option<Json> {
                 return Some(core::mem::take(&mut code.args));
         }
         let mut out = Vec::from([_name(code.op)?.into()]);
-        if code.op == Op::Jot {
-                return it.pages.jot().map(|it| ["jot".into(), Json::Bytes(it)].into());
-        }
         let args = core::mem::take(&mut code.args);
         if code.op == Op::Get {
                 code.args = args.clone();
         }
         out.extend(args.items());
-        out.extend((code.op == Op::Put).then(|| Json::Bytes(it.pages.object())));
+        out.extend((code.op == Op::Put).then(|| it.pages.sizes()));
         Some(Json::List(out))
 }
 
@@ -49,10 +43,8 @@ impl Machine {
                 }
         }
         fn _landed(&mut self, code: &Code, value: Json) -> Json {
-                if code.op == Op::Jots {
-                        let is_whole = self.pages.replay(&value);
+                if code.op == Op::Open {
                         self.tree.undos.load(&self.pages.tail());
-                        return is_whole.into();
                 }
                 let [store, slot, from, _] = code.args.list() else { return value };
                 if code.op != Op::Get {

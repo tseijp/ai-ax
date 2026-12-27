@@ -1,10 +1,11 @@
-use crate::draft::{Draft, List};
+use crate::draft::{Draft, List, bare};
 use crate::path::{item_path, kid_path, section_path};
 use crate::table::tabled;
 use ai_ax_share_engine_port::Json;
 use alloc::format;
 use alloc::rc::Rc;
 use alloc::string::String;
+use alloc::vec::Vec;
 
 pub fn merged(found: &Json, patch: &Json) -> Json {
         let Json::Map(parts) = patch else { return found.clone() };
@@ -48,6 +49,24 @@ pub fn numbered(draft: &mut Draft, list: List, head: &str) {
         }
 }
 
+pub fn seated(draft: &mut Draft, page: &str, sid: &str, item: &Json, pos: usize) -> String {
+        let id = draft.next_id(page, "e");
+        draft.put(item_path(page, sid, &id), bare(item, &["items"]).with("id", id.clone()).with("pos", pos as f64));
+        for (at, kid) in item.part("items").list().iter().enumerate() {
+                let own = draft.next_id(page, "e");
+                draft.put(kid_path(page, sid, &id, &own), kid.clone().with("id", own.clone()).with("pos", at as f64));
+        }
+        id
+}
+
+pub fn moved(draft: &mut Draft, page: &str, id: &str, next: &str) {
+        let (mine, rest): (List, List) = draft.sections(page).into_iter().partition(|it| it.str("id") == id);
+        let at = slot_of(&rest, next, false);
+        if next != id {
+                numbered(draft, [&rest[..at], &mine, &rest[at..]].concat(), &section_path(page, ""));
+        }
+}
+
 pub fn opened(draft: &mut Draft, page: &str, at: usize, given: &Json) -> String {
         let sid = draft.next_id(page, "s");
         let style = Json::map([("style", "1".into())]);
@@ -59,12 +78,6 @@ pub fn opened(draft: &mut Draft, page: &str, at: usize, given: &Json) -> String 
 
 pub fn cloned(draft: &mut Draft, page: &str, [sid, id]: [&str; 2], to: &str, pos: usize) -> Option<String> {
         let item = Json::clone(draft.get(&item_path(page, sid, id))?);
-        let (kids, next) = (draft.kids(page, sid, id), draft.next_id(page, "e"));
-        draft.put(item_path(page, to, &next), item.with("id", next.clone()).with("pos", pos as f64));
-        for (at, kid) in kids.into_iter().enumerate() {
-                let own = draft.next_id(page, "e");
-                let made = Rc::unwrap_or_clone(kid).with("id", own.clone()).with("pos", at as f64);
-                draft.put(kid_path(page, to, &next, &own), made);
-        }
-        Some(next)
+        let kids: Vec<Json> = draft.kids(page, sid, id).into_iter().map(Rc::unwrap_or_clone).collect();
+        Some(seated(draft, page, to, &item.with("items", kids), pos))
 }

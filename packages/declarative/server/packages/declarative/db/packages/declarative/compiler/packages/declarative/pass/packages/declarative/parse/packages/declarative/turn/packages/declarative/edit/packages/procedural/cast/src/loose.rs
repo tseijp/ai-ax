@@ -46,6 +46,9 @@ fn _split(text: &str) -> Json {
 }
 
 pub fn picks(kind: &Json, value: &Json, now: &Json) -> Json {
+        if value.text().is_some_and(|it| it.contains('\0')) {
+                return picks(kind, &value.text().unwrap_or("").replace('\0', "").into(), now);
+        }
         let (kind, text) = (kind.text().unwrap_or(""), value.text().unwrap_or(""));
         if kind == "number" && !text.is_ascii() {
                 return _thin(text).unwrap_or_else(|| filled(value));
@@ -59,5 +62,9 @@ pub fn picks(kind: &Json, value: &Json, now: &Json) -> Json {
                 return filled(value);
         }
         let tight = _tight(text);
-        if items(&tight).is_some() { tight.into() } else { _split(text) }
+        match items(&tight) {
+                Some(list) if list.is_empty() => Json::Null,
+                Some(_) => tight.into(),
+                None => _split(text),
+        }
 }

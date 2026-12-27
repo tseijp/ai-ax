@@ -1,7 +1,7 @@
-use crate::add::{based, fields};
-use crate::cell::written;
+use crate::add::based;
+use crate::line::{fields, written};
 use crate::name::{to_more, to_name, to_unique};
-use crate::span::{aim, filled};
+use crate::span::{aim, filled, is_past};
 use ai_ax_client_db_share_compiler_share::{Json, Snap, WAIT, one, said, shut, state, to_grid, told};
 use alloc::vec::Vec;
 
@@ -51,8 +51,8 @@ fn _looks(event: &Json, [head, wide, size]: [usize; 3]) -> Json {
 
 pub(crate) fn paste(event: &Json, snap: &Snap) -> Vec<Json> {
         let ((place, index), mut grid, range) = (aim(snap), to_grid(event.str("text")), snap.range());
-        let (is_head, first) = (place == -1.0 && index >= 0.0, if snap.is_flat() { 1.0 } else { 0.0 });
-        if let Some([(from, left), (to, right)]) = range.filter(|_| grid.len() == 1) {
+        let is_head = place == -1.0 && index >= 0.0;
+        if let Some([(from, left), (to, right)]) = range.filter(|it| grid.len() == 1 && !is_past(it[0].0, snap)) {
                 let wide = grid[0].len();
                 let line = _spread(grid.remove(0), (right - left) as usize + 1);
                 let looks = _looks(event, [0, wide, line.len()]);
@@ -74,7 +74,7 @@ pub(crate) fn paste(event: &Json, snap: &Snap) -> Vec<Json> {
         let mut cols = _cols(event, snap, (index, wide));
         let [id, page] = ["id", "page"].map(|it| (it, snap.facts.part(it).clone()));
         let names = if is_head { _named(&mut cols, &grid.remove(0), snap) } else { Json::Null };
-        let from = if is_head { first } else { place };
+        let from = if is_head { snap.low() } else { place };
         let known = snap.slot_at(from).and_then(|it| snap.row(it)).cloned();
         let rows = grid.into_iter().map(Json::from).collect::<Vec<Json>>();
         let view = snap.view_at(from.into(), 0.0);

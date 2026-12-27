@@ -1,15 +1,22 @@
 import { install, keep } from '@ai-ax/test-node'
-import { test } from '@ai-ax/test-sim'
+import { FAR } from '@ai-ax/test-sim'
 import { createClient } from './client.ts'
 import { formsOf } from './form.ts'
 import { createRoom } from './room.ts'
+import { test } from './world.ts'
 import type { Given } from './types.ts'
 
 const _SERVER = 'server1'
 
 const _CLIENT = 'client1'
 
+const _SELF = 'self'
+
+const _ROOTS = 8
+
 const _DAY = 86400000
+
+const _NEXT = ['u2/far', `u2/.ax/${FAR}/0`, `.pub/${FAR}/home`, `.pub/${FAR}/form`]
 
 const _TODAY = Date.now()
 
@@ -30,11 +37,12 @@ const _read = (out: any) => (typeof out === 'string' ? JSON.parse(out) : out)
 
 export const service = (given: Given) => {
         const world = test(given.world, formsOf(given.ai))
-        const sim = (options: { title?: string } = {}) => {
+        const sim = ({ seed = 0, ...options }: { title?: string; seed?: number } = {}) => {
+                const _name = seed % _ROOTS === _ROOTS - 1 ? given.room?.split('.')[0] : given.room
                 const _nodes = new Map<string, any>()
                 const _kitOf = (name: string) => ({ name, bucket: _t.bucket('r2'), now: _t.now, hash: _t.hash, pause: _t.pause })
                 const _BOOT: Record<string, (id: string, name: string) => Promise<any>> = {
-                        server: (id) => _room.boot(id).then(() => _room),
+                        server: (id) => _file.then(() => _room.boot(id)).then(() => _room),
                         client: (id, name) => createClient(given, _kitOf(name), _room, (job) => _t.within(id, job)),
                 }
                 const _VERBS: Record<string, (node: any, payload: any) => Promise<any>> = {
@@ -43,15 +51,24 @@ export const service = (given: Given) => {
                         verify: (node) => node.verify(),
                         part: (node) => node.kill(),
                         join: (node) => node.join(),
+                        nap: (node, times) => node.nap(times),
                         save: () => _room.save(_t.fire),
                 }
+                const _guest = (said: any) => {
+                        const _sheet = given.guest?.(_t.bucket('r2'))
+                        return said ? _sheet?.send(new Response(JSON.stringify(said)).body) : _sheet?.read().then((found) => found?.shown ?? null)
+                }
                 const _send = async ([verb, id, kind, ...rest]: any[]) => {
+                        if (verb === 'guest') return _guest(id)
                         if (verb === 'boot') return void _nodes.set(id, await _BOOT[kind](id, rest[0]))
                         if (verb === 'kill') return _nodes.get(id)?.kill()
                         return _nodes.has(id) ? _VERBS[kind](_nodes.get(id), rest[0]) : Promise.reject(new Error('not booted'))
                 }
                 const _t = world.start({ send: _send, ...options })
-                const _room = createRoom(given, _kitOf(_SERVER), _t.within)
+                const _room = createRoom({ ...given, room: _name }, _kitOf(_SERVER), _t.within)
+                const [_sub, _site] = (_name ?? '').split('.')
+                const _near = Promise.all(_NEXT.map((key) => _t.bucket('r2').put(key, 'u2', { customMetadata: { kind: _SELF, site: FAR } })))
+                const _file = _near.then(() => _site && _t.bucket('r2').put(`${_sub}/${_SELF}`, '', { customMetadata: { kind: _SELF, site: _site } }))
                 install()
                 _t.tame()
                 return _t

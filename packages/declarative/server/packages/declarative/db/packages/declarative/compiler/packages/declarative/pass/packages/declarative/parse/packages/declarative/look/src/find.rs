@@ -1,4 +1,4 @@
-use ai_ax_server_db_compiler_pass_parse_share::{Json, Scope, cols, free, is, need, page, pick, say, select};
+use ai_ax_server_db_compiler_pass_parse_share::{Json, Scope, cols, is, need, page, pick, say, select, spare};
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -14,7 +14,7 @@ pub(crate) fn find(op: &Json, scope: &Scope) -> Result<Vec<Json>, String> {
                 return _any(op, scope);
         }
         if op.part("free").is_true() {
-                return free(scope, op.str("page")).map(|it| [say(Json::word(&it))].into());
+                return Ok([say(Json::word(&spare(scope, op.str("page"), "")))].into());
         }
         let page = page(scope, op.str("page"))?;
         let on = Json::word(&page.name);

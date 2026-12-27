@@ -1,6 +1,4 @@
-use crate::field::Field::{
-        self, Body, Dir, File, Flag, Fresh, Glob, Mime, Name, Path, Raw, Size, Stack, Text, Word, Words,
-};
+use crate::field::Field::{self, Body, Dir, File, Flag, Fresh, Glob, Mime, Name, Path, Size, Stack, Text, Word, Words};
 use ai_ax_server_r2_share::{Json, MAX_HITS, MAX_READ, MAX_SCAN, MAX_WRITE};
 use alloc::format;
 use alloc::vec::Vec;
@@ -37,13 +35,12 @@ const _PATTERN: Row = _own("pattern", Text);
 
 const _HITS: Row = _own("hits", Size(MAX_HITS));
 
-const _MADE: [Row; 5] =
-        [_own("kind", Word), _own("parent", Dir), _own("blank", Name), _own("sites", Words), _own("seed", Text)];
+const _MADE: [Row; 4] = [_own("kind", Word), _own("parent", Dir), _own("blank", Name), _own("sites", Words)];
 
 const _FORMS: [(&str, &[Row]); 18] = [
-        ("sync", &[_own("quota", Raw)]),
+        ("sync", &[]),
         ("mirror", &[_own("path", Dir)]),
-        ("create", &[_MADE[0], _NAME, _MADE[1], _MADE[2], _MADE[3], _MADE[4], _GROUP, _INTO, _FRESH]),
+        ("create", &[_MADE[0], _NAME, _MADE[1], _MADE[2], _MADE[3], _GROUP, _INTO, _FRESH]),
         ("move", &[_ID, _own("dir", Dir), _INTO, _FRESH]),
         ("rename", &[_ID, _NAME, _INTO, _FRESH]),
         ("remove", &[_ID, _INTO, _FRESH]),

@@ -67,11 +67,6 @@ pub fn insert(to: impl Into<Json>, cols: Json, rows: impl Into<Json>) -> Json {
         node("insert", MUTE, [to.into(), cols, rows.into(), Json::Null])
 }
 
-pub fn upsert<const N: usize>(to: &'static str, keys: [&'static str; N], row: Vec<Json>) -> Json {
-        let cols = keys.into_iter().chain(["value"]);
-        node("insert", MUTE, [to.into(), texts(cols), [Json::List(row)].into(), texts(keys)])
-}
-
 pub fn next(value: impl Into<Json>) -> Json {
         make(Op::Next, value)
 }
@@ -118,12 +113,4 @@ pub fn need(path: &'static str, text: impl Into<Json>) -> Json {
 
 pub fn when(left: impl Into<Text>, cmp: &'static str, right: impl Into<Json>, to: &'static str) -> Json {
         node("when", MUTE, [to.into(), [seen(left), cmp.into(), right.into()].into()])
-}
-
-pub fn jump(to: &'static str) -> Json {
-        node("jump", MUTE, [to.into()])
-}
-
-pub fn label(name: &'static str) -> Json {
-        node("label", MUTE, [name.into()])
 }

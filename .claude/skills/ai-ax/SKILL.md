@@ -8,16 +8,14 @@ description: ai-ax の package の木、compiler が executor に渡す bytecode
 references はコードを import して作る。直接は編集しない。コードを変えたら作り直す。
 
 ```text
-packages/**/src    ─┐
-projects/dbms/test ─┼─▶ scripts/docs.ts ─▶ ai-ax/chore ─▶ references/*.md
-                    ┘
+packages/**/src + projects/test ─▶ scripts/docs.ts ─▶ ai-ax/chore ─▶ references/*.md
 ```
 
 | 知りたいこと | 読む file | 元になるコード |
 |---|---|---|
 | package の親子、言語、行数、外部の package、規則の違反 | references/packages.md | `packages/` の directory と import 文、Cargo.toml |
 | 各 virtual machine の命令と、compile 済みの program 全て | references/machines.md | 各 package の `OPS` と `listing()` |
-| DST の規則、使い方と障害の種類、表の操作の規則 | references/simulates.md | `packages/procedural/chore/packages/procedural/lite` の規則と `projects/dbms/test/desk.ts` の `RULES` |
+| DST の規則、使い方と障害の種類 | references/simulates.md | database の世界は `packages/procedural/chore/packages/procedural/lite`、service の世界は `ai-ax/test` の `RULES`、ai-ax 自身の世界は `projects/test` の各 file の `world` |
 | seed ごとに database の世界で起きたこと | references/scenarios.md | `pnpm run dst` と同じ program の実行 |
 
 prepare.tsx を持たないので statements.md は無い。
@@ -31,9 +29,11 @@ prepare.tsx を持たないので statements.md は無い。
 | Rust から wasm を作り直す | `pnpm run wasm` |
 | Rust を静的に検査する | `pnpm run lint` |
 | database の DST を全種類で実行する | `pnpm run dst` |
-| demo と dbms の seed を実行する | `pnpm run dst:demo`、`pnpm run dst:dbms` |
-| 1 つの seed の step を追う | `TRACE=1 pnpm run chore seed projects/dbms/test/table.ts 43-43 60` |
-| 手書きの scenario を実行する | `pnpm run chore projects/dbms/test/wake.ts` |
+| demo の seed を実行する | `pnpm run dst:demo` |
+| 1 つの seed の step を追う | `TRACE=1 pnpm run chore seed projects/demo/test/a.ts 43-43 40` |
+| 手書きの scenario を全て実行する | `pnpm run dst:hand` |
+| 手書きの scenario を 1 つ実行する | `pnpm run chore projects/test/hand/redial.ts` |
+| ai-ax 自身の世界を 1 つ実行する (door、line、seat、table、every、cast、type、shape、drag、drive、inbox、talk) | `pnpm run dst:door` |
 | database の操作ごとの時間を測る | `pnpm run bench` |
 | 上の全てを順に実行する | `pnpm run all` |
 

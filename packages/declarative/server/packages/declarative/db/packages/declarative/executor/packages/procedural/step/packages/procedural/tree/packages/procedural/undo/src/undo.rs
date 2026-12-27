@@ -1,4 +1,5 @@
 use crate::image::lost;
+use crate::names::{Names, is_tree};
 use crate::note::Note;
 use crate::spot::Spots;
 use crate::stack::{Stack, shown, sized, trim};
@@ -12,6 +13,7 @@ const _ALL: &str = "";
 pub struct Undos {
         pub(crate) stacks: BTreeMap<Text, Stack>,
         pub(crate) spots: Spots,
+        pub(crate) names: Names,
         _held: Option<(Text, bool, Vec<Note>)>,
         pub(crate) nth: u32,
         pub(crate) lost: u32,
@@ -23,7 +25,7 @@ impl Undos {
                 if from == to {
                         return;
                 }
-                let mut note = sized(self.nth, [key, from, to]);
+                let mut note = sized(self.nth, [self.names.marked(key), from, to]);
                 note.placed(&mut self.spots);
                 let is_hit = |it: &Text| origin == _ALL || it == _ALL || *it == origin;
                 self.stacks.iter_mut().filter(|it| is_hit(it.0)).for_each(|it| it.1.sides[1].clear());
@@ -39,6 +41,10 @@ impl Undos {
         }
         fn _slide(&mut self, args: &Json) {
                 self.lost += 1;
+                if matches!((args.str("0"), args.list().len()), ("page", 3) | ("col", 4)) {
+                        let notes = self.stacks.values_mut().flat_map(|it| it.sides.iter_mut().flatten()).collect();
+                        self.names.push(args, notes);
+                }
                 let lost = lost(self.lost, args.list().last().unwrap_or(&Json::Null));
                 match (args.str("0"), args.list()) {
                         ("page", [_, old, new]) => self._paged(old, new),
@@ -62,7 +68,7 @@ impl Undos {
                 let own = own.map(|it| &mut it.1.sides[side]);
                 let Some(notes) = own.max_by_key(|it| it.last().map(|it| it.nth)) else { return };
                 let nth = notes.last().map(|it| it.nth);
-                let trees = notes.iter_mut().filter(|it| Some(it.nth) == nth && it.key.str("0") == "tree");
+                let trees = notes.iter_mut().filter(|it| Some(it.nth) == nth && is_tree(&it.key));
                 for (note, given) in trees.zip(given) {
                         let Json::Map(pairs) = given else { continue };
                         let [key, mut from, mut to] =
@@ -113,6 +119,7 @@ impl Undos {
                         return Json::Null;
                 }
                 let shown = shown(notes.clone(), *is_redo, self.spots.clone());
+                let shown: Vec<Json> = shown.into_iter().map(|it| self.names.told(it)).collect();
                 self._held = Some((from.clone(), *is_redo, notes));
                 Json::map([("type", "echo".into()), ("notes", shown.into())])
         }

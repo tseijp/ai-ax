@@ -11,6 +11,10 @@ const _EPOCH = 1767225600000
 
 const _wait = globalThis.setTimeout
 
+const _soon = globalThis.setImmediate
+
+const _REAL = { now: Date.now, random: Math.random, uuid: globalThis.crypto.randomUUID, timers: { setTimeout: _wait, setInterval: globalThis.setInterval, clearTimeout: globalThis.clearTimeout, clearInterval: globalThis.clearInterval } }
+
 const _fnv = (text: string) => {
         let hash = 0x811c9dc5
         for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619)
@@ -46,6 +50,7 @@ export const createClock = () => {
         const _due = (isHit: (timer: Timer) => boolean) => [..._timers].filter(([, timer]) => isHit(timer)).sort(([, a], [, b]) => a.at - b.at || a.serial - b.serial)
         return {
                 now,
+                waits: (base: string) => [..._timers.values()].filter(({ scope }) => baseOf(scope) === base).length,
                 within: <T>(name: string, job: () => T): T => _scope.run(name, job),
                 fire(name: string) {
                         const _next = _due((timer) => timer.scope === name && timer.at <= now())
@@ -56,6 +61,25 @@ export const createClock = () => {
                 tick(seconds: number): string[] {
                         _now += seconds * 1000
                         return [...new Set(_due((timer) => timer.at <= now()).map(([, timer]) => timer.scope))]
+                },
+                // @NOTE tick は進めた後の時刻でまとめて鳴らす。lapse は timer ごとの時刻へ進めて、時刻の順に 1 つずつ鳴らす
+                async lapse(seconds: number) {
+                        const _end = _now + seconds * 1000
+                        for (;;) {
+                                await new Promise((done) => void _soon(done))
+                                const [_first] = _due((timer) => baseOf(timer.scope) !== '' && timer.at <= _end)
+                                if (!_first) return void (_now = _end)
+                                _timers.delete(_first[0])
+                                _now = Math.max(_now, _first[1].at)
+                                _scope.run(_first[1].scope, _first[1].job)
+                        }
+                },
+                // @NOTE tame の対。同じ process で前の世界が止めた時計を、次の世界の始まりで元へ戻す
+                free() {
+                        Date.now = _REAL.now
+                        Math.random = _REAL.random
+                        globalThis.crypto.randomUUID = _REAL.uuid
+                        Object.assign(globalThis, _REAL.timers)
                 },
                 tame() {
                         Date.now = now

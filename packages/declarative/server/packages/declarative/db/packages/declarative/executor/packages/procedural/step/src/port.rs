@@ -37,5 +37,9 @@ ai_ax_server_db_share::port!(
                 it.state.machine().pages().cut(size);
                 0
         },
-        page_size(it) { it.state.machine().pages().size() }
+        page_size(it) { it.state.machine().pages().size() },
+        page_piece(it, at) {
+                it.out = it.state.machine().pages().piece(at);
+                it.out.len()
+        }
 );

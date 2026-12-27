@@ -1,6 +1,6 @@
 use crate::flow::{pruned, squeezed, unwrapped};
 use ai_ax_server_ui_compiler_pass_plan_share::{
-        Draft, Json, blended, cloned, inserted, item_path, key_path, kid_path, merged, numbered, opened, page_path,
+        Draft, Json, blended, cloned, inserted, item_path, key_path, kid_path, merged, numbered, opened, seated,
         section_path, slot_of,
 };
 use ai_ax_share_engine_port::carried;
@@ -9,13 +9,6 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 type Made = Result<Json, String>;
-
-const _TEXTS: [&str; 5] = ["id", "kind", "label", "marks", "text"];
-
-fn _is_using(item: &Json, col: &Json) -> bool {
-        let Json::Map(all) = item else { return false };
-        all.iter().any(|(key, it)| !_TEXTS.contains(&&**key) && (it == col || it.list().contains(col)))
-}
 
 pub(crate) fn parts(key: &str) -> [&str; 3] {
         let mut all = key.split(':');
@@ -48,9 +41,8 @@ fn _grouped(draft: &mut Draft, page: &str, [sid, gid, kid]: [&str; 3], item: Jso
 }
 
 fn _put(draft: &mut Draft, page: &str, sid: &str, item: Json) -> Json {
-        let id = draft.next_id(page, "e");
-        let pos = draft.items(page, sid).len() as f64;
-        draft.put(item_path(page, sid, &id), item.with("id", id.clone()).with("pos", pos));
+        let pos = draft.items(page, sid).len();
+        let id = seated(draft, page, sid, &item, pos);
         _told(&id, format!("{sid}:{id}"), sid)
 }
 
@@ -100,16 +92,8 @@ pub(crate) fn del(draft: &mut Draft, op: &Json) -> Made {
                 unwrapped(draft, page, sid, id);
         }
         pruned(draft, page, sid);
-        let is_twin = |it: &String| draft.get(it).is_some_and(|it| _is_using(it, item.part("col")));
-        let is_shared = item.str("kind") == "field" && draft.whole(&page_path(page)).iter().any(is_twin);
         let left = if draft.get(&section_path(page, sid)).is_some() { sid } else { "" };
-        let told = [
-                ("text", "removed".into()),
-                ("key", "".into()),
-                ("section", Json::word(left)),
-                ("shared", is_shared.into()),
-                ("item", item),
-        ];
+        let told = [("text", "removed".into()), ("key", "".into()), ("section", Json::word(left)), ("item", item)];
         Ok(Json::map(told))
 }
 

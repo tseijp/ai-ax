@@ -6,6 +6,11 @@ pub(crate) const AUTH_PATH: &str = "/api/auth/";
 
 const _PARTY_PATH: &str = "/parties/";
 
+const _STATIC: [&str; 17] = [
+        "js", "mjs", "css", "map", "json", "wasm", "png", "jpg", "jpeg", "gif", "svg", "ico", "webp", "woff", "woff2",
+        "ttf", "txt",
+];
+
 pub(crate) const KINDS: [&str; 8] = ["lost", "auth", "mcp", "hook.open", "hook", "party", "asset", "next"];
 
 pub(crate) struct Route {
@@ -28,7 +33,12 @@ fn _is_page(facts: &Json) -> bool {
         facts.str("method") == "GET" && !facts.part("isUpgrade").is_true() && !is_inner
 }
 
-// @MEMO asset は library が browser に配る .wasm。login 無しで開ける page (open) がある service では、判定に掛けずに通す (掛けると公開 page が真っ白になる)
+fn _is_static(path: &str) -> bool {
+        let name = path.rsplit('/').next().unwrap_or("");
+        name.rsplit_once('.').is_some_and(|(_, kind)| _STATIC.iter().any(|it| it.eq_ignore_ascii_case(kind)))
+}
+
+// @MEMO asset は build した file と library が browser に配る .wasm。login 無しで開ける page (open) がある service では、判定に掛けずに通す (掛けると公開 page が真っ白になる)
 fn _kind(facts: &Json, hook: Option<&Json>) -> &'static str {
         let path = facts.str("path");
         let is_asked = facts.part("isUpgrade").is_true() || facts.str("method") == "GET";
@@ -39,7 +49,7 @@ fn _kind(facts: &Json, hook: Option<&Json>) -> &'static str {
                 hook.is_some_and(|it| it.part("1").is_true()),
                 hook.is_some(),
                 is_asked && path.starts_with(_PARTY_PATH),
-                _is_page(facts) && facts.part("isOpen").is_true() && path.ends_with(".wasm"),
+                _is_page(facts) && facts.part("isOpen").is_true() && _is_static(path),
         ];
         KINDS[found.iter().position(|it| *it).unwrap_or(found.len())]
 }

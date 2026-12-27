@@ -44,18 +44,18 @@ impl Pages {
         pub fn write(&mut self, from: usize, data: &[u8]) {
                 let at = from / SIZE + 1;
                 self.count = self.count.max(at);
-                self.fresh.iter_mut().for_each(|it| _ = it.insert(at));
                 if self.clean(at).is_some_and(|it| it == data) {
                         self.dirty.remove(&at);
                         return;
                 }
                 self.dirty.insert(at, data.to_vec());
+                if self.dirty.len() > SPAN {
+                        self.base.remove(&at);
+                }
         }
         pub fn cut(&mut self, size: usize) {
                 let count = size / SIZE;
                 self.count = count;
-                self.low = Some(self.low.map_or(count, |it| it.min(count)));
-                self.fresh.iter_mut().for_each(|it| it.retain(|at| *at <= count));
                 self.kept = self.kept.min(count);
                 self.dirty.retain(|at, _| *at <= count);
                 self.saved.retain(|at, _| *at <= count);

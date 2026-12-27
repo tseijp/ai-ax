@@ -50,20 +50,17 @@
 22 put
 23 adopt
 24 lose
-25 jot
-26 jots
-27 wipe
-28 stat
-29 when
-30 jump
-31 need
-32 say
-33 ask
-34 next
-35 fail
-36 spread
-37 wear
-38 seat
+25 stat
+26 when
+27 jump
+28 need
+29 say
+30 ask
+31 next
+32 fail
+33 spread
+34 wear
+35 seat
 ```
 
 ### server/db open
@@ -108,35 +105,34 @@
 36 jump    p5= → 39
 37 fail    "store diverged" p5=
 38 load    p5=
-39 jots    p5=
-40 open    p5=
-41 sql     ["pragma page_size = 4096", []] p5=
-42 sql     ["pragma journal_mode = memory", []] p5=
-43 sql     ["pragma temp_store = memory", []] p5=
-44 sql     ["pragma max_page_count = 8192", []] p5=
-45 sql     ["pragma foreign_keys = off", []] p5=
-46 sql     ["pragma cache_spill = off", []] p5=
-47 sql     ["create table if not exists \"_style\" (\"page\" text collate nocase not null, \"row\" integer not null, \"col\" text collate nocase not null, \"name\" text not null, \"value\" text not null, primary key (\"page\", \"row\", \"col\", \"name\")) without rowid", []] p5=
-48 sql     ["create table if not exists \"_mark\" (\"page\" text collate nocase not null, \"row\" integer not null, \"col\" text collate nocase not null, \"start\" integer not null, \"stop\" integer not null, \"name\" text not null, \"value\" text not null, primary key (\"page\", \"row\", \"col\", \"start\", \"name\")) without rowid", []] p5=
-49 sql     ["create table if not exists \"_meta\" (\"key\" text not null primary key, \"value\" text not null) without rowid", []] p5=
-50 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
+39 open    p5=
+40 sql     ["pragma page_size = 4096", []] p5=
+41 sql     ["pragma journal_mode = memory", []] p5=
+42 sql     ["pragma temp_store = memory", []] p5=
+43 sql     ["pragma max_page_count = 8192", []] p5=
+44 sql     ["pragma foreign_keys = off", []] p5=
+45 sql     ["pragma cache_spill = on", []] p5=
+46 sql     ["create table if not exists \"_style\" (\"page\" text collate nocase not null, \"row\" integer not null, \"col\" text collate nocase not null, \"name\" text not null, \"value\" text not null, primary key (\"page\", \"row\", \"col\", \"name\")) without rowid", []] p5=
+47 sql     ["create table if not exists \"_mark\" (\"page\" text collate nocase not null, \"row\" integer not null, \"col\" text collate nocase not null, \"start\" integer not null, \"stop\" integer not null, \"name\" text not null, \"value\" text not null, primary key (\"page\", \"row\", \"col\", \"start\", \"name\")) without rowid", []] p5=
+48 sql     ["create table if not exists \"_meta\" (\"key\" text not null primary key, \"value\" text not null) without rowid", []] p5=
+49 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
 ```
 
 ### server/db save
 
 ```text
 00 stat    p5=[object Object] ⇒ @1
-01 when    [@1.dirty, ">", 0] p2=34 p5=
+01 when    [@1.dirty, ">", 0] p2=33 p5=
 02 when    [@1.doubt, "!=", null] p2=12 p5=
 03 get     [0, @1.doubt.slot, 0, 32] p5= ⇒ @2
 04 when    [@2.gen, "=", @1.doubt.gen] p2=8 p5=
 05 when    [@2.sum, "=", @1.doubt.sum] p2=8 p5=
 06 adopt   [@1.doubt.slot, @2.tag] p5=
 07 jump    p5= → 10
-08 when    [@2.tag, "=", @1.doubt.tag] p2=33 p5=
+08 when    [@2.tag, "=", @1.doubt.tag] p2=32 p5=
 09 lose    p5=
 10 stat    p5= ⇒ @1
-11 when    [@1.dirty, ">", 0] p2=34 p5=
+11 when    [@1.dirty, ">", 0] p2=33 p5=
 12 say     [@1.other, @1.spare] p5= ⇒ @3
 13 when    [@1.kind, "=", 1] p2=16 p5=
 14 when    [@1.base, ">", 512] p2=16 p5=
@@ -149,17 +145,16 @@
 21 fail    "store full" p5=
 22 when    [@1.lack, ">", 0] p2=27 p5=
 23 get     [0, @1.image, 0, null] p5= ⇒ @2
-24 when    [@2.tag, "=", @1.root] p2=33 p5=
+24 when    [@2.tag, "=", @1.root] p2=32 p5=
 25 load    [@1.image, true] p5= ⇒ @9
 26 need    [@9, "store corrupt"] p5=
 27 pack    [1, @1.gen, null, @3] p5= ⇒ @4
 28 put     [0, @3.0, @3.1] p5= ⇒ @5
-29 when    [@5, "!=", null] p2=33 p5=
+29 when    [@5, "!=", null] p2=32 p5=
 30 adopt   [@3.0, @5] p5=
-31 wipe    p5=
-32 jump    p5= → 34
-33 fail    "store conflict" p5=
-34 stat    p5=
+31 jump    p5= → 33
+32 fail    "store conflict" p5=
+33 stat    p5=
 ```
 
 ### server/db verify
@@ -226,7 +221,7 @@
 ### server/db find
 
 ```text
-00 say     $page p5=[object Object],[object Object],[object Object],[object Object]
+00 say     "$page 2" p5=[object Object],[object Object],[object Object],[object Object]
 ```
 
 ### server/db leave
@@ -239,11 +234,11 @@
 
 ```text
 00 begin   ["begin", null] p5=[object Object],[object Object],[object Object],[object Object]
-01 sql     ["create table \"$page\" (\"_id\" integer primary key autoincrement, \"$names\" text)", []] p5=
-02 log     [$id, ["page", $page], null, [[$names], [], [], []], $turn] p5=
-03 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
-04 commit  ["commit", null] p5=
-05 jot     p5=
+01 sql     ["create table \"$page 2\" (\"_id\" integer primary key autoincrement, \"$names\" text)", []] p5=
+02 log     [$id, ["page", "$page 2"], null, [[$names], [], [], []], $turn] p5=
+03 say     "$page 2" p5=
+04 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
+05 commit  ["commit", null] p5=
 ```
 
 ### server/db page.del
@@ -260,7 +255,6 @@
 08 slide   ["lose", $page] p5=
 09 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
 10 commit  ["commit", null] p5=
-11 jot     p5=
 ```
 
 ### server/db page.name
@@ -272,9 +266,9 @@
 03 sql     ["update \"_mark\" set \"page\" = ? where \"page\" = ?", [$name, $page]] p5=
 04 slide   ["page", $page, $name] p5=
 05 log     [$id, ["title", $name], $page, $name, $turn] p5=
-06 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
-07 commit  ["commit", null] p5=
-08 jot     p5=
+06 say     $name p5=
+07 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
+08 commit  ["commit", null] p5=
 ```
 
 ### server/db page.copy
@@ -289,21 +283,28 @@
 06 sql     ["select \"row\", \"col\", \"start\", \"stop\", \"name\", \"value\" from \"_mark\" where \"page\" = ? order by \"row\", \"col\", \"start\", \"name\"", [$name]] p5= ⇒ @2
 07 sql     ["select \"row\", \"col\", \"name\", \"value\" from \"_style\" where \"page\" = ? order by \"row\", \"col\", \"name\"", [$name]] p5= ⇒ @3
 08 log     [$id, ["page", $name], null, [[$id, $page, $bare, $turn], @1, @2, @3], $turn] p5=
-09 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
-10 commit  ["commit", null] p5=
-11 jot     p5=
+09 say     $name p5=
+10 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
+11 commit  ["commit", null] p5=
 ```
 
 ### server/db col.add
 
 ```text
 00 begin   ["begin", null] p5=[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
-01 sql     ["alter table \"$page\" add column \"$col\" text", []] p5=
-02 sql     ["insert into \"_style\" (\"page\", \"col\", \"row\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, $col, 0, $styles, $styles]] p5=
-03 log     [$id, ["col", $page, null, $col], null, [[], [], [[0, $styles, $styles]], null], $turn] p5=
-04 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
-05 commit  ["commit", null] p5=
-06 jot     p5=
+01 sql     ["alter table \"$page\" add column \"$col 2\" text", []] p5=
+02 sql     ["insert into \"_style\" (\"page\", \"row\", \"col\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, 0, $id, "order", 1]] p5=
+03 sql     ["insert into \"_style\" (\"page\", \"row\", \"col\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, 0, $page, "order", 2]] p5=
+04 sql     ["insert into \"_style\" (\"page\", \"row\", \"col\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, 0, $col, "order", 3]] p5=
+05 sql     ["insert into \"_style\" (\"page\", \"row\", \"col\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, 0, "$col 2", "order", 4]] p5=
+06 sql     ["insert into \"_style\" (\"page\", \"row\", \"col\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, 0, $before, "order", 5]] p5=
+07 sql     ["insert into \"_style\" (\"page\", \"row\", \"col\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, 0, $styles, "order", 6]] p5=
+08 sql     ["insert into \"_style\" (\"page\", \"row\", \"col\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, 0, $turn, "order", 7]] p5=
+09 sql     ["insert into \"_style\" (\"page\", \"col\", \"row\", \"name\", \"value\") values (?, ?, ?, ?, ?) on conflict (\"page\", \"row\", \"col\", \"name\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$page, "$col 2", 0, $styles, $styles]] p5=
+10 log     [$id, ["col", $page, null, "$col 2"], null, [[], [], [[0, $styles, $styles]], $before], $turn] p5=
+11 say     ["$col 2"] p5=
+12 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
+13 commit  ["commit", null] p5=
 ```
 
 ### server/db col.del
@@ -320,7 +321,6 @@
 08 slide   ["lose", $page, $col] p5=
 09 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
 10 commit  ["commit", null] p5=
-11 jot     p5=
 ```
 
 ### server/db col.name
@@ -332,23 +332,27 @@
 03 sql     ["update \"_mark\" set \"col\" = ? where \"page\" = ? and \"col\" = ?", [$name, $page, $col]] p5=
 04 slide   ["col", $page, $col, $name] p5=
 05 log     [$id, ["name", $page], $col, $name, $turn] p5=
-06 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
-07 commit  ["commit", null] p5=
-08 jot     p5=
+06 say     $name p5=
+07 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
+08 commit  ["commit", null] p5=
 ```
 
 ### server/db col.clear
 
 ```text
-00 sql     ["select \"_id\", \"$col\" from \"$page\" where \"$col\" is not ? order by \"_id\"", [null]] p5=[object Object],[object Object],[object Object],[object Object] ⇒ @1
-01 sql     ["select \"row\", \"start\", \"stop\", \"name\", \"value\" from \"_mark\" where \"page\" = ? and \"col\" = ? order by \"row\", \"start\", \"name\"", [$page, $col]] p5= ⇒ @2
-02 begin   ["begin", null] p5=
-03 sql     ["update \"$page\" set \"$col\" = ? where \"$col\" is not ?", [null, null]] p5=
-04 sql     ["delete from \"_mark\" where \"page\" = ? and \"col\" = ?", [$page, $col]] p5=
-05 log     [$id, ["fill", $page, null, $col], [@1, @2], [[], []], $turn] p5=
-06 touch   ["_mark/$page", "cells/$page/$col", "shown/$page"] p5=
-07 commit  ["commit", null] p5=
-08 jot     p5=
+00 sql     ["select \"_id\" from \"$page\" where \"$col\" is not ? order by \"_id\"", [null]] p5=[object Object],[object Object],[object Object],[object Object] ⇒ @1
+01 sql     ["select \"_id\", \"$col\" from \"$page\" where \"_id\" in (select \"value\" ->> 0 from json_each(?)) order by \"_id\"", [@1]] p5= ⇒ @2
+02 sql     ["select \"row\", \"col\", \"start\", \"stop\", \"name\", \"value\" from \"_mark\" where \"page\" = ? and \"row\" in (select \"value\" ->> 0 from json_each(?)) and \"col\" = ? order by \"row\", \"col\", \"start\", \"name\"", [$page, @1, $col]] p5= ⇒ @3
+03 begin   ["begin", null] p5=
+04 sql     ["insert into \"$page\" (\"_id\", \"$col\") with i(k, id) as materialized (select \"key\", \"value\" ->> 0 from json_each(?)) select i.id, j.\"value\" ->> 0 from json_each(?) j join i on i.k % ? = j.\"key\" where true on conflict (\"_id\") do update set \"$col\" = excluded.\"$col\" returning \"_id\"", [@1, "[[null]]", 1]] p5= ⇒ @4
+05 sql     ["delete from \"_mark\" where \"page\" = ? and \"row\" in (select \"value\" ->> 0 from json_each(?)) and \"col\" = ?", [$page, @1, $col]] p5=
+06 sql     ["select \"_id\", \"$col\" from \"$page\" where \"_id\" in (select \"value\" ->> 0 from json_each(?)) order by \"_id\"", [@4]] p5= ⇒ @5
+07 wear    [@2, @5, [$col], @3] p5= ⇒ @7
+08 sql     ["insert into \"_mark\" (\"page\", \"row\", \"col\", \"start\", \"stop\", \"name\", \"value\") select ?, j.\"value\" ->> 0, j.\"value\" ->> 1, j.\"value\" ->> 2, j.\"value\" ->> 3, j.\"value\" ->> 4, j.\"value\" ->> 5 from json_each(?) j", [$page, @7]] p5=
+09 sql     ["select \"row\", \"col\", \"start\", \"stop\", \"name\", \"value\" from \"_mark\" where \"page\" = ? and \"row\" in (select \"value\" ->> 0 from json_each(?)) and \"col\" = ? order by \"row\", \"col\", \"start\", \"name\"", [$page, @4, $col]] p5= ⇒ @6
+10 log     [$id, ["block", $page], [[$col], @2, @3], [[$col], @5, @6], $turn] p5=
+11 touch   ["_mark/$page", "rows/$page"] p5=
+12 commit  ["commit", null] p5=
 ```
 
 ### server/db row.add
@@ -371,7 +375,6 @@
 14 say     [[$at], [$size]] p5=
 15 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
 16 commit  ["commit", null] p5=
-17 jot     p5=
 ```
 
 ### server/db row.copy
@@ -389,7 +392,6 @@
 09 say     [[@4.0.0]] p5=
 10 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
 11 commit  ["commit", null] p5=
-12 jot     p5=
 ```
 
 ### server/db row.del
@@ -409,7 +411,6 @@
 11 say     @1 p5=
 12 touch   ["_mark/$page", "_style/$page", "rows/$page"] p5=
 13 commit  ["commit", null] p5=
-14 jot     p5=
 ```
 
 ### server/db row.clear
@@ -422,10 +423,10 @@
 04 begin   ["begin", null] p5=
 05 sql     ["update \"$page\" set \"$id\" = ?, \"$page\" = ?, \"$row\" = ?, \"$turn\" = ? where \"_id\" = ? and ((\"$id\" is not ? or \"$page\" is not ?) or (\"$row\" is not ? or \"$turn\" is not ?))", [null, null, null, null, $row, null, null, null, null]] p5=
 06 sql     ["delete from \"_mark\" where \"page\" = ? and \"row\" = ?", [$page, $row]] p5=
-07 log     [$id, ["row", $page, $row], [[$id, $page, $row, $turn], @1.0, @2, @3], [[$id, $page, $row, $turn], [$row, null, null, null, null], [], @3], $turn] p5=
-08 touch   ["_mark/$page", "cells/$page/$id", "cells/$page/$page", "cells/$page/$row", "cells/$page/$turn", "shown/$page"] p5=
-09 commit  ["commit", null] p5=
-10 jot     p5=
+07 sql     ["select \"_id\", \"$id\", \"$page\", \"$row\", \"$turn\" from \"$page\" where \"_id\" = ? order by \"_id\"", [$row]] p5= ⇒ @4
+08 log     [$id, ["row", $page, $row], [[$id, $page, $row, $turn], @1.0, @2, @3], [[$id, $page, $row, $turn], @4.0, [], @3], $turn] p5=
+09 touch   ["_mark/$page", "cells/$page/$id", "cells/$page/$page", "cells/$page/$row", "cells/$page/$turn", "shown/$page"] p5=
+10 commit  ["commit", null] p5=
 ```
 
 ### server/db cell
@@ -444,7 +445,6 @@
 10 splice  ["_mark/$page", [$row, $col], [[$row, $col, 0, 1, "link", $marks]]] p5=
 11 touch   ["cells/$page/$col"] p5=
 12 commit  ["commit", null] p5=
-13 jot     p5=
 ```
 
 ### server/db cells
@@ -473,7 +473,6 @@
 20 say     @4 p5=
 21 touch   ["_mark/$page", "_style/$page", "rows/$page"] p5=
 22 commit  ["commit", null] p5=
-23 jot     p5=
 ```
 
 ### server/db paint
@@ -492,7 +491,6 @@
 10 say     @1 p5=
 11 touch   ["_mark/$page"] p5=
 12 commit  ["commit", null] p5=
-13 jot     p5=
 ```
 
 ### server/db style
@@ -506,7 +504,6 @@
 05 log     [$id, ["style", $page, $row, $col, $name, true], @1.0.0, $value, $turn] p5=
 06 touch   ["_style/$page"] p5=
 07 commit  ["commit", null] p5=
-08 jot     p5=
 ```
 
 ### server/db meta
@@ -516,7 +513,6 @@
 01 sql     ["insert into \"_meta\" (\"key\", \"value\") values (?, ?) on conflict (\"key\") do update set \"value\" = excluded.\"value\" where \"value\" is not excluded.\"value\"", [$key, $value]] p5=
 02 touch   ["_meta"] p5=
 03 commit  ["commit", null] p5=
-04 jot     p5=
 ```
 
 ### server/db import
@@ -528,7 +524,6 @@
 03 log     [$id, ["rows", $page], null, [[$names], @1], $turn] p5=
 04 touch   ["rows/$page"] p5=
 05 commit  ["commit", null] p5=
-06 jot     p5=
 ```
 
 ### server/db absorb
@@ -539,7 +534,6 @@
 02 say     true p5=
 03 touch   ["rows/$page"] p5=
 04 commit  ["commit", null] p5=
-05 jot     p5=
 ```
 
 ### server/db undo
@@ -589,7 +583,6 @@
 03 sql     [@9.0.0, []] p5=
 04 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
 05 commit  ["commit", null] p5=
-06 jot     p5=
 ```
 
 ### server/db query
@@ -605,7 +598,6 @@
 01 sql     [$steps, []] p5=
 02 schema  ["select m.\"name\", i.\"name\", w.\"value\", k.\"value\", o.\"value\" from \"sqlite_master\" m left join pragma_table_info(m.\"name\") i on i.\"cid\" > 0 left join \"_style\" w on w.\"page\" = m.\"name\" and w.\"row\" = 0 and w.\"col\" = i.\"name\" and w.\"name\" = 'width' left join \"_style\" k on k.\"page\" = m.\"name\" and k.\"row\" = 0 and k.\"col\" = i.\"name\" and k.\"name\" = 'kind' left join \"_style\" o on o.\"page\" = m.\"name\" and o.\"row\" = 0 and o.\"col\" = i.\"name\" and o.\"name\" = 'order' where m.\"type\" = 'table' and substr(m.\"name\", 1, 1) <> '_' and lower(substr(m.\"name\", 1, 7)) <> 'sqlite_' order by m.\"rowid\", i.\"cid\"", null] p5=
 03 commit  ["commit", null] p5=
-04 jot     p5=
 ```
 
 |  |
@@ -651,8 +643,8 @@
 ### server/r2 sync
 
 ```text
-00 hold    p5=[object Object]
-01 sync    [$quota] p5=
+00 hold    p5=
+01 sync    p5=
 ```
 
 ### server/r2 mirror
@@ -666,8 +658,8 @@
 ### server/r2 create
 
 ```text
-00 hold    p5=[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
-01 ready   [null] p5=
+00 hold    p5=[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+01 ready   p5=
 02 free    [$name, $parent] p5= ⇒ @1
 03 taken   [@1, @1.kind] p5= ⇒ @3
 04 when    [@3, "!=", null] p2=6 p5=
@@ -675,7 +667,7 @@
 06 dirs    [@1] p5= ⇒ @6
 07 when    [@6, "!=", null] p2=9 p5=
 08 push    ["undo", {type: "remove", id: @6}, 20, $group] p5=
-09 put     [[@1, ""], "", {kind: "page", site: $seed}] p5= ⇒ @2
+09 put     [[@1, ""], "", {kind: "page", site: true}] p5= ⇒ @2
 10 mirror  [@2] p5=
 11 push    ["undo", {type: "remove", id: @1}, 20, $group] p5=
 12 set     ["redo", []] p5=
@@ -685,7 +677,7 @@
 
 ```text
 00 hold    p5=[object Object],[object Object],[object Object],[object Object]
-01 ready   [null] p5=
+01 ready   p5=
 02 find    [$id] p5= ⇒ @1
 03 when    [@1, "!=", null] p2=26 p5=
 04 when    [@1.trashed, "!=", true] p2=26 p5=
@@ -717,7 +709,7 @@
 
 ```text
 00 hold    p5=[object Object],[object Object],[object Object],[object Object]
-01 ready   [null] p5=
+01 ready   p5=
 02 find    [$id] p5= ⇒ @1
 03 when    [@1, "!=", null] p2=25 p5=
 04 when    [@1.name, "!=", $name] p2=23 p5=
@@ -748,40 +740,39 @@
 
 ```text
 00 hold    p5=[object Object],[object Object],[object Object]
-01 ready   [null] p5=
+01 ready   p5=
 02 find    [$id] p5= ⇒ @1
-03 when    [@1, "!=", null] p2=27 p5=
-04 when    [@1.trashed, "=", true] p2=9 p5=
-05 drop    [$id] p5=
-06 purge   [$id] p5=
-07 say     {text: "deleted", id: $id, name: @1.name} p5=
-08 jump    p5= → 28
-09 free    [@1.name, [".trash", "/", @1.parent]] p5= ⇒ @2
-10 taken   [@2, @1.kind] p5= ⇒ @3
-11 when    [@3, "!=", null] p2=13 p5=
-12 fail    ["occupied: ", @2] p5=
-13 dirs    [@2] p5= ⇒ @6
-14 when    [@6, "!=", null] p2=16 p5=
-15 push    ["undo", {type: "remove", id: @6}, 20, null] p5=
-16 move    [$id, @2] p5= ⇒ @4
-17 when    [@1.kind, "=", "folder"] p2=19 p5=
-18 put     [[@2, "/"], "", {kind: "folder"}] p5=
-19 when    [@4, "=", 0] p2=22 p5=
-20 when    [@1.kind, "!=", "folder"] p2=22 p5=
-21 fail    ["missing: ", $id] p5=
-22 shift   [$id, @2] p5=
-23 push    ["undo", {type: "relocate", id: @2, to: $id}, 20, null] p5=
-24 set     ["redo", []] p5=
-25 say     {text: "trashed", id: @2, name: @1.name} p5=
-26 jump    p5= → 28
-27 say     {text: "not found", id: $id} p5=
+03 when    [@1, "!=", null] p2=26 p5=
+04 when    [@1.trashed, "=", true] p2=8 p5=
+05 purge   [$id] p5=
+06 say     {text: "deleted", id: $id, name: @1.name} p5=
+07 jump    p5= → 27
+08 free    [@1.name, [".trash", "/", @1.parent]] p5= ⇒ @2
+09 taken   [@2, @1.kind] p5= ⇒ @3
+10 when    [@3, "!=", null] p2=12 p5=
+11 fail    ["occupied: ", @2] p5=
+12 dirs    [@2] p5= ⇒ @6
+13 when    [@6, "!=", null] p2=15 p5=
+14 push    ["undo", {type: "remove", id: @6}, 20, null] p5=
+15 move    [$id, @2] p5= ⇒ @4
+16 when    [@1.kind, "=", "folder"] p2=18 p5=
+17 put     [[@2, "/"], "", {kind: "folder"}] p5=
+18 when    [@4, "=", 0] p2=21 p5=
+19 when    [@1.kind, "!=", "folder"] p2=21 p5=
+20 fail    ["missing: ", $id] p5=
+21 shift   [$id, @2] p5=
+22 push    ["undo", {type: "relocate", id: @2, to: $id}, 20, null] p5=
+23 set     ["redo", []] p5=
+24 say     {text: "trashed", id: @2, name: @1.name} p5=
+25 jump    p5= → 27
+26 say     {text: "not found", id: $id} p5=
 ```
 
 ### server/r2 restore
 
 ```text
 00 hold    p5=[object Object],[object Object],[object Object]
-01 ready   [null] p5=
+01 ready   p5=
 02 find    [$id] p5= ⇒ @1
 03 when    [@1, "!=", null] p2=23 p5=
 04 when    [@1.trashed, "=", true] p2=23 p5=
@@ -810,7 +801,7 @@
 
 ```text
 00 hold    p5=[object Object],[object Object],[object Object],[object Object]
-01 ready   [null] p5=
+01 ready   p5=
 02 find    [$id] p5= ⇒ @1
 03 when    [@1, "!=", null] p2=21 p5=
 04 taken   [$to, @1.kind] p5= ⇒ @3
@@ -837,7 +828,7 @@
 
 ```text
 00 hold    p5=[object Object],[object Object],[object Object],[object Object]
-01 ready   [null] p5=
+01 ready   p5=
 02 find    [$id] p5= ⇒ @1
 03 when    [@1, "!=", null] p2=16 p5=
 04 head    [[".ax/.past", "/", "page"]] p5= ⇒ @3
@@ -859,18 +850,17 @@
 
 ```text
 00 hold    p5=
-01 ready   [null] p5=
-02 drop    [".trash"] p5=
-03 drop    [".ax/.past"] p5=
-04 purge   [".trash"] p5= ⇒ @1
-05 say     {text: "emptied", count: @1} p5=
+01 ready   p5=
+02 drop    [".ax/.past"] p5=
+03 purge   [".trash"] p5= ⇒ @1
+04 say     {text: "emptied", count: @1} p5=
 ```
 
 ### server/r2 pin
 
 ```text
 00 hold    p5=[object Object],[object Object],[object Object]
-01 ready   [null] p5=
+01 ready   p5=
 02 find    [$id] p5= ⇒ @1
 03 when    [@1, "!=", null] p2=9 p5=
 04 pin     [$id] p5= ⇒ @2
@@ -885,7 +875,7 @@
 
 ```text
 00 hold    p5=
-01 ready   [null] p5=
+01 ready   p5=
 02 pop     ["undo"] p5= ⇒ @1
 03 when    [@1, "!=", null] p2=6 p5=
 04 replay  [@1, "redo"] p5=
@@ -897,7 +887,7 @@
 
 ```text
 00 hold    p5=
-01 ready   [null] p5=
+01 ready   p5=
 02 pop     ["redo"] p5= ⇒ @1
 03 when    [@1, "!=", null] p2=6 p5=
 04 replay  [@1, "undo"] p5=
@@ -909,14 +899,15 @@
 
 ```text
 00 text    [$path, 1048576] p5=[object Object],[object Object],[object Object],[object Object] ⇒ @1
-01 when    [@1, "!=", null] p2=8 p5=
-02 when    [@1.isBinary, "=", false] p2=6 p5=
-03 show    [@1.text, 1048576, false] p5= ⇒ @2
-04 say     {path: $path, size: @1.size, etag: @1.etag, truncated: @2.truncated, content: @2.content} p5=
-05 jump    p5= → 09
-06 say     {error: "binary_file", path: $path, size: @1.size} p5=
-07 jump    p5= → 09
-08 say     {error: "not_found", path: $path} p5=
+01 when    [@1, "!=", null] p2=9 p5=
+02 when    [@1.site, "=", null] p2=7 p5=
+03 when    [@1.isBinary, "=", false] p2=7 p5=
+04 show    [@1.text, 1048576, false] p5= ⇒ @2
+05 say     {path: $path, size: @1.size, etag: @1.etag, truncated: @2.truncated, content: @2.content} p5=
+06 jump    p5= → 10
+07 say     {error: "binary_file", path: $path, size: @1.size} p5=
+08 jump    p5= → 10
+09 say     {error: "not_found", path: $path} p5=
 ```
 
 ### server/r2 write
@@ -924,32 +915,35 @@
 ```text
 00 hold    p5=[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
 01 head    [$path] p5= ⇒ @3
-02 when    [@3, "!=", null] p2=6 p5=
-03 when    [@3.5, "!=", $etag] p2=6 p5=
-04 say     {error: "etag_mismatch", etag: @3.5} p5=
-05 jump    p5= → 28
-06 when    [@3, "=", null] p2=19 p5=
-07 ready   [null] p5=
-08 find    [$path] p5= ⇒ @1
-09 when    [@1.kind, "!=", "folder"] p2=27 p5=
-10 dirs    [$path] p5= ⇒ @6
-11 when    [@6, "!=", null] p2=13 p5=
-12 push    ["undo", {type: "remove", id: @6}, 20, null] p5=
-13 put     [$path, $content, {kind: @3.3, site: @3.4, type: "text/plain;charset=utf-8"}] p5= ⇒ @4
-14 mirror  [@4] p5=
-15 push    ["undo", {type: "remove", id: $path}, 20, null] p5=
-16 set     ["redo", []] p5=
-17 say     {path: $path, etag: @4.5, size: @4.1, created: true} p5=
-18 jump    p5= → 28
-19 past    p5= ⇒ @7
-20 copy    [$path, [".ax/.past", "/", @7]] p5=
-21 put     [$path, $content, {kind: @3.3, site: @3.4, type: "text/plain;charset=utf-8"}] p5= ⇒ @4
-22 mirror  [@4] p5=
-23 push    ["undo", {type: "turn", id: $path, from: @7}, 20, null] p5=
-24 set     ["redo", []] p5=
-25 say     {path: $path, etag: @4.5, size: @4.1, created: false} p5=
-26 jump    p5= → 28
-27 say     {error: "invalid_path", path: $path} p5=
+02 when    [@3.4, "=", null] p2=28 p5=
+03 when    [@3, "!=", null] p2=7 p5=
+04 when    [@3.5, "!=", $etag] p2=7 p5=
+05 say     {error: "etag_mismatch", etag: @3.5} p5=
+06 jump    p5= → 31
+07 when    [@3, "=", null] p2=20 p5=
+08 ready   p5=
+09 find    [$path] p5= ⇒ @1
+10 when    [@1.kind, "!=", "folder"] p2=30 p5=
+11 dirs    [$path] p5= ⇒ @6
+12 when    [@6, "!=", null] p2=14 p5=
+13 push    ["undo", {type: "remove", id: @6}, 20, null] p5=
+14 put     [$path, $content, {kind: @3.3, type: "text/plain;charset=utf-8"}] p5= ⇒ @4
+15 mirror  [@4] p5=
+16 push    ["undo", {type: "remove", id: $path}, 20, null] p5=
+17 set     ["redo", []] p5=
+18 say     {path: $path, etag: @4.5, size: @4.1, created: true} p5=
+19 jump    p5= → 31
+20 past    p5= ⇒ @7
+21 copy    [$path, [".ax/.past", "/", @7]] p5=
+22 put     [$path, $content, {kind: @3.3, type: "text/plain;charset=utf-8"}] p5= ⇒ @4
+23 mirror  [@4] p5=
+24 push    ["undo", {type: "turn", id: $path, from: @7}, 20, null] p5=
+25 set     ["redo", []] p5=
+26 say     {path: $path, etag: @4.5, size: @4.1, created: false} p5=
+27 jump    p5= → 31
+28 say     {error: "binary_file", path: $path, size: @3.1} p5=
+29 jump    p5= → 31
+30 say     {error: "invalid_path", path: $path} p5=
 ```
 
 ### server/r2 edit
@@ -957,27 +951,28 @@
 ```text
 00 hold    p5=[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
 01 text    [$path, null] p5= ⇒ @1
-02 when    [@1, "!=", null] p2=22 p5=
-03 when    [@1.isBinary, "=", false] p2=20 p5=
-04 splice  [@1.text, $old_string, $new_string] p5= ⇒ @2
-05 when    [@2.count, ">", 0] p2=16 p5=
-06 when    [@2.count, "=", 1] p2=18 p5=
-07 head    [$path] p5= ⇒ @3
-08 past    p5= ⇒ @7
-09 copy    [$path, [".ax/.past", "/", @7]] p5=
-10 put     [$path, @2.text, {kind: @3.3, site: @3.4, type: "text/plain;charset=utf-8"}] p5= ⇒ @4
-11 mirror  [@4] p5=
-12 push    ["undo", {type: "turn", id: $path, from: @7}, 20, null] p5=
-13 set     ["redo", []] p5=
-14 say     {path: $path, etag: @4.5, size: @4.1, diff: @2.diff} p5=
-15 jump    p5= → 23
-16 say     {error: "string_not_found", path: $path} p5=
-17 jump    p5= → 23
-18 say     {error: "multiple_matches", count: @2.count} p5=
-19 jump    p5= → 23
-20 say     {error: "binary_file", path: $path, size: @1.size} p5=
-21 jump    p5= → 23
-22 say     {error: "not_found", path: $path} p5=
+02 when    [@1, "!=", null] p2=23 p5=
+03 when    [@1.site, "=", null] p2=21 p5=
+04 when    [@1.isBinary, "=", false] p2=21 p5=
+05 splice  [@1.text, $old_string, $new_string] p5= ⇒ @2
+06 when    [@2.count, ">", 0] p2=17 p5=
+07 when    [@2.count, "=", 1] p2=19 p5=
+08 head    [$path] p5= ⇒ @3
+09 past    p5= ⇒ @7
+10 copy    [$path, [".ax/.past", "/", @7]] p5=
+11 put     [$path, @2.text, {kind: @3.3, type: "text/plain;charset=utf-8"}] p5= ⇒ @4
+12 mirror  [@4] p5=
+13 push    ["undo", {type: "turn", id: $path, from: @7}, 20, null] p5=
+14 set     ["redo", []] p5=
+15 say     {path: $path, etag: @4.5, size: @4.1, diff: @2.diff} p5=
+16 jump    p5= → 24
+17 say     {error: "string_not_found", path: $path} p5=
+18 jump    p5= → 24
+19 say     {error: "multiple_matches", count: @2.count} p5=
+20 jump    p5= → 24
+21 say     {error: "binary_file", path: $path, size: @1.size} p5=
+22 jump    p5= → 24
+23 say     {error: "not_found", path: $path} p5=
 ```
 
 ### server/r2 glob

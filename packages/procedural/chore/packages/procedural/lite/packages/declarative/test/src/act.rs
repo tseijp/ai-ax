@@ -1,6 +1,6 @@
 use crate::check::gap;
 use crate::world::{Node, Reply, World, drive, plain, snap};
-use ai_ax_chore_lite_test_scene::{Shot, dates, edit, is_aimed, is_kept, lasting, merged, moved, undated, user};
+use ai_ax_chore_lite_test_scene::{Shot, dates, edit, is_aimed, lasting, merged, moved, undated, user};
 use ai_ax_chore_lite_test_store::store;
 use ai_ax_share_engine_port::Json;
 use alloc::format;
@@ -28,17 +28,14 @@ impl<N: Node> World<N> {
                 let found = self.run(&ops);
                 let before = core::mem::take(&mut self.now);
                 self.now = self.shot();
-                self.is_edited |= found.is_ok();
+                self.is_edited |= found.is_ok() || self.region.bulk > 0;
                 self.report.tally(&kinds, found.is_ok());
                 let is_typed = kinds.iter().any(|it| BARE.contains(it));
                 let is_false = |it: &String| it.contains("no rows chosen") && ops.iter().all(is_aimed);
                 let is_told = |it: &String| !is_false(it) && (is_typed || !_RAW.iter().any(|raw| it.contains(raw)));
                 self.report.is("said", found.as_ref().err().is_none_or(is_told), || format!("{ops:?} {found:?}"));
-                let sides = lasting([&before.facts, &self.now.facts]);
                 if let (Ok(reply), [kind], [op]) = (&found, &kinds[..], &ops[..]) {
-                        let is_ok = is_kept(kind, op, reply, [&sides[0], &sides[1]]);
-                        self.report
-                                .is("kept", is_ok, || format!("{op:?} {reply:?}\n    {}", gap(&sides[0], &sides[1])));
+                        self.report.told(kind, [op, reply], [&before.facts, &self.now.facts]);
                 }
                 let is_still = found.is_ok() || before == self.now;
                 self.report.is("half", is_still, || format!("{ops:?}\n    {}", gap(&before.facts, &self.now.facts)));
@@ -59,7 +56,7 @@ impl<N: Node> World<N> {
                 if !is_plain || !self.rand.is_one_in(2) || !self.save() {
                         return None;
                 }
-                let (mut other, mut store) = (N::default(), store(false));
+                let (mut other, mut store) = (N::default(), store());
                 store.slots = self.store.slots.clone();
                 let mut run = |op: &Json| drive(&mut other, &mut store, core::slice::from_ref(op)).is_ok();
                 let is_made = run(&plain("open")) && ops.iter().all(run);
@@ -111,7 +108,10 @@ impl<N: Node> World<N> {
                 });
                 let [near, far] = [0, 1].map(|at| moved(&sides[at], &sides[at + 1]));
                 let is_new = |it: &[String]| it[0] == "cell" && !sides[0].contains_key(it);
-                let is_on = |it: &[String]| near.keys().any(|to| to == it || (is_new(to) && to[1..3] == it[1..3]));
+                let is_inked =
+                        |to: &[String], it: &[String]| [&*to[0], &*it[0]] == ["cell", "mark"] && to[1..4] == it[1..4];
+                let is_near = |to: &[String], it: &[String]| is_new(to) && to[1..3] == it[1..3];
+                let is_on = |it: &[String]| near.keys().any(|to| to == it || is_near(to, it) || is_inked(to, it));
                 if mine.is_empty() || far.keys().any(|it| is_on(it)) {
                         return;
                 }

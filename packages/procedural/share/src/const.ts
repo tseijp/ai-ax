@@ -8,6 +8,8 @@ export const STORAGE_PATH = '/api/storage'
 
 export const HIDDEN = '.ax'
 
+export const PUBLIC = '.pub'
+
 export const TREE = 'tree'
 
 export const TRUST = 'x-ai-ax-trust'

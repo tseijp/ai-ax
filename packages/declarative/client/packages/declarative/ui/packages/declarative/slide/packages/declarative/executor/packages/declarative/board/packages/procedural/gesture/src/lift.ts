@@ -23,16 +23,18 @@ export const hold = (node: HTMLElement) => {
         if (_scroller) _scroller.style.overflowX = 'hidden'
 }
 
-export const lift = (dx: number, dy: number, sx: number, sy: number) => {
+export const lift = (dx: number, dy: number, sx: number, sy: number): [x: number, y: number] => {
         const [mx, my] = ptOf(dx, dy)
         const [, ly] = ptOf(sx, sy)
         const view = _scroller ? rectOf(_scroller) : null
-        if (!_node) return
+        if (!_node) return [0, 0]
         if (_scroller && view && ly < view.top + _EDGE) _scroller.scrollTop -= _STEP
         if (_scroller && view && ly > view.bottom - _EDGE) _scroller.scrollTop += _STEP
-        _node.style.transform = `translate(${mx / scaleOf(_node)}px, ${(my + (_scroller ? _scroller.scrollTop - _from : 0)) / scaleOf(_node)}px)`
+        const down = my + (_scroller ? _scroller.scrollTop - _from : 0)
+        _node.style.transform = `translate(${mx / scaleOf(_node)}px, ${down / scaleOf(_node)}px)`
         _node.style.zIndex = '30'
         _node.style.pointerEvents = 'none'
+        return [mx, down]
 }
 
 export const rest = () => {

@@ -42,7 +42,13 @@ const _begun = (e: PointerEvent, kind: string, node: HTMLElement, id: string, mo
         if (kind === 'item') fire(AREA, { type: 'grab', id, page: _drag.page })
 }
 
+const _lost = () => {
+        if (_drag) fire(AREA, { type: 'cancel' })
+        _drag = null
+}
+
 const _down = (e: PointerEvent) => {
+        if (!e.isPrimary) return
         const target = e.target as HTMLElement
         const handle = target.closest?.('[data-handle]') as HTMLElement | null
         const grip = target.closest?.('[data-grip]')
@@ -59,26 +65,29 @@ const _down = (e: PointerEvent) => {
 }
 
 const _move = (e: PointerEvent) => {
-        if (!_drag) return
+        if (!_drag || !e.isPrimary) return
+        if (!(e.buttons & 1)) return _lost()
         const { kind, id, node, from, edge, isVertical, reach, tall } = _drag
         const [dx, dy] = [e.clientX - from[0], e.clientY - from[1]]
         _drag.isMoved = _drag.isMoved || Math.abs(dx) + Math.abs(dy) > _SLOP
-        if (kind === 'size') return void fire(AREA, { type: 'stretch', id, edge, isVertical, reach, x: ptOf(e.clientX, e.clientY)[0], tall: tall + ptOf(dx, dy)[1] })
-        lift(dx, dy, e.clientX, e.clientY)
-        fire(AREA, { type: 'hover', scene: sceneOf(e.clientX, e.clientY, node), isSection: kind === 'section' })
+        if (kind === 'size') return void fire(AREA, { type: 'stretch', id, edge, isVertical, reach, x: ptOf(e.clientX, e.clientY)[0], tall: tall + ptOf(dx, dy)[1], was: tall })
+        const shift = lift(dx, dy, e.clientX, e.clientY)
+        fire(AREA, { type: 'hover', scene: sceneOf(e.clientX, e.clientY, node, shift), isSection: kind === 'section' })
 }
 
-const _up = () => {
+const _up = (e: PointerEvent) => {
         const found = _drag
+        if (!found || !e.isPrimary) return
         _drag = null
-        if (!found) return
         if (found.kind === 'size') return void fire(AREA, { type: 'stretched', id: found.id, page: found.page })
         fire(AREA, { type: 'drop', id: found.id, page: found.page, isMoved: found.isMoved, isSection: found.kind === 'section' })
 }
 
 const _clear = (e: PointerEvent) => {
-        const isKept = !!(e.target as Element | null)?.closest?.('[data-keep-select]')
-        if (snap().selected && !isKept && document.querySelector('[data-part="slide-page"][data-live="true"]')) fire(AREA, { type: 'select', id: '' })
+        const isIn = (found: string) => !!(e.target as Element | null)?.closest?.(found)
+        const isOut = !!snap().active && !isIn('[data-part="slide-section"], [data-part="main-band"], [data-part^="popup"]')
+        if (isIn('[data-keep-select]') || !(snap().selected || isOut)) return
+        if (document.querySelector('[data-part="slide-page"][data-live="true"]')) fire(AREA, { type: 'select', id: '', isOut })
 }
 
 export const mount = (given: Given) => {
@@ -89,5 +98,5 @@ export const mount = (given: Given) => {
         document.addEventListener('pointerdown', _down)
         document.addEventListener('pointermove', _move)
         document.addEventListener('pointerup', _up)
-        document.addEventListener('pointercancel', _up)
+        document.addEventListener('pointercancel', _lost)
 }

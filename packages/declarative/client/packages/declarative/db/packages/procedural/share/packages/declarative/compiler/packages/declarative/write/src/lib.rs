@@ -3,8 +3,8 @@
 extern crate alloc;
 
 mod add;
-mod cell;
 mod fill;
+mod line;
 mod name;
 mod paste;
 mod span;

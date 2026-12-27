@@ -19,6 +19,16 @@ impl Native {
                         _ => None,
                 }
         }
+        fn _whole(&mut self, mut ask: Json) -> Json {
+                let count = ask.list().last().map_or(0, |it| it.list().len());
+                if ask.str("0") == "put"
+                        && let Some(last) = ask.at(4)
+                {
+                        let pages = self._session.machine().pages();
+                        *last = Json::Bytes((0..count).flat_map(|at| pages.piece(at)).collect());
+                }
+                ask
+        }
         fn _until(&mut self, first: Json) -> Json {
                 let mut ask = first;
                 loop {
@@ -32,7 +42,7 @@ impl Native {
                                 },
                                 _ => match self._local(&ask) {
                                         Some(reply) => self._session.answer(reply),
-                                        None => return ask,
+                                        None => return self._whole(ask),
                                 },
                         }
                 }

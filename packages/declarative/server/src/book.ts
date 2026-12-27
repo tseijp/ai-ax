@@ -20,12 +20,13 @@ export const createBook = ({ db, grid, refs }: Input) => {
         const _followed = async (op: any, turn?: number) => {
                 const { moves: _moves, schema: _schema, was: _was } = db.moves()
                 if (!_moves.length && !_was) return
-                const _notes = await grid.run({ type: 'follow', moves: _moves, schema: _schema, was: _was, refs })
-                if (!_BACK.includes(op.type)) return _logged(op.id, turn)
+                const _isBack = _BACK.includes(op.type)
+                const _notes = await grid.run({ type: 'follow', moves: _moves, schema: _schema, was: _was, refs, back: _isBack })
+                if (!_isBack) return _logged(op.id, turn)
                 if (_notes) await db.run({ type: 'blend', id: op.id, redo: op.type === 'redo', notes: _notes })
         }
         const _made = async (op: any, turn?: number) => {
-                const _out = await db.run({ ...op, turn, now: `${new Date().toISOString().slice(0, 16)}Z` })
+                const _out = await db.run({ ...op, turn, now: `${new Date(op.sent ?? Date.now()).toISOString().slice(0, 16)}Z` })
                 await _followed(op, turn)
                 return _out
         }

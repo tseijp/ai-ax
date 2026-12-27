@@ -2,7 +2,7 @@ use crate::back::{Back, Made, sure};
 use crate::block::plain;
 use ai_ax_server_db_compiler_pass_parse_share::{Json, Scope, bad, listed, names_of, page, seen, slide};
 use ai_ax_server_db_compiler_pass_parse_turn_edit::{
-        ORDER, away, col_back, col_cut, col_filled, col_held, col_named, col_seen, lasting, page_back, page_cut,
+        ORDER, away, col_back, col_cut, col_held, col_named, col_next, col_seen, lasting, page_back, page_cut,
         page_named, page_now, page_seen, rows_fitted, rows_gone, rows_put, rows_whole,
 };
 use alloc::string::String;
@@ -43,6 +43,16 @@ pub(crate) fn whole(key: &Json, [from, to]: [&Json; 2], lost: &Json, scope: &mut
         Ok(Back { reads: page_seen(on, &own, Some(&dated)), now, from, then: page_cut(scope, on) })
 }
 
+// @NOTE 消える列の右隣は、控えた時ではなく消す時の列で控え直す。相手が列を足した後でも、戻す時に同じ場所へ入る
+pub(crate) fn placed(note: Json, scope: &Scope) -> Json {
+        let (key, from) = (note.part("key"), note.part("from"));
+        let is_cut = key.str("0") == "col" && *note.part("to") == Json::Null;
+        let Some(on) = page(scope, key.str("1")).ok().filter(|_| is_cut) else { return note };
+        let image = ["0", "1", "2"].map(|it| from.part(it).clone()).into_iter().chain([col_next(on, key.str("3"))]);
+        let image: Vec<Json> = image.collect();
+        note.with("from", image)
+}
+
 pub(crate) fn col(key: &Json, [from, to]: [&Json; 2], lost: &Json, scope: &mut Scope) -> Made {
         let (on, col) = (key.str("1"), key.str("3"));
         if *to != Json::Null {
@@ -56,18 +66,6 @@ pub(crate) fn col(key: &Json, [from, to]: [&Json; 2], lost: &Json, scope: &mut S
                 now: [now, seen("2"), seen("3")].into(),
                 from: [want, from.part("1").clone(), from.part("2").clone()].into(),
                 then: col_cut(scope, on, &name),
-        })
-}
-
-pub(crate) fn fill(key: &Json, [from, to]: [&Json; 2], scope: &Scope) -> Made {
-        let (on, col) = (key.str("1"), key.str("3"));
-        let page = page(scope, on)?;
-        let (held, [now, want]) = col_held(page, &page.col(col)?.name, from.part("0"));
-        Ok(Back {
-                reads: [col_seen(on, col), held].concat(),
-                now: [now, seen("2")].into(),
-                from: [want, from.part("1").clone()].into(),
-                then: col_filled(on, col, to),
         })
 }
 

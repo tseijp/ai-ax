@@ -61,6 +61,16 @@ pub fn free(scope: &Scope, name: &str) -> Result<String, String> {
         page(scope, name).map_or(Ok(name.to_string()), |it| Err(format!("page exists: {}", it.name)))
 }
 
+fn _spare<'a>([name, own]: [&str; 2], used: impl Iterator<Item = &'a String> + Clone) -> String {
+        let made = |at: usize| if at < 2 { name.into() } else { format!("{name} {at}") };
+        let is_free = |it: &String| !used.clone().any(|name| is_same(name, it) && !is_same(name, own));
+        (1..).map(made).find(is_free).unwrap_or_default()
+}
+
+pub fn spare(scope: &Scope, name: &str, own: &str) -> String {
+        _spare([name, own], scope.iter().map(|it| &it.name))
+}
+
 pub fn typed(scope: &mut Scope, page: &str, [col, name]: [&str; 2], value: &Json) {
         let cols = scope.iter_mut().filter(|it| it.name == page).flat_map(|it| &mut it.cols);
         for it in cols.filter(|it| it.name == col) {
@@ -85,6 +95,9 @@ impl Page {
         }
         pub fn free(&self, name: &str) -> Result<String, String> {
                 self.col(name).map_or(Ok(name.to_string()), |it| Err(format!("col exists: {}", it.name)))
+        }
+        pub fn spare(&self, name: &str, own: &str) -> String {
+                _spare([name, own], self.cols.iter().map(|it| &it.name))
         }
         pub fn names(&self) -> Vec<String> {
                 self.cols.iter().map(|it| it.name.clone()).collect()

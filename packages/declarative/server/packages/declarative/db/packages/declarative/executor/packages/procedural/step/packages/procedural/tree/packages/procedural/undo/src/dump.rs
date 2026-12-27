@@ -38,7 +38,16 @@ impl Undos {
                 }
                 let mut out = Vec::new();
                 if !body.is_empty() {
-                        write(&mut out, &[self.nth.into(), self.lost.into(), self.spots.dump(&used)].into());
+                        write(
+                                &mut out,
+                                &[
+                                        self.nth.into(),
+                                        self.lost.into(),
+                                        self.spots.dump(&used),
+                                        self.names.all.clone().into(),
+                                ]
+                                .into(),
+                        );
                         out.extend(body);
                 }
                 out
@@ -48,6 +57,7 @@ impl Undos {
                 let Some(head) = read(&mut bytes) else { return };
                 (self.nth, self.lost) = (_num(head.part("0")), _num(head.part("1")));
                 self.spots = Spots::load(head.part("2"));
+                self.names.all = head.part("3").list().to_vec();
                 while let Some(line) = read(&mut bytes) {
                         let Ok([head, key, from, to]) = <[Json; 4]>::try_from(line.items()) else { return };
                         let [Json::Text(origin), side, nth] = head.list() else { return };

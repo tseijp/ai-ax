@@ -1,3 +1,4 @@
+use crate::refs::state;
 use ai_ax_server_ui_compiler_pass_plan_share::{Draft, Json, print};
 use alloc::format;
 use alloc::string::String;
@@ -45,4 +46,15 @@ pub(crate) fn spots(draft: &mut Draft, refs: &Json, to: To) {
                 keys.iter().filter(|_| head.ends_with('/')).for_each(|it| draft.cut(it));
                 made.into_iter().for_each(|(key, value)| value.into_iter().for_each(|it| draft.put(key.clone(), it)));
         }
+}
+
+pub(crate) fn rowed(draft: &mut Draft, refs: &Json, page: &Json, change: &dyn Fn(f64) -> f64) {
+        for it in refs.part("row").list().iter().filter(|it| state(draft, it.str("1")) == *page).collect::<Vec<_>>() {
+                let now = state(draft, it.str("0")).num().unwrap_or(0.0);
+                if now > 0.0 && change(now) != now {
+                        draft.put(it.str("0").into(), change(now).into());
+                }
+        }
+        let slid = |on: &str, row: f64| if page.text() == Some(on) { change(row) } else { row };
+        spots(draft, refs, &|on, row| Some((on.into(), slid(on, row))).filter(|it| it.1 > 0.0));
 }

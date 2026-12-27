@@ -20,17 +20,20 @@ export interface Body {
         type: string
         size: number
         etag: string
+        site?: string
         range?: { offset?: number; length?: number; suffix?: number }
 }
 
 export interface Files {
         list(prefix: string): Promise<Obj[]>
         head(path: string): Promise<Obj | null>
+        holds(site: string): Promise<boolean>
         get(path: string, headers?: Headers): Promise<Body | null>
         put(path: string, body: any, meta: Meta): Promise<Obj>
         copy(from: string, to: string): Promise<Obj | null>
         move(from: string, to: string): Promise<number>
         drop(path: string): Promise<number>
+        erase(path: string): Promise<number>
 }
 
 export interface Entry {

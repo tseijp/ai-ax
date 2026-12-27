@@ -11,8 +11,8 @@ mod story;
 mod wide;
 
 pub use ai_ax_chore_lite_test_scene_shot::{
-        Facts, Page, Shot, asks, dates, heads, inked, inks, is_aimed, is_kept, lasting, merged, moved, near, quoted,
-        ranked, read, shot, sorted, undated,
+        Facts, Page, Shot, asks, dates, heads, inked, inks, is_aimed, is_kept, is_said, lasting, lined, merged, moved,
+        named, near, quoted, ranked, read, shot, sorted, stamped, undated,
 };
 pub use pick::made;
 pub use rand::{Rand, rand};

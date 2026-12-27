@@ -9,7 +9,7 @@ const _LANG = 'ja-JP'
 
 export const createVoice = () => {
         let _recognizer: any = null
-        let _isHearing = false
+        let _mic: 'off' | 'on' | 'ending' | 'again' = 'off'
         let _isResting = false
         let _pending = 0
         let _epoch = 0
@@ -33,8 +33,13 @@ export const createVoice = () => {
                 const _text = _finals.filter((result) => result.isFinal).map((result) => result[0].transcript).join('')
                 if (_text !== '') fire(AREA, { type: 'heard', text: _text })
         }
+        const _start = () => {
+                _mic = 'on'
+                _recognizer.start()
+        }
         const _quiet = () => {
-                _isHearing = false
+                if (_mic === 'again') return _start()
+                _mic = 'off'
                 fire(AREA, { type: 'quiet' })
         }
         const _create = () => {
@@ -44,12 +49,11 @@ export const createVoice = () => {
         }
         return {
                 listen(isOn: boolean) {
+                        if (_mic !== 'off') _mic = !isOn ? 'ending' : _mic === 'ending' ? 'again' : _mic
                         if (!isOn) return void _recognizer?.stop()
                         _recognizer ??= _create()
                         if (!_recognizer) return _quiet()
-                        if (_isHearing) return
-                        _isHearing = true
-                        _recognizer.start()
+                        if (_mic === 'off') _start()
                 },
                 speak(parts: [text: string, lang: string][]) {
                         const _lib = _api()

@@ -14,7 +14,7 @@ interface Ran {
         value?: any
 }
 
-export const createExecutor = ({ wasm, store, doc, mirror, journal }: Input) => {
+export const createExecutor = ({ wasm, store, doc, mirror }: Input) => {
         const _engine = createEngine(core)
         const _sqlite = createSqlite(wasm, _engine)
         const _tree = createTree(doc)
@@ -34,10 +34,11 @@ export const createExecutor = ({ wasm, store, doc, mirror, journal }: Input) => 
                         const _found = await (await _storeOf(at)).get(slot, from, size ?? undefined)
                         return _found ? [_found.tag, _found.bytes] : null
                 },
-                put: async ([at, slot, tag, bytes]: any[]) => (await _storeOf(at)).put(slot, bytes, tag ?? ''),
-                jot: ([bytes]: any[]) => ({ value: journal?.add(bytes) ?? null }),
-                jots: () => journal?.all() ?? { value: null },
-                wipe: () => ({ value: journal?.clear() ?? null }),
+                async put([at, slot, tag, sizes]: any[]) {
+                        const _bytes = new Uint8Array(sizes.reduce((sum: number, size: number) => sum + size, 0))
+                        sizes.reduce((from: number, size: number, index: number) => (_bytes.set(_engine.told(_engine.call('page_piece', index)), from), from + size), 0)
+                        return (await _storeOf(at)).put(slot, _bytes, tag ?? '')
+                },
         }
         const _told = ({ error, value }: any) => (error === undefined ? _engine.ask(_KIND.answer, value) : _engine.ask(_KIND.reject, error))
         const _until = async (first: any[]): Promise<Ran> => {

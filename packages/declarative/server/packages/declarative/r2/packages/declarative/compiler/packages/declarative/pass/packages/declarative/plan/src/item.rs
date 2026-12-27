@@ -25,8 +25,8 @@ pub(crate) fn hold() -> Item {
         run(Op::Hold, Json::Null)
 }
 
-pub(crate) fn ready(given: &Json) -> [Item; 2] {
-        [hold(), run(Op::Ready, [given.part("quota").clone()])]
+pub(crate) fn ready() -> [Item; 2] {
+        [hold(), run(Op::Ready, Json::Null)]
 }
 
 pub(crate) fn say<const N: usize>(items: [(&'static str, Json); N]) -> Item {
@@ -53,7 +53,7 @@ pub(crate) fn found(given: &Json, body: Items) -> Items {
         let id = given.part("id");
         let head = [into(Op::Find, 1, [id.clone()]), when(reg("1"), "!=", Json::Null, "missing")];
         let tail = [say([("text", "not found".into()), ("id", id.clone())]), label("end")];
-        join([ready(given).into(), head.into(), body, leave("missing").into(), tail.into()])
+        join([ready().into(), head.into(), body, leave("missing").into(), tail.into()])
 }
 
 fn _push<const N: usize>(given: &Json, back: [(&'static str, Json); N]) -> Item {

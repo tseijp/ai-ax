@@ -1,4 +1,4 @@
-use ai_ax_chore_gate_rule::{Part, Root, Tree, errors, files, linked, measured, members, outer, used};
+use ai_ax_chore_gate_rule::{Part, Root, Tree, errors, files, linked, measured, members, outer, served, used};
 use ai_ax_share_engine_port::{Json, read};
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -42,7 +42,8 @@ fn _turned(_: &mut (), _: usize, input: Vec<u8>) -> Option<Json> {
         let given = read(&mut &*input)?;
         let tree = Tree::new(_root(&given), &_pairs(given.part("files")));
         let parts: Vec<Json> = tree.parts.iter().map(|it| _part(&tree, it)).collect();
-        let texts: Vec<Json> = errors(&tree).into_iter().map(Json::from).collect();
+        let own = served(&tree, &_pairs(given.part("apps")));
+        let texts: Vec<Json> = errors(&tree).into_iter().chain(own).map(Json::from).collect();
         Some([parts.into(), texts.into(), members(&tree, given.str("own")).into()].into())
 }
 

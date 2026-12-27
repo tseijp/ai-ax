@@ -61,16 +61,13 @@ impl<N: Node> World<N> {
                 }
         }
         pub(crate) fn crash(&mut self) {
-                if self.region.is_noted {
-                        (self.acked, self.maybe) = (core::mem::take(&mut self.now), None);
-                }
                 self.reopen();
                 self.now = self.shot();
                 let maybe = self.maybe.take().filter(|it| *it == self.now);
                 self.acked = maybe.unwrap_or_else(|| core::mem::take(&mut self.acked));
                 let is_same = self.acked == self.now;
                 self.report.is("durable", is_same, || gap(&self.acked.facts, &self.now.facts));
-                self.is_edited = self.store.notes.as_ref().is_some_and(|it| !it.is_empty());
+                self.is_edited = false;
                 (0..2 * self.rand.below(2)).for_each(|_| self.window());
         }
         pub(crate) fn event(&mut self) {

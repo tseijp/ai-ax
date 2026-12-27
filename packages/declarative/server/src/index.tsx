@@ -3,6 +3,8 @@ import { TREE, TRUST, trustOf } from '@ai-ax/share'
 
 const _OPEN = 1
 
+const _LOST = 1011
+
 const _PUT = 4.5
 
 const _SECOND = 1.6
@@ -67,10 +69,16 @@ export class Server extends YServer {
         flush() {
                 return this.ai.layer().statements.save ? this.call('save') : Promise.resolve()
         }
+        // @NOTE 開けないまま接続を残すと、届かなかった入力を client は送り直さない。切ると、つなぎ直した時に全て届く
+        shut(error: Error) {
+                this.live().forEach((it) => it.close(_LOST, 'not open'))
+                throw error
+        }
+        // @NOTE デッドプールさせない: onStart の中で setAlarm、setTimeout、setInterval を呼ばない (起こし続けて高額請求になる)
         async onStart() {
                 await (this.ready ??= super.onStart())
                 this.wire()
-                if (this.ai.layer().statements.open) await this.call('open')
+                if (this.ai.layer().statements.open) await this.call('open').catch((error) => this.shut(error))
                 if (this.ai.layer().statements.keep) this.watch()
         }
         async onSave() {

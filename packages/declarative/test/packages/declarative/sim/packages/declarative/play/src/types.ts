@@ -13,12 +13,18 @@ export interface Table {
 }
 
 export interface Facts {
+        base: Record<string, any>
         tree: Record<string, any>
         near: Record<string, any>[]
         mended: Record<string, any>
         tables: Record<string, Table>
         files: string[]
-        texts: Record<string, [text: string, mime: string]>
+        loose: string[]
+        strays: string[]
+        shown: string[]
+        busy: number
+        own: string | null
+        texts: Record<string, [text: string, mime: string, etag: string, isSheet: boolean]>
 }
 
 export interface Outcome {

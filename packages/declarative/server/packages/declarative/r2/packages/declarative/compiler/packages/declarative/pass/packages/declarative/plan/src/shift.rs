@@ -66,7 +66,6 @@ pub(crate) fn removed(given: &Json) -> Items {
         let id = given.part("id");
         let gone = [
                 when(reg("1.trashed"), "=", true, "trash"),
-                run(Op::Drop, [id.clone()]),
                 run(Op::Purge, [id.clone()]),
                 say([("text", "deleted".into()), ("id", id.clone()), ("name", reg("1.name"))]),
         ];

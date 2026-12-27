@@ -1,5 +1,5 @@
 use crate::land::{AREA, drop, local, pasted, resized, rest};
-use crate::size::{hints_of, sized_of, snap_height};
+use crate::size::{hints_of, sized_of, taller};
 use crate::spot::{item_spot, section_spot};
 use crate::unit::num;
 use ai_ax_client_share_patch::{Json, emit, kept, put, state};
@@ -19,9 +19,11 @@ fn _stretch(event: &Json) -> Vec<Json> {
         let wide = sized_of(reach, edge, num(event, "x"));
         let is_wide = reach.is_true() && edge != 0.0;
         let (hints, snap) = if is_wide { hints_of(reach, edge, &wide) } else { ([].into(), 0.0) };
-        let height: Json = snap_height(num(event, "tall")).into();
-        let ghost = if is_vertical { kept(event, &["id"]).with("height", height.clone()) } else { Json::default() };
-        let sized = if is_vertical { wide.with("height", height) } else { wide };
+        let height = is_vertical.then_some(num(event, "tall")).and_then(|it| taller(num(event, "was"), it));
+        let is_same = num(&wide, "span") == num(reach, "end") - num(reach, "start");
+        let sized = if is_wide && !is_same { wide } else { Json::map([]) };
+        let sized = height.into_iter().fold(sized, |it, to| it.with("height", to));
+        let ghost = height.map(|it| kept(event, &["id"]).with("height", it)).unwrap_or_default();
         let grid = if is_wide { reach.part("metrics").clone() } else { Json::Null };
         let snap = if is_wide { snap.into() } else { Json::Null };
         let guide = [("grid", grid), ("hints", hints), ("line", Json::Null), ("marks", [].into()), ("snap", snap)];
@@ -33,7 +35,8 @@ fn _head(event: &Json) -> Json {
 }
 
 fn _select(event: &Json) -> Vec<Json> {
-        let active = (!event.str("id").is_empty()).then(|| ("active", _head(event)));
+        let is_moved = !event.str("id").is_empty() || event.part("isOut").is_true();
+        let active = is_moved.then(|| ("active", _head(event)));
         let page = event.part("page").is_true().then(|| ("page", event.part("page").clone()));
         let patch = Json::map([("selected", event.part("id").clone())]);
         let patch = active.into_iter().chain(page).fold(patch, |it, (key, value)| it.with(key, value));
@@ -70,6 +73,10 @@ pub(crate) fn plan(event: &Json, facts: &Json) -> Vec<Json> {
                         [[local("sized", Json::Null), emit("guide", Json::Null)].into(), made].concat()
                 }
                 "paste" => pasted(event, facts),
+                "cancel" => {
+                        let lost = ["spot", "sized", "ghost"].map(|it| (it, Json::Null));
+                        [put(AREA, Json::map(lost)), emit("guide", Json::Null), rest()].into()
+                }
                 "landed" => {
                         let lost =
                                 Some(event.part("error")).filter(|it| it.is_true()).map(|it| emit("fail", it.clone()));

@@ -38,9 +38,10 @@ export const createState = ({ doc, id, send }: Input) => {
         }
         let _found = _window()
         const _render = () => {
-                const { shown: _shown } = _state.look
                 _seen = _found.shown === '' && _seen.shown === _state.page ? _seen : _found
                 _late = _found.shown === '' ? _late : []
+                const _open = _seen.fields.filter(([, , kind]) => kind !== _HIDDEN)
+                const _picked = _open.filter(([name]) => _state.look.shown.includes(name))
                 const _tree = {
                         ..._state,
                         id,
@@ -48,7 +49,7 @@ export const createState = ({ doc, id, send }: Input) => {
                         ..._seen,
                         count: _seen.rows.length,
                         shown: _found.shown,
-                        cols: _seen.fields.filter(([name, , kind]) => kind !== _HIDDEN && (_shown.length === 0 || _shown.includes(name))),
+                        cols: _picked.length ? _picked : _open,
                         pages: _list('pages').map(([name]) => name),
                         meta: Object.fromEntries(_list('meta')),
                 }

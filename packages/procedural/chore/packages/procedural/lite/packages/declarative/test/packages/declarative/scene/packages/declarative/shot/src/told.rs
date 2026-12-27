@@ -1,5 +1,6 @@
 use crate::fact::Facts;
 use crate::rank::{dated, narrow};
+use crate::whole::is_in;
 use ai_ax_share_engine_port::Json;
 use alloc::format;
 use alloc::string::String;
@@ -101,4 +102,19 @@ pub(crate) fn is_mixed(op: &Json, at: [&str; 3], sides: [&Facts; 2]) -> bool {
         let is_frame = |it: char| now.starts_with("[\"") && "[\",\\] ".contains(it);
         let is_known = now.chars().all(|it| mine.contains(it) || was.contains(it) || is_frame(it));
         if was == base { now == mine } else { is_known && is_kept(&mine) && is_kept(&was) }
+}
+
+pub(crate) fn titled(op: &Json) -> Json {
+        let Json::Map(names) = op.part("names") else { return op.clone() };
+        let to = |it: &Json| names.iter().find(|on| it.text() == Some(&*on.0)).map_or(it.clone(), |on| on.1.clone());
+        let view = op.part("view").clone();
+        let view = if view.is_true() { view.clone().with("by", to(view.part("by"))) } else { view };
+        op.clone().with("cols", op.part("cols").list().iter().map(to).collect::<Vec<Json>>()).with("view", view)
+}
+
+pub(crate) fn is_headed(facts: &Facts, op: &Json, col: &str) -> bool {
+        let (page, Json::Map(styles)) = (op.str("page"), op.part("styles")) else { return false };
+        let key = |name: &str| ["style", page, "0", col, name].map(String::from).to_vec();
+        let seen = |name: &str| facts.get(&key(name)).unwrap_or(&Json::Null);
+        is_in(facts, page, 3, col) && styles.iter().all(|it| seen(&it.0) == &it.1)
 }

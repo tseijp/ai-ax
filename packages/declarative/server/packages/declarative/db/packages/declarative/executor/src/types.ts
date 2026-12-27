@@ -11,16 +11,9 @@ export interface Store {
         delete(keys: number[]): Promise<unknown>
 }
 
-export interface Journal {
-        add(bytes: Uint8Array): void
-        all(): Promise<Uint8Array[]>
-        clear(): void
-}
-
 export interface Input {
         wasm: WebAssembly.Module
         store: Store
         doc: Y.Doc
         mirror?: Store
-        journal?: Journal
 }

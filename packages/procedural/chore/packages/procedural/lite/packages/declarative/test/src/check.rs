@@ -1,14 +1,17 @@
-use ai_ax_chore_lite_test_scene::{Facts, moved};
+use ai_ax_chore_lite_test_scene::{Facts, is_kept, is_said, lasting, lined, moved, named, stamped};
+use ai_ax_share_engine_port::Json;
 use alloc::collections::BTreeMap;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-pub const AXES: [(&str, &str); 18] = [
+pub const AXES: [(&str, &str); 20] = [
         ("open", "開いた database は、必ず読める"),
         ("half", "断られた入力は、何も変えない"),
         ("said", "断られた理由は、sqlite の内部の文ではない"),
         ("kept", "受け付けた入力の値は、table に有る"),
+        ("dated", "足した行の作成と更新、値が変わった行の更新は入力の時刻になり、有った行の作成は変わらない"),
+        ("lined", "列を足す、消す、名前を変えると、足した列は指定した列の前に入り、他の列の並び順は変わらない"),
         ("batch", "まとめて送った変更は、1 つずつ送った結果と同じになる"),
         ("undo", "取り消すと編集の前と、やり直すと編集の後と一致する"),
         (
@@ -66,6 +69,15 @@ impl Report {
                         self.fails.push(format!("[{axis}] #{} {}", self.steps, text()));
                 }
                 is_ok
+        }
+        pub(crate) fn told(&mut self, kind: &str, [op, reply]: [&Json; 2], [from, to]: [&Facts; 2]) {
+                let (sides, op) = (lasting([from, to]), &named(kind, op, from));
+                let is_ok = is_said(kind, op, reply) && is_kept(kind, op, reply, [&sides[0], &sides[1]]);
+                self.is("kept", is_ok, || format!("{op:?} {reply:?}\n    {}", gap(&sides[0], &sides[1])));
+                let more = [("dated", stamped(kind, op, [from, to])), ("lined", lined(kind, op, [from, to]))];
+                for (axis, is_ok) in more.into_iter().filter_map(|it| Some((it.0, it.1?))) {
+                        self.is(axis, is_ok, || format!("{op:?}\n    {}", gap(from, to)));
+                }
         }
         pub(crate) fn tally(&mut self, kinds: &[&'static str], is_ok: bool) {
                 kinds.iter().for_each(|it| self.used.entry(it).or_default()[usize::from(!is_ok)] += 1);

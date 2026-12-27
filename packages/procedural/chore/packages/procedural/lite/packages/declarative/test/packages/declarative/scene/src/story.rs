@@ -47,6 +47,8 @@ const _NAMES: [(&str, &str); 6] = [
         ("cols.add", "col.add"),
 ];
 
+const _TIMED: [&str; 7] = ["cell", "cells", "span", "row.add", "row.gap", "row.copy", "row.clear"];
+
 const _USERS: [&str; 3] = ["ann", "bob", "cat"];
 
 const _PAGES: [&str; 9] = ["Sheet", "sheet", "計画", "a \"b\"", "it's", "json_each", "p/q", "_x", "a\nb"];
@@ -120,7 +122,7 @@ pub fn edit(rand: &mut Rand, region: &Region, pages: &[Page], id: &str) -> (&'st
                 "import" => odd(rand, region).into_iter().chain([("grow", rand.is_one_in(2).into())]).collect(),
                 _ => Vec::new(),
         };
-        let now = ["cell", "cells", "span", "row.add", "row.gap"].contains(&kind) && rand.is_one_in(3);
+        let now = _TIMED.contains(&kind) && rand.is_one_in(3);
         let now = now.then(|| rand.below(9)).map(|at| ("now", format!("202{at}-12-{}T0{at}:00Z", 28 + at % 4).into()));
         let name = _NAMES.into_iter().find(|it| it.0 == kind).map_or(kind, |it| it.1);
         (kind, made(name, [head, more].concat().into_iter().chain(now).collect()))

@@ -1,6 +1,7 @@
 use crate::open::load;
+use crate::{jump, label};
 use ai_ax_server_db_compiler_pass_parse_share::{
-        CHUNK, HEADER, IMAGE, Json, Op, PATCH, jump, label, make, put, raw, say, seen, when,
+        CHUNK, HEADER, IMAGE, Json, Op, PATCH, make, put, raw, say, seen, when,
 };
 use alloc::vec::Vec;
 
@@ -64,7 +65,6 @@ pub(crate) fn save(op: &Json) -> Vec<Json> {
                 put(5, Op::Put, [0u8.into(), seen("3.0"), seen("3.1")]),
                 when("5", "!=", Json::Null, "conflict"),
                 make(Op::Adopt, [seen("3.0"), seen("5")]),
-                make(Op::Wipe, Json::Null),
         ]);
         out.extend(_clash());
         out.push(_stat(0));

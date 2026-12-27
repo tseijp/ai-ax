@@ -105,7 +105,7 @@ pub fn play<N: Node>(region: &Region) -> Report {
                 acked: Shot::default(),
                 maybe: None,
                 is_edited: false,
-                store: store(region.is_noted),
+                store: store(),
                 node: N::default(),
                 seen: BTreeMap::new(),
                 windows: Vec::new(),

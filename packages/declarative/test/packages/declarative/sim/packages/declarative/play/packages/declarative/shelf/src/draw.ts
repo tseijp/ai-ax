@@ -24,12 +24,14 @@ const _patternOf = (path: string, [kind, at]: number[]) => {
 }
 
 const _DRAWS: Record<string, Draw> = {
-        write_file: ({ dirs, paths }, [isOld, at, dir, ext, size, name, odd], words) => {
+        write_file: ({ dirs, paths, texts }, [isOld, at, dir, ext, size, name, odd], words) => {
                 if (odd < 0.06) return { path: _pick(_ODDS, at), content: words[0] }
                 if (odd > 0.98) return { path: _pick(['a.md', ...paths], at), content: 'a'.repeat(_HUGE) }
                 const head = _pick(['', ...dirs], dir)
                 const made = `${head}${words[0].replace(/[/\n]/g, '').slice(0, 8)}${Math.floor(name * 90)}${_pick(_EXTS, ext)}`
-                return { path: isOld < 0.4 && paths.length > 0 ? _pick(paths, at) : made, content: words.slice(0, 1 + Math.floor(size * words.length)).join('\n') }
+                const path = isOld < 0.4 && paths.length > 0 ? _pick(paths, at) : made
+                const etag = Object.hasOwn(texts, path) && isOld < 0.2 ? { etag: isOld < 0.05 ? words[0] : texts[path][2] } : {}
+                return { path, content: words.slice(0, 1 + Math.floor(size * words.length)).join('\n'), ...etag }
         },
         read_file: ({ paths }, [at, raw, odd]) => ({ path: _pick(odd < 0.1 ? _ODDS : paths, at), ...(raw < 0.5 ? { raw: true } : {}) }),
         edit_file: ({ paths, texts }, [at, from, size, isOdd], words) => {

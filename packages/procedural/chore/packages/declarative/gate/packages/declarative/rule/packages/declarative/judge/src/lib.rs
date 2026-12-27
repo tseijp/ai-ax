@@ -5,6 +5,7 @@ mod side;
 mod size;
 mod width;
 
+pub use ai_ax_chore_gate_rule_judge_typed::served;
 pub use size::outer;
 pub use width::measured;
 

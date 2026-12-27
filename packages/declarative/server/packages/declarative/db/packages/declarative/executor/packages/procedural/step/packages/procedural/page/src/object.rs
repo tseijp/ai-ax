@@ -1,4 +1,4 @@
-use crate::head::{build, shown, sum};
+use crate::head::{build, shown};
 use crate::lz::pack;
 use crate::state::{Flight, Pages, SIZE, SPAN, Slot};
 use ai_ax_server_db_share::{IMAGE, Json};
@@ -28,13 +28,6 @@ impl Pages {
                 let frame = |at: usize| [&(at as u32).to_be_bytes(), self.find(at).unwrap_or(&[])].concat();
                 all.into_iter().map(frame).collect::<Vec<_>>().concat()
         }
-        pub fn jot(&mut self) -> Option<Vec<u8>> {
-                let fresh = self.fresh.replace(BTreeSet::new())?;
-                let low = self.low.take();
-                let words = [self.stamp[0], self.stamp[1], low.unwrap_or(self.count) as u32, self.count as u32];
-                let body = [words.map(u32::to_be_bytes).concat(), pack(&self._frames(fresh.clone()))].concat();
-                (low.is_some() || !fresh.is_empty()).then(|| [&sum(&body).to_be_bytes()[..], &body].concat())
-        }
         pub fn pack(
                 &mut self,
                 [kind, gen_at]: [u32; 2],
@@ -52,13 +45,15 @@ impl Pages {
                 self.object = object;
                 if let Some((slot, tag)) = target {
                         let dirty = core::mem::take(&mut self.dirty);
-                        self.stamp = [head.gen_at, head.sum];
                         self.flight = Some(Flight { head, slot, tag, dirty, low: self.count });
                 }
                 out
         }
-        pub fn object(&mut self) -> Vec<u8> {
-                core::mem::take(&mut self.object)
+        pub fn sizes(&self) -> Json {
+                Json::List(self.object.iter().map(|it| _num(it.len())).collect())
+        }
+        pub fn piece(&mut self, at: usize) -> Vec<u8> {
+                self.object.get_mut(at).map(core::mem::take).unwrap_or_default()
         }
         pub fn adopt(&mut self, slot: usize, tag: Json) {
                 let Some(mut it) = self.flight.take() else { return };

@@ -68,7 +68,9 @@ pub fn picked(sides: [&Json; 3]) -> Option<Json> {
                 let woven = _mixed_text(sides.each_ref().map(|it| &**it));
                 woven.chars().map(|it| names[(u32::from(it) - _CODE) as usize].into()).collect()
         };
-        let bare = sides.iter().rev().map(|it| it.str("text")).find(|it| made.is_empty() && !it.contains('"'));
+        let [base, mine, next] = sides.map(|it| it.str("text"));
+        let late = if mine == base { [next, mine] } else { [mine, next] };
+        let bare = late.into_iter().find(|it| made.is_empty() && !it.contains('"'));
         let text = bare.map_or_else(|| listed(&made), Json::word);
         Some(Json::map([("text", text), ("marks", marks.into())]))
 }

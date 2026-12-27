@@ -11,8 +11,8 @@
                         "@ai-ax/client-share": [
                                 "../../procedural/share/src/index.ts"
                         ],
-                        "@ai-ax/client-ui-entry": [
-                                "./packages/declarative/entry/src/index.tsx"
+                        "@ai-ax/client-ui-form": [
+                                "./packages/declarative/form/src/index.tsx"
                         ],
                         "@ai-ax/client-ui-slide": [
                                 "./packages/declarative/slide/src/index.tsx"

@@ -17,8 +17,8 @@ export const createWire = () => {
                         const _cut = (_abort = new AbortController())
                         _raw = ''
                         return fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: _cut.signal })
-                                .then((res) => (res.ok ? _drain(res) : res.text().then((raw) => _say(raw, true, true))))
-                                .catch((error) => (_cut.signal.aborted ? _say(_raw, true) : _say(String(error?.message ?? error), true, true)))
+                                .then((res) => (res.ok ? _drain(res) : res.text().then((raw) => _say(raw || `${res.status}`, true, true))))
+                                .catch((error) => _say(_cut.signal.aborted ? _raw : `${_raw}\n[error] ${error?.message ?? error}`, true))
                 },
                 stop: () => void _abort?.abort(),
         }

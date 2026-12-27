@@ -17,6 +17,8 @@ const _matched = (pattern: string, { texts }: Shelf) => {
         return Object.keys(texts).filter((path) => !path.startsWith('.') && new RegExp(`^${pattern ? made : '.*'}$`, 'su').test(path))
 }
 
+const _isText = (texts: Texts, path: string) => Object.hasOwn(texts, path) && !texts[path][3]
+
 const _heldOf = (texts: Texts) => Object.values(texts).map(([text]) => text).filter(Boolean).sort()
 
 const _restOf = (texts: Texts, path: string) => Object.keys(texts).filter((it) => it !== path).sort().map((it) => [it, texts[it][0]])
@@ -39,20 +41,22 @@ const _faultOf = (path: string, size = 0) => {
 const _JUDGES: Record<string, Judge> = {
         read_file: ({ path, raw }, reply, { texts }) => {
                 if (_faultOf(path)) return [_faultOf(path), reply.error]
-                if (!Object.hasOwn(texts, path)) return [true, Boolean(reply.error)]
+                if (!_isText(texts, path)) return [true, Boolean(reply.error)]
                 const [text] = texts[path]
                 return [raw ? text : text.split('\n').map((it, at) => `${at + 1}→${it}`).join('\n'), reply.content]
         },
-        write_file: ({ path, content }, reply, was, now) => {
+        write_file: ({ path, content, etag }, reply, was, now) => {
                 const fault = _faultOf(path, content.length)
                 if (fault) return [[fault, _restOf(was.texts, '')], [reply.error, _restOf(now.texts, '')]]
+                if (was.texts[path]?.[3]) return [['binary_file', _restOf(was.texts, '')], [reply.error, _restOf(now.texts, '')]]
+                if (etag && etag !== (was.texts[path]?.[2] ?? etag)) return [['etag_mismatch', _restOf(was.texts, '')], [reply.error ?? null, _restOf(now.texts, '')]]
                 if (reply.error) return _still(reply, was, now)
                 const [want, found] = _changed(reply, content, was, now)
                 return [[want, !Object.hasOwn(was.texts, reply.path), new TextEncoder().encode(content).length], [found, reply.created, reply.size]]
         },
         edit_file: ({ path, old_string, new_string }, reply, was, now) => {
                 if (_faultOf(path) || !old_string) return [['invalid_path', _restOf(was.texts, '')], [reply.error, _restOf(now.texts, '')]]
-                if (!Object.hasOwn(was.texts, path)) return [[true, _restOf(was.texts, '')], [Boolean(reply.error), _restOf(now.texts, '')]]
+                if (!_isText(was.texts, path)) return [[true, _restOf(was.texts, '')], [Boolean(reply.error), _restOf(now.texts, '')]]
                 const parts = was.texts[path][0].split(old_string)
                 const error = parts.length < 2 ? 'string_not_found' : 'multiple_matches'
                 if (parts.length !== 2) return [[error, ...(_still(reply, was, now)[0] as Json[]).slice(1)], _still(reply, was, now)[1]]

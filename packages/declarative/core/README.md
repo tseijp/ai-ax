@@ -159,11 +159,14 @@ Every request resolves to one room through the single `own` function: given `{ e
 | `ai-ax` | `x` | everywhere |
 | `ai-ax/hono` | `hono`, `userSub`, `configure` | worker |
 | `ai-ax/server` | `Server`, `configure` | Durable Object |
-| `ai-ax/client` | `client`, `hydrate`, `leave` | browser |
-| `ai-ax/client/ui` | `connect`, `useSnap`, `useValue`, `atom`, `Chat`, `chat`, `drive`, `Layout`, `excel`, `form`, `plan`, `slide` | browser (React) |
+| `ai-ax/client` | `client`, `createLine`, `hydrate`, `leave` | browser |
+| `ai-ax/client/ui` | `Slide`, `slide`, `Form`, `form`, `Paper`, `printOut`, `connect`, `useSnap`, `atom` | browser (React) |
+| `ai-ax/client/ai` | `Chat`, `chat`, `MODELS` | browser (React) |
+| `ai-ax/client/r2` | `Layout`, `Left`, `Main`, `Tree`, `Preview`, `drive` | browser (React) |
 | `ai-ax/client/db` | `createGrid`, `useGrid`, `Sheet` | browser (React) |
-| `ai-ax/server/db` | `createDB`, `r2Store`, `memStore`, `r2Assets`, `listing` | Durable Object, Node |
-| `ai-ax/server/ui` | `createR2`, `r2Files`, `memFiles`, `listing` | Durable Object, Node |
+| `ai-ax/server/db` | `createDB`, `r2Store`, `memStore`, `r2Form`, `listing` | Durable Object, Node |
+| `ai-ax/server/r2` | `createR2`, `r2Files`, `r2Assets`, `serve`, `listing` | worker, Durable Object, Node |
+| `ai-ax/server/ui` | `createUI` | Durable Object, Node |
 | `ai-ax/server/ai` | `createAI`, `listing` | worker, Durable Object |
 | `ai-ax/test` | `test`, `database`, `service` | Node |
 | `ai-ax/chore` | `register`, `run`, `sync`, `syncApp`, `structure`, `statements` | Node |

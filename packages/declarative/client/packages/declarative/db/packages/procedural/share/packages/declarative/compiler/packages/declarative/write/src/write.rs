@@ -1,6 +1,6 @@
 use crate::add::{add, insert, load, remove};
-use crate::cell::written;
 use crate::fill::{down, right, spread};
+use crate::line::written;
 use crate::paste::paste;
 use crate::span::{copied, cut, painted, wiped};
 use ai_ax_client_db_share_compiler_share::{
@@ -84,8 +84,9 @@ pub fn write(event: &Json, snap: &Snap) -> Option<Vec<Json>> {
                         let dragged = (drag.part("0") == event.part("index")).then_some(drag.part("1"));
                         let wide = event.part("width").num().map(|it| Json::Num(it.clamp(1.0, WIDE)));
                         let styled = |it: Json| _styled(snap, &0.0.into(), index, &"width".into(), said(&it).into());
-                        let made = wide.or(dragged.cloned()).map(styled).unwrap_or_default();
-                        [made, one(state([("drag", Json::Null)]))].concat()
+                        let was = snap.cols.get(index as usize).and_then(|it| it.get("1"));
+                        let made = wide.or(dragged.cloned()).filter(|it| was != Some(it)).map(styled);
+                        [made.unwrap_or_default(), one(state([("drag", Json::Null)]))].concat()
                 }
                 "kind" => _kind(event, snap),
                 "mark" => _mark(event, snap),

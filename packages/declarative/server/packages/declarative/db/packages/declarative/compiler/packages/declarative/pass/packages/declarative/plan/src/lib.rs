@@ -34,7 +34,6 @@ fn _wrapped(mut nodes: Vec<Json>) -> Vec<Json> {
         let last = nodes.iter().rposition(effect::is_write).unwrap_or(first);
         let is_edge = |it: &Json| ["when", "jump", "label"].contains(&effect::kind(it));
         let end = nodes[last..].iter().position(is_edge).map_or(nodes.len(), |it| last + it);
-        nodes.insert(end, _bare(Op::Jot, Json::Null));
         nodes.insert(end, _bare(Op::Commit, ["commit".into(), Json::Null].into()));
         nodes.insert(first, _bare(Op::Begin, ["begin".into(), Json::Null].into()));
         nodes

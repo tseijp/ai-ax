@@ -1,8 +1,9 @@
 use crate::style::{heads, style, worn};
 use ai_ax_server_db_compiler_pass_parse_share::{
-        COLS, Col, Json, MARK, Page, STYLE, Scope, each, is, is_same, listed, page, shape, slide, update, val,
+        COLS, Col, Json, MARK, Page, STYLE, Scope, cols, cond, each, is, is_same, listed, page, select, shape, slide,
+        texts, update, val,
 };
-use ai_ax_server_db_compiler_pass_parse_turn_edit_image::{ORDER, col_blank, col_gone, col_now, col_seen, log};
+use ai_ax_server_db_compiler_pass_parse_turn_edit_image::{ORDER, col_gone, col_now, col_seen, log};
 use alloc::string::String;
 use alloc::vec::Vec;
 
@@ -68,24 +69,24 @@ pub fn col_named(scope: &mut Scope, on: &str, col: &str, to: &str) -> Result<Vec
         Ok(out)
 }
 
-fn _next(page: &Page, col: &str) -> Json {
+pub fn col_next(page: &Page, col: &str) -> Json {
         let sorted = page.sorted();
         let at = sorted.iter().position(|it| it.name == col).unwrap_or(sorted.len());
         sorted.get(at + 1).map_or(Json::Null, |it| Json::word(&it.name))
 }
 
-pub(crate) fn add(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
-        let (mut out, heads, blank) = (Vec::new(), heads(op)?, || Vec::new().into());
+pub(crate) fn add(op: &Json, scope: &mut Scope) -> Result<(Vec<Json>, Json), String> {
+        let (mut out, mut names, heads, blank) = (Vec::new(), Vec::new(), heads(op)?, || Vec::new().into());
         for it in each(op.part("col")) {
-                let on = page(scope, op.str("page"))?.name.clone();
-                out.extend(col_made(scope, &on, it.text().unwrap_or(""), op.str("before"))?);
-                let made = page(scope, &on)?;
-                let col = made.cols.last().map_or("", |it| it.name.as_str());
-                let (col, image) = (String::from(col), [blank(), blank(), heads.clone(), _next(made, col)].into());
+                let (on, col) = (page(scope, op.str("page"))?, it.text().unwrap_or(""));
+                let (on, col) = (on.name.clone(), on.spare(col, ""));
+                out.extend(col_made(scope, &on, &col, op.str("before"))?);
+                let image = [blank(), blank(), heads.clone(), col_next(page(scope, &on)?, &col)].into();
                 out.extend(worn(scope, &on, &col, &image));
                 out.push(log(op, _key("col", &on, &col), Json::Null, image));
+                names.push(col);
         }
-        Ok(out)
+        Ok((out, texts(names)))
 }
 
 pub(crate) fn del(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
@@ -93,30 +94,30 @@ pub(crate) fn del(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         for it in each(op.part("col")) {
                 let on = page(scope, op.str("page"))?.clone();
                 let col = &on.col(it.text().unwrap_or(""))?.name;
-                let note = log(op, _key("col", &on.name, col), col_now(&_next(&on, col)), Json::Null);
+                let note = log(op, _key("col", &on.name, col), col_now(&col_next(&on, col)), Json::Null);
                 out.extend(listed([col_seen(&on.name, col), [note].into(), col_cut(scope, &on.name, col)]));
         }
         Ok(out)
 }
 
-pub(crate) fn rename(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
+pub(crate) fn rename(op: &Json, scope: &mut Scope) -> Result<(Vec<Json>, Json), String> {
         let on = page(scope, op.str("page"))?.clone();
-        let (col, to) = (&on.col(op.str("col"))?.name, op.str("name"));
-        if to == col {
-                return Ok(Vec::new());
+        let col = &on.col(op.str("col"))?.name;
+        let to = on.spare(op.str("name"), col);
+        let mut out = Vec::new();
+        if to != *col {
+                out.extend(col_named(scope, &on.name, col, &to)?);
+                out.push(log(op, ["name".into(), Json::word(&on.name)], Json::word(col), Json::word(&to)));
         }
-        let mut out = col_named(scope, &on.name, col, to)?;
-        out.push(log(op, ["name".into(), Json::word(&on.name)], Json::word(col), Json::word(to)));
-        Ok(out)
+        Ok((out, Json::word(&to)))
 }
 
-pub(crate) fn clear(op: &Json, scope: &Scope) -> Result<Vec<Json>, String> {
+pub(crate) fn blank(op: &Json, scope: &Scope) -> Result<Json, String> {
         let on = page(scope, op.str("page"))?;
-        let col = &on.col(op.str("col"))?.name;
-        let blank = [Vec::new().into(), Vec::new().into()];
-        let [cells, marks, ..] = col_now(&Json::Null).items().try_into().unwrap_or([const { Json::Null }; 4]);
-        let note = log(op, _key("fill", &on.name, col), [cells, marks], blank);
-        Ok(listed([col_seen(&on.name, col), col_blank(&on.name, col).into(), [note].into()]))
+        let col = Json::word(&on.col(op.str("col"))?.name);
+        let ids = select(Json::word(&on.name), cols(["_id"]), [cond("!=", col.clone(), Json::Null)], ["_id"]);
+        let rows = [[Json::Null].into()];
+        Ok(op.clone().with("cols", [col]).with("rows", rows).with("on", ids).with("all", true))
 }
 
 pub fn col_back(scope: &mut Scope, on: &str, col: &str, image: &Json) -> Result<Vec<Json>, String> {

@@ -2,36 +2,25 @@ const _KNOWN = `select "value" from "_meta" where "key" = 'inbox'`
 
 const _COLS = 'select "name" from pragma_table_info(?1)'
 
-const _hex = (bytes: ArrayBuffer) => [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('')
-
-interface Form {
-        page: string
-        tree: Record<string, any>
-}
-
 interface Merge {
         db: (op: any) => Promise<any>
-        was: Form
-        now: Form
+        was: { page: string; names: string[] }
+        now: { page: string; cols: Record<string, string> }
 }
 
-const _colsOf = ({ tree }: Form) => new Map(Object.entries(tree).filter(([, item]) => item?.kind === 'field').map(([key, item]) => [key.split('/').pop()!, String(item.col)]))
+const _isStray = (entry: any, was: Merge['was']) => entry.page !== was.page || !entry.names.some((name: string) => was.names.includes(name))
 
-const _isStray = (entry: any, was: Form) => entry.page !== was.page || !entry.names.some((name: string) => [..._colsOf(was).values()].includes(name))
+// @NOTE 回答は公開した時の page と列の名前で届く。公開中の page が持つ今の名前へ引き直し、消えた列の値だけを除く
+const _renamed = (entry: any, { was, now }: Merge) => (entry.page === was.page && now.page !== '' ? { page: now.page, names: entry.names.map((name: string) => now.cols[name] ?? '') } : { page: entry.page, names: entry.names })
 
-// @NOTE 回答は公開した時の page と列の名前で届く。layout の item の id で今の名前へ引き直し、消えた列の値だけを除く
-const _renamed = (entry: any, { was, now }: Merge) => {
-        const [old, live] = [_colsOf(was), _colsOf(now)]
-        const names = new Map([...old].map(([id, name]) => [name, live.get(id) ?? name]))
-        return entry.page === was.page ? { page: now.page, names: entry.names.map((name: string) => names.get(name) ?? name) } : { page: entry.page, names: entry.names }
-}
-
-const _absorbed = async (entry: any, input: Merge): Promise<boolean> => {
+// @NOTE 入れる列が 1 つも無いときだけ null を返す。書き込みの失敗は false で、回答を inbox に残して次に入れ直す
+const _absorbed = async (key: string, entry: any, input: Merge): Promise<boolean | null> => {
         const { page, names } = _renamed(entry, input)
         const cols: string[][] = await input.db({ type: 'query', text: _COLS, params: [page] })
         const kept = names.map((name: string, at: number) => [name, at]).filter(([name]: any) => cols.some(([col]) => col === name))
         const rows = entry.rows.map((row: any[]) => kept.map(([, at]: any) => row[at]))
-        return kept.length > 0 && input.db({ type: 'absorb', page, names: kept.map(([name]: any) => name), rows }).then((out) => out === true, () => false)
+        if (!kept.length) return null
+        return input.db({ type: 'absorb', page, names: kept.map(([name]: any) => name), rows, sent: parseInt(key.split('/').pop()!, 36) || undefined }).then((out) => out === true, () => false)
 }
 
 export const r2Inbox = (bucket: any, prefix: string) => ({
@@ -54,9 +43,9 @@ export const r2Inbox = (bucket: any, prefix: string) => ({
                 const known = JSON.parse((await input.db({ type: 'query', text: _KNOWN }))[0]?.[0] ?? '[]')
                 const [taken, stray]: string[][] = [[], []]
                 for (const [key, entry] of await this.take()) {
-                        const isIn = known.includes(key) || (await _absorbed(entry, input))
+                        const isIn = known.includes(key) || (await _absorbed(key, entry, input))
                         if (isIn) taken.push(key)
-                        if (!isIn && _isStray(entry, input.was)) stray.push(key)
+                        if (isIn === null && _isStray(entry, input.was)) stray.push(key)
                 }
                 if (taken.length) {
                         await input.db({ type: 'meta', key: 'inbox', value: JSON.stringify(taken) })
@@ -64,20 +53,5 @@ export const r2Inbox = (bucket: any, prefix: string) => ({
                 }
                 await this.drop([...taken, ...stray])
                 return taken.length
-        },
-})
-
-export const r2Assets = (bucket: any, prefix: string) => ({
-        async put(bytes: Uint8Array, type: string) {
-                const id = _hex(await crypto.subtle.digest('SHA-256', bytes as any))
-                await bucket.put(`${prefix}/a/${id}`, bytes, { httpMetadata: { contentType: type } })
-                return id
-        },
-        head: (id: string) => bucket.head(`${prefix}/a/${id}`),
-        get: (id: string, range?: { offset: number; length: number }) => bucket.get(`${prefix}/a/${id}`, range ? { range } : undefined),
-        async wipe() {
-                const found = await bucket.list({ prefix: `${prefix}/` })
-                if (found.objects.length) await bucket.delete(found.objects.map((object: any) => object.key))
-                return found.objects.length
         },
 })

@@ -13,11 +13,12 @@ interface Ran {
         next?: [op: any, into: string]
         lane?: number
         value?: any
+        lost?: Error
 }
 
 const _row = (it: Obj | null) => it && [it.path, it.size, it.date, it.kind ?? null, it.site ?? null, it.etag]
 
-export const createExecutor = ({ store, doc }: Input) => {
+export const createExecutor = ({ store, doc, quota }: Input) => {
         const _engine = createEngine(core)
         const _board = createBoard(doc, _ORIGIN, false)
         const _own = createOwner(doc)
@@ -27,7 +28,7 @@ export const createExecutor = ({ store, doc }: Input) => {
                 const _found = await store.get(path)
                 if (!_found) return null
                 const _said = await new Response(_found.body).text()
-                return { text: _said.slice(0, max === null ? undefined : max + 1), size: _found.size, etag: _found.etag, isBinary: isBinary(_said) }
+                return { text: _said.slice(0, max === null ? undefined : max + 1), size: _found.size, etag: _found.etag, site: _found.site ?? null, isBinary: isBinary(_said) }
         }
         const _scan = async (source: any[], isText = false): Promise<Obj[]> => {
                 const _found = await store.list('')
@@ -37,16 +38,17 @@ export const createExecutor = ({ store, doc }: Input) => {
         const _pump = createPump()
         const _DEVICES: Record<string, (args: any[]) => any> = {
                 wait: () => new Promise<void>((free) => _waits.push(free)),
-                async list([prefix]) {
-                        const _found = await store.list(prefix)
+                async list() {
+                        const _found = await store.list('')
                         _own(_OWNED)
-                        return _found.map(_row)
+                        return [quota, _found.map(_row)]
                 },
                 head: ([paths]) => Promise.all(paths.map((path: string) => store.head(path).then(_row))),
                 text: ([path, max]) => _text(path, max),
-                put: ([items]) => Promise.all(items.map((item: Parameters<typeof store.put>) => store.put(...item).then(_row))),
+                put: ([items]) => Promise.all(items.map(([path, body, meta]: [string, any, any]) => store.put(path, body, { ...meta, site: meta.site === true ? crypto.randomUUID() : undefined }).then(_row))),
                 copy: ([from, to]) => store.copy(from, to).then(_row),
                 move: ([from, to]) => store.move(from, to),
+                erase: ([path]) => store.erase(path),
                 drop: ([paths]) => Promise.all(paths.map((path: string) => store.drop(path))),
                 async scan([source, hits]) {
                         const _got = await _scan(source)
@@ -82,7 +84,7 @@ export const createExecutor = ({ store, doc }: Input) => {
                         const _last = await _pump.until(_DEVICES, _turned(_KIND.start, _line, bytes), _told)
                         if (_last[0] === 'next') return { next: _last[1], lane: _line }
                         _waits.splice(0).forEach((free) => free())
-                        return { value: await settled(_last) }
+                        return _last[2] ? { lost: _last[2] } : { value: await settled(_last) }
                 },
                 debug: _pump.debug,
                 trace: _pump.trace,

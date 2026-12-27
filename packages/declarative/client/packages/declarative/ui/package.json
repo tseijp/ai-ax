@@ -5,7 +5,7 @@
         "devDependencies": {
                 "@ai-ax/share": "workspace:*",
                 "@ai-ax/client-share": "workspace:*",
-                "@ai-ax/client-ui-entry": "workspace:*",
+                "@ai-ax/client-ui-form": "workspace:*",
                 "@ai-ax/client-ui-slide": "workspace:*"
         }
 }

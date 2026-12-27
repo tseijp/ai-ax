@@ -38,6 +38,7 @@ export interface Scene {
         x: number
         y: number
         box: Box
+        home: Seg
         own: string
         isGroup: boolean
         sec: { id: string; rect: Box; next: string } | null

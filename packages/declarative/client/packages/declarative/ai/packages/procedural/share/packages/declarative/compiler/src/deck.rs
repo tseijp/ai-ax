@@ -5,23 +5,27 @@ use ai_ax_client_share_patch::{Json, call, cut, emit};
 use alloc::vec::Vec;
 
 fn _named(store: &Json, key: &str, input: Json, kind: &'static str) -> Option<Json> {
-        call(store.part(key), input, if kind.is_empty() { Json::Null } else { [AREA.into(), kind.into()].into() })
+        let reply = if kind.is_empty() { Json::Null } else { [AREA.into(), kind.into(), input.clone()].into() };
+        call(store.part(key), input, reply)
 }
 
 fn _new() -> Step {
-        let next = [("seq", 0.0.into()), ("mark", 0.0.into())];
+        let next = [("seq", 0.0.into()), ("mark", 0.0.into()), ("wait", "".into())];
         step(next, [cut(AREA, "talk", 0.0, [].into()), emit("hush", Json::Null), emit("fresh", Json::Null)])
 }
 
+pub(crate) fn kind_of(found: &Json) -> &str {
+        found.part("kind").text().unwrap_or(if found.part("call").is_true() { "call" } else { "" })
+}
+
 fn _run(found: &Json, chat: &Json, now: &Json) -> Step {
-        let is_busy = chat.part("isBusy").is_true();
-        match found.part("kind").text().unwrap_or(if found.part("call").is_true() { "call" } else { "" }) {
-                "new" if !is_busy => _new(),
-                "resume" if !is_busy => step([("list", list_of(chat.part("chats").list(), now))], []),
+        match kind_of(found) {
+                "new" => _new(),
+                "resume" => step([("list", list_of(chat.part("chats").list(), now))], []),
                 "chat" => {
                         let name = found.part("name");
                         let load = _named(chat.part("store"), "load", Json::map([("chat", name.clone())]), "restored");
-                        step([("id", name.clone())], load)
+                        step([("wait", name.clone())], load)
                 }
                 "call" => step([], call(found.part("call"), Json::map([]), Json::Null)),
                 _ => step([], []),
@@ -36,7 +40,9 @@ pub(crate) fn found<'a>(chat: &'a Json, name: &Json) -> Option<&'a Json> {
 pub(crate) fn command(event: &Json, chat: &Json) -> Step {
         let (name, part, last) = (event.part("name"), part_of(event), chat.part("last"));
         let Some(found) = found(chat, name) else { return step([], []) };
-        let closed = step([("draft", "".into()), ("list", Json::Null), ("pick", 0.0.into())], []);
+        let is_typed = *chat.part("list") != Json::Null || chat.str("draft").starts_with('/');
+        let draft = if is_typed { "".into() } else { chat.part("draft").clone() };
+        let closed = step([("draft", draft), ("list", Json::Null), ("pick", 0.0.into())], []);
         let run = _run(found, chat, event.part("now"));
         if found.str("kind") == "chat" {
                 return closed.and(run);
@@ -58,8 +64,13 @@ pub(crate) fn boot(event: &Json) -> Step {
         step([("deck", deck), ("store", store)], rows)
 }
 
+pub(crate) fn chats(event: &Json) -> Step {
+        let Json::List(_) = event.part("result") else { return step([], []) };
+        step([("chats", event.part("result").clone())], [])
+}
+
 pub(crate) fn habits(event: &Json, chat: &Json) -> Step {
-        let list = event.part("result").list();
+        let Json::List(list) = event.part("result") else { return step([], []) };
         let deck = ordered(chat.part("deck").list(), list, &part_of(event), chat.part("last"));
         step([("habits", list.to_vec().into()), ("deck", deck)], [])
 }
@@ -73,11 +84,15 @@ fn _woven(row: &Json) -> [Json; 2] {
         ]
 }
 
-pub(crate) fn restored(event: &Json) -> Step {
-        let Json::List(rows) = event.part("result") else { return step([], []) };
+pub(crate) fn restored(event: &Json, chat: &Json) -> Step {
+        let (Json::List(rows), id) = (event.part("result"), event.part("chat")) else { return step([], []) };
+        if chat.part("wait") != id {
+                return step([], []);
+        }
         let seq: usize = rows.iter().map(|it| 1 + it.part("tools").list().len()).sum();
         let talk: Vec<Json> = rows.iter().flat_map(_woven).collect();
-        step([("talk", talk.into()), ("seq", (seq as f64).into()), ("mark", 0.0.into())], [])
+        let next = [("talk", talk.into()), ("seq", (seq as f64).into()), ("mark", 0.0.into())];
+        step(next, []).and(step([("id", id.clone()), ("wait", "".into())], []))
 }
 
 pub(crate) fn kept(chat: &Json) -> Step {

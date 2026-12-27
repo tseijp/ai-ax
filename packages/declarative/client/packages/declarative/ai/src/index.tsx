@@ -2,7 +2,7 @@ import { createArea } from '@ai-ax/client-share'
 import { DEVICES } from '@ai-ax/client-ai-executor'
 import { AREA, COMPILER } from '@ai-ax/client-ai-share'
 
-const _clock = () => ({ now: Date.now(), hour: new Date().getHours() })
+const _clock = () => ({ now: Date.now(), hour: new Date(Date.now()).getHours() })
 
 export const chat = createArea(AREA, COMPILER, DEVICES, _clock)
 

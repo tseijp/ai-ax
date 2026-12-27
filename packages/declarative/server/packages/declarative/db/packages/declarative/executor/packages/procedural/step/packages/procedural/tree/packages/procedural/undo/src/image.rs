@@ -11,6 +11,10 @@ pub(crate) fn lost(nth: u32, name: &Json) -> Json {
         format!("{nth}{_LOST}{}", name.text().unwrap_or("")).into()
 }
 
+pub(crate) fn is_lost(name: &Json) -> bool {
+        name.text().is_some_and(|it| it.contains(_LOST))
+}
+
 pub(crate) fn real(name: &Json) -> Json {
         Json::word(name.text().and_then(|it| it.rsplit(_LOST).next()).unwrap_or(""))
 }

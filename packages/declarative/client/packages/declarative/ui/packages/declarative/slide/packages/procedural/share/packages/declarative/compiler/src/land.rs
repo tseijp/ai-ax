@@ -54,6 +54,9 @@ pub(crate) fn resized(event: &Json, facts: &Json, sized: &Json) -> Vec<Json> {
         let base = kept(event, &["page", "id"]);
         let patch = |names: &[&'static str]| base.clone().with("patch", kept(sized, names));
         let group = sized.part("group");
+        if ["span", "height"].iter().all(|it| sized.get(it).is_none()) {
+                return [rest()].into();
+        }
         if !kid.is_empty() && group.is_true() {
                 let at: String = [sid, gid].join(":");
                 let place = kept(group, &["start", "span"]).with("id", at).with("page", event.part("page").clone());
@@ -69,5 +72,5 @@ pub(crate) fn resized(event: &Json, facts: &Json, sized: &Json) -> Vec<Json> {
                 let place = ["page", "id"].into_iter().fold(place, |it, key| it.with(key, event.part(key).clone()));
                 return [_named(facts, "place", place)].into();
         }
-        [if sized.get("height").is_some() { _named(facts, "patch", patch(&["height"])) } else { rest() }].into()
+        [_named(facts, "patch", patch(&["height"]))].into()
 }

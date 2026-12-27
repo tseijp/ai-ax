@@ -2,7 +2,7 @@ use crate::spot::keyed;
 use crate::whole::{ided, lasting, of, words};
 use ai_ax_server_db_compiler_pass_parse_share::{
         Json, MARK, MARKS, MUTE, Page, STYLE, STYLES, cols, cond, delete, insert, is, listed, node, pick, seen, select,
-        texts, update, val,
+        texts,
 };
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -63,15 +63,6 @@ pub fn col_put(page: &str, col: &str, image: &Json) -> Vec<Json> {
                 put(MARK, names(&MARKS), keyed(&key, marks), &[]),
                 put(STYLE, names(&STYLES), keyed(&key, styles), &["page", "row", "col", "name"]),
         ])
-}
-
-pub fn col_blank(page: &str, col: &str) -> [Json; 2] {
-        let set = [[Json::word(col), val(Json::Null)].into()];
-        [update(Json::word(page), set, [cond("!=", Json::word(col), Json::Null)]), delete(MARK, _on(page, col))]
-}
-
-pub fn col_filled(page: &str, col: &str, image: &Json) -> Vec<Json> {
-        listed([col_blank(page, col).into(), col_put(page, col, image)])
 }
 
 pub fn col_gone(page: &str, col: &str) -> [Json; 2] {

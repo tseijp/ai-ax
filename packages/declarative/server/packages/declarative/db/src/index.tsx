@@ -32,6 +32,6 @@ export const createDB = (input: Input) => {
 
 export { OPS, listing } from '@ai-ax/server-db-compiler'
 
-export { r2Assets, r2Inbox } from './inbox.ts'
+export { r2Form } from './form.ts'
 
-export { isImage, memStore, r2Store, roomJournal } from './store.ts'
+export { isImage, memStore, r2Store } from './store.ts'

@@ -1,6 +1,6 @@
-use crate::head::Head;
+use crate::head::{Head, Parts};
 use ai_ax_server_db_share::{CHUNK, Json, PAGE};
-use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
 
 pub(crate) const SIZE: usize = PAGE as usize;
@@ -38,9 +38,6 @@ pub struct Pages {
         pub(crate) slots: [Slot; 2],
         pub(crate) head: Option<(usize, Head)>,
         pub(crate) image: Option<(usize, Head)>,
-        pub(crate) object: Vec<u8>,
-        pub(crate) stamp: [u32; 2],
-        pub(crate) fresh: Option<BTreeSet<usize>>,
-        pub(crate) low: Option<usize>,
+        pub(crate) object: Parts,
         pub(crate) tail: Vec<u8>,
 }

@@ -1,6 +1,7 @@
-use crate::deck::{boot, command, found, habits, kept, restored};
+use crate::deck::{boot, chats, command, found, habits, kept, kind_of, restored};
 use crate::turn::{send, stream};
 use crate::view::{Step, cands, picked, step};
+use crate::voice::{close, hear, open, voice};
 use ai_ax_client_share_patch::{Json, emit};
 use alloc::vec::Vec;
 
@@ -19,7 +20,7 @@ pub(crate) const READS: [(&str, &[&str]); 23] = [
         ("command", _CHAT),
         ("chats", &[]),
         ("habits", _DECK),
-        ("restored", &[]),
+        ("restored", &["chat.wait"]),
         ("kept", &["chat.store"]),
         ("boot", &[]),
         ("open", &[]),
@@ -30,7 +31,7 @@ pub(crate) const READS: [(&str, &[&str]); 23] = [
         ("model", &[]),
         ("move", &[]),
         ("stop", &[]),
-        ("voice", &["chat.isVoice"]),
+        ("voice", &["chat.isVoice", "chat.isBusy"]),
         ("listen", &["chat.isListening"]),
         ("quiet", &[]),
         ("spoken", &["chat.isVoice", "chat.isBusy"]),
@@ -38,29 +39,6 @@ pub(crate) const READS: [(&str, &[&str]); 23] = [
         ("submit", _CHAT),
         ("heard", _CHAT),
 ];
-
-fn _open() -> Step {
-        step([("isOpen", true.into())], [])
-}
-
-fn _hushed() -> [Json; 2] {
-        [emit("hush", Json::Null), emit("listen", false.into())]
-}
-
-fn _close() -> Step {
-        let next = [
-                ("isOpen", false.into()),
-                ("isListening", false.into()),
-                ("place", [0.0.into(), 0.0.into()].into()),
-                ("list", Json::Null),
-                ("pick", 0.0.into()),
-        ];
-        step(next, _hushed())
-}
-
-fn _hear(is_on: bool) -> Step {
-        step([("isListening", is_on.into())], [emit("listen", is_on.into())])
-}
 
 fn _pick(event: &Json, chat: &Json) -> Step {
         let size = cands(chat).len();
@@ -82,15 +60,12 @@ fn _move(event: &Json) -> Step {
         step([("place", [one(0), one(1)].into())], [])
 }
 
-fn _voice(chat: &Json) -> Step {
-        if chat.part("isVoice").is_true() {
-                return step([("isVoice", false.into()), ("isListening", false.into())], _hushed());
-        }
-        step([("isVoice", true.into())], []).and(_hear(true))
-}
-
 fn _command(event: &Json, chat: &Json, path: &Json) -> Step {
-        let prompt = found(chat, event.part("name")).map_or(&Json::Null, |it| it.part("prompt"));
+        let found = found(chat, event.part("name")).unwrap_or(&Json::Null);
+        if chat.part("isBusy").is_true() && kind_of(found) != "call" {
+                return step([], []);
+        }
+        let prompt = found.part("prompt");
         let run = command(event, chat);
         if prompt.is_true() { run.and(send(prompt, chat, path)) } else { run }
 }
@@ -101,23 +76,23 @@ fn _step(event: &Json, chat: &Json, path: &Json) -> Step {
                 "send" => send(event.part("text"), chat, path),
                 "stream" => stream(event, chat),
                 "command" => _command(event, chat, path),
-                "chats" => step([("chats", event.part("result").list().to_vec().into())], []),
+                "chats" => chats(event),
                 "habits" => habits(event, chat),
-                "restored" => restored(event),
+                "restored" => restored(event, chat),
                 "kept" => kept(chat),
                 "boot" => boot(event),
-                "close" => _close(),
-                "toggle" if is("isOpen") => _close(),
-                "open" | "toggle" => _open(),
+                "close" => close(),
+                "toggle" if is("isOpen") => close(),
+                "open" | "toggle" => open(),
                 "draft" => _draft(event, chat),
                 "pick" => _pick(event, chat),
                 "model" => step([("model", event.part("model").clone())], []),
                 "move" => _move(event),
                 "stop" => step([], [emit("stop", Json::Null)]),
-                "voice" => _voice(chat),
-                "listen" => _hear(!is("isListening")),
+                "voice" => voice(chat),
+                "listen" => hear(!is("isListening")),
                 "quiet" => step([("isListening", false.into())], []),
-                "spoken" if is("isVoice") && !is("isBusy") => _hear(true),
+                "spoken" if is("isVoice") && !is("isBusy") => hear(true),
                 _ => step([], []),
         }
 }

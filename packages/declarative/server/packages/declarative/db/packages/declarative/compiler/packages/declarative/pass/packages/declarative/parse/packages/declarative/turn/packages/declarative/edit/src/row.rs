@@ -5,7 +5,8 @@ use ai_ax_server_db_compiler_pass_parse_share::{
 };
 use ai_ax_server_db_compiler_pass_parse_turn_edit_cast::picks;
 use ai_ax_server_db_compiler_pass_parse_turn_edit_image::{
-        away, born, filled, line, log, made, none, now, row_seen, rows_gone, rows_whole, shifted, words,
+        away, born, emptied, filled, lasting, line, log, made, none, now, row_seen, rows_gone, rows_seen, rows_whole,
+        shifted, twin, words,
 };
 use alloc::format;
 use alloc::string::String;
@@ -81,8 +82,7 @@ fn _found<'a>(op: &Json, scope: &'a Scope) -> Result<(&'a Page, Json, Vec<Json>)
 
 pub(crate) fn copy(op: &Json, scope: &Scope) -> Result<Vec<Json>, String> {
         let (page, row, mut out) = _found(op, scope)?;
-        let (names, on, id) = (page.names(), Json::word(&page.name), seen("4.0.0"));
-        let cells: Vec<Json> = (1..=names.len()).map(|it| seen(format!("1.0.{it}"))).collect();
+        let (names, on, id, cells) = (page.names(), Json::word(&page.name), seen("4.0.0"), twin(op, page));
         let by = [&line(&page.name, &row)[..], &[cond("!=", "col", "")]].concat();
         let copied = |table: &'static str, keys: &[&'static str]| {
                 let own = [val(on.clone()), val(id.clone())].into_iter().chain(cols(keys[2..].iter().copied()));
@@ -101,16 +101,16 @@ pub(crate) fn copy(op: &Json, scope: &Scope) -> Result<Vec<Json>, String> {
 
 pub(crate) fn clear(op: &Json, scope: &Scope) -> Result<Vec<Json>, String> {
         let (page, row, mut out) = _found(op, scope)?;
-        let names = page.names();
-        if !names.is_empty() {
-                let set: Vec<Json> = words(&names).map(|it| [it, val(Json::Null)].into()).collect();
-                let kept = any(words(&names).map(|it| cond("!=", it, Json::Null)).collect());
-                out.push(update(Json::word(&page.name), set, [is("_id", row.clone()), kept]));
+        let (names, own, on) = (page.names(), lasting(page), Json::word(&page.name));
+        if !own.is_empty() {
+                let kept = any(words(&own).map(|it| cond("!=", it, Json::Null)).collect());
+                out.push(update(on.clone(), emptied(op, page), [is("_id", row.clone()), kept]));
         }
         out.push(delete(MARK, line(&page.name, &row)));
-        let blank: Vec<Json> = names.iter().map(|_| Json::Null).collect();
-        let next = made(&names, row.clone(), &blank, seen("3"));
-        out.push(log(op, ["row".into(), Json::word(&page.name), row], now(&names), next));
+        let heads = texts(words(&names));
+        out.push(rows_seen(4, &page.name, heads.list(), ["=".into(), "_id".into(), row.clone()]));
+        let next = [heads, seen("4.0"), Vec::new().into(), seen("3")];
+        out.push(log(op, ["row".into(), on, row], now(&names), next));
         Ok(out)
 }
 

@@ -12,6 +12,8 @@ export interface Section {
 
 type Tree = Record<string, any>
 
+const _GRID = /^pages\/[^/]+\/sections\/[^/]+\/grid\/[^/]+$/
+
 const _PLACED = ['id', 'pos', 'start', 'span', 'width', 'height']
 
 const _bodyOf = (item: Record<string, any>) => JSON.stringify(Object.entries(item).filter(([key, value]) => !_PLACED.includes(key) && value != null).sort())
@@ -28,6 +30,11 @@ export const shapeOf = (tree: Tree, page: string): Section[] => {
         const kidsOf = (at: string, kind: string) => (kind === 'group' ? _under(tree, `${at}/items/`).map((kid) => ({ id: kid.id, body: _bodyOf(kid), span: _spanOf(kid), kids: null })) : null)
         const itemsOf = (at: string) => _under(tree, `${at}/grid/`).map((item) => ({ id: item.id, body: _bodyOf(item), span: _spanOf(item), kids: kidsOf(`${at}/grid/${item.id}`, item.kind) }))
         return _under(tree, head).map(({ id }) => ({ id, items: itemsOf(`${head}${id}`) }))
+}
+
+export const stacked = (tree: Tree): [axis: string, isKept: boolean, seen: string[]] => {
+        const thin = Object.keys(tree).filter((key) => _GRID.test(key) && tree[key]?.kind === 'group' && _under(tree, `${key}/items/`).length < 2)
+        return ['stack', thin.length === 0, thin]
 }
 
 export const plainOf = (sections: Section[], loose = '') => sections.map(({ id, items }) => {

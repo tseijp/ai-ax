@@ -62,7 +62,7 @@ const _Handle = ({ index, width, at, half, tall, isOn, className }: { index: num
         const drag = useMemo(
                 () =>
                         dragEvent(() => {
-                                if (drag.isDragging) dispatch({ type: 'drag', index, width: width + Math.round(drag.movement[0] / SQUARE) })
+                                if (drag.isDragging || drag.isLost) dispatch({ type: 'drag', index, width: width + Math.round(drag.movement[0] / SQUARE) })
                                 if (drag.isDragEnd) dispatch({ type: 'resize', index })
                         }),
                 [index, width],

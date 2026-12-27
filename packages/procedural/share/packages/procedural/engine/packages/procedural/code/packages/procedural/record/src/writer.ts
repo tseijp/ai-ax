@@ -5,10 +5,14 @@ const _isPlain = (value: object) => {
         return base === null || Object.getPrototypeOf(base) === null
 }
 
+const _START = 65536
+
+const _KEPT = 1 << 20
+
 export const createWriter = () => {
         const _coder = new TextEncoder()
         let _held: any[] | null = null
-        let _bytes = new Uint8Array(65536)
+        let _bytes = new Uint8Array(_START)
         let _view = new DataView(_bytes.buffer)
         let _at = 0
         let _deep = 0
@@ -89,6 +93,7 @@ export const createWriter = () => {
                 _deep--
         }
         return (value: any, held: any[] | null = null): Uint8Array => {
+                if (_bytes.length > _KEPT) _view = new DataView((_bytes = new Uint8Array(_START)).buffer)
                 _at = 0
                 _deep = 0
                 _held = held

@@ -52,6 +52,9 @@ impl<'a> Snap<'a> {
         pub fn is_flat(&self) -> bool {
                 self.is_whole() && self.sorted().is_none() && !self._is_desc()
         }
+        pub fn low(&self) -> f64 {
+                if self.is_flat() { 1.0 } else { 0.0 }
+        }
         pub fn key(&self) -> &'static str {
                 if self.is_flat() { "top" } else { "skip" }
         }
@@ -111,8 +114,6 @@ impl<'a> Snap<'a> {
         }
         pub fn range(&self) -> Option<[(f64, f64); 2]> {
                 let (at, far) = (self.at()?, self.pair("far")?);
-                let low = |it: f64| it.max(if self.is_flat() { 1.0 } else { 0.0 });
-                let [from, to] = [low(at.0.min(far.0)), at.0.max(far.0)];
-                Some([(from, at.1.min(far.1)), (to, at.1.max(far.1))])
+                Some([(at.0.min(far.0).max(self.low()), at.1.min(far.1)), (at.0.max(far.0), at.1.max(far.1))])
         }
 }

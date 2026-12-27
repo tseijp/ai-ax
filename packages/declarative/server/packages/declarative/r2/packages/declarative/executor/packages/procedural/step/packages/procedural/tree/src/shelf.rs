@@ -1,6 +1,6 @@
 use crate::entry::Entry;
 use crate::name::{ancestors, numbered};
-use ai_ax_server_r2_share::{FILES, FOLDER, HIDDEN, Json, Tree};
+use ai_ax_server_r2_share::{FILES, FOLDER, Json, Tree};
 use alloc::collections::BTreeSet;
 use alloc::rc::Rc;
 use alloc::string::String;
@@ -83,10 +83,5 @@ impl Shelf {
         pub fn missing(&self, id: &str) -> Vec<Json> {
                 let is_lost = |dir: &&str| *self.find(dir) == Json::Null;
                 ancestors(id).filter(is_lost).map(|dir| [dir, "/"].concat().into()).collect()
-        }
-        pub fn sites(&self, id: &str) -> Vec<Json> {
-                let site = |key: String| Some(self.get(&key).get("site")?.text().unwrap_or("").into());
-                let path = |site: String| [HIDDEN, "/", &site].concat().into();
-                self.under(id).into_iter().filter_map(site).map(path).collect()
         }
 }

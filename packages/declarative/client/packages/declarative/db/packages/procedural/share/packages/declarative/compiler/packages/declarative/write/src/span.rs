@@ -1,4 +1,4 @@
-use crate::cell::{clip, written};
+use crate::line::{clip, written};
 use ai_ax_client_db_share_compiler_share::{FAR, Json, NONE, Snap, from_cell, one, said, send, told};
 use alloc::vec::Vec;
 
@@ -12,6 +12,10 @@ pub(crate) fn aim(snap: &Snap) -> (f64, f64) {
         if snap.facts.part("menu").is_true() { menu() } else { snap.at().unwrap_or(NONE) }
 }
 
+pub(crate) fn is_past(from: f64, snap: &Snap) -> bool {
+        from > snap.num("last")
+}
+
 pub(crate) fn viewed(snap: &Snap, [from, to]: [f64; 2]) -> Json {
         snap.view_at(from.into(), 0.0).with("to", to)
 }
@@ -22,7 +26,7 @@ fn _span(kind: &str, snap: &Snap) -> Option<Span> {
         let [low, high] = snap.range().unwrap_or(alone);
         let [(from, left), (to, right)] = match kind {
                 "row" => [(low.0, 0.0), (high.0, side)],
-                "col" => [(if snap.is_flat() { 1.0 } else { 0.0 }, low.1), (FAR, high.1)],
+                "col" => [(snap.low(), low.1), (FAR, high.1)],
                 _ => snap.range().or((place >= 0.0 && snap.sel().is_none()).then_some(alone))?,
         };
         let cols = snap.cols.iter().take(right.max(0.0) as usize + 1).skip(left.max(0.0) as usize);
@@ -85,6 +89,9 @@ pub(crate) fn painted(name: Json, value: Json, is_text: bool, snap: &Snap) -> Op
 }
 
 fn _blank(span: Span, looks: Json, snap: &Snap) -> Vec<Json> {
+        if is_past(span.rows[0], snap) {
+                return Vec::new();
+        }
         let line: Vec<Json> = span.cols.iter().map(|_| "".into()).collect();
         filled(span.cols, span.rows, [line.into(), looks], snap)
 }

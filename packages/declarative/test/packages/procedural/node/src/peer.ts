@@ -35,7 +35,7 @@ const _body = (bytes: Uint8Array) => {
         return bytes.subarray(at, at + size)
 }
 
-export const createPeer = (codec: Codec, doc: any, socket: any, within: (job: () => any) => any) => {
+export const createPeer = (codec: Codec, doc: any, socket: any, within: (job: () => any) => any, lost: () => any = () => undefined) => {
         const _self = {}
         const _send = (kind: number, bytes: Uint8Array) => void socket.send(_frame(kind, bytes))
         const _take = (data: any) => {
@@ -46,7 +46,7 @@ export const createPeer = (codec: Codec, doc: any, socket: any, within: (job: ()
         }
         const _push = (update: Uint8Array, origin: any) => void (origin !== _self && _send(2, update))
         doc.on('update', _push)
-        socket.listen(_take, () => undefined)
+        socket.listen(_take, lost)
         _send(_ASK, codec.encodeStateVector(doc))
         return {
                 close() {

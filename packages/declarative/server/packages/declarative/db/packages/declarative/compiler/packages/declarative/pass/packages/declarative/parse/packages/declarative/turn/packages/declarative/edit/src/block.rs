@@ -20,7 +20,7 @@ pub(crate) fn grown(op: &Json, scope: &mut Scope, names: &[String]) -> Result<(V
         let (on, mut out) = (op.str("page"), Vec::new());
         for it in names.iter().filter(|_| op.part("grow").is_true()) {
                 if page(scope, on)?.col(it).is_err() {
-                        out.extend(add(&_owned(op, it), scope)?);
+                        out.extend(add(&_owned(op, it), scope)?.0);
                 }
         }
         let on = page(scope, on)?;
@@ -62,6 +62,7 @@ fn _topped(page: &Page, names: &[String], dates: &[Json]) -> Vec<Json> {
 fn _block(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         let given = names_of(op.part("cols")).unwrap_or_default();
         let (is_down, is_long) = (op.part("down").is_true(), op.part("view").part("to").num().is_some());
+        let is_all = op.part("all").is_true();
         if is_down && !is_long {
                 return Err("cells.down needs view.to".into());
         }
@@ -76,11 +77,12 @@ fn _block(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         let page = page(scope, op.str("page"))?;
         rows = if is_down { rows } else { suited(op, page, &names, rows)? };
         let (given, is_dressed, size) = (rows.clone(), is_down || *op.part("looks") != Json::Null, rows.len() as f64);
-        let turn = if is_long { size.into() } else { Json::Null };
+        let turn = if is_long || is_all { size.into() } else { Json::Null };
         let (on, ids, made, mut all) = (&page.name, seen("1"), seen("4"), names.clone());
         dated(op, page, &mut all, &mut rows);
         let heads = texts(all.iter().cloned());
-        let set: Vec<String> = all.iter().filter(|it| names.contains(it) || fresh(page, it)).cloned().collect();
+        let late = texts(all.iter().filter(|it| !names.contains(it) && fresh(page, it)).cloned());
+        let own = texts(names.iter().cloned());
         out.push(pick(1, op.part("on").clone()));
         out.extend(op.part("row").num().filter(|it| *it > 0.0).into_iter().flat_map(|it| _placed(on, it as i64)));
         out.extend(is_long.then(|| {
@@ -94,14 +96,14 @@ fn _block(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
                 if is_down { [seen("11"), seen("12")] } else { [true, false].map(|it| looks(op, &names, &given, it)) };
         let rows = if is_down { seen("10") } else { rows.into() };
         out.extend(block_seen(2, on, heads.list(), &ids));
-        out.push(node("block", 4, [Json::word(on), heads.clone(), ids.clone(), rows, texts(set), turn]));
-        out.push(block_blank(on, texts(names.iter().cloned()).list(), &ids));
+        out.push(node("block", 4, [Json::word(on), heads.clone(), ids.clone(), rows, own.clone(), late, turn]));
+        out.push(block_blank(on, own.list(), &ids));
         let [rows_now, marks_now] = block_seen(5, on, heads.list(), &made);
         out.push(rows_now);
         if is_dressed {
                 out.extend(worn(op, on, &names, (&looks[0], size), true));
         } else {
-                out.extend(block_worn(on, ["2", "3"].map(seen), seen("5"), &texts(names.iter().cloned())));
+                out.extend(block_worn(on, ["2", "3"].map(seen), seen("5"), &own));
         }
         out.push(marks_now);
         let sides = [["2", "3"], ["5", "6"]].map(|it| [heads.clone(), seen(it[0]), seen(it[1])]);
@@ -110,7 +112,7 @@ fn _block(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         if is_dressed {
                 out.extend(worn(op, on, &names, (&looks[1], size), false));
         }
-        out.push(say(made));
+        out.extend((!is_all).then(|| say(made)));
         Ok(out)
 }
 
@@ -118,7 +120,7 @@ pub(crate) fn block(op: &Json, scope: &mut Scope) -> Result<Vec<Json>, String> {
         let mut out = _block(op, scope)?;
         let Json::Map(names) = op.part("names") else { return Ok(out) };
         for (col, name) in names {
-                out.extend(rename(&_owned(op, col).with("name", name.clone()), scope)?);
+                out.extend(rename(&_owned(op, col).with("name", name.clone()), scope)?.0);
         }
         Ok(out)
 }

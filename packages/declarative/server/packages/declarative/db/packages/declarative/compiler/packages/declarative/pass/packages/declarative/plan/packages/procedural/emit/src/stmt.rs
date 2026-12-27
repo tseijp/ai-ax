@@ -46,7 +46,7 @@ fn _insert(out: &mut Text, cols: &Json, rows: &Json, keys: &Json) {
         }
 }
 
-fn _block(out: &mut Text, [cols, ids, rows, set, turn]: [&Json; 5]) {
+fn _block(out: &mut Text, [cols, ids, rows, own, late, turn]: [&Json; 6]) {
         let picks: Vec<String> = (0..cols.list().len()).map(|at| format!(", j.\"value\" ->> {at}")).collect();
         out.put(" (\"_id\", ")
                 .names(cols)
@@ -57,7 +57,14 @@ fn _block(out: &mut Text, [cols, ids, rows, set, turn]: [&Json; 5]) {
                 _ => out.put("join i on i.k % ").value(turn).put(" = j.\"key\""),
         };
         out.put(" where true on conflict (\"_id\") do update set ");
-        set.list().iter().enumerate().for_each(|(at, it)| _ = out.comma(at).name(it).put(" = excluded.").name(it));
+        own.list().iter().enumerate().for_each(|(at, it)| _ = out.comma(at).name(it).put(" = excluded.").name(it));
+        for it in late.list() {
+                out.put(", ").name(it).put(" = iif(");
+                for (at, on) in own.list().iter().enumerate() {
+                        out.put(if at > 0 { " and " } else { "" }).name(on).put(" is excluded.").name(on);
+                }
+                out.put(", ").name(it).put(", excluded.").name(it).put(")");
+        }
 }
 
 fn _update(out: &mut Text, set: &Json, by: &Json) {
@@ -105,7 +112,7 @@ pub(crate) fn stmt(kind: &str, args: &[Json], is_back: bool) -> Json {
         out.name(table);
         match (kind, rest) {
                 ("insert", [cols, rows, keys]) => _insert(&mut out, cols, rows, keys),
-                ("block", [cols, ids, rows, set, turn]) => _block(&mut out, [cols, ids, rows, set, turn]),
+                ("block", [cols, ids, rows, own, late, turn]) => _block(&mut out, [cols, ids, rows, own, late, turn]),
                 ("pour", [page, cols, rows]) => _pour(&mut out, [page, cols, rows]),
                 ("fill", [col, rows]) => _fill(&mut out, col, rows),
                 ("copy", [from]) => _copy(&mut out, from),

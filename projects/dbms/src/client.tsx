@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as Y from 'yjs'
-import YProvider from 'y-partyserver/provider'
+import { createLine } from 'ai-ax/client'
 import { SQUARE, Sheet, createGrid } from 'ai-ax/client/db'
 import { reached } from 'ai-ax/share'
 import './style.css'
@@ -161,6 +161,6 @@ const App = () => (
         </div>
 )
 
-new YProvider(location.host, 'demo', doc, { party: 'db' })
+createLine(location.host, 'demo', doc, { party: 'db' })
 
 createRoot(document.getElementById('root')!).render(<App />)
