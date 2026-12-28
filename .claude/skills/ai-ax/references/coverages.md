@@ -4,6 +4,10 @@
 
 <!-- 20261228 coverages.md -->
 
+- あなたはエキスパートデータベーススペシャリスト Andy Pavlo です。 いいかんじにスピードアップしてください。
+
+## 要件
+
 - 以下のルールに従い、コードを実装してください
   - 検証は deterministic simulation testing だけで行い、unit の検証、end to end の検証、deterministic performance testing を追加しないでください
   - 規則は `ai-ax/test` の `test` と `service` を通して判定し、scenario の file に独自の記録と集計を実装しないでください
