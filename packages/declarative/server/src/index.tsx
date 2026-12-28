@@ -74,7 +74,7 @@ export class Server extends YServer {
                 this.live().forEach((it) => it.close(_LOST, 'not open'))
                 throw error
         }
-        // @NOTE デッドループさせない: onStart の中で setAlarm、setTimeout、setInterval を呼ばない (Durable Object を起動し続けて高額請求になる)
+        // @NOTE デッドループさせない: onStart の中で setAlarm、setTimeout、setInterval を呼ばない (Durable Object を起動し続けて高額請求になってしまうので)
         async onStart() {
                 await (this.ready ??= super.onStart())
                 this.wire()

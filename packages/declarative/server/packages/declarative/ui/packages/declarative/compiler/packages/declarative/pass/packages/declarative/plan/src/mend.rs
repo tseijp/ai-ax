@@ -56,7 +56,7 @@ fn _renamed<'a>(was: &Json, moves: &'a Json) -> Vec<[&'a Json; 2]> {
         out
 }
 
-// @NOTE undo で戻る列は、undo log に field がある時だけ配置する。undo log に無い列は、削除する前から layout に無かった
+// @NOTE undo で戻る列は、undo log に field がある時だけ layout に追加する。undo log に無い列は、削除する前から layout に無かった
 fn _is_noted(moves: &Json, field: &str, col: &Json) -> bool {
         let is_on = |it: &Json| matches!(it, Json::Map(all) if all.iter().any(|it| it.1.part(field) == col));
         moves.list().iter().any(|it| it.str("0") == "tree" && is_on(it.part("2")))

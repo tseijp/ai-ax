@@ -4,7 +4,7 @@
 
 人と AI agent が同じ user として操作する web app を、Hono と Cloudflare の上に作るための library。
 
-3 つの言葉がこの library を支えている。**statement** は 1 度だけ宣言する操作で、同じ宣言が browser の click handler にも、LLM が呼ぶ MCP tool にもなる。**tree** は両者が読み書きする、ただ 1 つの realtime な状態。**machine** は server か browser のどちらか片側に配置される、名前の付いた executor。statement は小さな program に compile され、それぞれの命令は、その machine が配置された側で実行される。
+3 つの言葉がこの library を支えている。**statement** は 1 度だけ宣言する操作で、同じ宣言が browser の click handler にも、LLM が呼ぶ MCP tool にもなる。**tree** は両者が読み書きする、ただ 1 つの realtime な状態。**machine** は server か browser のどちらかが持つ、名前の付いた executor。statement は小さな program に compile され、それぞれの命令は、その machine を持つ側で実行される。
 
 ```text
         person                               AI agent
@@ -71,7 +71,7 @@ sequenceDiagram
 
 ### Statement, tree, machine
 
-`x(state, config)` は `ai` object を返す。`.machine(name, side)` は executor に名前を付け、それを配置する側を決める。`.prepare(name, description, shape, build)` は statement を宣言する。`shape` は入力の zod shape で、`build` は命令の列を返す。命令は machine の呼び出し (`q.math(...)`)、tree への書き込み (`q.set`)、値 (`q.say`)、制御の流れのいずれかで、値は register (`q.into`、`q.reg`) を通って命令の間を移る。description は LLM が読むもの。空の description で prepare した statement は呼び出せるままだが、tool としては提示されない。
+`x(state, config)` は `ai` object を返す。`.machine(name, side)` は executor に名前を付け、server と browser のどちらが持つかを決める。`.prepare(name, description, shape, build)` は statement を宣言する。`shape` は入力の zod shape で、`build` は命令の列を返す。命令は machine の呼び出し (`q.math(...)`)、tree への書き込み (`q.set`)、値 (`q.say`)、制御の流れのいずれかで、値は register (`q.into`、`q.reg`) を通って命令の間を移る。description は LLM が読むもの。空の description で prepare した statement は呼び出せるままだが、tool としては提示されない。
 
 下の file は Node でそのまま動く。server と browser を 1 つの process の中に置き、yjs の update を両者の間で手渡ししている。実際の deploy と違うのはこの 1 点だけ。
 

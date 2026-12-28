@@ -47,7 +47,7 @@
 <!-- binary size (wasm の bytes)、instruction set (opcode の種類)、code size (program の instruction 数)、dependency (外部の package)、runtime footprint (実行時の memory) で分ける -->
 
 - wasm の binary size は virtual machine ごとに計測し、増加した変更は増分を報告してください
-  - wasm は Rust から build した binary file をそのまま配置し、base64 の文字列や生成した TypeScript に埋め込まないでください
+  - wasm は Rust から build した binary file をそのまま使い、base64 の文字列や生成した TypeScript に埋め込まないでください
   - 1 つの TypeScript package が持つ wasm module の entry point は 1 つまでにしてください
   - 全ての crate で `#![no_std]` と `unsafe_code = "forbid"` を保ってください
 - executor の opcode は、backend の primitive operation と同数までにしてください

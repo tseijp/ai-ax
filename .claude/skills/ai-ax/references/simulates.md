@@ -11,8 +11,8 @@
 | 他人の file、room (Durable Object instance)、公開 link を、所有者の他は write できないようにしてください | 規則 10 個: endpoint room、endpoint hook、endpoint said、endpoint open、service の状態空間 fence、service の状態空間 link、service の状態空間 guest、database writer、file 一覧の操作 race、公開した page race |
 | 所有者と、所有者が公開した範囲の外へ、data と secret を出さないでください | 規則 8 個: endpoint page、endpoint shut、service の状態空間 fence、公開した page clean、公開した page image、公開した page shut、file 一覧の操作 shut、公開 form の回答 shut |
 | 境界条件を決めるコード (request handler、Durable Object の class、公開の read と write) は小さく保ってください | 判定なし |
-| 確定した入力と保存した data は、誰の操作でも fault でも消えないようにしてください | 規則 28 個: database kept、database durable、database lost、service の状態空間 done、service の状態空間 durable、service の状態空間 back、service の状態空間 woken、service の状態空間 both、service の状態空間 two、文字の入力 held、文字の入力 kept、値の書き込み typed、値の書き込み alone、値の書き込み other、列と field の undo far、列と field の undo kept、列と field の undo again、2 人の配置の undo kept、2 人の配置の undo said、2 人の配置の undo mine、file 一覧の操作 calm、file 一覧の操作 kept、file 一覧の操作 empty、公開 form の回答 once、公開 form の回答 own、公開 form の回答 clean、大きい database open、大きい database edit |
-| 保存した data は、reopen の後も、replica の間の同期の後も、同じ中身に収束するようにしてください | 規則 32 個: database intact、database half、database both、database undo、database round、database view、database batch、service の状態空間 half、service の状態空間 near、service の状態空間 copy、service の状態空間 pair、service の状態空間 refs、service の状態空間 undo、service の状態空間 redo、service の状態空間 intact、列と field の undo undo、列と field の undo half、列と field の undo gone、列と field の undo named、表の操作 undo、表の操作 shown、配置の操作 half、配置の操作 tidy、配置の操作 leaf、2 人の配置の undo half、2 人の配置の undo sound、2 人の配置の undo back、file 一覧の操作 shelf、file 一覧の操作 undo、公開 form の回答 saved、公開した page fault、大きい database fault |
+| 確定した入力と保存した data は、誰の操作でも fault でも消えないようにしてください | 規則 28 個: database kept、database durable、database lost、service の状態空間 done、service の状態空間 durable、service の状態空間 back、service の状態空間 woken、service の状態空間 both、service の状態空間 two、文字の入力 held、文字の入力 kept、値の書き込み typed、値の書き込み alone、値の書き込み other、列と field の undo far、列と field の undo kept、列と field の undo again、2 人の layout の undo kept、2 人の layout の undo said、2 人の layout の undo mine、file 一覧の操作 calm、file 一覧の操作 kept、file 一覧の操作 empty、公開 form の回答 once、公開 form の回答 own、公開 form の回答 clean、大きい database open、大きい database edit |
+| 保存した data は、reopen の後も、replica の間の同期の後も、同じ中身に収束するようにしてください | 規則 32 個: database intact、database half、database both、database undo、database round、database view、database batch、service の状態空間 half、service の状態空間 near、service の状態空間 copy、service の状態空間 pair、service の状態空間 refs、service の状態空間 undo、service の状態空間 redo、service の状態空間 intact、列と field の undo undo、列と field の undo half、列と field の undo gone、列と field の undo named、表の操作 undo、表の操作 shown、layout の操作 half、layout の操作 tidy、layout の操作 leaf、2 人の layout の undo half、2 人の layout の undo sound、2 人の layout の undo back、file 一覧の操作 shelf、file 一覧の操作 undo、公開 form の回答 saved、公開した page fault、大きい database fault |
 | 規則を文で追加しただけで終えず、他人の id、偽造した署名、偽造した header、公開 link、fail する storage を実際の入力として送る攻撃を simulation で実行し、違反が 1 件も無いことを確かめてください | 規則 6 個: endpoint room、endpoint said、file 一覧の操作 kept、公開 form の回答 once、公開した page fault、大きい database fault |
 
 ## 暴走の防御
@@ -116,7 +116,7 @@
 | axis | 規則 |
 | --- | --- |
 | undo | 列、行、page、field のどの操作も、undo すると layout と table が操作の前と、redo すると後と一致する |
-| seat | field のある page に追加した列は、どの操作で追加しても field が作られ、既存の列の配置は変わらない |
+| seat | field のある page に追加した列は、どの操作で追加しても field が作られ、既存の列の layout は変わらない |
 | gone | 削除した列と古い名前を参照する item は、どの操作の後にも残らない |
 | half | reject された操作は、layout も table も変更しない |
 | far | 他の client が別の操作をした後に自分の操作を undo しても、自分の操作で作った field を除き、他の client が残した field と、他の client が置いた文字の item が全て残り、他の client が作った section の内容は変わらない |
@@ -172,7 +172,7 @@
 | again | undo と同じ回数だけ redo すると、undo する前の文と装飾に戻る |
 | back | 保存した順の逆に undo すると、最初の文と装飾に戻る |
 
-## 配置の操作の規則
+## layout の操作の規則
 
 | axis | 規則 |
 | --- | --- |
@@ -187,7 +187,7 @@
 | still | ほとんど動かさずに drop した item は、位置も幅も変わらない |
 | idle | 幅を指定しない移動で見た目が変わらなければ、何も write しない |
 
-## 2 人の配置の undoの規則
+## 2 人の layout の undoの規則
 
 | axis | 規則 |
 | --- | --- |

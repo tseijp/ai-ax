@@ -11,7 +11,7 @@ type Tree = Record<string, any>
 
 export const RULES: Record<string, string> = {
         undo: '列、行、page、field のどの操作も、undo すると layout と table が操作の前と、redo すると後と一致する',
-        seat: 'field のある page に追加した列は、どの操作で追加しても field が作られ、既存の列の配置は変わらない',
+        seat: 'field のある page に追加した列は、どの操作で追加しても field が作られ、既存の列の layout は変わらない',
         gone: '削除した列と古い名前を参照する item は、どの操作の後にも残らない',
         half: 'reject された操作は、layout も table も変更しない',
         far: '他の client が別の操作をした後に自分の操作を undo しても、自分の操作で作った field を除き、他の client が残した field と、他の client が置いた文字の item が全て残り、他の client が作った section の内容は変わらない',
@@ -123,7 +123,7 @@ const createDesk = async (bond: string, at: Record<string, string>) => {
         const act = async ({ nth, to, ...op }: any, id: string) => {
                 turn++
                 const all = keysOf(map.toJSON(), 'p').filter((it) => it.includes(':') === op.type.startsWith('item'))
-                // @NOTE service の [列を追加] と同じ 2 つの操作。列を追加すると field が 1 つ置かれ、指定した場所へ配置し直す時にその 1 つが消える
+                // @NOTE service の [列を追加] と同じ 2 つの操作。列を追加すると field が 1 つ置かれ、指定した場所へ移動する時にその 1 つが消える
                 if (op.type === 'item.put') return book.grid({ type: 'item.add', page: op.page, item: { kind: 'text', text: 'note' }, container: keysOf(map.toJSON(), 'p').findLast((it) => !it.includes(':')) }, null, turn, id)
                 if (op.type === 'item.fill') return book.grid({ type: 'item.add', page: op.page, item: { kind: 'text', text: 'note' }, container: all.findLast((it) => it.split(':').length === 2 && map.get(`pages/p/sections/${it.replace(':', '/grid/')}`)?.kind === 'group') }, null, turn, id)
                 if (op.type === 'item.edit') return book.grid({ type: 'item.patch', page: op.page, id: all.findLast((it) => map.get(`pages/p/sections/${it.replace(':', '/grid/').replace(':', '/items/')}`)?.kind === 'text') ?? '', patch: { text: op.text ?? 'edited' } }, null, turn, id)

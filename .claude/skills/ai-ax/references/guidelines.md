@@ -23,7 +23,7 @@
 
 ### プロシージャ分離
 
-<!-- 配置 (src か package か)、記述の種類 (declarative か procedural か)、公開する interface (export)、同じ階層の dependency (import と share)、階層 (directory) で分け、最後に package 間の interface の型を定める -->
+<!-- コードを書く場所 (src か package か)、記述の種類 (declarative か procedural か)、公開する interface (export)、同じ階層の dependency (import と share)、階層 (directory) で分け、最後に package 間の interface の型を定める -->
 
 - アプリケーション要件ではないコードはすべて src 直下ではなく packages に package 分離してください
   - declarative code の package は単体で動作し、ai-ax のように成長に従い npm packages として分離しています

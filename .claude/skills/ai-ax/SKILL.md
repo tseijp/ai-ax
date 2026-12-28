@@ -14,6 +14,8 @@ references は、人が管理する命令の 4 file と、コードを import �
 | 安全性の定量化 (費用の回数と検証の量) | references/allocations.md | references/scenarios.md |
 | 安全性の定性化 (起きてはならないことの規則) | references/coverages.md | references/simulates.md |
 
+references/claudinglish.md は、ai-ax の中の日本語を定期的に修正するための命令で、人が管理する。対になる生成 file は無い。
+
 作る file の先頭の表は、命令 1 行ごとにコードから取った根拠を 1 つ並べ、根拠の無い命令を「判定なし」と出す。対応は `scripts/docs.ts` の `GATES` (違反の文)、`sized` (数)、`spent` (動かした結果の数)、`COVERS` (規則) に宣言する。
 
 ```text
