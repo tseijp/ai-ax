@@ -6,25 +6,25 @@
 
 ## 記述の削減
 
-| 命令 | 数 |
+| 命令 | 計測値 |
 | --- | --- |
 | 1 file は 100 行を目安にし、130 行を超えないでください | 130 行を超える file 0 件 |
-| 1 package は src に入口の他 7 file まで、辺は 3 本までにしてください | src の file 最大 7 (上限 7)、辺 最大 3 (上限 3)、share の違反 0 件 |
-| 木の全体は、宣言的な declarative code を 250K token までにしてください | 深さ 最大 8 (上限 8)、package 156、declarative 20422 行 (token は未計測) |
-| 同じ機能を 2 つの場所に書かないでください | 判定なし |
-| 同じ階層の declarative と procedural は、同じくらいの行数に保ってください | declarative 20422 行 : procedural 12341 行 = 1 : 0.60、compiler 12804 行 : executor 8182 行 = 1 : 0.64 |
-| 行数が増える変更は、同じ変更で消した行数を machines.md の数で示せない限り入れないでください | 判定なし |
+| 1 package は src に entry point の他 7 file まで、Directed Acyclic Graph の edge は 3 本までにしてください | src の file 最大 7 (上限 7)、edge 最大 3 (上限 3)、share の違反 0 件 |
+| package tree 全体で、宣言的な declarative code を 250K token までにしてください | depth 最大 8 (上限 8)、package 156、declarative 20422 行 (token は未計測) |
+| 同じ機能を 2 箇所に実装しないでください | 判定なし |
+| 同じ階層の declarative と procedural は、行数の比を 1 : 1 に近づけてください | declarative 20422 行 : procedural 12341 行 = 1 : 0.60、compiler 12804 行 : executor 8182 行 = 1 : 0.64 |
+| 行数が増える変更は、同じ変更で削除した行数を machines.md の計測値で示せない限り採用しないでください | 判定なし |
 
 ## 成果物の削減
 
-| 命令 | 数 |
+| 命令 | 計測値 |
 | --- | --- |
-| wasm は machine ごとに bytes を数え、増えた変更は増えた量を報告してください | wasm 17 個、合計 3501409 bytes、最大 684732 bytes (db/packages/declarative/compiler) |
-| executor が受ける命令の種類は、装置への操作の数だけにしてください | core 15 種、server/db 36 種、server/r2 32 種、server/ui 6 種 |
-| logical な命令 1 つが作る program の長さを数えてください | server/db 36 本、命令 339 行、server/r2 18 本、命令 264 行 |
-| 外部の package は、木の中で使う場所を 1 つに決めてください | 外部の package 12 種、2 つ以上の package から直接使われる外部の package 4 種 |
-| 動いている間に持つ量 (memory、page、控え) に上限を置いてください | 判定なし |
-| wasm の bytes、命令の種類、program の長さのどれかが増える変更は、machines.md の前後の数を並べて報告してください | 判定なし |
+| wasm の binary size は virtual machine ごとに計測し、増加した変更は増分を報告してください | wasm 17 個、合計 3501409 bytes、最大 684732 bytes (db/packages/declarative/compiler) |
+| executor の opcode は、backend の primitive operation と同数までにしてください | core 15 種、server/db 36 種、server/r2 32 種、server/ui 6 種 |
+| logical な命令 1 つが compile される program の instruction 数を計測してください | server/db 36 本、instruction 339 行、server/r2 18 本、instruction 264 行 |
+| 外部の dependency は、package tree の中で import する package を 1 つに限定してください | 外部の package 12 種、2 つ以上の package から直接使われる外部の package 4 種 |
+| runtime に保持する量 (memory、page cache、undo log) に上限を置いてください | 判定なし |
+| wasm の binary size、opcode の種類、program の instruction 数のどれかが増える変更は、machines.md の変更前後の計測値を並べて報告してください | 判定なし |
 
 ## 行数と分岐
 

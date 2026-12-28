@@ -1,6 +1,6 @@
 # 制限
 
-<!-- 4 つの file は、生存性と安全性、定性化と定量化で 4 分する。この file は生存性の定性化で、コードの分け方を定め、packages.md が木と違反を一覧にする -->
+<!-- 4 つの file は、生存性と安全性、定性化と定量化で 4 分する。この file は生存性の定性化で、コードの分離の規則を定め、packages.md が package tree と違反を一覧にする -->
 
 <!-- 20261228 guidelines.md -->
 
@@ -23,7 +23,7 @@
 
 ### プロシージャ分離
 
-<!-- 置く場所 (src か package か)、書く種類 (宣言か逐次か)、外への道 (export)、横のつながり (import と share)、縦の並び (directory) で分け、最後に通す値を定める -->
+<!-- 配置 (src か package か)、記述の種類 (declarative か procedural か)、公開する interface (export)、同じ階層の dependency (import と share)、階層 (directory) で分け、最後に package 間の interface の型を定める -->
 
 - アプリケーション要件ではないコードはすべて src 直下ではなく packages に package 分離してください
   - declarative code の package は単体で動作し、ai-ax のように成長に従い npm packages として分離しています
@@ -49,20 +49,20 @@
 
 ### コンパイラ分離
 
-<!-- 分ける線 (compiler と executor)、手本 (sqlite)、たとえ (カレー)、並ぶ順 (b-tree)、見せる範囲 (declarative) で分け、最後に通す値を定める -->
+<!-- 分離の境界 (compiler と executor)、reference implementation (sqlite)、analogy (カレー)、実行順 (b-tree)、LLM に渡す範囲 (declarative) で分け、最後に compiler と executor の間の interface の型を定める -->
 
 - 入力された logical な命令を physical な命令の列に変える compiler と、physical な命令だけを実行する executor に分離してください
-  - logical な命令は、cell の確定、行や列の追加、窓の移動、保存、開き直し、取込、undo のような、利用者と LLM がしたいことです
-  - physical な命令は、executor が持つ装置 (sqlite、page の層、object storage、yjs の tree) への操作だけで書き、条件分岐アプリ要件を含みません
+  - logical な命令は、cell の確定、行や列の追加、viewport の scroll、保存、reopen、import、undo のような、利用者と LLM がしたいことです
+  - physical な命令は、executor が持つ backend (sqlite、pager、object storage、yjs の tree) の primitive operation だけで書き、条件分岐アプリ要件を含みません
   - physical な命令の表し方 (値の列か binary か) と、命令の種類と数は実装者が決めます
 - sqlite 自身も、SQL を bytecode に変える compiler (parser → code generator → virtual machine) と、その下の storage engine (b-tree → pager → os interface) に分かれています
   - sqlite の bytecode の命令は register と cursor と root page の番号だけで書かれ、table の名前や列の意味を知りません。OpenWrite は root page の番号を受け取り、Column は record の何番目の値かを受け取ります
-  - EXPLAIN が bytecode を実行せずに一覧するように、compiler の出力は実行せずに値として比べられるようにし、その命令列で装置が期待どおりに動くかは executor の側で別に確かめられるようにします
+  - EXPLAIN が bytecode を実行せずに一覧するように、compiler の出力は実行せずに値として比べられるようにし、その命令列で backend が期待どおりに動作するかは executor の側で別に検証できるようにします
   - compiler で logical な命令を physical な命令に変換し、executor は physical な命令を上から順番に実行するような構成にしてください
 - 例で例えると、`カレーを飲む` というのが logical な命令で、compiler が実際に体を動かすための physical な命令を生成します
   - compiler は カレーとは何かや、カレーは飲み物かや、飲むとは何かといったことを要件をもとに physical な命令に分解します
   - 目で確認する、手を伸ばす、掴む、手を上にあげる、口を開けるといった physical な命令を executor が受け取り順番に実行します
-  - 目的は logical な命令が physical な命令に compile できているか？と、physical な命令を入力すると実際に動作するか？を分けてテストすることとコード分割です
+  - 目的は logical な命令が physical な命令に compile できているか？と、physical な命令を入力すると実際に動作するか？を分けて検証することとコード分割です
 - 全体のコードの流れが b-tree のように、root の packages から処理の順番に分離し、leaf の packages では実行順で sort されるようにしてください
   - declarative/{パッケージ名} でも実行する順番でコードを分離し、親の package で順番に呼び出すような設計としてください
   - 宣言的な declarative package 同志のつながりは Directed Acyclic Graph とし、 edge 数が増えすぎないように

@@ -8,25 +8,25 @@
 
 | 命令 | 規則 |
 | --- | --- |
-| 他人の file、部屋、公開 link を、本人の他は書き換えられないようにしてください | 規則 10 個: 入口 room、入口 hook、入口 said、入口 open、service の世界 fence、service の世界 link、service の世界 guest、database writer、file 一覧の操作 race、公開した page race |
-| 本人と、本人が公開した範囲の外へ、data と鍵を出さないでください | 規則 8 個: 入口 page、入口 shut、service の世界 fence、公開した page clean、公開した page image、公開した page shut、file 一覧の操作 shut、公開 form の回答 shut |
-| 信頼の境界にあるコード (入口、Durable Object の class、公開の読み書き) は小さく保ってください | 判定なし |
-| 確定した入力と保存した data は、誰の操作でも故障でも消えないようにしてください | 規則 28 個: database kept、database durable、database lost、service の世界 done、service の世界 durable、service の世界 back、service の世界 woken、service の世界 both、service の世界 two、文字の入力 held、文字の入力 kept、値の書き込み typed、値の書き込み alone、値の書き込み other、列と記入欄の取り消し far、列と記入欄の取り消し kept、列と記入欄の取り消し again、2 人の配置の取り消し kept、2 人の配置の取り消し said、2 人の配置の取り消し mine、file 一覧の操作 calm、file 一覧の操作 kept、file 一覧の操作 empty、公開 form の回答 once、公開 form の回答 own、公開 form の回答 clean、大きい database open、大きい database edit |
-| 保存した data は、開き直しても、相手と合わせても、同じ中身であるようにしてください | 規則 32 個: database intact、database half、database both、database undo、database round、database view、database batch、service の世界 half、service の世界 near、service の世界 copy、service の世界 pair、service の世界 refs、service の世界 undo、service の世界 redo、service の世界 intact、列と記入欄の取り消し undo、列と記入欄の取り消し half、列と記入欄の取り消し gone、列と記入欄の取り消し named、表の操作 undo、表の操作 shown、配置の操作 half、配置の操作 tidy、配置の操作 leaf、2 人の配置の取り消し half、2 人の配置の取り消し sound、2 人の配置の取り消し back、file 一覧の操作 shelf、file 一覧の操作 undo、公開 form の回答 saved、公開した page fault、大きい database fault |
-| 規則を文で足しただけで終えず、他人の id、偽の署名、嘘の header、公開 link、壊れた storage を実際の入力として送り、破れないことを確かめてください | 規則 6 個: 入口 room、入口 said、file 一覧の操作 kept、公開 form の回答 once、公開した page fault、大きい database fault |
+| 他人の file、room (Durable Object instance)、公開 link を、所有者の他は write できないようにしてください | 規則 10 個: endpoint room、endpoint hook、endpoint said、endpoint open、service の状態空間 fence、service の状態空間 link、service の状態空間 guest、database writer、file 一覧の操作 race、公開した page race |
+| 所有者と、所有者が公開した範囲の外へ、data と secret を出さないでください | 規則 8 個: endpoint page、endpoint shut、service の状態空間 fence、公開した page clean、公開した page image、公開した page shut、file 一覧の操作 shut、公開 form の回答 shut |
+| 境界条件を決めるコード (request handler、Durable Object の class、公開の read と write) は小さく保ってください | 判定なし |
+| 確定した入力と保存した data は、誰の操作でも fault でも消えないようにしてください | 規則 28 個: database kept、database durable、database lost、service の状態空間 done、service の状態空間 durable、service の状態空間 back、service の状態空間 woken、service の状態空間 both、service の状態空間 two、文字の入力 held、文字の入力 kept、値の書き込み typed、値の書き込み alone、値の書き込み other、列と記入欄の取り消し far、列と記入欄の取り消し kept、列と記入欄の取り消し again、2 人の配置の取り消し kept、2 人の配置の取り消し said、2 人の配置の取り消し mine、file 一覧の操作 calm、file 一覧の操作 kept、file 一覧の操作 empty、公開 form の回答 once、公開 form の回答 own、公開 form の回答 clean、大きい database open、大きい database edit |
+| 保存した data は、reopen の後も、replica の間の同期の後も、同じ中身に収束するようにしてください | 規則 32 個: database intact、database half、database both、database undo、database round、database view、database batch、service の状態空間 half、service の状態空間 near、service の状態空間 copy、service の状態空間 pair、service の状態空間 refs、service の状態空間 undo、service の状態空間 redo、service の状態空間 intact、列と記入欄の取り消し undo、列と記入欄の取り消し half、列と記入欄の取り消し gone、列と記入欄の取り消し named、表の操作 undo、表の操作 shown、配置の操作 half、配置の操作 tidy、配置の操作 leaf、2 人の配置の取り消し half、2 人の配置の取り消し sound、2 人の配置の取り消し back、file 一覧の操作 shelf、file 一覧の操作 undo、公開 form の回答 saved、公開した page fault、大きい database fault |
+| 規則を文で追加しただけで終えず、他人の id、偽造した署名、偽造した header、公開 link、fail する storage を実際の入力として送る攻撃を simulation で実行し、違反が 1 件も無いことを確かめてください | 規則 6 個: endpoint room、endpoint said、file 一覧の操作 kept、公開 form の回答 once、公開した page fault、大きい database fault |
 
 ## 暴走の防御
 
 | 命令 | 規則 |
 | --- | --- |
-| Durable Object の側に setTimeout、setInterval、setAlarm を置かないでください | 規則 1 個: service の世界 still |
-| つながらない相手を、画面が同じ間隔で呼び続けないようにしてください | 規則 5 個: 接続のやり直し calm、接続のやり直し quick、接続のやり直し back、接続のやり直し shut、service の世界 back |
-| 部屋が眠れる状態を、library が妨げないようにしてください | 規則 2 個: service の世界 still、service の世界 woken |
-| compile した program と LLM の対話は、必ず有限の手数で終わるようにしてください | 判定なし |
-| 1 つの操作が、次の操作を自動で呼ぶ輪を作らないでください | 規則 8 個: service の世界 once、service の世界 vain、database count、chat の操作 shut、chat の操作 halt、chat の操作 aloud、chat の操作 ear、公開 form の回答 once |
-| 止まることを読んで確かめたと言わず、仮想の時計を 1 時間以上進めて呼び出しの回数を数え、上限を超える seed が 1 つでもあれば公開しないでください | 規則 2 個: 接続のやり直し calm、接続のやり直し shut |
+| Durable Object の側に setTimeout、setInterval、setAlarm を置かないでください | 規則 1 個: service の状態空間 still |
+| 到達できない server への reconnect を、client が固定の間隔で繰り返さないようにしてください | 規則 5 個: reconnect calm、reconnect quick、reconnect back、reconnect shut、service の状態空間 back |
+| Durable Object の hibernation を、library が妨げないようにしてください | 規則 2 個: service の状態空間 still、service の状態空間 woken |
+| compile した program と LLM の対話は、必ず有限の step で停止するようにしてください | 判定なし |
+| 1 つの操作が、次の操作を自動で起動する feedback loop を作らないでください | 規則 8 個: service の状態空間 once、service の状態空間 vain、database count、chat の操作 shut、chat の操作 halt、chat の操作 aloud、chat の操作 ear、公開 form の回答 once |
+| 停止することをコードを読んで確かめたと言わず、virtual clock を 1 時間以上進めて call の回数を計測し、上限を超える seed が 1 つでもあれば公開しないでください | 規則 2 個: reconnect calm、reconnect shut |
 
-## database の世界の規則
+## database の状態空間の規則
 
 | axis | 規則 |
 | --- | --- |
@@ -56,7 +56,7 @@
 | --- | --- |
 | calm、crowd、long、bulk | none、crash、fault、rival、restart |
 
-## service の世界の規則
+## service の状態空間の規則
 
 | axis | 規則 |
 | --- | --- |
@@ -91,7 +91,7 @@
 | guest | form から届いた回答は、公開した後に列や page を改名しても、取り込むと 1 行だけになり、今の列に入る。form に無い列への回答は断る |
 | intact | database の検査は、ok を返す |
 
-## 入口の規則
+## endpointの規則
 
 | axis | 規則 |
 | --- | --- |
@@ -102,7 +102,7 @@
 | shut | 内部用の鍵と secret は、返事に出ない |
 | open | 本人の file は、本人なら必ず開く |
 
-## 接続のやり直しの規則
+## reconnectの規則
 
 | axis | 規則 |
 | --- | --- |
