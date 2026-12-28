@@ -73,7 +73,6 @@ export const x = <S extends object = {}>(state: S = {} as S, config: Record<stri
                         if (handler) _handlers.set(name, handler)
                         return ai
                 },
-                device: (name: string, where: string, handler?: Handler) => target.machine(name, where, handler),
                 prepare(name: string, text: string, ...rest: any[]) {
                         const build: Build = rest.find((part) => typeof part === 'function')
                         const shape = rest.find((part) => part && typeof part === 'object')

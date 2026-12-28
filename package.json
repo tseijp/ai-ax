@@ -14,7 +14,6 @@
                 "build": "cd packages/declarative/core && pnpm exec tsdown",
                 "pub": "cd packages/declarative/core && npm publish",
                 "ls": "cd packages/declarative/core && npm publish --dry-run",
-                "mmd": "cd packages/declarative/core && npm run mmd",
                 "chore": "tsx packages/procedural/chore/src/cli.ts",
                 "pkg": "tsx packages/procedural/chore/src/cli.ts pkg .claude/skills/ai-ax/scripts/pkg.ts",
                 "skill": "tsx packages/procedural/chore/src/cli.ts docs .claude/skills/ai-ax/scripts/docs.ts",

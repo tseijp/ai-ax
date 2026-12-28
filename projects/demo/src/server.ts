@@ -35,7 +35,7 @@ const game = ({ type, cell = 0, tree = '{}' }: { type: string; cell?: number; tr
 
 export class PartyServer extends Server {
         ai = ai
-        devices() {
+        machines() {
                 return { game }
         }
 }

@@ -21,7 +21,7 @@ export class Server extends YServer {
         ready: Promise<any> | null = null
         isKept = true
         queue: Promise<any> = Promise.resolve()
-        devices(): Record<string, (payload: any, node: any) => any> {
+        machines(): Record<string, (payload: any, node: any) => any> {
                 return {}
         }
         live(): any[] {
@@ -30,7 +30,7 @@ export class Server extends YServer {
         wire() {
                 if (this.node) return this.node
                 this.node = this.ai.node({ doc: this.document, side: 'server', id: `s:${this.name}`, isAlone: () => this.live().length === 0 })
-                Object.entries(this.devices()).forEach(([name, handler]) => this.node.attach(name, handler))
+                Object.entries(this.machines()).forEach(([name, handler]) => this.node.attach(name, handler))
                 return this.node
         }
         line(job: () => Promise<any>) {

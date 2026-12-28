@@ -6,11 +6,11 @@ import type { Given, Kit } from './types.ts'
 
 const _URL = 'http://room/'
 
-export const createClient = async ({ ai, devices }: Given, kit: Kit, room: ReturnType<typeof createRoom>, within: (job: () => any) => any) => {
+export const createClient = async ({ ai, machines }: Given, kit: Kit, room: ReturnType<typeof createRoom>, within: (job: () => any) => any) => {
         const _doc = new Y.Doc()
         const _node = ai.node({ doc: _doc, side: 'client' })
         const _own = Object.entries(ai.layer().sides).filter(([, side]) => side === 'client')
-        _own.forEach(([name]) => _node.attach(name, (op: any) => (devices?.[name] ?? (() => null))(op, kit)))
+        _own.forEach(([name]) => _node.attach(name, (op: any) => (machines?.[name] ?? (() => null))(op, kit)))
         _doc.getMap('req').observe(room.free)
         let _part = async () => {}
         let _joined: Promise<any> = Promise.resolve()

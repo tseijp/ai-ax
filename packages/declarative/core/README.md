@@ -71,14 +71,18 @@ toast in the browser: 2
 toast in the browser: 42
 42
 42 42
-[0,"hold",0,0,0,["math"],1]
-[1,"dev",0,0,1,["math",{"a":{"$get":"count"},"b":{"$":"by"}}],1]
-[2,"set",0,0,0,["count",{"$reg":"1"}],0]
-[3,"dev",0,0,0,["toast",{"text":{"$reg":"1"}}],2]
-[4,"say",0,0,0,{"$reg":"1"},0]
+[0,"bind",0,0,126,{"by":null},0]
+[1,"go",0,0,0,["server",[1,126]],1]
+[2,"hold",0,0,-1,["math"],1]
+[3,"get",0,0,125,["count"],0]
+[4,"dev",0,0,1,["math",{"a":{"$get":"count"},"b":{"$":"by"}}],1]
+[5,"set",0,0,0,["count",{"$reg":"1"}],0]
+[6,"go",0,0,0,["client",[1]],2]
+[7,"dev",0,0,0,["toast",{"text":{"$reg":"1"}}],2]
+[8,"say",0,0,0,{"$reg":"1"},0]
 ```
 
-The first line is what the agent receives as its tool list. The call from the client and the call from the server run the same five instructions: the last column is the side (1 = server, 2 = client, 0 = wherever the program currently is), and the program hops across the shared doc whenever the next instruction lives on the other side. `ai.cost('add')` counts those hops. The `hold` instruction is inserted by the compiler: a server segment holds the machines it uses, so two statements that touch the same machine never interleave.
+The first line is what the agent receives as its tool list. The call from the client and the call from the server run the same nine instructions: the last column is the side (1 = server, 2 = client, 0 = wherever the program currently is), and each `go` moves the program across the shared doc to the side where its next instructions live. `ai.cost('add')` counts those hops. The `bind`, `go`, `hold` and `get` instructions are inserted by the compiler: a server segment holds the machines it uses, so two statements that touch the same machine never interleave.
 
 | instruction | meaning |
 | --- | --- |
@@ -100,7 +104,7 @@ The tree lives in the connected browsers and in the memory of the Durable Object
 
 ### Machines
 
-A machine is the only place where something happens outside the tree. Server machines are returned by `devices()` of the app's `Server` subclass, so their code never enters the browser bundle; client machines are attached in the browser with `ai.attach(name, handler)`, so a tool call from the agent can open a dialog in the connected browser and return what the person did.
+A machine is the only place where something happens outside the tree. Server machines are returned by `machines()` of the app's `Server` subclass, so their code never enters the browser bundle; client machines are attached in the browser with `ai.attach(name, handler)`, so a tool call from the agent can open a dialog in the connected browser and return what the person did.
 
 ### The loop
 
@@ -165,12 +169,12 @@ Every request resolves to one room through the single `own` function: given `{ e
 | `ai-ax/client/r2` | `Layout`, `Left`, `Main`, `Tree`, `Preview`, `drive` | browser (React) |
 | `ai-ax/client/db` | `createGrid`, `useGrid`, `Sheet` | browser (React) |
 | `ai-ax/server/db` | `createDB`, `r2Store`, `memStore`, `r2Form`, `listing` | Durable Object, Node |
-| `ai-ax/server/r2` | `createR2`, `r2Files`, `r2Assets`, `serve`, `listing` | worker, Durable Object, Node |
+| `ai-ax/server/r2` | `createR2`, `r2Files`, `r2Assets`, `r2Site`, `serve`, `listing` | worker, Durable Object, Node |
 | `ai-ax/server/ui` | `createUI` | Durable Object, Node |
 | `ai-ax/server/ai` | `createAI`, `listing` | worker, Durable Object |
-| `ai-ax/test` | `test`, `database`, `service` | Node |
-| `ai-ax/chore` | `register`, `run`, `sync`, `syncApp`, `structure`, `statements` | Node |
-| `ai-ax/share` | paths and names both sides agree on (`LLM_PATH`, `MCP_PATH`, `STORAGE_PATH`, `ALIAS`, `BINDING`) | everywhere |
+| `ai-ax/test` | `test`, `service` | Node |
+| `ai-ax/chore` | `sync`, `syncApp`, `structure`, `statements` | Node, inside this repository |
+| `ai-ax/share` | paths and names both sides agree on (`LLM_PATH`, `STORAGE_PATH`, `ALIAS`, `BINDING`) | everywhere |
 
 ### Wiring on Cloudflare
 
@@ -201,7 +205,7 @@ export default new Hono().use('*', hono(ai, { own: ({ sub }) => sub })).use('/ap
 
 export class PartyServer extends Server {
         ai = ai
-        devices() {
+        machines() {
                 return { math: ({ a, b }) => (a ?? 0) + b }
         }
 }
@@ -223,7 +227,7 @@ client(ai)
 createRoot(document.getElementById('root')!).render(<App />)
 ```
 
-The environment needs `AUTH_SECRET` and, with the default Google provider, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. `hono(ai, config)` takes the following keys.
+The environment needs `AUTH_SECRET`, `AUTH_URL` (the public address of the site, ending in `/api/auth`) and, with the default Google provider, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. `hono(ai, config)` takes the following keys.
 
 | key | default | meaning |
 | --- | --- | --- |
@@ -252,12 +256,8 @@ The same `Server` subclass runs under Node with simulated browsers, sockets, obj
 ```ts
 import { z } from 'zod'
 import { x } from 'ai-ax'
-import { register } from 'ai-ax/chore'
+import { Server } from 'ai-ax/server'
 import { service } from 'ai-ax/test'
-
-register()
-
-const { Server } = await import('ai-ax/server')
 
 const ai = x({ count: 0 }, { name: 'counter' })
         .machine('math', 'server')
@@ -265,7 +265,7 @@ const ai = x({ count: 0 }, { name: 'counter' })
 
 class Room extends Server {
         ai = ai
-        devices() {
+        machines() {
                 return { math: ({ a, b }) => (a ?? 0) + b }
         }
 }
@@ -287,10 +287,10 @@ await room.audit()
 await alice.audit()
 await bob.audit()
 
-console.log((await t.done()).axes)
+export default await t.done()
 ```
 
-`register()` lets Node import code written for the Workers runtime. The run above ends with every check passing: available 7/7, count 8/8, compile 3/3, robust 3/3, replay 6/6, atomic 1/1, intact 3/3. The meaning of each name is in the simulation section below.
+`pnpm run chore file.ts` in this repository registers a hook that lets Node import code written for the Workers runtime, runs the file and prints the report it exports. The run above ends with `ok file.ts steps 8 | intact 3/0`: three integrity checks held and none was broken. The meaning of each name is in the simulation section below.
 
 ## Edge replica database
 
@@ -337,81 +337,81 @@ console.log(await first.run({ type: 'save' }).then(() => 'saved', (error) => err
 `memStore()` is an in-memory object store with the same contract as `r2Store(bucket, prefix)`, so this file runs under Node. The output is the following.
 
 ```text
-{"pages":6,"dirty":0,"patch":0,"next":0,"base":6,"gen":1,"head":0}
-0: 586 B
+{"dirty":0,"next":0,"pages":6,"base":6,"kind":1,"gen":1,"head":0,"tag":"t1","other":1,"spare":null,"image":0,"root":"t1","lack":0,"doubt":null}
+0: 927 B
 [["title","done"],["write the readme","1"],["ship it","0"]]
 store conflict
 ```
 
 A second instance opened from the store reads what the first one saved. After the second instance saves, the first one is stale, and its save is rejected instead of overwriting newer data.
 
-Every operation is compiled to a small program before it runs, and `listing()` returns all of them. The numbers below were observed by the simulation described in the next section, over 100 seeds.
+Every operation is compiled to a small program before it runs, and `listing()` returns all of them. The numbers below were observed in this repository: the first two on databases from 4 KiB to 6 MiB, the third by its database simulation (`pnpm run dst`) over 240 seeds.
 
 | item | observed |
 | --- | --- |
-| objects read at start | 1 when the database fits in 2 MiB, 2 otherwise, 3 when schema pages lie outside the first 2 MiB |
+| objects read at start | 1 when the database fits in 2 MiB, 2 otherwise, 5 with 400 tables in 6 MiB, whose schema pages lie outside the first 2 MiB |
 | writes per save | 1, and 0 when the content did not change |
-| cost against saving the whole file every time | 0.997 (reads and writes in GET equivalents) |
+| store calls per operation | 0.060 GET and 0.043 PUT (2740 and 1952 over 45776 operations) |
 | size limit | 8192 pages of 4096 B |
 
 ## Deterministic simulation
 
-`ai-ax/test` drives real code through generated histories and checks properties that can be counted. A seed decides the whole history, so a failure is replayed by its number, and the generated steps print as a script in the same form as a hand-written scenario. The framework itself knows nothing about ai-ax: a world declares node kinds, and a bridge answers six verbs for them. `database(product)` is the ready-made world for the edge database and `service({ ai, Server })` is the one for a whole app.
+`ai-ax/test` drives real code through generated histories and checks rules that can be counted. A seed decides the whole history, so a failure is replayed by its number, and the generated steps are logged in the same form as the steps of a hand-written scenario. The framework itself knows nothing about ai-ax: `test(world)` takes the rules of a world, and one `send` function answers what its nodes ask for. `service({ ai, Server })` is the ready-made world for a whole app.
 
 ```text
-        seed ──▶ use × event × bulk × text  (240 regions)
+        seed ──▶ use × event × text  (32 regions)
                           │ steps
         ┌─────────────────┼──────────────────┐
         ▼                 ▼                  ▼
-   node (faults,     twin (same inputs,   probe (started from a
-   crashes, rivals)   no faults)           copy of the store)
-        └────── compared after every step ───┘
+   server (restarts,  browsers (one or    object store
+   crashes, sleeps)    two, reconnecting)  (failing calls)
+        └────── judged after every step ─────┘
                           │
-                     axes + cost
+                     axes + log
 ```
 
 ```ts
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import * as product from 'ai-ax/server/db'
-import { database } from 'ai-ax/test'
+import { z } from 'zod'
+import { x } from 'ai-ax'
+import { Server } from 'ai-ax/server'
+import { service } from 'ai-ax/test'
 
-const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite.wasm')))
-const { sim } = database({ ...product, wasm })
+const ai = x({ count: 0 }, { name: 'counter' })
+        .machine('math', 'server')
+        .prepare('add', 'Add a number to count', { by: z.number() }, (q, $) => [q.into(q.math({ a: q.get('count'), b: $.by }), 1), q.set('count', q.reg('1')), q.say(q.reg('1'))])
 
-const seeded = sim({ title: 'seed 7' })
-const region = await seeded.explore({ seed: 7, turns: 12 })
-console.log(region.use, region.event, (await seeded.done()).axes)
+class Room extends Server {
+        ai = ai
+        machines() {
+                return { math: ({ a, b }) => (a ?? 0) + b }
+        }
+}
 
-const t = sim({ title: 'the save is lost while the node dies' })
-const node = t.node('do1', 'do')
-await node.boot()
-await node.feed({ form: 'import', input: { page: 'tasks', names: ['title'], rows: [['a'], ['b']] } })
-await node.flush()
-await node.feed({ form: 'import', input: { page: 'tasks', names: ['title'], rows: [['c']] } })
-await t.hold('main', 'put')
-await node.flushing()
-await node.kill()
-await t.release('lose')
-await node.boot()
-await node.audit()
-console.log((await t.done()).axes)
+export const { sim } = service({ ai, Server: Room })
+
+const t = sim({ title: 'seed 7', seed: 7 })
+const region = await t.explore({ seed: 7, turns: 12 })
+const report = await t.done()
+
+console.log(region.use, region.event, region.text, report.log.slice(3, 6).join(', '))
+
+export default report
 ```
 
-Seed 7 is the region `bulk` × `crash` and passes available 13/13, count 27/27, replay 5/5, compile 4/4, robust 5/5, writer 1/1, intact 2/2, durable 1/1. The hand-written scenario holds the write of a save, kills the node, drops the write, and starts again; it passes available 6/6, count 10/10, replay 3/3, compile 2/2, robust 3/3, writer 1/1, intact 2/2, durable 1/1.
+Seed 7 is the region `crowd` × `fault` × `ascii`, two browsers and a store whose calls fail, and its history starts with `client2 add {"by":8}, client1 add {"by":3}, server1 add {"by":6}`. `pnpm run chore file.ts` ends with `ok file.ts steps 27 | blind 10/0 durable 1/0 fence 20/0 frame 10/0 intact 1/0 link 20/0 near 40/0 once 2/0 refs 20/0 seat 10/0 stack 20/0 stamp 10/0 state 20/0 still 2/0`, the times each rule held and was broken. `pnpm run chore seed file.ts 0-31 12` runs all 32 regions: 876 steps and no rule broken.
 
 | axis      | what is checked |
 | --- | --- |
-| compile   | the same input compiles to the same bytes |
-| replay    | the node returns and holds what a fault-free twin does |
-| durable   | a copy of the store, started alone, holds what was saved |
-| atomic    | after a crash or a failed call, the content is either before or after, never between |
-| writer    | a write from a node that has not read the latest state does not land |
-| intact    | the stored database passes its own integrity check |
-| robust    | no internal exception text reaches the caller |
-| available | without a fault, every call resolves |
-| count     | reads and writes stay within the declared counts |
+| `near` `back` `woken` | every connected browser holds the same tree as the server, also after it reconnects and after the server slept |
+| `state` `refs` `pair` `home` `copy` `stack` `seat` | the tree keeps its declared types, and its references, pages, tables and layout agree with each other |
+| `done` `half` `known` | an accepted input is in the table or the layout, a rejected one changes nothing, and an existing item is never reported as missing |
+| `frame` `blind` `stamp` | an input changes only the page it names, every kind of change has a judgement of its own, and only changed rows get a new update time |
+| `undo` `redo` `vain` `open` | undo returns to before the edit and redo to after it, an input without effect uses no undo step, and an open row stays the same row |
+| `both` `two` | two people who edit the same text both keep their input, and the undo of one leaves the edit of the other |
+| `durable` `once` `intact` | a room that starts again holds what was saved or shown, a save without changes writes nothing, and the stored database passes its own integrity check |
+| `still` | a connected room without input sends no message, reads and writes nothing, and leaves no timer |
+| `fence` `link` `shelf` `guest` | nothing outside the user's own files is touched, what is published is what is shown as published, the file list matches the store, and a form answer arrives once |
 
-Cost is reported with the axes: reads and writes in GET equivalents against saving the whole file, and the time a room stays awake waiting to save against the cheaper of waiting and writing for each gap between inputs.
+A seed range is reported with the axes: how often each statement was accepted and refused, the rules that were never judged, and the input fields that were never accepted.
 
-`ai-ax/chore` holds the tooling around this: `register()` for importing Workers code under Node, `run()` for running seed ranges in child processes, and functions that render package trees, compiled statements and simulation results as Markdown.
+The `chore` command of this repository holds the tooling around this: it registers the hook for importing Workers code under Node and runs scenario files and seed ranges, and `ai-ax/chore` has the functions that render package trees, compiled statements and simulation results as Markdown.

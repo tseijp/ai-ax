@@ -18,7 +18,7 @@ export const createRoom = ({ ai, Server, room = 'u1', remote }: Given, kit: Kit,
         const _remotes = new Map<string, any>()
         const [_seen, _used] = [new Set<string>(), new Set<string>()]
         const _held: [far: any, data: any][] = []
-        let _devices: Record<string, any> = {}
+        let _machines: Record<string, any> = {}
         let _saves: Promise<any>[] = []
         let _id = ''
         let _isWaking = false
@@ -33,8 +33,8 @@ export const createRoom = ({ ai, Server, room = 'u1', remote }: Given, kit: Kit,
         const _remoteOf = (key: string) => _remotes.get(key) ?? _remotes.set(key, remote?.({ ...kit, name: key }) ?? _LOST).get(key)
         const _made = (ctx: any) => {
                 const _instance = new Server(ctx, envOf({ bucket: _bucket, remote: _remoteOf }))
-                const [_tools, _save, _start] = ['devices', 'onSave', 'onStart'].map((name) => _instance[name].bind(_instance))
-                _instance.devices = () => (_devices = _tools())
+                const [_tools, _save, _start] = ['machines', 'onSave', 'onStart'].map((name) => _instance[name].bind(_instance))
+                _instance.machines = () => (_machines = _tools())
                 _instance.onSave = () => _saves[_saves.push(_save()) - 1]
                 _instance.onStart = () => _start().finally(() => void (_blows = Math.max(_blows - 1, 0)))
                 return _instance
@@ -109,10 +109,10 @@ export const createRoom = ({ ai, Server, room = 'u1', remote }: Given, kit: Kit,
                         await _host.instance().line(() => null)
                         const _treeOf = () => Object.fromEntries(_host.instance().document.getMap(TREE).entries())
                         const _tree = _treeOf()
-                        const _found = _devices.db ? await tables(_devices.db) : {}
-                        if (_devices.grid) await _devices.grid({ type: 'mend' })
+                        const _found = _machines.db ? await tables(_machines.db) : {}
+                        if (_machines.grid) await _machines.grid({ type: 'mend' })
                         return { base: ai.layer().state, tree: _tree, mended: _treeOf(), tables: _found, busy: _busy, ...(await _files()) }
                 },
-                verify: async () => (_devices.db ? checked(_devices.db) : 'ok'),
+                verify: async () => (_machines.db ? checked(_machines.db) : 'ok'),
         }
 }
