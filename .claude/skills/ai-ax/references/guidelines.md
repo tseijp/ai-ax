@@ -1,5 +1,9 @@
 # 制限
 
+<!-- 4 つの file は、生存性 (作り続けられること) と安全性 (悪いことが起きないこと)、定性化 (守れているか) と定量化 (どれだけか) で 4 分する。この file は生存性の定性化で、コードの分け方を定め、packages.md が木と違反を一覧にする -->
+
+<!-- 20261228 guidelines.md -->
+
 - 以下のルールに従い、コードを実装してください（リファクタリングではありません）
   - ファイル内のみで使用され export されない private method / private 変数は変数名を `_xxx` のように `_` を付与
   - クロージャ内のみで使用され、クロージャ外に公開される public method / public 変数は変数名を `xxx` のように `_` は禁止
@@ -15,9 +19,13 @@
   - sqlite の parser → code generator → virtual machine や b-tree → pager → os interface のような一本道で処理が進むようにしてください
   - b-tree で package 分離したときの leaf packages が処理の順番で sort されるように実装してください
 
-## プロシージャ分離
+<!-- コードを置く場所 (プロシージャ分離) と、処理が流れる順 (コンパイラ分離) で 2 分する -->
 
-- アプリケーション要件ではないコードはすべて src 直下でなはなく src/packages に package 分離してください
+### プロシージャ分離
+
+<!-- 置く場所 (src か package か)、書く種類 (宣言か逐次か)、外への道 (export)、横のつながり (import と share)、縦の並び (directory) で分け、最後に通す値を定める -->
+
+- アプリケーション要件ではないコードはすべて src 直下ではなく packages に package 分離してください
   - declarative code の package は単体で動作し、ai-ax のように成長に従い npm packages として分離しています
   - 同じ階層の package と package 間は import しあわず、packages は app 側から import しないでください
   - アプリ要件に関するコードは src 直下のファイルに記述し package にふくめないでください
@@ -33,13 +41,15 @@
   - packages 自体が逐次的な procedural code として扱い、packages 同士の結合は declaretive code で結合してください
   - packages 同士の独立性を保つためだけに同じ機能のコードを両方の packages で実装しないでください
   - 複数の packages から依存されるコードは share packages として分離する場合のみ packages 間の結合を許可します
-- package 1 つが利用する packages は src/packages/{declarative | procedural}/{パッケージ名}/src/ に分割してください
+- package 1 つが利用する packages は packages/{declarative | procedural}/{パッケージ名}/src/ に分割してください
   - 親の packages/{declarative | procedural}/{パッケージ名}/src/ から packages/{declarative | procedural}/{パッケージ名}/packages/{declarative | procedural}/src と再起的にコード分割してください
   - 複数の packages/{declarative | procedural}/{パッケージ名}/src/ から共通で使用されるコードは packages/procedural/share src/ に実装してください
   - 親の階層の share packages は子の packages から import できるという唯一の子方向の階層間のやり取りを認めますが、const や types package を想定しています
 - declarative / procedural の package 間の通信は全て `type Json = number | string | boolean | null | Json[] | { [k: string]: Json };` または binary のみを引数とし、関数の受け渡しを禁止する
 
-## コンパイラ分離
+### コンパイラ分離
+
+<!-- 分ける線 (compiler と executor)、手本 (sqlite)、たとえ (カレー)、並ぶ順 (b-tree)、見せる範囲 (declarative) で分け、最後に通す値を定める -->
 
 - 入力された logical な命令を physical な命令の列に変える compiler と、physical な命令だけを実行する executor に分離してください
   - logical な命令は、cell の確定、行や列の追加、窓の移動、保存、開き直し、取込、undo のような、利用者と LLM がしたいことです
@@ -57,8 +67,8 @@
   - declarative/{パッケージ名} でも実行する順番でコードを分離し、親の package で順番に呼び出すような設計としてください
   - 宣言的な declarative package 同志のつながりは Directed Acyclic Graph とし、 edge 数が増えすぎないように
   - compiler と executor は将来的には binary のみで通信したり、rust と go で分たりなど、違いにメモリを共有しない設計を目指しています
-- 同じ階層の declarative と procedural は同じくらいのコード量を目指し、declarative と procedural の全体コード量を一対一としてください
-  - 宣言的な declarative code のみを llm に見せて実装するために分離しているので、宣言的な declarative code で 250K token を超えないようにしてください
+- 宣言的な declarative code のみを llm に見せて実装できるように、declarative と procedural を分けてください
+  - 量の上限 (declarative と procedural の一対一、250K token) は reductions.md に従ってください
   - 宣言的な declarative code が多すぎて、全体コードの半分の逐次実行が分離できなくなることを避けてください
   - 逐次的な procedural code の leaf が増えすぎて、btree index のつながりが見えにくくなることを避けてください
 - compiler と executor の package 間の通信は全て binary code のみでデータフローの命令指示を通信してください
