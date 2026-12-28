@@ -103,6 +103,7 @@
         },
         "sideEffects": false,
         "files": [
+                "LICENSE",
                 "dist",
                 "mermaid.svg",
                 "README.md"
@@ -115,11 +116,10 @@
                 "@hono/auth-js": ">=1.0.0",
                 "@hono/mcp": ">=0.3.0",
                 "@modelcontextprotocol/sdk": ">=1.0.0",
-                "drizzle-orm": ">=0.44.0",
                 "hono": ">=4.0.0",
-                "markdown-it": ">=14.0.0",
                 "partyserver": ">=0.5.0",
                 "react": ">=18.0.0",
+                "react-dom": ">=18.0.0",
                 "wa-sqlite": ">=1.0.0",
                 "y-partyserver": ">=2.0.0",
                 "yjs": ">=13.0.0",
@@ -138,19 +138,16 @@
                 "@modelcontextprotocol/sdk": {
                         "optional": true
                 },
-                "drizzle-orm": {
-                        "optional": true
-                },
                 "hono": {
-                        "optional": true
-                },
-                "markdown-it": {
                         "optional": true
                 },
                 "partyserver": {
                         "optional": true
                 },
                 "react": {
+                        "optional": true
+                },
+                "react-dom": {
                         "optional": true
                 },
                 "wa-sqlite": {
