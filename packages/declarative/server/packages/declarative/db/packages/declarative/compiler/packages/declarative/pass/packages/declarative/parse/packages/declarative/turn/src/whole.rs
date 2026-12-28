@@ -43,7 +43,7 @@ pub(crate) fn whole(key: &Json, [from, to]: [&Json; 2], lost: &Json, scope: &mut
         Ok(Back { reads: page_seen(on, &own, Some(&dated)), now, from, then: page_cut(scope, on) })
 }
 
-// @NOTE 消える列の右隣は、控えた時ではなく消す時の列で控え直す。相手が列を足した後でも、戻す時に同じ場所へ入る
+// @NOTE 削除する列の右隣は、undo log に記録した時ではなく削除する時の列で記録し直す。他の client が列を追加した後でも、戻す時に同じ位置へ入る
 pub(crate) fn placed(note: Json, scope: &Scope) -> Json {
         let (key, from) = (note.part("key"), note.part("from"));
         let is_cut = key.str("0") == "col" && *note.part("to") == Json::Null;

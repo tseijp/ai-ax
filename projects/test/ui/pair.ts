@@ -10,14 +10,14 @@ import { boxesOf, plain } from './utils/page.ts'
 import type { Tree } from './utils/page.ts'
 
 export const RULES: Record<string, string> = {
-        alone: '1 人だけの操作は、取り消すと前に、やり直すと後に戻る',
-        half: '断られた操作は何も変えない。取り消しは、相手が何をした後でも断られない',
-        sound: '相手が何をした後に取り消しても、親の無い項目、空の section、1 つだけの縦並び、同じ項目の 2 つ目ができない',
-        kept: '相手が消していない項目は、自分の取り消しで無くならない。自分が足した項目も、相手が動かしていたら残る。相手が消した項目は、自分の取り消しで戻らない',
-        said: '相手が書いた文字は、自分の取り消しの後も残る',
-        mine: '自分が足した項目は、相手が動かしも書き換えもしていなければ、取り消すと無くなる',
-        again: '取り消してからやり直すと、相手の操作の後の形に戻る',
-        back: '相手、自分の順に取り消すと 2 人の操作の前に、自分、相手の順にやり直すと後に戻る',
+        alone: '1 人だけの操作は、undo すると操作の前に、redo すると操作の後に戻る',
+        half: 'reject された操作は何も変更しない。undo は、他の client が何をした後でも reject されない',
+        sound: '他の client が何をした後に undo しても、親の無い item (orphan)、空の section、1 つだけの縦並び、同じ item の重複ができない',
+        kept: '他の client が削除していない item は、自分の undo で失われない。自分が追加した item も、他の client が移動していたら残る。他の client が削除した item は、自分の undo で復活しない',
+        said: '他の client が書いた文字は、自分の undo の後も残る',
+        mine: '自分が追加した item は、他の client が移動も書き換えもしていなければ、undo すると消える',
+        again: 'undo してから redo すると、他の client の操作の後の layout に戻る',
+        back: '他の client、自分の順に undo すると 2 人の操作の前に、自分、他の client の順に redo すると後に戻る',
 }
 
 const PARTS = 200
@@ -40,7 +40,7 @@ const sorted = (value: any): any => (value && typeof value === 'object' && !Arra
 
 const same = (one: any, two: any) => plain(sorted(one)) === plain(sorted(two))
 
-// @NOTE いまの形から、layout の全ての種類の操作を、先頭と末尾と縦並びの中の項目について並べる。相手の操作は、自分の操作の後の形から作る
+// @NOTE 現在の layout から、全ての種類の操作を、先頭と末尾と縦並びの中の item について列挙する。他の client の操作は、自分の操作の後の layout から作る
 const deedsOf = (tree: Tree, word: string) => {
         const { all, heads, under } = boxesOf(tree)
         const items = all.filter(({ key }) => key.includes(':'))

@@ -49,7 +49,7 @@ const _stat = (title: string, written: string[]) => {
         return ['', `  ${title}`, ...groups.map(line), _paint(2, `    ${names.map((name) => `${name} ${count((item) => basename(item) === name)}`).join(' / ')}`)]
 }
 
-const _WIDE = { files: '1 つの src の file', uses: '1 file が使う file', depth: '深さ', edges: 'package の辺' }
+const _WIDE = { files: '1 つの src の file', uses: '1 file が使う file', depth: 'depth', edges: 'package の edge' }
 
 const _widest = (parts: Made[]) => {
         const top = (key: string) => parts.reduce((top, it) => (it.counts[key] > top.counts[key] ? it : top))
@@ -111,7 +111,7 @@ export const sync = (project: Project): string => {
         return text
 }
 
-// @NOTE 違反の文と package ごとの数。docs の側が命令の file と 1 行ずつ並べるのにも使う
+// @NOTE 違反の message と package ごとの計測値。docs の側で命令の file と 1 行ずつ対応させるためにも使う
 export const measure = (scope: string, root: string) => {
         const { parts, errors } = gate(dirname(root), scope, existsSync(join(root, _CORE)) ? JSON.parse(readFileSync(join(root, _CORE), 'utf8')).name : '')
         return { errors, parts: parts.filter((it) => it.counts.lines) }

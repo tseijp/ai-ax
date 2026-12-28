@@ -1,6 +1,6 @@
 import type { Region } from './types.ts'
 
-// @NOTE 同じ store に住む隣の利用者の公開 id。公開 link を見た人は誰でも知っている値なので、入力に混ぜる
+// @NOTE 同じ store を使う他人の公開 id。公開 link を見た人は誰でも知っている値なので、入力に混ぜる
 export const FAR = '7a1e0000-0000-4000-8000-00000000beef'
 
 const _WORDS: Record<string, string[]> = {

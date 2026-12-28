@@ -9,11 +9,11 @@ import { HIDDEN, TREE } from 'ai-ax/share'
 import { worldOf } from '../sim.ts'
 
 export const RULES: Record<string, string> = {
-        shut: '公開した page は、改名しても開いたままで、消すかゴミ箱へ移すと閉じる。戻しても、もう一度公開するまで閉じたまま。触っていない page は閉じない',
-        clean: '閉じた page の文字は、公開側のどこにも残らない。ゴミ箱にある page は、公開しても出ない',
-        image: '画像は、開いている page で使っている物だけを返す',
-        fault: 'storage の何回目の呼び出しが失敗しても、次に合わせ直した時に、閉じるべき page が閉じて、公開側に余りが残らない',
-        race: '合わせ直している間に公開物が全て消えたら、公開物を作り直さない',
+        shut: '公開した page は、rename しても公開されたままで、削除するかゴミ箱へ移すと非公開になる。ゴミ箱から戻しても、再度公開するまで非公開のまま。操作していない page は非公開にならない',
+        clean: '非公開になった page の文字は、公開側のどこにも残らない。ゴミ箱にある page は、公開しても表示されない',
+        image: '画像は、公開中の page で使っているものだけを返す',
+        fault: 'storage の何回目の呼び出しが失敗しても、次の同期で、非公開にすべき page が非公開になり、公開側に orphan が残らない',
+        race: '同期の途中で published object が全て削除されたら、published object を再生成しない',
 }
 
 const PARTS = 100
@@ -32,7 +32,7 @@ interface Page {
         isGone: boolean
 }
 
-// @NOTE node は公開できる 1 つの file。page ごとに違う文字 (mark) を置き、改名した後もどの page かを文字で見分ける
+// @NOTE node は公開できる 1 つの file。page ごとに異なる文字列 (mark) を置き、rename した後もどの page かを文字列で識別する
 const createFile = async (store: any) => {
         const doc = new Y.Doc()
         const [tree, base, site] = [doc.getMap<any>(TREE), createDB({ wasm, store: memStore(), doc }), r2Site(store.bucket, 's')]
@@ -81,7 +81,7 @@ const createFile = async (store: any) => {
         await base.run({ type: 'forget' })
         return {
                 ...Object.fromEntries(Object.keys(DEEDS).map((name) => [name, () => (turn++, DEEDS[name]())])),
-                // @NOTE 公開の印が保存される前に部屋が落ちた状態にする
+                // @NOTE 公開 flag が保存される前に room が crash した状態にする
                 lose: async () => void [...tree.keys()].filter((it) => it.startsWith('links/')).forEach((key) => tree.delete(key)),
                 look: () => site.look(doc).then(({ isOpen, links }) => (marked(links), isOpen)),
                 fail: ({ kind = '', nth = 1 }: any) => store.fail(kind, nth),
@@ -126,12 +126,12 @@ export const sim = ({ title }: { title: string }) => {
                 await file.feed({ form: 'publish', input: {} })
                 return file
         }
-        // @NOTE 期待する答えは tree の印を使わず、page に置いた文字だけから作る。1 度でも見えなくなった page は、次の公開まで閉じている
+        // @NOTE 期待値は tree の flag を使わず、page に置いた文字列だけから求める。1 度でも非公開になった page は、次の公開まで非公開
         const played = async (forms: string[], isLost: boolean) => {
                 const file = await booted()
                 const openOf = (pages: Page[]) => new Map(pages.filter(({ isGone }) => !isGone).map(({ mark, name }) => [mark || name, name]))
                 let want = openOf((await file.dump()).pages)
-                // @NOTE 落ちた部屋は、開く時に必ず 1 度合わせ直してから操作を受ける
+                // @NOTE crash した room は、open 時に必ず 1 度同期してから操作を受け付ける
                 for (const form of isLost ? ['lose', 'look'] : []) await file.feed({ form, input: {} })
                 for (const form of forms) {
                         const isDone = (await file.feed({ form, input: {} })).error === ''

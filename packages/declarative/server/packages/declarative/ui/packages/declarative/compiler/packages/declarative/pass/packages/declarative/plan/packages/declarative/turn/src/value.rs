@@ -6,7 +6,7 @@ use alloc::vec::Vec;
 
 const _MERGED: [&str; 3] = ["text", "marks", "rows"];
 
-// @NOTE 列の改名でラベルの文字が変わっただけの項目は、書き換えに数えない
+// @NOTE 列の rename でラベルの文字が変わっただけの item は、書き換えに数えない
 pub(crate) fn is_written(now: &Json, from: &Json, names: &[Json]) -> bool {
         let pair = [from.part("text").clone(), now.part("text").clone()];
         let is_named = names.iter().any(|by| by.str("0") == "col" && by.list()[2..] == pair);
@@ -19,7 +19,7 @@ fn _span(old: &[char], new: &[char]) -> [usize; 2] {
         [head, old.len() - tail]
 }
 
-// @NOTE 自分が書いた範囲を相手が書き直していたら、取り消しで文字を混ぜず、相手の文字を残す
+// @NOTE 自分が書いた範囲を他の client が書き直していたら、undo で文字を merge せず、他の client の文字を残す
 fn _is_crossed(now: &Json, from: &Json, to: &Json) -> bool {
         let [now, from, to] = [now, from, to].map(|it| it.str("text").chars().collect::<Vec<char>>());
         let [mine, other] = [_span(&from, &to), _span(&from, &now)];
@@ -40,7 +40,7 @@ fn _blended(now: &Json, from: &Json, to: &Json) -> Json {
         texts.fold(made, |made, (key, value)| made.with(key, value))
 }
 
-// @NOTE page の外の値は、相手が変えていなければ控えの値にし、変えていれば相手の値を残す
+// @NOTE page の外の値は、他の client が変更していなければ undo log の値にし、変更していれば他の client の値を残す
 fn _plain([now, from, to]: [Option<&Json>; 3]) -> Json {
         match [now, from, to] {
                 _ if now == from => to.cloned().unwrap_or(Json::Null),
@@ -54,7 +54,7 @@ pub(crate) fn plains(sides: [&Side; 3]) -> impl Iterator<Item = (Text, Json)> {
         keys.into_iter().map(move |key| (key.clone().into(), _plain(sides.map(|it| it.get(key)))))
 }
 
-// @NOTE 無くなっていた page を戻す時は、公開の印 (form) を付けない
+// @NOTE 削除されていた page を戻す時は、公開 flag (form) を設定しない
 pub(crate) fn valued([now, from, to]: [Option<&Json>; 3]) -> Json {
         let Some(now) = now else { return to.map_or(Json::Null, |it| bare(it, &["form"])) };
         let (Some(from), Some(to)) = (from, to) else { return now.clone() };

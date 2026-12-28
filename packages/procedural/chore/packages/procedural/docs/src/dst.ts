@@ -28,7 +28,7 @@ export const world = ({ rules, known }: any): Part[] => [
 
 export const forms = async (sim: Sim): Promise<Part[]> => {
         const rows = sim({ title: 'forms' }).forms.map(({ name, fields }: any) => [name, Object.keys(fields).map((field) => `${field}: ${fields[field]}`).join('、') || '-'])
-        return ['型は word = 文字列、count = 数、flag = 真偽、words = 文字列の列、table = 行の列、none = null、one:[…] = 列挙、skip = 作れない、先頭の ? = 省略可。', table(['入力', 'field: 型'], rows)]
+        return ['型は word = 文字列、count = 数、flag = 真偽、words = 文字列の列、table = 行の列、none = null、one:[…] = 列挙、skip = 生成できない、先頭の ? = 省略可。', table(['入力', 'field: 型'], rows)]
 }
 
 export const handed = async (dir: string, pick: RegExp): Promise<Part[]> => {

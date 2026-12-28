@@ -1,6 +1,6 @@
 ---
 name: ai-ax
-description: ai-ax の package の木、compiler が executor に渡す bytecode、DST の世界・状態空間・不変条件・実行結果を、コードから生成した references で確かめる。ai-ax を読む・変える・review する前に使う。
+description: ai-ax の package tree、compiler が executor に渡す bytecode、DST の状態空間・不変条件・実行結果を、コードから生成した references で確かめる。ai-ax を読む・変える・review する前に使う。
 ---
 
 # ai-ax
@@ -24,12 +24,12 @@ packages/**/src + projects/test ─▶ scripts/docs.ts ─▶ ai-ax/chore ─▶
 |---|---|---|
 | package の親子、言語、行数、外部の package、規則の違反 | references/packages.md | `packages/` の directory と import 文、Cargo.toml |
 | 各 virtual machine の命令と、compile 済みの program 全て | references/machines.md | 各 package の `OPS` と `listing()` |
-| DST の規則、使い方と障害の種類 | references/simulates.md | database の世界は `packages/procedural/chore/packages/procedural/lite`、service の世界は `ai-ax/test` の `RULES`、ai-ax 自身の世界は `projects/test` の各 file の `world` |
-| seed ごとに database の世界で起きたこと | references/scenarios.md | `pnpm run dst` と同じ program の実行 |
+| DST の規則、使い方と障害の種類 | references/simulates.md | database の状態空間は `packages/procedural/chore/packages/procedural/lite`、service の状態空間は `ai-ax/test` の `RULES`、ai-ax 自身の状態空間は `projects/test` の各 file の `world` |
+| seed ごとの database の状態空間の trace | references/scenarios.md | `pnpm run dst` と同じ program の実行 |
 
 prepare.tsx を持たないので statements.md は無い。
 
-## 入口
+## entry point
 
 | 用途 | command |
 |---|---|
@@ -42,7 +42,7 @@ prepare.tsx を持たないので statements.md は無い。
 | 1 つの seed の step を追う | `TRACE=1 pnpm run chore seed projects/demo/test/a.ts 43-43 40` |
 | 手書きの scenario を全て実行する | `pnpm run dst:hand` |
 | 手書きの scenario を 1 つ実行する | `pnpm run chore projects/test/hand/redial.ts` |
-| ai-ax 自身の世界を 1 つ実行する (door、line、seat、table、every、cast、large、type、shape、pair、drag、drive、inbox、site、talk) | `pnpm run dst:door` |
+| ai-ax 自身の状態空間を 1 つ探索する (door、line、seat、table、every、cast、large、type、shape、pair、drag、drive、inbox、site、talk) | `pnpm run dst:door` |
 | database の操作ごとの時間を測る | `pnpm run bench` |
 | 上の全てを順に実行する | `pnpm run all` |
 

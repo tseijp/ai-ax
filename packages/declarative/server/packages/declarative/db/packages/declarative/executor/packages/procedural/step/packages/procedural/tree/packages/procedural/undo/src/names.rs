@@ -7,7 +7,7 @@ const _TREE: &str = "tree";
 
 const _MOST: usize = 1000;
 
-// @NOTE layout の控えは、どの値が列名かを知らない。控えた後の改名を新しい 1000 件まで並べておき、戻す時に layout の compiler が当てる
+// @NOTE layout の undo log は、どの値が列名かを区別しない。記録した後の rename を最新の 1000 件まで保持し、戻す時に layout の compiler が適用する
 #[derive(Default)]
 pub(crate) struct Names {
         pub(crate) all: Vec<Json>,

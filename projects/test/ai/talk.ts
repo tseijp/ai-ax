@@ -3,15 +3,15 @@ import { connect, patch, snap } from 'ai-ax/client/share'
 import { worldOf } from '../sim.ts'
 
 export const RULES: Record<string, string> = {
-        halt: '止めると、返答の通信も止まる',
-        aloud: '読み上げは、人が操作するか話しかけるまで、途中で消えない',
-        wire: '返答を待っている表示は、通信中と一致する',
-        ear: '読み上げている間は mic が入らず、閉じた window の mic と読み上げは止まっている',
-        mic: 'mic の表示は、最後に頼んだ通りの装置の状態と一致する',
-        shut: '閉じた window のまま、AI へ送信しない',
-        typed: '入力中の文字は、送信した時、文字で command を選んだ時、自分で消した時だけ消える',
-        asked: '送った質問は、会話を替えるまで画面から消えない',
-        same: '画面の会話は、保存した同じ会話と一致し、別の会話が混ざらない',
+        halt: '停止すると、response の stream も abort される',
+        aloud: '読み上げは、人が操作するか話しかけるまで、途中で停止しない',
+        wire: 'response を待っている表示は、通信中の状態と一致する',
+        ear: '読み上げ中は mic が off になり、閉じた window の mic と読み上げは停止している',
+        mic: 'mic の表示は、最後に要求した device の状態と一致する',
+        shut: '閉じた window から、AI へ送信しない',
+        typed: '入力中の文字は、送信した時、文字で command を選択した時、自分で削除した時だけ消える',
+        asked: '送信した質問は、会話を切り替えるまで画面から消えない',
+        same: '画面の会話は、保存した同じ会話と一致し、別の会話が混在しない',
         list: '一覧の取得に失敗しても、前の一覧は消えない',
 }
 
@@ -44,7 +44,7 @@ const settle = async () => {
         for (let at = 0; at < 8; at++) await new Promise((done) => setImmediate(done))
 }
 
-// @NOTE node は chat の window。compiler も executor も mic、読み上げ、通信の装置も本物で、browser の装置だけが framework の代用品。form は人の操作 (HANDS) と、browser と server の側で起きる出来事 (FARS と answer)
+// @NOTE node は chat の window。compiler、executor、mic と読み上げと通信の処理は実装をそのまま使い、browser の API だけを framework の mock にする。form は人の操作 (HANDS) と、browser と server の側で発生する event (FARS と answer)
 const createWindow = (tab: any) => {
         const [held, calls]: [Record<string, any[]>, any[]] = [{ A: [saved('pa', 'ra')], B: [saved('pb', 'rb')] }, []]
         const answerOf = ({ name, input }: any) => {
@@ -82,7 +82,7 @@ const byHand = ({ chat: { isOpen, list } }: any): Move[] => {
         ]
 }
 
-// @NOTE isLate は、済ませるだけの出来事 (返事が届く、stream が終わる、mic が止まる、読み上げが終わる)。終わりに全て済ませるのに使う
+// @NOTE isLate は、完了を通知するだけの event (response の受信、stream の終了、mic の停止、読み上げの終了)。simulation の最後に全て完了させるために使う
 const byRoom = ({ chat: { draft }, room }: any, isLate = false): Move[] => [
         ...room.calls.flatMap((_: any, at: number): Move[] => [['answer', { at, isLost: false }], ...(isLate ? [] : [['answer', { at, isLost: true }] as Move])]),
         ...(room.isFlowing ? ([...(isLate ? [] : [['part', { text: `r${room.sent}\nmo` }], ['cut', {}], ...(room.isSent ? [] : [['refuse', { status: 529 }]])]), ['end', {}]] as Move[]) : []),
@@ -138,7 +138,7 @@ export const sim = ({ title }: { title: string }) => {
                         const { below, pick } = t.rand(seed)
                         await tab.boot()
                         let [now, left] = [await tab.dump(), MOST]
-                        // @NOTE 半分は browser と server の側の出来事を選ぶ。人の操作ばかりだと、返答も読み上げも終わりまで進まない
+                        // @NOTE 半分は browser と server の側の event を選ぶ。人の操作だけに偏ると、response も読み上げも完了まで進まない
                         for (let turn = 0; turn < turns; turn++) now = await played(now, pick(byRoom(now).length > 0 && below(2) ? byRoom(now) : byHand(now)))
                         if (now.chat.isOpen) now = await played(now, ['close', {}])
                         for (; left > 0 && byRoom(now, true).length > 0; left--) now = await played(now, byRoom(now, true)[0])

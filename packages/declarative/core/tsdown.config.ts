@@ -12,7 +12,7 @@ const _WASMS: [name: string, dir: string, paths: Record<string, string>][] = _FI
 
 const _dirOf = (name: string) => `wasm/${name.slice(1).replace('.wasm', '')}`
 
-// @MEMO import の名前 (#<key>.wasm) の末尾の .wasm を消さないこと。vite は依存を先に束ねるとき名前の末尾で wasm と判断して外に残す。消すと、公開した ai-ax を使う worker の dev server が起動時に落ちる
+// @MEMO import の名前 (#<key>.wasm) の末尾の .wasm を消さないこと。vite は依存を先に bundle するとき名前の末尾で wasm と判定して外部のまま残す。消すと、公開した ai-ax を使う worker の dev server が起動時に crash する
 const _distOf = (name: string, path: string) => path.replace('./src/', `./${_dirOf(name)}/`).replace(/ts$/, 'js')
 
 const _IMPORTS = Object.fromEntries(_WASMS.map(([name, , paths]) => [name, Object.fromEntries(Object.entries(paths).map(([key, path]) => [key, _distOf(name, path)]))]))

@@ -10,10 +10,10 @@ interface Merge {
 
 const _isStray = (entry: any, was: Merge['was']) => entry.page !== was.page || !entry.names.some((name: string) => was.names.includes(name))
 
-// @NOTE 回答は公開した時の page と列の名前で届く。公開中の page が持つ今の名前へ引き直し、消えた列の値だけを除く。ゴミ箱へ移して form だけが先に閉じた時は、page に残る印の列で引き直す
+// @NOTE 回答は公開した時の page 名と列名を持つ。公開中の page が持つ現在の名前へ変換し、削除された列の値だけを除く。ゴミ箱へ移して form だけが先に閉じた時は、page に残る公開 flag の列で変換する
 const _renamed = (entry: any, { was, now }: Merge) => (now.page !== '' && (was.page === '' ? entry.names.some((name: string) => Object.hasOwn(now.cols, name)) : entry.page === was.page) ? { page: now.page, names: entry.names.map((name: string) => now.cols[name] ?? '') } : { page: entry.page, names: entry.names })
 
-// @NOTE 入れる列が 1 つも無いときだけ null を返す。書き込みの失敗は false で、回答を inbox に残して次に入れ直す
+// @NOTE import 先の列が 1 つも無いときだけ null を返す。write の失敗は false で、回答を inbox に残して次回に再度 import する
 const _absorbed = async (key: string, entry: any, input: Merge): Promise<boolean | null> => {
         const { page, names } = _renamed(entry, input)
         const cols: string[][] = await input.db({ type: 'query', text: _COLS, params: [page] })

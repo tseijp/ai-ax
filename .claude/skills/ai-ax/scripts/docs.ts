@@ -36,7 +36,7 @@ const FEW = 160
 
 const MOST = 60
 
-const WORLDS: [title: string, world: ReturnType<typeof test>][] = [['service の状態空間', test()], ['endpoint', DOOR], ['reconnect', LINE], ['列と記入欄の取り消し', SEATS], ['表の操作', TABLE], ['値の書き込み', VALUES], ['大きい database', LARGE], ['文字の入力', TYPING], ['配置の操作', SHAPES], ['2 人の配置の取り消し', PAIRS], ['file 一覧の操作', SHELF], ['公開 form の回答', INBOX], ['公開した page', SITE], ['chat の操作', TALK]]
+const WORLDS: [title: string, world: ReturnType<typeof test>][] = [['service の状態空間', test()], ['endpoint', DOOR], ['reconnect', LINE], ['列と field の undo', SEATS], ['表の操作', TABLE], ['値の書き込み', VALUES], ['大きい database', LARGE], ['文字の入力', TYPING], ['配置の操作', SHAPES], ['2 人の配置の undo', PAIRS], ['file 一覧の操作', SHELF], ['公開 form の回答', INBOX], ['公開した page', SITE], ['chat の操作', TALK]]
 
 const numbers = Object.keys(db).filter((key) => typeof (db as any)[key] === 'number')
 
@@ -131,8 +131,8 @@ const COVERS = [
                 ['endpoint room', 'endpoint hook', 'endpoint said', 'endpoint open', 'service の状態空間 fence', 'service の状態空間 link', 'service の状態空間 guest', 'database writer', 'file 一覧の操作 race', '公開した page race'],
                 ['endpoint page', 'endpoint shut', 'service の状態空間 fence', '公開した page clean', '公開した page image', '公開した page shut', 'file 一覧の操作 shut', '公開 form の回答 shut'],
                 [],
-                ['database kept', 'database durable', 'database lost', 'service の状態空間 done', 'service の状態空間 durable', 'service の状態空間 back', 'service の状態空間 woken', 'service の状態空間 both', 'service の状態空間 two', '文字の入力 held', '文字の入力 kept', '値の書き込み typed', '値の書き込み alone', '値の書き込み other', '列と記入欄の取り消し far', '列と記入欄の取り消し kept', '列と記入欄の取り消し again', '2 人の配置の取り消し kept', '2 人の配置の取り消し said', '2 人の配置の取り消し mine', 'file 一覧の操作 calm', 'file 一覧の操作 kept', 'file 一覧の操作 empty', '公開 form の回答 once', '公開 form の回答 own', '公開 form の回答 clean', '大きい database open', '大きい database edit'],
-                ['database intact', 'database half', 'database both', 'database undo', 'database round', 'database view', 'database batch', 'service の状態空間 half', 'service の状態空間 near', 'service の状態空間 copy', 'service の状態空間 pair', 'service の状態空間 refs', 'service の状態空間 undo', 'service の状態空間 redo', 'service の状態空間 intact', '列と記入欄の取り消し undo', '列と記入欄の取り消し half', '列と記入欄の取り消し gone', '列と記入欄の取り消し named', '表の操作 undo', '表の操作 shown', '配置の操作 half', '配置の操作 tidy', '配置の操作 leaf', '2 人の配置の取り消し half', '2 人の配置の取り消し sound', '2 人の配置の取り消し back', 'file 一覧の操作 shelf', 'file 一覧の操作 undo', '公開 form の回答 saved', '公開した page fault', '大きい database fault'],
+                ['database kept', 'database durable', 'database lost', 'service の状態空間 done', 'service の状態空間 durable', 'service の状態空間 back', 'service の状態空間 woken', 'service の状態空間 both', 'service の状態空間 two', '文字の入力 held', '文字の入力 kept', '値の書き込み typed', '値の書き込み alone', '値の書き込み other', '列と field の undo far', '列と field の undo kept', '列と field の undo again', '2 人の配置の undo kept', '2 人の配置の undo said', '2 人の配置の undo mine', 'file 一覧の操作 calm', 'file 一覧の操作 kept', 'file 一覧の操作 empty', '公開 form の回答 once', '公開 form の回答 own', '公開 form の回答 clean', '大きい database open', '大きい database edit'],
+                ['database intact', 'database half', 'database both', 'database undo', 'database round', 'database view', 'database batch', 'service の状態空間 half', 'service の状態空間 near', 'service の状態空間 copy', 'service の状態空間 pair', 'service の状態空間 refs', 'service の状態空間 undo', 'service の状態空間 redo', 'service の状態空間 intact', '列と field の undo undo', '列と field の undo half', '列と field の undo gone', '列と field の undo named', '表の操作 undo', '表の操作 shown', '配置の操作 half', '配置の操作 tidy', '配置の操作 leaf', '2 人の配置の undo half', '2 人の配置の undo sound', '2 人の配置の undo back', 'file 一覧の操作 shelf', 'file 一覧の操作 undo', '公開 form の回答 saved', '公開した page fault', '大きい database fault'],
                 ['endpoint room', 'endpoint said', 'file 一覧の操作 kept', '公開 form の回答 once', '公開した page fault', '大きい database fault'],
         ],
         [

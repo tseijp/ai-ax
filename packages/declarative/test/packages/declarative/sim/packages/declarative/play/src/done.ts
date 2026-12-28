@@ -98,7 +98,7 @@ export const strayed = (form: string, forms: Form[], facts: Facts, rand: ReturnT
         return open ? drawn(open, facts, rand) : null
 }
 
-// @NOTE 記入欄を 1 つも置かない page (player) では、どの列も layout に無い
+// @NOTE field を 1 つも置かない page (player) では、どの列も layout に無い
 export const seated = (now: Facts, was: Facts): Verdict => {
         const _bareOf = (facts: Facts, page: string) => facts.tables[page].cols.filter((col) => _usesOf(facts, page, col) === 0)
         const grown = Object.keys(now.tables).filter((page) => was.tables[page] && now.tables[page].cols.length > was.tables[page].cols.length)

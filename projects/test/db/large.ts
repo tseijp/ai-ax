@@ -5,17 +5,17 @@ import { createDB, r2Store } from 'ai-ax/server/db'
 import { worldOf } from '../sim.ts'
 
 export const RULES: Record<string, string> = {
-        open: '保存した database は、大きさに関わらず、開き直すと同じ中身になる',
-        edit: '開き直した後の編集と保存も、次に開き直した時に残る',
-        fault: '開く時も、続きを読む時も、保存する時も、storage の何回目の呼び出しが失敗しても、やり直せば最後に保存できた中身か、その後の中身になる',
-        part: '大きい database は、一度に全部を読まず、続きは使う時に分けて読む',
+        open: '保存した database は、size に関わらず、reopen すると同じ内容になる',
+        edit: 'reopen した後の編集と保存も、次に reopen した時に残る',
+        fault: 'open、続きの read、保存のどの段階で storage の何回目の呼び出しが失敗しても、retry すれば最後に保存できた内容か、その後の内容になる',
+        part: '大きい database は、一度に全体を read せず、続きは必要になった時に分割して read する',
 }
 
 const PARTS = 60
 
 const FIRST = 2 ** 21
 
-// @NOTE 最初の 1 回の読み込み (2 MB) に収まる大きさ、少し超える大きさ、何回にも分かれる大きさ
+// @NOTE 最初の 1 回の read (2 MB) に収まる size、少し超える size、複数回に分かれる size
 const SIZES = [10, 5000, 9000, 13000, 30000]
 
 const WIDE = 24
@@ -26,13 +26,13 @@ const LOOK = 'select count(*), sum(length("a")), min("a"), max("a"), (select "a"
 
 const plain = JSON.stringify
 
-// @NOTE 圧縮で縮まない文字を、行の番号だけから決める
+// @NOTE 圧縮で縮まない文字列を、行番号だけから決定的に生成する
 const textOf = (row: number) => {
         let seed = row + 1
         return Array.from({ length: WIDE }, () => (seed = Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0).map((it) => it.toString(36)).join('')
 }
 
-// @NOTE node は 1 つの database を開いた部屋。boot のやり直しが開き直しで、保存先 (framework の store) だけが残る
+// @NOTE node は 1 つの database を open した room。再度の boot が reopen で、object storage (framework の store) だけが残る
 const createRoom = async (store: any) => {
         let db: any = null
         const run = (op: any) => db.run(op)
@@ -77,7 +77,7 @@ export const sim = ({ title }: { title: string }) => {
                 await say('edit', { text: 'mine' })
                 const mine = await room.dump()
                 if (at !== 'save') await say('save')
-                // @NOTE 続きを読む時の失敗を見るので、開いただけでまだ中身を使っていない部屋から始める
+                // @NOTE 続きの read の失敗を確認するので、open しただけで続きを read していない room から開始する
                 if (at === 'look') await say('open')
                 await say('fail', { kind: kind === 'none' ? '' : kind, nth })
                 const lost = await say(at)

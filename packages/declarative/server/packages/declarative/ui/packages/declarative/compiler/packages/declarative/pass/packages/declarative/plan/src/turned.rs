@@ -44,7 +44,7 @@ fn _tidied(draft: &mut Draft, spots: &Spots) {
         }
 }
 
-// @NOTE 前と後が控えと同じなら Null を返す。違う時は、控えにある path と変わった path の全ての前後を返し、次のやり直しの控えにする
+// @NOTE 前と後が undo log と同じなら Null を返す。異なる時は、undo log にある path と変わった path の全ての前後を返し、次の redo の log にする
 fn _told(was: &Side, now: &Side, [from, to]: [&Json; 2]) -> Json {
         let Json::Map(all) = to else { return Json::Null };
         let paths: BTreeSet<&str> = _changed(was, now).chain(all.iter().map(|it| &*it.0)).collect();

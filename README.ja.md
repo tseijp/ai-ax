@@ -4,7 +4,7 @@
 
 人と AI agent が同じ user として操作する web app を、Hono と Cloudflare の上に作るための library。
 
-3 つの言葉がこの library を支えている。**statement** は 1 度だけ宣言する操作で、同じ宣言が browser の click handler にも、LLM が呼ぶ MCP tool にもなる。**tree** は両者が読み書きする、ただ 1 つの realtime な状態。**machine** は server か browser のどちらか片側に住む、名前の付いた executor。statement は小さな program に compile され、それぞれの命令は、その machine が住む側で実行される。
+3 つの言葉がこの library を支えている。**statement** は 1 度だけ宣言する操作で、同じ宣言が browser の click handler にも、LLM が呼ぶ MCP tool にもなる。**tree** は両者が読み書きする、ただ 1 つの realtime な状態。**machine** は server か browser のどちらか片側に配置される、名前の付いた executor。statement は小さな program に compile され、それぞれの命令は、その machine が配置された側で実行される。
 
 ```text
         person                               AI agent
@@ -21,9 +21,9 @@
 
 ## Why
 
-AI agent は web site のもう 1 人の user になった。agent に browser とは別の 2 本目の経路を与えると、あらゆるものが 2 倍になる。操作が 2 組、認証の方法が 2 通り、同じ bug の居場所が 2 箇所。2 つの写しは少しずつずれていき、そのずれは後になって log の中で見つかる。
+AI agent は web site のもう 1 人の user になった。agent に browser とは別の 2 本目の経路を与えると、あらゆるものが 2 倍になる。操作が 2 組、認証の方法が 2 通り、同じ bug が 2 箇所。2 つの実装は少しずつずれていき、そのずれは後になって log の中で見つかる。
 
-ai-ax は 2 つ目の写しをなくす。人と agent は同じ tree を読み、同じ statement を呼ぶ。だから操作の実装は 1 箇所で済み、agent のしていることは、起きているその場で人の画面に現れる。
+ai-ax は 2 つ目の実装をなくす。人と agent は同じ tree を読み、同じ statement を呼ぶ。だから操作の実装は 1 箇所で済み、agent のしていることは、起きているその場で人の画面に現れる。
 
 2 人の user が本当に異なるのは認証だけ。LLM からの request は browser の session を運べないからだ。この隙間は署名付きの grant で埋める。人が prompt を送ったときに worker が grant を発行し、LLM は tool call のたびにそれを送り返し、署名と所有者の確認が済むまでは何も実行されない。
 
@@ -71,7 +71,7 @@ sequenceDiagram
 
 ### Statement, tree, machine
 
-`x(state, config)` は `ai` object を返す。`.machine(name, side)` は executor に名前を付け、それが住む側を決める。`.prepare(name, description, shape, build)` は statement を宣言する。`shape` は入力の zod shape で、`build` は命令の列を返す。命令は machine の呼び出し (`q.math(...)`)、tree への書き込み (`q.set`)、値 (`q.say`)、制御の流れのいずれかで、値は register (`q.into`、`q.reg`) を通って命令の間を移る。description は LLM が読むもの。空の description で prepare した statement は呼び出せるままだが、tool としては提示されない。
+`x(state, config)` は `ai` object を返す。`.machine(name, side)` は executor に名前を付け、それを配置する側を決める。`.prepare(name, description, shape, build)` は statement を宣言する。`shape` は入力の zod shape で、`build` は命令の列を返す。命令は machine の呼び出し (`q.math(...)`)、tree への書き込み (`q.set`)、値 (`q.say`)、制御の流れのいずれかで、値は register (`q.into`、`q.reg`) を通って命令の間を移る。description は LLM が読むもの。空の description で prepare した statement は呼び出せるままだが、tool としては提示されない。
 
 下の file は Node でそのまま動く。server と browser を 1 つの process の中に置き、yjs の update を両者の間で手渡ししている。実際の deploy と違うのはこの 1 点だけ。
 
@@ -129,9 +129,9 @@ browser からの呼び出しも server からの呼び出しも、同じ値を�
    └────── 2 ────────────────────────▶ └────── 2 ──▶ the caller
 ```
 
-statement は server にいる間、自分が使う server の machine をすべて握っている。そのため、machine を共有する 2 つの statement が server の上で入り混じることはない。2 つの browser から届いた場合でも、browser と agent から届いた場合でも同じ。
+statement は server で実行されている間、自分が使う server の machine をすべて lock する。そのため、machine を共有する 2 つの statement が server の上で interleave することはない。2 つの browser から呼ばれた場合でも、browser と agent から呼ばれた場合でも同じ。
 
-tree は `ai` の普通の property として読み書きする (`ai.count`、`ai.count = 3`)。書き込みは、接続中のすべての browser と、agent の次の観測に届く。tree が住むのは、接続中の browser と Durable Object の memory の中。その両方より長く残したいものは、`save` という名前の statement が書き出し、`open` という名前の statement が復元する。この 2 つは、宣言されていれば server が自分で実行する。`open` は起動時に 1 回、`save` は最後の変更から 2.8 秒後、変更が続いている間も少なくとも 28 秒ごと。
+tree は `ai` の普通の property として読み書きする (`ai.count`、`ai.count = 3`)。書き込みは、接続中のすべての browser と、agent の次の観測に反映される。tree は、接続中の browser と Durable Object の memory に保持される。その両方より長く残したいものは、`save` という名前の statement が書き出し、`open` という名前の statement が復元する。この 2 つは、宣言されていれば server が自分で実行する。`open` は起動時に 1 回、`save` は最後の変更から 2.8 秒後、変更が続いている間も少なくとも 28 秒ごと。
 
 ### 誰が入れるか
 
@@ -143,7 +143,7 @@ tree は `ai` の普通の property として読み書きする (`ai.count`、`a
 | LLM から Worker (MCP)      | grant jwt `{ sub, path }`    | hook の中の `mint(path)`、prompt ごとに 1 回  | tool call のたびに、署名、`getUser`、`own`                                 |
 | Worker から Durable Object | secret から導いた header     | worker                                        | Durable Object。それ以外の場合は allow list にある statement だけを実行する |
 
-browser はいつも別名の room `main` に接続し、worker がそれを所有する room へ書き換える。だから client が本当の room 名を選ぶことはない。LLM は grant の中身を選べず、書き換えれば署名が壊れる。
+browser はいつも別名の room `main` に接続し、worker がそれを所有する room へ書き換える。だから client が本当の room 名を選ぶことはない。LLM は grant の内容を選べず、書き換えれば署名の検証に失敗する。
 
 ## How
 
@@ -221,7 +221,7 @@ worker は、export した class を指す `v1` という名前の Durable Objec
 | providers | Google                               | Auth.js の provider                                                  |
 | secret    | `env.AUTH_SECRET`                    | `(env) => string`。session と grant に署名する                       |
 | domain    | なし                                 | `(env) => string`。session cookie を共有する host の末尾             |
-| host      | request の host                      | `(env) => string`。LLM が MCP の endpoint に届くための公開 host      |
+| host      | request の host                      | `(env) => string`。LLM が MCP の endpoint に接続するための公開 host  |
 | endpoint  | `/api/mcp`                           | MCP の endpoint の path                                              |
 | binding   | `v1`                                 | Durable Object binding の名前                                        |
 | maxAge    | `3600`                               | grant の有効期間 (秒)                                                |
@@ -232,7 +232,7 @@ hook は、app が LLM と話す場所。`tools.mint(path)` は grant を、`too
 
 ## エッジレプリカ database
 
-`ai-ax/server/db` は、room の Durable Object の中で動き、page を object storage に置く SQLite database。1 つの room が 1 つの database で、object storage が唯一の永続的な写しになる。browser は、自分が見ている行を tree を通して受け取る。
+`ai-ax/server/db` は、room の Durable Object の中で動き、page を object storage に置く SQLite database。1 つの room が 1 つの database で、object storage にある object が唯一の永続的な copy になる。browser は、自分が見ている行を tree を通して受け取る。
 
 ```text
  Durable Object (memory)                      object storage
@@ -288,7 +288,7 @@ stale    store conflict
 
 ## Deterministic simulation
 
-`ai-ax/test` は、模擬の object store と模擬の時計の上で、障害を注入しながら system を動かし、それが正しかったかどうかを判定する。library の他の部分には依存しない。world は、そこにいる node の種類で記述され、node は、起動でき、入力を受け取れ、保存でき、自分の内容を出力できるものなら何でもよい。
+`ai-ax/test` は、mock の object store と virtual clock の上で、fault を inject しながら system を動かし、それが正しかったかどうかを判定する。library の他の部分には依存しない。world は、そこにいる node の種類で記述され、node は、起動でき、入力を受け取れ、保存でき、自分の内容を出力できるものなら何でもよい。
 
 ```text
             the same inputs
@@ -304,7 +304,7 @@ stale    store conflict
 
 seed が scenario を決める。node がどう使われるか (1 人の user、同時に複数、長い間隔、大きな入力)、どの event が襲うか (保存中の crash、失敗する request、2 人目の writer、再起動)、そして入力の大きさ。同じ seed からはいつも同じ step が生まれ、手書きの scenario も、生成されたものと同じ step を使う。
 
-下の file は Node で動く。まず生成された scenario を 1 つ database に対して流し、次に、node が落ちる間に保存が失われる手書きの scenario を流し、最後に app 全体を動かす。模擬の Durable Object の上に本物の `Server` class を載せ、browser を 2 つつないだものだ。
+下の file は Node で動く。まず生成された scenario を 1 つ database に対して実行し、次に、node の crash で保存が失われる手書きの scenario を実行し、最後に app 全体を動かす。mock の Durable Object の上で実際の `Server` class を動かし、browser を 2 つ接続したものだ。
 
 ```ts
 import { readFileSync } from 'node:fs'
@@ -381,10 +381,10 @@ service {"available":"7/7","count":"8/8","compile":"3/3","robust":"3/3","replay"
 | --------- | -------------------------------------------------------------------------------------------- |
 | compile   | 同じ入力は同じ byte 列に compile される                                                      |
 | replay    | node は twin と同じ答えを返し、store を一度も使わなかった instance と同じ内容を持つ          |
-| durable   | 保存の後に store の写しから起動したものは、その保存の時点の内容と等しい                      |
+| durable   | 保存の後に store の copy から起動した node は、その保存の時点の内容と一致する                |
 | atomic    | crash や拒否された入力の後、内容は前の状態か後の状態のどちらかで、その中間にはならない       |
 | writer    | 他の node の保存を読んでいない node は、それを上書きできない                                 |
-| intact    | store の写しが起動でき、自身の整合性の検査を通る                                             |
-| robust    | 内部の例外の文面が呼び出し側に届かない                                                       |
+| intact    | store の copy から起動でき、database の整合性の検査に成功する                                |
+| robust    | 内部の例外の message を caller に返さない                                                    |
 | available | 障害を注入していないとき、呼び出しは解決する                                                 |
 | count     | 宣言した GET と PUT の上限が守られ、変更の無い保存は PUT しない                              |

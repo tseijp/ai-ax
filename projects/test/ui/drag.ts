@@ -15,7 +15,7 @@ const [WIDE, LEFT, GAP, STACK, PAD, EDGE] = [1200, 100, 24, 8, 8, 4]
 
 const SIDE = 48
 
-// @NOTE 予告の枠 (spot) が持つ行き先は、server へ頼む操作にそのまま載る
+// @NOTE drop guide (spot) が持つ移動先は、server へ送る操作にそのまま入る
 const SAID = ['container', 'before', 'target', 'side', 'start', 'span']
 
 const TALL = [40, 90, 60, 140, 50]
@@ -80,7 +80,7 @@ const reachOf = ({ metrics, cells }: any, cell: Cell, kid: Cell | null) => {
 
 const asked = (events: any[]) => {
         const [calls, guides]: [any[], any[]] = [[], []]
-        // @NOTE 落とすと予告の枠は消えるので、最後に出ていた枠を別に持つ
+        // @NOTE drop すると drop guide は消えるので、最後に表示していた guide を別に保持する
         let [area, spot]: any[] = [{ calls: CALLS }, null]
         for (const event of events) {
                 for (const [, op, name, more] of slide.explain(slide.compile(event, { slide: area }))) {
@@ -126,7 +126,7 @@ export const sim = ({ title }: { title: string }) =>
                                         const { now, error } = await landed(calls)
                                         const [own, seen] = [id.split(':').at(-1)!, seenOf(now)]
                                         check('taken', !error, () => error)
-                                        // @NOTE 他の項目は場所だけを比べる。掴んだ項目が抜けて解けた縦並びは、残った 1 つが同じ場所に入り、id が変わる
+                                        // @NOTE 他の item は位置だけを比較する。drag した item が抜けて解除された縦並びは、残った 1 つが同じ位置に入り、id が変わる
                                         const [want, laid] = [[spot, ...(spot?.others ?? [])].map((it) => [it?.start, it?.span]), placesOf(boxesOf(now).under(spot?.container ?? '').map(({ item }) => item))]
                                         if (spot?.kind === 'place' && tracks === TRACKS) check('told', plain(seen[own]) === plain(want[0]) && plain([...want].sort((a, b) => a[0] - b[0])) === plain(laid), () => [spot, laid, seen[own]])
                                         if (spot && calls.length === 1 && !isSection) check('told', SAID.every((name) => !(name in spot) || plain(calls[0][name]) === plain(spot[name])), () => [spot, calls])

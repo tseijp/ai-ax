@@ -14,7 +14,7 @@ const _MOVES = ['create_file', 'move_file', 'remove_file', 'restore_file', 'rena
 
 const _wholeOf = (facts: Facts) => plain([coreOf(facts), facts.tables, facts.texts, facts.files])
 
-// @NOTE 公開の印は、開く時に store の公開物へ合わせるので、保存した内容とは比べない (link が見る)
+// @NOTE 公開 flag は、open 時に store の published object へ同期するので、保存した内容とは比較しない (link が判定する)
 const _unmarked = (core: string) => plain(Object.fromEntries(Object.entries<any>(JSON.parse(core)).map(([key, item]) => [key, key.startsWith('pages/') ? { ...item, form: undefined } : item])))
 
 export const explore = async (t: Sim, { skip }: World, forms: Form[], { seed, turns = 40 }: { seed: number; turns?: number }) => {

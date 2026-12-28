@@ -11,16 +11,16 @@ interface Leaf {
 }
 
 export const RULES: Record<string, string> = {
-        leaf: '項目は、移動しても増減せず、削除と複製では頼んだ分だけ変わる',
-        order: '項目は、頼んだ位置に入る',
-        tidy: '並び番号は 0 から続き、空の section と 1 つだけの縦並びは残らない',
-        lane: 'section の項目は 12 列の 1 段に収まる',
-        reply: '返した id の項目がある',
-        half: '断った操作は何も変えない',
-        taken: '画面で掴んで落とす操作と、端を引く操作は断られない',
-        told: '落とした項目と幅を変えた項目は、予告の枠と同じ位置と幅になる',
-        still: 'ほとんど動かさずに離した項目は、位置も幅も変わらない',
-        idle: '幅を頼まない移動で見た目が変わらなければ、何も書かない',
+        leaf: 'item は、移動しても増減せず、削除と複製では指定した分だけ増減する',
+        order: 'item は、指定した位置に入る',
+        tidy: '並び順の番号は 0 からの連番で、空の section と 1 つだけの縦並びは残らない',
+        lane: 'section の item は 12 列の 1 段に収まる',
+        reply: 'response の id の item が存在する',
+        half: 'reject された操作は何も変更しない',
+        taken: '画面の drag and drop と、端の resize は reject されない',
+        told: 'drop した item と resize した item は、drop guide と同じ位置と幅になる',
+        still: 'ほとんど動かさずに drop した item は、位置も幅も変わらない',
+        idle: '幅を指定しない移動で見た目が変わらなければ、何も write しない',
 }
 
 const PARTS = 100
@@ -114,7 +114,7 @@ const CASES = PAGES.flatMap((page) => Object.keys(LANES).map((lane) => [page, la
 
 const TYPES = ['item.add', 'item.copy', 'item.del', 'item.eject', 'item.move', 'item.patch', 'item.place', 'item.wrap', 'section.add', 'section.copy', 'section.del', 'section.move', 'section.patch']
 
-// @NOTE node は 1 つの page の layout。again で最初の置き方へ戻し、form の操作を 1 つ受ける
+// @NOTE node は 1 つの page の layout。again で最初の layout へ戻し、form の操作を 1 つ受け取る
 const createPage = (tree: Tree) => {
         let map = new Y.Doc().getMap<any>(TREE)
         return {

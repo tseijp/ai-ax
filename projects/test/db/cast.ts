@@ -5,11 +5,11 @@ import { createDB, memStore } from 'ai-ax/server/db'
 import { worldOf } from '../sim.ts'
 
 export const RULES: Record<string, string> = {
-        ways: '同じ値は、どの書き込み口から入れても同じ内容で保存される',
-        still: '保存した値をもう一度書いても変わらない',
-        typed: '空でない文字は、保存しても空にならない',
-        alone: '他の人が変えていなければ、自分の値がそのまま入る',
-        other: '文を混ぜる種類の列で、自分が変えていなければ、他の人の値がそのまま残る',
+        ways: '同じ値は、どの write 経路で入力しても同じ内容で保存される',
+        still: '保存した値を再度 write しても変わらない',
+        typed: '空でない文字列は、保存しても空にならない',
+        alone: '他の client が変更していなければ、自分の値がそのまま保存される',
+        other: '文を merge する種類の列で、自分が変更していなければ、他の client の値がそのまま残る',
 }
 
 const PARTS = 100
@@ -36,7 +36,7 @@ const plain = JSON.stringify
 
 const isBlank = (kind: string, value: string) => value.replace(/\0/g, '').trim() === '' || (kind === 'multi' && /^\[(""|)\]$/.test(value))
 
-// @NOTE node は 1 つの database。form は値の書き込み口で、返事が保存された値
+// @NOTE node は 1 つの database。form は値の write 経路で、response が保存された値
 const createBook = async () => {
         const db: any = createDB({ wasm, store: memStore(), doc: new Y.Doc() })
         const run = (op: any) => db.run({ page: 'p', now: NOW, ...op })

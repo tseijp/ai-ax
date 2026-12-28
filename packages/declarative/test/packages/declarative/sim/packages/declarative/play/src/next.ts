@@ -23,14 +23,14 @@ const _KINDS: Record<string, string[]> = { none: ['flush', 'rest', 'sleep', 'sle
 
 export const PICKS = /^(pick|select|open|set)_/
 
-// @NOTE 改名は他の key の中の名前も変えるので、key ごとに比べる pair には入れず、cross で確かめる
+// @NOTE rename は他の key の中の名前も変更するので、key ごとに比較する pair には入れず、cross で確認する
 const _RIVAL = /^rename_(page|column)$/
 
 const _NEAR: Record<string, RegExp> = { sleep: PICKS, guest: /^(rename|remove|publish|unpublish|patch_field|copy_page)/ }
 
 const _move = (kind: string, node = 0, form = '', input: any = {}): Move => ({ kind, node, form, input })
 
-// @NOTE 終わりに毎回なぞる手順。公開してから page と file をゴミ箱へ移し、取り消しとやり直しの間にも公開して、公開物が残らないことを link で見る
+// @NOTE simulation の最後に毎回実行する手順。公開してから page と file をゴミ箱へ移し、undo と redo の間にも公開して、published object が残らないことを link で確認する
 const _ENDS = [['publish', 'page'], ['patch_page', 'trash'], ['undo_edit', ''], ['publish', 'page'], ['redo_edit', ''], ['publish', 'page'], ['patch_page', 'back'], ['publish', 'page'], ['trash_page', 'page'], ['trash_page', 'off'], ['publish', 'page'], ['remove_page', 'page'], ['undo_edit', ''], ['publish', 'page'], ['remove_file', 'own'], ['undo', ''], ['publish', 'page'], ['redo', ''], ['remove_file', 'own'], ['remove_file', 'own'], ['publish', 'page']]
 
 export const ENDS = _ENDS.length

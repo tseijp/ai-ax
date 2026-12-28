@@ -111,7 +111,7 @@ pub(crate) fn patch(draft: &mut Draft, op: &Json) -> Made {
         let made = _fitted(merged(found, &was.map_or_else(|| given.clone(), |it| blended(it, &given, found))), &given)?;
         draft.put(key_path(page, key), made);
         let [sid, id, kid] = parts(key);
-        // @NOTE 幅か位置を変えたら、他の操作と同じく 12 列の 1 段に収め直す。頼んだ項目の幅は残す
+        // @NOTE 幅か位置を変更したら、他の操作と同じく 12 列の 1 段に収め直す。指定された item の幅は維持する
         if kid.is_empty() && ["span", "start"].iter().any(|it| given.get(it).is_some()) {
                 squeezed(draft, page, sid, id);
         }

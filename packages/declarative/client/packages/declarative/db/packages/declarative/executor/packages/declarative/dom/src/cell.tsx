@@ -56,7 +56,7 @@ const _heads = ({ dispatch, touch }: { dispatch: Dispatch; touch: { current: num
         onContextMenu: (e: any) => (e.preventDefault(), void dispatch({ type: 'menu', kind: 'head', slot: -1, index, x: e.clientX, y: e.clientY })),
 })
 
-// @MEMO handle は列の境界の左右 half px (最大 12px、隣り合う列の幅の 1/4 まで) を掴める範囲にする。1/4 を超えて広げないこと (列を 1 マスまで狭めたとき、head の click で popup を開ける場所が無くなる)。head は overflow を切るので、handle は head の中ではなく隣に置く
+// @MEMO handle は列の境界の左右 half px (最大 12px、隣り合う列の幅の 1/4 まで) を drag できる範囲にする。1/4 を超えて広げないこと (列を 1 cell の幅まで狭めたとき、head の click で popup を開ける場所が無くなる)。head は overflow を切るので、handle は head の中ではなく隣に置く
 const _Handle = ({ index, width, at, half, tall, isOn, className }: { index: number; width: number; at: number; half: number; tall: number; isOn: boolean; className?: string }) => {
         const { dispatch } = useGrid()
         const drag = useMemo(

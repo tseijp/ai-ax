@@ -63,7 +63,7 @@ const met = new Set<string>()
 
 const TYPES = ['drop', 'remove', 'restore', 'rename', 'click', 'pin', 'dblclick', 'context', 'check', 'key', 'create']
 
-// @NOTE node は file の一覧を開いた 1 つの tab。show で画面を決めて、form の event を 1 つ受ける (画面は進めない)
+// @NOTE node は file の一覧を開いた 1 つの tab。show で画面の state を決めて、form の event を 1 つ受け取る (画面の state は進めない)
 const createScreen = (tree: any, local: any) => {
         let scene: any = {}
         return {
@@ -96,7 +96,7 @@ export const sim = ({ title }: { title: string }) => {
                 check('empty', plain(still) === plain(now.filter(([path]: Pair) => !isGone(path))), () => [now, still])
                 await shelf.kill()
         }
-        // @NOTE 先の操作を storage の left 回目の呼び出しで待たせ、その間に後の操作を most 回目の呼び出しまで進めてから、先、後の順に最後まで流す。公開が後に終わった時は、公開できたという答えと公開物が合うことも見る
+        // @NOTE 先の操作を storage の left 回目の呼び出しで待機させ、その間に後の操作を most 回目の呼び出しまで進めてから、先、後の順に完了まで実行する。公開が後に完了した時は、公開に成功したという response と published object が一致することも確認する
         const raced = async ([first, second]: any[], left: number, most: number) => {
                 const shelf = await booted('shelf')
                 const met = async (move: any, nth: number): Promise<[Promise<any>, boolean]> => {

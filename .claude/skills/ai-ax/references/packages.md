@@ -11,7 +11,7 @@
 | アプリケーション要件ではないコードはすべて src 直下ではなく packages に package 分離してください | 違反 0 件 (規則 3 種: is in a directory under src / must not leave src / files under src over) |
 | 宣言的な declarative code で 逐次的な procedural code を一覧化してください | 違反 0 件 (規則 1 種: is not an entry) |
 | packages 分離したファイルから大量に export するとたくさんの道で繋がってしまいスパゲッティコードになります | 違反 0 件 (規則 2 種: edges over / children over) |
-| packages が他の packages を import しないように 分離した packages は違いに独立を保ってください | 違反 0 件 (規則 4 種: must not import / share has / share must be /  imports ) |
+| packages が他の packages を import しないように 分離した packages は互いに独立を保ってください | 違反 0 件 (規則 4 種: must not import / share has / share must be /  imports ) |
 | package 1 つが利用する packages は packages/{declarative \| procedural}/{パッケージ名}/src/ に分割してください | 違反 0 件 (規則 3 種: place must be / packages deep over / two packages have this name) |
 | declarative / procedural の package 間の通信は全て `type Json = number \| string \| boolean \| null \| Json[] \| { [k: string]: Json };` または binary のみを引数とし、関数の受け渡しを禁止する | 違反 0 件 (規則 1 種: a function passed) |
 
@@ -28,13 +28,13 @@
 
 ## 規則の違反
 
-0 件。規則は packages/procedural/chore/packages/declarative/gate/packages/declarative/rule/packages/declarative/judge が木から判定し、1 件でもあれば pkg、wasm、cargo build は error で終わる。
+0 件。規則は packages/procedural/chore/packages/declarative/gate/packages/declarative/rule/packages/declarative/judge が package tree から判定し、1 件でもあれば pkg、wasm、cargo build は error で終わる。
 
 ```text
 なし
 ```
 
-## 木
+## package tree
 
 `名前  kind/role  行数  ← 外部の package`。kind は d = declarative、p = procedural。role は c = compiler、e = executor、o = その他。▇ 1 つが 25 行。ts は package.json、rs は Cargo.toml を持つ package。同じ名前が declarative と procedural の両方にあるものは | で並べる。
 
@@ -175,7 +175,7 @@
 │  │     └─ share  p/o  rs 215  ▇▇▇▇▇▇▇▇▇
 │  ├─ docs  p/o  ts 250  ▇▇▇▇▇▇▇▇▇▇
 │  └─ lite  p/o  rs 205  ▇▇▇▇▇▇▇▇▇
-│     ├─ test  d/o  rs 744  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│     ├─ test  d/o  rs 747  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │     │  ├─ scene  d/o  rs 600  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │     │  │  └─ shot  d/o  rs 859  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │     │  └─ store  p/o  rs 141  ▇▇▇▇▇▇

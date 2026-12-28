@@ -13,7 +13,7 @@ use seat::{path_of, seats};
 use value::{plains, valued};
 use way::{homes, sided, ways};
 
-// @NOTE 控えの前 (from) と後 (to) の差を、いまの layout (now) に当てた次の layout を返す。項目は場所ではなく id で追う
+// @NOTE undo log の前 (from) と後 (to) の差分を、現在の layout (now) に適用した次の layout を返す。item は位置ではなく id で追跡する
 pub fn turn(now: &Json, [from, to]: [&Json; 2], names: &[Json]) -> Json {
         let [[now, on], [from, was], [to, then]] = [now, from, to].map(sided);
         let (homes, ways) = (homes(&now), ways(&from, &to));

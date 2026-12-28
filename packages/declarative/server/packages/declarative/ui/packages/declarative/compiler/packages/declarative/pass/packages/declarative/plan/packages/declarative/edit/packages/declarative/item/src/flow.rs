@@ -49,7 +49,7 @@ pub(crate) fn squeezed(draft: &mut Draft, page: &str, sid: &str, kept: &str) {
         numbered(draft, list, &item_path(page, sid, ""));
 }
 
-// @NOTE 取り消しが触った section の後片付け。1 つだけの縦並びを解き、並び番号を詰め、空なら消す。幅は控えのまま変えない
+// @NOTE undo が変更した section の cleanup。1 つだけの縦並びを解除し、並び順の番号を連番に振り直し、空なら削除する。幅は undo log の値のまま変えない
 pub(crate) fn tidied(draft: &mut Draft, page: &str, sid: &str) {
         for gid in draft.items(page, sid).iter().filter(|it| it.str("kind") == "group").map(|it| it.str("id")) {
                 let kids = draft.kids(page, sid, gid);

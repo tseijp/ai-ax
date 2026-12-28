@@ -28,10 +28,10 @@ const _bytes = (text: string) => new TextEncoder().encode(text)
 
 const _livesOf = (doc: any): string[] => [...doc.getMap(TREE).entries()].filter(([key, item]) => key === `pages/${item?.id}` && !item.trashed).map(([, item]) => item.id)
 
-// @MEMO 公開した page の印は tree の links/<今の名前> に公開した名前で持ち、links/ に公開の番号を持つ。改名と削除は、REFS の copies として layout の compiler が追う
+// @MEMO 公開した page の flag は tree の links/<現在の名前> に公開した名前で持ち、links/ に公開の番号を持つ。rename と削除は、REFS の copies として layout の compiler が追跡する
 const _marksOf = (at: string, names: string[]) => JSON.stringify({ [_HEAD]: at, ...Object.fromEntries(names.map((name) => [`${_HEAD}${name}`, name])) })
 
-// @NOTE 公開物は、見せてよい物だけを並べた 1 つの JSON の列。先頭が site の設定、その後が page ごとの部分で、大きさを home に控える。page を閉じる時は、組み立て直さずに byte の位置で切り取る
+// @NOTE published object は、公開してよい値だけを並べた 1 つの JSON 配列。先頭が site の設定、その後が page ごとの部分で、各部分の size を home に記録する。page を非公開にする時は、再生成せずに byte offset で切り取る
 export const r2Site = (bucket: any, site: string) => {
         const _root = `${PUBLIC}/${site}`
         const _files = r2Files(bucket, _root)
@@ -40,7 +40,7 @@ export const r2Site = (bucket: any, site: string) => {
                 return _found && { spec: await new Response(_found.body).json(), etag: _found.etag }
         }
         const _sweep = async (kept: string[]) => bucket.delete((await _files.list('')).filter(({ path }) => !kept.includes(path)).map(({ path }) => `${_root}/${path}`))
-        // @NOTE 本体を別の名前で書いてから home を差し替えるので、途中で落ちても、見えるのは古い公開物か新しい公開物のどちらか。etag を渡した時は、その間に公開物が消えていたら作り直さない
+        // @NOTE 本体を別の key で write してから home を差し替えるので、途中で crash しても、見えるのは古い published object か新しい published object のどちらか。etag を渡した時は、その間に published object が削除されていたら再生成しない
         const _write = async (spec: Omit<Spec, 'body'>, texts: Uint8Array[], etag?: string) => {
                 const _body = crypto.randomUUID()
                 await _files.put(_body, new Blob(texts as any), { type: _JSON })
@@ -65,7 +65,7 @@ export const r2Site = (bucket: any, site: string) => {
                         return _marksOf(_at, _names)
                 },
                 close: () => _sweep([]).then(() => true),
-                // @NOTE 公開した page が消えたかゴミ箱へ移ったら、その page の部分だけを公開物から消す。戻しても、もう一度公開するまで閉じたまま。印が保存される前に部屋が落ちていたら、同じ名前の page へ付け直す
+                // @NOTE 公開した page が削除されたかゴミ箱へ移ったら、その page の部分だけを published object から削除する。戻しても、再度公開するまで非公開のまま。公開 flag が保存される前に room が crash していたら、同じ名前の page へ flag を設定し直す
                 async look(doc: any) {
                         const [_found, _tree] = [await _read(), doc.getMap(TREE)]
                         if (!_found) return { isOpen: false, links: null }
@@ -82,7 +82,7 @@ export const r2Site = (bucket: any, site: string) => {
                         }
                         return { isOpen: true, links: _isLost ? _marksOf(_spec.at, _left.map(({ name }) => name).filter(Boolean)) : null }
                 },
-                // @NOTE home を読んだ直後に本体が差し替わることがあるので、本体が無ければ 1 度だけ読み直す
+                // @NOTE home を read した直後に本体が差し替わることがあるので、本体が無ければ 1 度だけ read し直す
                 async serve(image: string, given: Headers) {
                         const _first = await _shown(image, given)
                         const _sent = _first?.status === 404 ? await _shown(image, given) : _first

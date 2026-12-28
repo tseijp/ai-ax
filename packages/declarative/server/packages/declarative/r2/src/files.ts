@@ -46,19 +46,19 @@ export const r2Files = (bucket: any, root: string): Files => {
                         await _wipe(_got.map((object) => _key(object.path)))
                         return _got.length
                 },
-                // @MEMO 公開物を書いた後に呼ぶ。書いている間に file がゴミ箱へ移っていたら、公開物を消して断る
+                // @MEMO published object を write した後に呼ぶ。write の間に file がゴミ箱へ移っていたら、published object を削除して reject する
                 async seal(site) {
                         const _isHeld = await _holds(site)
                         if (!_isHeld) await _wipe((await _held(`${PUBLIC}/${site}/`)).map(({ key }) => key))
                         return _isHeld || Promise.reject(new Error('the file is deleted'))
                 },
-                // @MEMO ゴミ箱へ移す file の公開側だけを消す。中身は残るので、戻した後にもう一度公開できる。site は R2 の metadata から読む
+                // @MEMO ゴミ箱へ移す file の公開側だけを削除する。内容は残るので、戻した後に再度公開できる。site は R2 の metadata から read する
                 async shut(path) {
                         const _open = await Promise.all((await _under(path)).flatMap(({ site }) => (site ? _held(`${PUBLIC}/${site}/`) : [])))
                         await _wipe(_open.flat().map(({ key }) => key))
                         return _open.flat().length
                 },
-                // @MEMO 木の site は client が書けるので信じない。R2 の metadata にある site の中身と公開側だけを消す。移動が途中で失敗すると同じ site の file が 2 つ残るので、ほかの file が指している site の中身は消さない
+                // @MEMO tree の site は client が write できるので信頼しない。R2 の metadata にある site の内容と公開側だけを削除する。移動が途中で失敗すると同じ site の file が 2 つ残るので、他の file が参照している site の内容は削除しない
                 async erase(path) {
                         const _all = await _page('')
                         const [_got, _rest] = [true, false].map((isGone) => _all.filter((found) => _isUnder(found.path, path) === isGone))

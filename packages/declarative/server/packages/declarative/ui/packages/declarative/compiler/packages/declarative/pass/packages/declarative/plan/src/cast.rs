@@ -89,7 +89,7 @@ pub(crate) fn seen(draft: &Draft) -> BTreeMap<String, Json> {
         draft.whole("pages").into_iter().filter_map(|it| Some((it.clone(), bare(draft.get(&it)?, &["seq"])))).collect()
 }
 
-// @NOTE 後片付け (列の無い記入欄や空いた section を消す) で変わった path も控えに足す。足さないと、やり直しが親の無い場所へ戻そうとして項目を失う
+// @NOTE cleanup (列の無い field や空の section の削除) で変わった path も undo log に追加する。追加しないと、redo が親の無い場所へ戻そうとして item を失う
 pub(crate) fn swept(draft: &mut Draft, op: &Json, told: &mut [Json], base: &BTreeMap<String, Json>) {
         let was = seen(draft);
         settled(draft, op.part("refs"), op.part("schema"));
@@ -108,7 +108,7 @@ pub(crate) fn swept(draft: &mut Draft, op: &Json, told: &mut [Json], base: &BTre
         }
 }
 
-// @NOTE 改名は、取り消す時に改名の指示が元へ戻すので、控えには改名を済ませた後の差だけを残す
+// @NOTE rename は、undo する時に rename の命令が元へ戻すので、undo log には rename を適用した後の差分だけを残す
 pub(crate) fn noted(log: &Json, op: &Json) -> Option<Json> {
         let (from, none) = (renamed(log.part("0"), op.part("refs"), op.part("moves").list()), Tree::new());
         let [was, now] = [&from, log.part("1")].map(|side| {

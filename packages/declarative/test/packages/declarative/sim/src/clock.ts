@@ -62,7 +62,7 @@ export const createClock = () => {
                         _now += seconds * 1000
                         return [...new Set(_due((timer) => timer.at <= now()).map(([, timer]) => timer.scope))]
                 },
-                // @NOTE tick は進めた後の時刻でまとめて鳴らす。lapse は timer ごとの時刻へ進めて、時刻の順に 1 つずつ鳴らす
+                // @NOTE tick は進めた後の時刻で timer をまとめて発火させる。lapse は timer ごとの時刻へ進めて、時刻順に 1 つずつ発火させる
                 async lapse(seconds: number) {
                         const _end = _now + seconds * 1000
                         for (;;) {
@@ -74,7 +74,7 @@ export const createClock = () => {
                                 _scope.run(_first[1].scope, _first[1].job)
                         }
                 },
-                // @NOTE tame の対。同じ process で前の世界が止めた時計を、次の世界の始まりで元へ戻す
+                // @NOTE tame の対。同じ process で前の simulation が止めた clock を、次の simulation の開始時に元へ戻す
                 free() {
                         Date.now = _REAL.now
                         Math.random = _REAL.random

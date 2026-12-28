@@ -12,7 +12,7 @@ export const createTree = (doc: Y.Doc) => {
                 _view.delete(key)
                 return -1
         }
-        // @NOTE yjs の clock は消しただけでは進まない。消すだけの変更にも印を書き、答えを clock で待つ client が古い view のまま進まないようにする
+        // @NOTE yjs の clock は delete だけでは進まない。delete だけの変更にも marker を write し、response を clock で待つ client が古い view のまま進まないようにする
         const _match = (keys: Iterable<string>) =>
                 doc.transact(() => {
                         const _made = [...keys].map(_settle)
@@ -20,7 +20,7 @@ export const createTree = (doc: Y.Doc) => {
                         _alive.set(_TURN, [1])
                         _view.set(_TURN, [1])
                 })
-        // @NOTE hibernate で作り直された server へは、client の同期で古い window の view が届く。誰も更新しない key は消し、server が持つ行と違う key は書き直して、client に window を再要求させる。再現は projects/dbms/test/wake.ts (#44)
+        // @NOTE hibernate で再作成された server は、client の同期で古い window の view を受信する。誰も更新しない key は削除し、server が持つ行と異なる key は write し直して、client に window を再要求させる (#44)
         _view.observe((event) => {
                 if (!event.transaction.local) _match(event.keysChanged)
         })

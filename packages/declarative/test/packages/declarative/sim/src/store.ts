@@ -71,7 +71,7 @@ export const createStore = (now: () => number) => {
                         return { objects: _got.map(_headOf), truncated: false, delimitedPrefixes: [] }
                 },
         }
-        // @NOTE call は nth 回目の呼び出しを何もせずに断り、done は済ませてから断る (before、after、read は次の put と読み出しだけ)。hold は nth 回目の呼び出しを free まで待たせ、その間に別の操作を割り込ませる (held は待たせた時に true、待たせる前に fail を掛け直した時に false を返す)
+        // @NOTE call は nth 回目の呼び出しを何も実行せずに失敗させ、done は実行してから失敗させる (before、after、read は次の put と read だけ)。hold は nth 回目の呼び出しを free まで待機させ、その間に別の操作を interleave させる (held は待機させた時に true、待機させる前に fail を設定し直した時に false を返す)
         const bucket = Object.fromEntries(Object.entries(_raw).map(([name, run]: [string, (...args: any[]) => Promise<any>]) => [name, (...args: any[]) => Promise.resolve(void _calls++).then(() => _met('call')).then(_stalled).then(() => run(...args)).then((out) => (_met('done'), out))])) as typeof _raw
         return {
                 bucket,

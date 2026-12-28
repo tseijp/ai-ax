@@ -6,11 +6,11 @@ import { TREE } from 'ai-ax/share'
 import { worldOf } from '../sim.ts'
 
 export const RULES: Record<string, string> = {
-        once: '届いた回答は、storage の何回目の呼び出しが失敗しても、取り込み直すと 1 回だけ入る',
-        saved: '取り込んだ回答は、開き直しても 1 回だけ入っている',
-        clean: '取り込んだ回答と、行き先の無い回答は、受け取り箱に残らない',
-        own: '取り込みが失敗しても、元からある行は変わらない',
-        shut: 'page がごみ箱にある form は閉じて公開もできず、それ以外の form は閉じない。form だけが先に閉じても、届いていた回答は今の列に入る',
+        once: '受信した回答は、storage の何回目の呼び出しが失敗しても、再度 import すると 1 回だけ入る',
+        saved: 'import した回答は、reopen しても 1 回だけ入っている',
+        clean: 'import した回答と、import 先の無い回答は、inbox に残らない',
+        own: 'import が失敗しても、既存の行は変わらない',
+        shut: 'page がごみ箱にある form は閉じて公開もできず、それ以外の form は閉じない。form だけが先に閉じても、受信済みの回答は現在の列に入る',
 }
 
 const PARTS = 100
@@ -45,7 +45,7 @@ const STATES: Record<string, (world: any) => Promise<any>> = {
         trashed: async ({ doc }) => void doc.getMap(TREE).set('pages/p', { id: 'p', form: { a: 'a', b: 'b' }, trashed: true }),
 }
 
-// @NOTE node は回答の届いた 1 つの部屋。名前がその部屋の状態で、merge の入力が storage (framework の store) の何回目の呼び出しを壊すか
+// @NOTE node は回答を受信した 1 つの room。名前がその room の状態で、merge の入力は storage (framework の store) の何回目の呼び出しを失敗させるか
 const createRoom = async (state: string, store: any) => {
         const home = 'u/.ax/s'
         const form = r2Form(store.bucket, 'pub/s')

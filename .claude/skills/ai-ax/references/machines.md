@@ -10,9 +10,9 @@
 | --- | --- |
 | 1 file は 100 行を目安にし、130 行を超えないでください | 130 行を超える file 0 件 |
 | 1 package は src に entry point の他 7 file まで、Directed Acyclic Graph の edge は 3 本までにしてください | src の file 最大 7 (上限 7)、edge 最大 3 (上限 3)、share の違反 0 件 |
-| package tree 全体で、宣言的な declarative code を 250K token までにしてください | depth 最大 8 (上限 8)、package 156、declarative 20422 行 (token は未計測) |
-| 同じ機能を 2 箇所に実装しないでください | 判定なし |
-| 同じ階層の declarative と procedural は、行数の比を 1 : 1 に近づけてください | declarative 20422 行 : procedural 12341 行 = 1 : 0.60、compiler 12804 行 : executor 8182 行 = 1 : 0.64 |
+| package tree 全体で、宣言的な declarative code を 250K token までにしてください | depth 最大 8 (上限 8)、package 156、declarative 20425 行 (token は未計測) |
+| 同じような機能を 2 箇所のコードに実装しないでください | 判定なし |
+| 同じ階層の declarative と procedural は、行数の比を 1 : 1 に近づけてください | declarative 20425 行 : procedural 12341 行 = 1 : 0.60、compiler 12804 行 : executor 8182 行 = 1 : 0.64 |
 | 行数が増える変更は、同じ変更で削除した行数を machines.md の計測値で示せない限り採用しないでください | 判定なし |
 
 ## 成果物の削減
@@ -32,7 +32,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | declarative | compiler | 6 | 256 | 16 | 27 | 10607 | 794 |
 | declarative | executor | 32 | 2927 | 311 | 0 | 0 | 0 |
-| declarative | other | 19 | 3380 | 436 | 8 | 3252 | 196 |
+| declarative | other | 19 | 3380 | 436 | 8 | 3255 | 196 |
 | procedural | compiler | 0 | 0 | 0 | 7 | 1941 | 119 |
 | procedural | executor | 9 | 1730 | 269 | 11 | 3525 | 202 |
 | procedural | other | 18 | 2456 | 267 | 19 | 2689 | 137 |
@@ -44,14 +44,14 @@
 | hono | 5 | 3 | 511 | 61 | 267 | 247 |
 | server | 19 | 34 | 7417 | 4664 | 7259 | 3974 |
 | test | 6 | 0 | 2303 | 409 | 0 | 0 |
-| chore | 2 | 13 | 3252 | 1555 | 0 | 0 |
+| chore | 2 | 13 | 3255 | 1555 | 0 | 0 |
 | share | 6 | 8 | 0 | 2064 | 0 | 0 |
 
-## 幅と深さの上位
+## 幅と depth の上位
 
-入口の file を除く。1 つの src に 8 file 以上、深さ 9 以上、package の辺 4 本以上、file 同士の循環は規則の違反。
+entry point の file を除く。1 つの src に 8 file 以上、depth 9 以上、package の edge 4 本以上、file 同士の循環は規則の違反。
 
-| package | file | 1 file が使う file の最大 | 1 file を使う file の最大 | 深さ | package の辺 |
+| package | file | 1 file が使う file の最大 | 1 file を使う file の最大 | depth | package の edge |
 | --- | --- | --- | --- | --- | --- |
 | ai-ax-chore-lite-test-scene | 7 | 6 | 5 | 4 | 2 |
 | ai-ax-client-db-share-compiler-view | 7 | 6 | 6 | 5 | 1 |

@@ -8,13 +8,13 @@ use alloc::vec::Vec;
 
 type Seats = BTreeMap<String, String>;
 
-// @NOTE 自分が足した項目は消す。相手が動かしたか文字を書き換えた項目は残す
+// @NOTE 自分が追加した item は削除する。他の client が移動したか文字を書き換えた item は残す
 fn _is_dead(path: &str, now: &Json, from: &Side, ways: &Ways, names: &[Json]) -> bool {
         let gone = ways.get(&own(path)).filter(|way| way[1].is_empty() && way[0] == path);
         gone.is_some_and(|way| from.get(&way[0]).is_none_or(|it| !is_written(now, it, names)))
 }
 
-// @NOTE 残す項目ごとに、入れ物の組を決める。相手が消した項目は戻さず、相手が動かした項目は動かした先に、戻す先の入れ物が無い項目はいまの場所に残す
+// @NOTE 残す item ごとに、container の組を決める。他の client が削除した item は戻さず、他の client が移動した item は移動先に、戻す先の container が無い item は現在の位置に残す
 pub(crate) fn seats(now: &Side, from: &Side, ways: &Ways, names: &[Json]) -> Seats {
         let homes = homes(now);
         let (dead, live): (Vec<_>, Vec<_>) = now.iter().partition(|it| _is_dead(it.0, it.1, from, ways, names));
@@ -28,7 +28,7 @@ pub(crate) fn seats(now: &Side, from: &Side, ways: &Ways, names: &[Json]) -> Sea
                         out.insert(id, own(over));
                 }
         }
-        // @NOTE 消すはずの入れ物に項目が残っていたら、入れ物も残す。内側から順に見る
+        // @NOTE 削除するはずの container に item が残っていたら、container も残す。内側から順に判定する
         for (path, _) in dead.into_iter().rev() {
                 if out.values().any(|it| *it == own(path)) {
                         out.insert(own(path), own(up(path)));
