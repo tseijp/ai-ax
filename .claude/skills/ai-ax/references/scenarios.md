@@ -67,7 +67,7 @@
 60 ok [{"type":"redo","id":"ann"}]
 ```
 
-judged [yes, no] {"batch": [5, 0], "both": [0, 0], "count": [26, 0], "dated": [2, 0], "durable": [1, 0], "half": [64, 0], "ink": [137, 0], "intact": [1, 0], "kept": [37, 0], "lined": [30, 0], "lost": [0, 0], "open": [228, 0], "public": [0, 0], "round": [19, 0], "said": [64, 0], "save": [17, 0], "two": [0, 0], "undo": [16, 0], "view": [318, 0], "writer": [0, 0]}
+judged [yes, no] {"batch": [4, 0], "both": [0, 0], "count": [26, 0], "dated": [2, 0], "durable": [1, 0], "half": [62, 0], "ink": [138, 0], "intact": [1, 0], "kept": [38, 0], "lined": [32, 0], "lost": [0, 0], "open": [203, 0], "round": [21, 0], "said": [62, 0], "save": [18, 0], "two": [0, 0], "undo": [18, 0], "view": [313, 0], "writer": [0, 0]}
 
 ### OK seed 5 Region { seed: 5, turns: 0, uses: "crowd", event: "crash", bulk: 0, text: 0 }
 
@@ -114,27 +114,27 @@ judged [yes, no] {"batch": [5, 0], "both": [0, 0], "count": [26, 0], "dated": [2
 40 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"o'k\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[1,3,2]')) 
 41 ok [{"type":"cells","id":"ann","page":"Sheet","cols":["name"],"rows":[["2026/10/1 9:00 2026-08-03"],["9/1 30円"],["8-3 delta"],["0"]],"grow":false,"names"
 42 ok [{"type":"query","text":"select \"_id\", \"t437\", \"日付\", \"o'k\" from \"Sheet\" where \"_id\" in (2, 3, 4, 5, 6) order by \"_id\""}]
-43 ok [{"type":"query","text":"select \"t437\", \"日付\", \"o'k\" from \"Sheet\" where 1 and \"_id\" >= 4 and \"_id\" <= 7 order by \"_id\" asc limit 7 offset
-44 ok [{"type":"read","page":"Sheet","view":{"top":4,"skip":0,"to":7,"scan":["t437","日付","o'k"],"search":""},"cols":["t437","日付","o'k"]}]
-45 ok [{"type":"query","text":"select \"_id\" from \"Sheet\" where 1 order by \"_id\" asc limit -1 offset 0"}]
-46 ok [{"type":"seat","page":"Sheet","view":{"top":4,"skip":0,"to":7,"scan":["t437","日付","o'k"],"search":""},"row":10}]
-47 ok [{"type":"window","id":"w2","page":"Sheet","size":32,"by":"t437","desc":false,"skip":1}]
-48 ok [{"type":"query","text":"select \"_id\", \"t437\", \"日付\", \"o'k\" from \"Sheet\" where \"_id\" in (2, 3, 4, 5, 6) order by \"_id\""}]
-49 ok [{"type":"query","text":"select \"_id\", \"t437\" || '' from \"Sheet\""}]
-50 ok [{"type":"query","text":"select \"_id\", \"t437\", \"日付\", \"o'k\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[1,7,4,3,6,
-51 ok [{"type":"query","text":"select \"t437\", \"日付\", \"o'k\" from \"Sheet\" where 1 and \"_id\" >= 7 and \"_id\" <= 10 order by \"_id\" asc limit 10 offs
-52 ok [{"type":"read","page":"Sheet","view":{"top":7,"skip":0,"to":10,"scan":["t437","日付","o'k"],"search":""},"cols":["t437","日付","o'k"]}]
-53 ok [{"type":"query","text":"select \"_id\" from \"Sheet\" where 1 order by \"_id\" asc limit -1 offset 0"}]
-54 ok [{"type":"seat","page":"Sheet","view":{"top":7,"skip":0,"to":10,"scan":["t437","日付","o'k"],"search":""},"row":4}]
-55 ok [{"type":"window","id":"w0","page":"Sheet","size":34,"top":5}]
-56 ok [{"type":"query","text":"select \"_id\", \"t437\", \"日付\", \"o'k\" from \"Sheet\" where \"_id\" in (2, 3, 4, 5, 6) order by \"_id\""}]
-57 ok [{"type":"query","text":"select \"_id\", \"t437\" || '' from \"Sheet\""}]
-58 ok [{"type":"query","text":"select \"_id\", \"t437\", \"日付\", \"o'k\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[1,7,4,3,6,
-59 ok [{"type":"query","text":"select \"_id\", \"t437\", \"日付\", \"o'k\" from \"Sheet\" where 1 and \"_id\" >= 5 order by \"_id\" asc limit 34 offset 0"}]
-60 ok [{"type":"open"}]
+43 ok [{"type":"undo","id":"ann"}]
+44 err (changed since then) [{"type":"undo","id":"ann"}]
+45 err (changed since then) [{"type":"undo","id":"ann"}]
+46 ok [{"type":"undo","id":"ann"}]
+47 ok [{"type":"undo","id":"ann"}]
+48 ok [{"type":"undo","id":"ann"}]
+49 ok [{"type":"redo","id":"ann"}]
+50 ok [{"type":"query","text":"select \"_id\", \"t437\", \"日付\", \"o'k\" from \"Sheet\" where \"_id\" in (2, 3, 4, 5, 6) order by \"_id\""}]
+51 ok [{"type":"cell","id":"ann","page":"Sheet","row":1,"col":"t437","text":"9/1","marks":[[3,11,"link","1"],[1,7,"bold","1"]],"now":"2020-12-28T00:00Z"}]
+52 ok [{"type":"query","text":"select \"_id\", \"t437\", \"日付\", \"o'k\" from \"Sheet\" where \"_id\" in (1, 2, 3, 5, 6) order by \"_id\""}]
+53 ok [{"type":"cells","id":"cat","page":"Sheet","cols":["t437","日付","o'k"],"rows":[["30円 30円","x 1,200","x delta"],["10","10 0","2100/2/29"],["8%","2026/9/
+54 ok [{"type":"query","text":"select \"_id\", \"t49\", \"日付\", \"o'k\" from \"Sheet\" where \"_id\" in (1, 2, 3, 4, 7) order by \"_id\""}]
+55 ok [{"type":"save"}]
+56 ok [{"type":"query","text":"select \"_id\", \"t49\", \"日付\", \"o'k\" from \"Sheet\" where \"_id\" in (1, 2, 3, 4, 7) order by \"_id\""}]
+57 ok [{"type":"col.del","id":"ann","page":"Sheet","col":["o'k"]}]
+58 ok [{"type":"undo","id":"ann"}]
+59 ok [{"type":"redo","id":"ann"}]
+60 ok [{"type":"query","text":"select \"_id\", \"t49\", \"日付\" from \"Sheet\" where \"_id\" in (1, 2, 3, 4, 7) order by \"_id\""}]
 ```
 
-judged [yes, no] {"batch": [4, 0], "both": [7, 0], "count": [39, 0], "dated": [0, 0], "durable": [12, 0], "half": [73, 0], "ink": [161, 0], "intact": [1, 0], "kept": [47, 0], "lined": [36, 0], "lost": [0, 0], "open": [204, 0], "public": [6, 0], "round": [15, 0], "said": [73, 0], "save": [23, 0], "two": [3, 0], "undo": [16, 0], "view": [379, 0], "writer": [0, 0]}
+judged [yes, no] {"batch": [4, 0], "both": [7, 0], "count": [29, 0], "dated": [0, 0], "durable": [7, 0], "half": [82, 0], "ink": [137, 0], "intact": [1, 0], "kept": [62, 0], "lined": [53, 0], "lost": [0, 0], "open": [222, 0], "round": [17, 0], "said": [82, 0], "save": [18, 0], "two": [4, 0], "undo": [22, 0], "view": [328, 0], "writer": [0, 0]}
 
 ### OK seed 10 Region { seed: 10, turns: 0, uses: "long", event: "fault", bulk: 0, text: 0 }
 
@@ -201,7 +201,7 @@ judged [yes, no] {"batch": [4, 0], "both": [7, 0], "count": [39, 0], "dated": [0
 60 ok [{"type":"redo","id":"bob"}]
 ```
 
-judged [yes, no] {"batch": [2, 0], "both": [42, 0], "count": [37, 0], "dated": [0, 0], "durable": [7, 0], "half": [64, 0], "ink": [197, 0], "intact": [1, 0], "kept": [46, 0], "lined": [37, 0], "lost": [4, 0], "open": [245, 0], "public": [6, 0], "round": [16, 0], "said": [64, 0], "save": [30, 0], "two": [0, 0], "undo": [30, 0], "view": [365, 0], "writer": [0, 0]}
+judged [yes, no] {"batch": [3, 0], "both": [70, 0], "count": [31, 0], "dated": [0, 0], "durable": [5, 0], "half": [62, 0], "ink": [216, 0], "intact": [1, 0], "kept": [42, 0], "lined": [35, 0], "lost": [3, 0], "open": [252, 0], "round": [13, 0], "said": [62, 0], "save": [26, 0], "two": [0, 0], "undo": [16, 0], "view": [386, 0], "writer": [0, 0]}
 
 ### OK seed 15 Region { seed: 15, turns: 0, uses: "bulk", event: "rival", bulk: 0, text: 0 }
 
@@ -268,7 +268,7 @@ judged [yes, no] {"batch": [2, 0], "both": [42, 0], "count": [37, 0], "dated": [
 60 ok [{"type":"query","text":"select \"name\", \"x\"\"y\", \"o'k\", \"more\" from \"Sheet\" where 1 and \"_id\" >= 4 and \"_id\" <= 4 order by \"_id\" asc 
 ```
 
-judged [yes, no] {"batch": [8, 0], "both": [0, 0], "count": [67, 0], "dated": [1, 0], "durable": [16, 0], "half": [69, 0], "ink": [103, 0], "intact": [1, 0], "kept": [43, 0], "lined": [33, 0], "lost": [0, 0], "open": [207, 0], "public": [9, 0], "round": [13, 0], "said": [69, 0], "save": [37, 0], "two": [0, 0], "undo": [30, 0], "view": [319, 0], "writer": [75, 0]}
+judged [yes, no] {"batch": [9, 0], "both": [0, 0], "count": [77, 0], "dated": [1, 0], "durable": [14, 0], "half": [70, 0], "ink": [93, 0], "intact": [1, 0], "kept": [40, 0], "lined": [33, 0], "lost": [0, 0], "open": [219, 0], "round": [15, 0], "said": [70, 0], "save": [45, 0], "two": [0, 0], "undo": [30, 0], "view": [306, 0], "writer": [65, 0]}
 
 ### OK seed 16 Region { seed: 16, turns: 0, uses: "calm", event: "restart", bulk: 0, text: 0 }
 
@@ -290,49 +290,49 @@ judged [yes, no] {"batch": [8, 0], "both": [0, 0], "count": [67, 0], "dated": [1
 15 ok [{"type":"redo","id":"ann"}]
 16 ok [{"type":"redo","id":"ann"}]
 17 ok [{"type":"col.name","id":"ann","page":"Sheet","col":"o'k","name":"n980"}]
-18 ok [{"type":"undo","id":"ann"}]
-19 ok [{"type":"cell","id":"ann","page":"Sheet","row":1,"col":"o'k","text":"9/1 Beta","marks":[[5,9,"size","1"]],"now":"2023-12-31T03:00Z"}]
-20 ok [{"type":"redo","id":"ann"}]
-21 ok [{"type":"cell","id":"ann","page":"Sheet","row":1,"col":"o'k","text":"a it's x y","was":null,"marks":null}]
-22 ok [{"type":"cell","id":"bob","page":"Sheet","row":1,"col":"o'k","text":"日本 it's x y","was":{"text":"a it's x y"},"marks":null}]
-23 ok [{"type":"cell","id":"ann","page":"Sheet","row":1,"col":"o'k","text":"a it's q\\\"r","was":{"text":"a it's x y"},"marks":[[7,11,"bold","1"]]}]
-24 ok [{"type":"undo","id":"ann"}]
-25 ok [{"type":"undo","id":"bob"}]
-26 ok [{"type":"redo","id":"ann"}]
-27 ok [{"type":"redo","id":"bob"}]
-28 ok [{"type":"undo","id":"ann"}]
-29 ok [{"type":"undo","id":"bob"}]
-30 ok [{"type":"query","text":"select \"_id\", \"日付\" || '' from \"Sheet\""}]
-31 ok [{"type":"query","text":"select \"name\", \"日付\", \"o'k\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[2,1,3,4]')) cross j
-32 ok [{"type":"read","page":"Sheet","view":{"top":2,"skip":2,"to":2,"by":"日付","desc":true,"scan":["name","日付","o'k"],"search":""},"cols":["name","日付","o'k"
-33 ok [{"type":"query","text":"select \"_id\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[2,1,3,4]')) cross join \"Sheet\" on \
-34 ok [{"type":"seat","page":"Sheet","view":{"top":2,"skip":2,"to":2,"by":"日付","desc":true,"scan":["name","日付","o'k"],"search":""},"row":3}]
-35 ok [{"type":"window","id":"w1","page":"Sheet","size":6,"top":4}]
-36 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"o'k\" from \"Sheet\" where 1 and \"_id\" >= 4 order by \"_id\" asc limit 6 offset 0"}]
-37 ok [{"type":"cell","id":"ann","page":"Sheet","row":2,"col":"o'k","text":"a it's x y","was":null,"marks":null}]
-38 ok [{"type":"cell","id":"bob","page":"Sheet","row":2,"col":"o'k","text":"日本 it's x y","was":{"text":"a it's x y"},"marks":null}]
-39 ok [{"type":"cell","id":"ann","page":"Sheet","row":2,"col":"o'k","text":"a it's q\\\"r","was":{"text":"a it's x y"},"marks":[[7,11,"bold","1"]]}]
+18 ok [{"type":"cell","id":"ann","page":"Sheet","row":1,"col":"n980","text":"9/1 Beta","marks":[[5,9,"size","1"]],"now":"2023-12-31T03:00Z"}]
+19 ok [{"type":"save"}]
+20 ok [{"type":"open"}]
+21 ok [{"type":"undo","id":"ann"}]
+22 ok [{"type":"save"}]
+23 ok [{"type":"open"}]
+24 ok [{"type":"redo","id":"ann"}]
+25 ok [{"type":"cells","id":"ann","page":"Sheet","cols":["name","日付"],"rows":[["30円","Beta 7"],["-3.5","8% 9/1"]],"grow":false,"looks":[[1,0,0,8,"bold","1"]
+26 ok [{"type":"undo","id":"ann"}]
+27 ok [{"type":"redo","id":"ann"}]
+28 ok [{"type":"import","id":"ann","page":"計画","names":["name","日付","o'k"],"rows":[["alpha 2026-08-03","gamma 12 2026/10/1 9:00",null],[null,"1,200","30円"],
+29 ok [{"type":"undo","id":"ann"}]
+30 ok [{"type":"redo","id":"ann"}]
+31 ok [{"type":"page.add","id":"ann","page":"計画"}]
+32 ok [{"type":"query","text":"select \"_id\", \"日付\" || '' from \"Sheet\""}]
+33 ok [{"type":"query","text":"select \"name\", \"日付\", \"n980\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[6,2,5,1,3,4]')) cr
+34 ok [{"type":"read","page":"Sheet","view":{"top":1,"skip":1,"to":6,"by":"日付","desc":false,"scan":["name","日付","n980"],"search":""},"cols":["name","日付","n9
+35 ok [{"type":"query","text":"select \"_id\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[6,2,5,1,3,4]')) cross join \"Sheet\" 
+36 ok [{"type":"seat","page":"Sheet","view":{"top":1,"skip":1,"to":6,"by":"日付","desc":false,"scan":["name","日付","n980"],"search":""},"row":7}]
+37 ok [{"type":"window","id":"w0","page":"Sheet","size":1,"top":1}]
+38 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"n980\" from \"Sheet\" where 1 and \"_id\" >= 1 order by \"_id\" asc limit 1 offset 0"}]
+39 ok [{"type":"undo","id":"ann"}]
 40 ok [{"type":"undo","id":"ann"}]
-41 ok [{"type":"undo","id":"bob"}]
-42 ok [{"type":"redo","id":"ann"}]
-43 ok [{"type":"redo","id":"bob"}]
-44 ok [{"type":"undo","id":"ann"}]
-45 ok [{"type":"undo","id":"bob"}]
-46 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"o'k\" from \"Sheet\" where 1 and \"_id\" >= 4 order by \"_id\" asc limit 6 offset 0"}]
-47 err (no col: none (cols: name, 日付, o'k)) [{"type":"row.del","id":"ann","page":"Sheet","row":3},{"type":"col.name","id":"ann","page":"Sheet","col":"none",
-48 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"o'k\" from \"Sheet\" where 1 and \"_id\" >= 4 order by \"_id\" asc limit 6 offset 0"}]
-49 ok [{"type":"query","text":"select \"_id\", \"o'k\" || '' from \"Sheet\""}]
-50 ok [{"type":"query","text":"select \"name\", \"日付\", \"o'k\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[1,2,4,3]')) cross j
-51 ok [{"type":"read","page":"Sheet","view":{"top":0,"skip":0,"to":2147483646,"by":"o'k","desc":false,"scan":["name","日付","o'k"],"search":""},"cols":["name"
-52 ok [{"type":"query","text":"select \"_id\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[1,2,4,3]')) cross join \"Sheet\" on \
-53 ok [{"type":"seat","page":"Sheet","view":{"top":0,"skip":0,"to":2147483646,"by":"o'k","desc":false,"scan":["name","日付","o'k"],"search":""},"row":2}]
-54 ok [{"type":"window","id":"w2","page":"Sheet","size":40,"first":2,"top":3}]
-55 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"o'k\" from \"Sheet\" where 1 and \"_id\" >= 4 order by \"_id\" asc limit 6 offset 0"}]
-56 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\" from \"Sheet\" where 1 and \"_id\" >= 3 order by \"_id\" asc limit 40 offset 0"}]
-57 ok [{"type":"save"}]
-58 ok [{"type":"open"}]
-59 ok [{"type":"query","text":"select \"_id\", \"o'k\" || '' from \"Sheet\""}]
-60 ok [{"type":"query","text":"select \"name\", \"日付\", \"o'k\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[1,2,4,3]')) cross j
+41 ok [{"type":"undo","id":"ann"}]
+42 ok [{"type":"undo","id":"ann"}]
+43 ok [{"type":"undo","id":"ann"}]
+44 ok [{"type":"redo","id":"ann"}]
+45 ok [{"type":"redo","id":"ann"}]
+46 ok [{"type":"redo","id":"ann"}]
+47 ok [{"type":"redo","id":"ann"}]
+48 ok [{"type":"redo","id":"ann"}]
+49 ok [{"type":"query","text":"select \"_id\", \"name\", \"日付\", \"n980\" from \"Sheet\" where \"_id\" in (1) order by \"_id\""}]
+50 ok [{"type":"query","text":"select \"_id\", \"name\" || '' from \"計画\""}]
+51 ok [{"type":"query","text":"select \"name\", \"日付\", \"o'k\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[3,1,2]')) cross joi
+52 ok [{"type":"read","page":"計画","view":{"top":0,"skip":0,"to":0,"by":"name","desc":false,"scan":["name","日付","o'k"],"search":""},"cols":["name","日付","o'k"
+53 ok [{"type":"query","text":"select \"_id\" from (select \"key\" as \"__at\", \"value\" as \"__to\" from json_each('[3,1,2]')) cross join \"計画\" on \"_id\
+54 ok [{"type":"seat","page":"計画","view":{"top":0,"skip":0,"to":0,"by":"name","desc":false,"scan":["name","日付","o'k"],"search":""},"row":5}]
+55 ok [{"type":"window","id":"w0","page":"計画 2","size":12,"by":"name","desc":false,"skip":1}]
+56 ok [{"type":"query","text":"select \"_id\" from \"計画 2\" where 1 order by \"_id\" asc limit 12 offset 1"}]
+57 ok [{"type":"query","text":"select \"name\", \"日付\", \"o'k\" from \"計画\" where 1 and (instr(lower(\"name\"), lower('2026/10/1 9:00')) or instr(lower(\"日付
+58 ok [{"type":"read","page":"計画","view":{"top":1,"skip":1,"to":1,"scan":["name","日付","o'k"],"search":"2026/10/1 9:00"},"cols":["name","日付","o'k"]}]
+59 ok [{"type":"query","text":"select \"_id\" from \"計画\" where 1 and (instr(lower(\"name\"), lower('2026/10/1 9:00')) or instr(lower(\"日付\"), lower('2026/1
+60 ok [{"type":"seat","page":"計画","view":{"top":1,"skip":1,"to":1,"scan":["name","日付","o'k"],"search":"2026/10/1 9:00"},"row":4}]
 ```
 
-judged [yes, no] {"batch": [6, 0], "both": [91, 0], "count": [50, 0], "dated": [1, 0], "durable": [16, 0], "half": [53, 0], "ink": [96, 0], "intact": [1, 0], "kept": [40, 0], "lined": [36, 0], "lost": [0, 0], "open": [268, 0], "public": [9, 0], "round": [20, 0], "said": [53, 0], "save": [31, 0], "two": [0, 0], "undo": [16, 0], "view": [288, 0], "writer": [0, 0]}
+judged [yes, no] {"batch": [8, 0], "both": [0, 0], "count": [60, 0], "dated": [1, 0], "durable": [13, 0], "half": [75, 0], "ink": [88, 0], "intact": [1, 0], "kept": [51, 0], "lined": [45, 0], "lost": [0, 0], "open": [232, 0], "round": [14, 0], "said": [75, 0], "save": [37, 0], "two": [0, 0], "undo": [34, 0], "view": [255, 0], "writer": [0, 0]}

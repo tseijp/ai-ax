@@ -46,14 +46,13 @@ impl Machine {
                 if code.op == Op::Open {
                         self.tree.undos.load(&self.pages.tail());
                 }
-                let [store, slot, from, _] = code.args.list() else { return value };
+                let [slot, from, _] = code.args.list() else { return value };
                 if code.op != Op::Get {
                         return value;
                 }
-                let own = at(Some(slot)).filter(|_| *store == 0u8.into());
                 let mut got = value.items().into_iter();
                 let (tag, bytes) = (got.next().unwrap_or_default(), got.next());
                 let bytes = if let Some(Json::Bytes(bytes)) = bytes { bytes } else { Vec::new() };
-                self.pages.got(own, at(Some(from)).unwrap_or(0), tag, bytes)
+                self.pages.got(at(Some(slot)), at(Some(from)).unwrap_or(0), tag, bytes)
         }
 }

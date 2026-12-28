@@ -1,6 +1,6 @@
 export { denied, done, seated, strayed } from './done.ts'
 
-export { PICKS, next } from './next.ts'
+export { ENDS, PICKS, ended, next } from './next.ts'
 
 export { drawn } from './pick.ts'
 

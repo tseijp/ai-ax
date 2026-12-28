@@ -8,12 +8,10 @@ export interface Part {
 export interface Store {
         get(key: number, offset?: number, length?: number): Promise<Part | null>
         put(key: number, bytes: Uint8Array, tag: string): Promise<string | null>
-        delete(keys: number[]): Promise<unknown>
 }
 
 export interface Input {
         wasm: WebAssembly.Module
         store: Store
         doc: Y.Doc
-        mirror?: Store
 }

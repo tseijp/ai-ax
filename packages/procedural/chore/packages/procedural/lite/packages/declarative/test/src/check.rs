@@ -5,7 +5,7 @@ use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-pub const AXES: [(&str, &str); 20] = [
+pub const AXES: [(&str, &str); 19] = [
         ("open", "開いた database は、必ず読める"),
         ("half", "断られた入力は、何も変えない"),
         ("said", "断られた理由は、sqlite の内部の文ではない"),
@@ -26,7 +26,6 @@ pub const AXES: [(&str, &str); 20] = [
         ("save", "保存の答えは、store の成否と一致する"),
         ("count", "保存は store に 1 回だけ書き、変更が無ければ書かない"),
         ("durable", "開き直した内容は、最後に保存できた内容と一致する"),
-        ("public", "公開した写しは、公開した時の内容と一致する"),
         ("writer", "後から開いた方だけが書け、先の方は断られる"),
         ("intact", "database の検査は、ok を返す"),
 ];

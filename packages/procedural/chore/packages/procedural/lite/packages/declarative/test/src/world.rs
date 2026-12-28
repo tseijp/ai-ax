@@ -15,8 +15,7 @@ pub trait Node: Default {
 
 pub(crate) type Reply = Result<Json, String>;
 
-const _STEPS: [(usize, &str); 6] =
-        [(56, "edit"), (14, "undo"), (12, "window"), (8, "save"), (2, "publish"), (10, "event")];
+const _STEPS: [(usize, &str); 5] = [(58, "edit"), (14, "undo"), (12, "window"), (8, "save"), (10, "event")];
 
 pub(crate) struct World<N: Node> {
         pub(crate) region: Region,
@@ -118,7 +117,6 @@ pub fn play<N: Node>(region: &Region) -> Report {
                         "undo" => it.turn(),
                         "window" => it.window(),
                         "save" => _ = it.save(),
-                        "publish" => it.publish(),
                         _ => it.event(),
                 }
                 it.look();

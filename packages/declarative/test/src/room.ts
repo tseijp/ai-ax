@@ -1,4 +1,4 @@
-import { HIDDEN, PUBLIC, TREE, TRUST } from '@ai-ax/share'
+import { HIDDEN, PUBLIC, TRASH, TREE, TRUST } from '@ai-ax/share'
 import { createHost, envOf } from '@ai-ax/test-node'
 import { FAR } from '@ai-ax/test-sim'
 import { checked, tables } from './db.ts'
@@ -60,7 +60,8 @@ export const createRoom = ({ ai, Server, room = 'u1', remote }: Given, kit: Kit,
                 const _homes = _objects.flatMap(({ key }: any) => [_HOME.exec(key) ?? []]).filter(([, site]: string[]) => _seen.has(site) && !_sites.includes(site))
                 const _isOwn = (key: string) => key.startsWith(_head) || (key.startsWith(`${PUBLIC}/`) && _seen.has(key.split('/')[1]))
                 const _shown = ['form', 'home'].filter((name) => _site && _objects.some(({ key }: any) => key === `${PUBLIC}/${_site}/${name}`))
-                return { shown: _shown, strays: [...[..._used].filter((key) => !_isOwn(key)), ..._sites.filter((site: string) => site === FAR)], files: _own.map(({ key }: any) => key).filter((key: string) => key && !key.startsWith(HIDDEN)), own: _site ? (_held.find(({ site }: any) => site === _site)?.key ?? '') : null, loose: [...new Set(_homes.map(([home]: string[]) => home))] }
+                const _posted = _objects.map(({ key }: any) => key).filter((key: string) => _shown.includes('home') && key.startsWith(`${PUBLIC}/${_site}/`))
+                return { shown: _shown, posted: _posted, strays: [...[..._used].filter((key) => !_isOwn(key)), ..._sites.filter((site: string) => site === FAR)], files: _own.map(({ key }: any) => key).filter((key: string) => key && !key.startsWith(HIDDEN)), own: _site ? (_held.filter(({ site }: any) => site === _site).map(({ key }: any) => key).sort((a: string, b: string) => Number(a.startsWith(`${TRASH}/`)) - Number(b.startsWith(`${TRASH}/`)))[0] ?? '') : null, loose: [...new Set(_homes.map(([home]: string[]) => home))] }
         }
         return {
                 host: _host,

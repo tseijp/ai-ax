@@ -8,6 +8,9 @@ const _IDLE = 10
 
 const _WAKES = 5
 
+// @NOTE 公開側に置いた物の全ての中身から page の名前を拾う。閉じた page の中身が残っていても見つかる
+const _PAGE = /"pages\/((?:[^"\\/]|\\.)*)":/g
+
 interface Known {
         isListed: boolean
         isShelf: boolean
@@ -25,7 +28,7 @@ export const createScene = (t: Sim, nodes: ReturnType<Sim['node']>[], { isListed
                 if (_isLate) await _dumped()
                 _isLate = false
                 const [_server, ..._near] = await _dumped()
-                _facts = { ..._server, near: _near.map((it) => it.tree), texts: t.store('r2').texts(_server.files) }
+                _facts = { ..._server, near: _near.map((it) => it.tree), texts: t.store('r2').texts(_server.files), open: t.store('r2').peek(_server.posted).flatMap((text) => [...text.matchAll(_PAGE)].map(([, name]) => JSON.parse(`"${name}"`))) }
                 told([...settled(_facts).filter(([axis]) => axis !== 'link' || !_isTorn), ...(isShelf ? [stocked(_facts)] : [])])
                 _marks.push(plain(coreOf(_facts)))
                 return coreOf(_facts)

@@ -33,7 +33,7 @@ prepare.tsx を持たないので statements.md は無い。
 | 1 つの seed の step を追う | `TRACE=1 pnpm run chore seed projects/demo/test/a.ts 43-43 40` |
 | 手書きの scenario を全て実行する | `pnpm run dst:hand` |
 | 手書きの scenario を 1 つ実行する | `pnpm run chore projects/test/hand/redial.ts` |
-| ai-ax 自身の世界を 1 つ実行する (door、line、seat、table、every、cast、type、shape、drag、drive、inbox、talk) | `pnpm run dst:door` |
+| ai-ax 自身の世界を 1 つ実行する (door、line、seat、table、every、cast、large、type、shape、pair、drag、drive、inbox、site、talk) | `pnpm run dst:door` |
 | database の操作ごとの時間を測る | `pnpm run bench` |
 | 上の全てを順に実行する | `pnpm run all` |
 

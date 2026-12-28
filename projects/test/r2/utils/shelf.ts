@@ -10,6 +10,8 @@ export const RULES: Record<string, string> = {
         undo: '元に戻すと、前の一覧と中身に戻る',
         kept: 'storage の何回目の呼び出しが失敗しても、中身は無くならず、一覧は実体と一致する',
         empty: '失敗の後でごみ箱を空にしても、ごみ箱の外に見えている file は開ける',
+        shut: 'ごみ箱にある file は公開物を持たず、公開もできない。公開物が消えるのは、ごみ箱へ入った file と消した file だけ',
+        race: 'ごみ箱へ移す操作と公開が同時でも、storage のどの呼び出しの間に割り込んでも、ごみ箱にある file は公開物を持たない',
 }
 
 export type Pair = [path: string, text: string]
@@ -32,10 +34,17 @@ export const idsOf = ({ id }: any): string[] => [id].flat().filter(Boolean)
 
 const OPS = ['write', 'edit', 'move', 'remove', 'restore', 'pin', 'rename', 'create', 'undo', 'redo', 'empty', 'sync']
 
+const OPEN = ['home', 'form']
+
+export const isShut = (sites: Pair[], open: string[]) => sites.every(([path, site]) => !isGone(path) || !open.includes(site))
+
+export const liveOf = (sites: Pair[]) => [...new Set(sites.filter(([path]) => !isGone(path)).map(([, site]) => site))].sort()
+
 // @NOTE node は 1 人分の file の棚。form は棚への操作で、fail が storage (framework の store) の何回目の呼び出しを壊すか
 export const createShelf = async (store: any) => {
         const doc = new Y.Doc()
-        const r2 = createR2({ store: r2Files(store.bucket, 'u'), doc, quota: 1e9 })
+        const files = r2Files(store.bucket, 'u')
+        const r2 = createR2({ store: files, doc, quota: 1e9 })
         const act = (type: string, input: any = {}): Promise<any> => r2.run({ type, ...input }).catch((cause: any) => ({ error: String(cause.message) }))
         for (const path of FILES) await act('write', { path, content: path })
         for (const [path, site] of SITES) {
@@ -45,18 +54,32 @@ export const createShelf = async (store: any) => {
         for (const id of ['t1.txt', 'old']) await act('remove', { id })
         await act('create', { kind: 'folder', name: 'E', parent: '' })
         await act('sync')
+        const held = async (): Promise<any[]> => (await store.bucket.list()).objects.filter(({ key }: any) => key.startsWith('u/') && !key.startsWith('u/.ax/'))
         const bodies = async (): Promise<Pair[]> => {
-                const { objects } = await store.bucket.list()
-                const all = await Promise.all(objects.map(async ({ key, customMetadata: { site } }: any): Promise<Pair> => [key.slice(2), await store.bucket.get(site ? `u/.ax/${site}/0` : key).then((it: any) => (it ? it.text() : 'lost'))]))
-                return sorted(all.filter(([path]) => !path.startsWith('.ax/') && !path.endsWith('/')))
+                const all = await Promise.all((await held()).map(async ({ key, customMetadata: { site } }: any): Promise<Pair> => [key.slice(2), await store.bucket.get(site ? `u/.ax/${site}/0` : key).then((it: any) => (it ? it.text() : 'lost'))]))
+                return sorted(all.filter(([path]) => !path.endsWith('/')))
         }
+        const sites = async (): Promise<Pair[]> => (await held()).filter((it: any) => it.customMetadata.site).map((it: any): Pair => [it.key.slice(2), it.customMetadata.site])
+        const open = async () => {
+                for (const site of liveOf(await sites())) for (const name of OPEN) await store.bucket.put(`.pub/${site}/${name}`, site)
+        }
+        await open()
         store.fail('')
         return {
                 ...Object.fromEntries(OPS.map((type) => [type, (input: any = {}) => r2.run({ type, ...input })])),
                 fail: ({ left = 0, isAfter = false }: any) => store.fail(left ? (isAfter ? 'done' : 'call') : '', left),
+                hold: ({ left }: any) => store.fail('hold', left),
+                held: () => store.held(),
+                free: () => store.free(),
+                // @NOTE service の公開と同じ順 (持ち主を確かめる、公開物を書く、確かめ直す)。書く所だけが代わりで、前後の 2 つは本物
+                publish: async ({ site }: any) => (await files.holds(site)) && store.bucket.put(`.pub/${site}/home`, site).then(() => files.seal(site)),
+                open,
                 async dump() {
-                        const calls = store.calls()
-                        return { tree: Object.fromEntries(doc.getMap(TREE).entries()) as Record<string, any>, bodies: await bodies(), calls }
+                        const [calls, found] = [store.calls(), await sites()]
+                        const shown = (await store.bucket.list()).objects.filter(({ key }: any) => key.startsWith('.pub/')).map(({ key }: any) => key.split('/')[1])
+                        const holds: string[] = []
+                        for (const site of new Set(found.map(([, site]) => site))) if (await files.holds(site)) holds.push(site)
+                        return { tree: Object.fromEntries(doc.getMap(TREE).entries()) as Record<string, any>, bodies: await bodies(), calls, sites: found, open: [...new Set(shown)], holds: holds.sort() }
                 },
         }
 }

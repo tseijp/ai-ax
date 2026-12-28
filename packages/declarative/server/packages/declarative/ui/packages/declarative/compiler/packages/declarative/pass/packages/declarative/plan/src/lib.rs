@@ -10,8 +10,7 @@ mod refs;
 mod spot;
 mod turned;
 
-use ai_ax_server_ui_compiler_pass_plan_item::laid;
-use ai_ax_server_ui_compiler_pass_plan_page::paged;
+use ai_ax_server_ui_compiler_pass_plan_edit::edit;
 use ai_ax_server_ui_compiler_pass_plan_share::{Draft, Json, Tree, bare, page_path};
 use alloc::format;
 use alloc::string::String;
@@ -63,7 +62,7 @@ fn _told(draft: &mut Draft, op: &Json) -> Result<Json, String> {
                 mend::only(draft, op);
         }
         let had = mend::held(draft, op);
-        let told = laid(draft, op).or_else(|| paged(draft, op)).unwrap_or(Ok(Json::Null))?;
+        let told = edit(draft, op).unwrap_or(Ok(Json::Null))?;
         if op.part("refs").is_true() {
                 refs::states(draft, op.part("refs"), op.part("schema"));
         }
@@ -74,7 +73,7 @@ fn _recorded(step: Json, op: &Json) -> Option<Json> {
         if op.str("type") != "follow" || *step.part("0") != Json::from(5u8) {
                 return Some(step);
         }
-        turned::noted(step.part("1"), op).map(|it| [5u8.into(), it].into())
+        cast::noted(step.part("1"), op).map(|it| [5u8.into(), it].into())
 }
 
 pub fn plan(op: &Json, tree: &Tree) -> Vec<Json> {

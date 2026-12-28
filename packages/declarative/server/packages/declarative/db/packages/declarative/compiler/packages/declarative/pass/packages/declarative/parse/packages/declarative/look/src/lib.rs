@@ -41,7 +41,6 @@ pub fn look(op: &Json, scope: &Scope) -> Option<Result<Vec<Json>, String>> {
                 "open" => Ok(open::open()),
                 "save" => Ok(save::save(op)),
                 "verify" => Ok(save::verify()),
-                "publish" => Ok(save::publish()),
                 _ => return None,
         })
 }

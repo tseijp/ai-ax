@@ -64,7 +64,7 @@ impl Machine {
         fn _part(&self, index: usize) -> Json {
                 let (slot, from, size) = self.pages.part(index).unwrap_or_default();
                 let [slot, from, size] = [slot, from, size].map(|it| Json::Num(it as f64));
-                ["get".into(), 0.0.into(), slot, from, size].into()
+                ["get".into(), slot, from, size].into()
         }
         pub(crate) fn stop(&mut self, text: String) {
                 self.is_back = core::mem::take(&mut self.is_open);

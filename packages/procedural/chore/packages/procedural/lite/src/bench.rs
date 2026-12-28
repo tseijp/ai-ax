@@ -26,17 +26,17 @@ fn _run(node: &mut Native, slots: &mut Slots, op: Json) -> Json {
         let mut ask = node.start(&[op]);
         loop {
                 let num = |at: usize| ask.list().get(at).and_then(Json::num).map(|it| it as usize);
-                let slot = num(2).unwrap_or(0);
+                let slot = num(1).unwrap_or(0);
                 let reply = match ask.list()[0].text().unwrap() {
                         "done" => return node.changes(),
                         "fail" => panic!("{ask:?}"),
                         "get" => slots[slot].as_ref().map_or(Json::Null, |it| {
-                                let from = num(3).unwrap();
-                                let end = num(4).map_or(it.1.len(), |size| (from + size).min(it.1.len()));
+                                let from = num(2).unwrap();
+                                let end = num(3).map_or(it.1.len(), |size| (from + size).min(it.1.len()));
                                 [Json::word(&it.0), Json::Bytes(it.1[from..end].to_vec())].into()
                         }),
                         "put" => {
-                                let Json::Bytes(body) = &ask.list()[4] else { panic!() };
+                                let Json::Bytes(body) = &ask.list()[3] else { panic!() };
                                 let tag = format!(
                                         "e{}",
                                         slots[slot].as_ref().map_or(0, |it| it.0[1..].parse::<u32>().unwrap()) + 1

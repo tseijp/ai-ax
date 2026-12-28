@@ -10,7 +10,7 @@ const _KEPT = /^(pages|site)\//
 export const RULES: Record<string, string> = {
         done: '受け付けた入力の値は table か layout に有り、名前を変えた後と消した後の参照は付いていく',
         half: '断られた入力は、table と layout を変えない',
-        known: '有る item を指した入力は、見つからないとは断られない',
+        known: '有る item を指した入力は、見つからないとは断られない。公開に関わらない入力は、file を開いていないことを理由に断られない',
         state: '画面の状態は、どの項目も service が宣言した初期値と同じ形を保つ',
         near: '開いている全ての client の tree が、server の tree と一致する',
         pair: 'layout の page と table は一対一になる',
@@ -20,7 +20,7 @@ export const RULES: Record<string, string> = {
         stack: '縦並びは、2 つ以上の item を持つ',
         seat: '記入欄を置いた page に足した列は、layout にも記入欄ができる',
         fence: '自分の file と自分の公開先の外は、読まず、書かず、消さない。隣の人の公開 id を知っていても、自分の file には付けられない',
-        link: '公開中の表示と、外から開ける公開物は一致する。消した file や page の公開は残らない',
+        link: '公開中の表示と、外から開ける公開物は一致する。消した file や page と、ゴミ箱へ移した file や page の公開は残らない',
         undo: '自分の編集を取り消すと、編集の前と一致する',
         redo: '取り消した編集をやり直すと、編集の後と一致する。取り消した後に編集し直したら、やり直しは何もしない',
         vain: '何も変えなかった入力は、取り消しの 1 段を使わない',
@@ -74,11 +74,13 @@ const _copied = ({ tree, tables }: Facts): Verdict[] => Object.keys(tables).filt
         return same('copy', want, { cols: named, rows: held.map((row) => [row._id, ...cols.map((col) => row[col] ?? null)]) })
 })
 
-const _linked = ({ tree, shown, own }: Facts): Verdict => {
+const _linked = ({ tree, shown, open, own }: Facts): Verdict => {
         if (own === '') return ['link', shown.length === 0, { shown }]
         const forms = Object.keys(tree).filter((key) => _LAID.test(key) && tree[key].form)
         const isShown = forms.length === (shown.includes('form') ? 1 : 0) && !!tree.published === shown.length > 0
-        return ['link', isShown, { shown, published: !!tree.published, forms }]
+        const isShut = shown.length === 0 || (!own?.startsWith('.trash/') && forms.every((key) => !tree[key].trashed))
+        const stray = open.filter((name) => !Object.keys(tree).some((key) => tree[key] === name && key.startsWith('links/') && tree[`pages/${key.slice(6)}`] && !tree[`pages/${key.slice(6)}`].trashed))
+        return ['link', isShown && isShut && stray.length === 0, { shown, published: !!tree.published, forms, own, stray }]
 }
 
 export const settled = (facts: Facts): Verdict[] => {

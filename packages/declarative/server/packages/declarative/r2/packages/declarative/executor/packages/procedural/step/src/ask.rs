@@ -34,6 +34,7 @@ pub(crate) fn ask(op: Op, args: &Json, shelf: &Shelf) -> Option<Json> {
                 Op::Move => Some(["move".into(), id.into(), path(args, 1).into()].into()),
                 Op::Drop => _many("drop", [id.into()].into()),
                 Op::Purge => Some(["erase".into(), id.into()].into()),
+                Op::Shut => Some(["shut".into(), id.into()].into()),
                 Op::Scan => Some(["scan".into(), part(0), part(1)].into()),
                 Op::Grep => Some(["grep".into(), part(0), part(1), part(2), part(3)].into()),
                 _ => None,

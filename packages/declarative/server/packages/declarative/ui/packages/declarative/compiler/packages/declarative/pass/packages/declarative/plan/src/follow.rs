@@ -1,9 +1,9 @@
-use crate::cast::{labelled, recast, swapped};
+use crate::cast::{labelled, recast, seen, swapped, swept};
 use crate::mend::{fresh, settled};
 use crate::refs::{cached, keys_of, state};
 use crate::spot::{rowed, spots};
 use crate::turned::since;
-use ai_ax_server_ui_compiler_pass_plan_page::paged;
+use ai_ax_server_ui_compiler_pass_plan_edit::edit;
 use ai_ax_server_ui_compiler_pass_plan_share::{Draft, Json, bare, key_path, page_path};
 use alloc::vec::Vec;
 
@@ -14,7 +14,7 @@ fn _renamed(draft: &mut Draft, refs: &Json, old: &Json, new: &Json) {
         let is_back = from.contains(_LOST);
         if refs.part("field").is_true() && !is_back && draft.get(&page_path(to)).is_none() {
                 let op = [("type", "page.name".into()), ("page", old.clone()), ("name", new.clone())];
-                _ = paged(draft, &Json::map(op));
+                _ = edit(draft, &Json::map(op));
         }
         cached(draft, refs, from, Some(to));
         spots(draft, refs, &|on, row| Some((if on == from { to } else { on }.into(), row)));
@@ -66,7 +66,7 @@ fn _moved(draft: &mut Draft, [refs, back]: [&Json; 2], it: &Json, done: &[Json])
                 ("page", [_, old, new]) => _renamed(draft, refs, old, new),
                 ("copy", [_, page, name]) => {
                         let op = [("type", "page.copy".into()), ("page", page.clone()), ("name", name.clone())];
-                        _ = paged(draft, &Json::map(op));
+                        _ = edit(draft, &Json::map(op));
                 }
                 ("lose", [_, page]) => _gone(draft, refs, page.text().unwrap_or("")),
                 ("col", [_, page, old, new]) => {
@@ -102,13 +102,17 @@ fn _moved(draft: &mut Draft, [refs, back]: [&Json; 2], it: &Json, done: &[Json])
 pub(crate) fn follow(draft: &mut Draft, op: &Json) -> Json {
         let (refs, schema, was) = (op.part("refs"), op.part("schema"), op.part("was"));
         let (moves, back) = (op.part("moves").list(), op.part("back"));
+        let base = back.is_true().then(|| seen(draft));
         let each = moves.iter().enumerate();
-        let told: Vec<Json> = each.filter_map(|(at, it)| _moved(draft, [refs, back], it, &moves[..at])).collect();
+        let mut told: Vec<Json> = each.filter_map(|(at, it)| _moved(draft, [refs, back], it, &moves[..at])).collect();
         let is_on = |it: &str| schema.list().iter().any(|row| row.str("0") == it);
         was.list().iter().map(|it| it.str("0")).filter(|it| !is_on(it)).for_each(|it| _gone(draft, refs, it));
         if *was != Json::Null {
                 fresh(draft, op, was);
         }
-        settled(draft, refs, schema);
+        match &base {
+                Some(base) => swept(draft, op, &mut told, base),
+                None => settled(draft, refs, schema),
+        }
         if told.iter().all(|it| *it == Json::Null) { Json::Null } else { told.into() }
 }

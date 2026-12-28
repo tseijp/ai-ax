@@ -22,6 +22,10 @@ pub fn laid(draft: &mut Draft, op: &Json) -> Option<Result<Json, String>> {
                 "item.wrap" => wrap::wrap(draft, op),
                 "item.eject" => shift::eject(draft, op),
                 "item.place" => place::place(draft, op),
+                "item.tidy" => {
+                        flow::tidied(draft, op.str("page"), op.str("id"));
+                        Ok(Json::Null)
+                }
                 _ => return None,
         })
 }

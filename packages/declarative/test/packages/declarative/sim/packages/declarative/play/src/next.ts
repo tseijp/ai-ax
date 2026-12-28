@@ -30,6 +30,19 @@ const _NEAR: Record<string, RegExp> = { sleep: PICKS, guest: /^(rename|remove|pu
 
 const _move = (kind: string, node = 0, form = '', input: any = {}): Move => ({ kind, node, form, input })
 
+// @NOTE 終わりに毎回なぞる手順。公開してから page と file をゴミ箱へ移し、取り消しとやり直しの間にも公開して、公開物が残らないことを link で見る
+const _ENDS = [['publish', 'page'], ['patch_page', 'trash'], ['undo_edit', ''], ['publish', 'page'], ['redo_edit', ''], ['publish', 'page'], ['patch_page', 'back'], ['publish', 'page'], ['trash_page', 'page'], ['trash_page', 'off'], ['publish', 'page'], ['remove_page', 'page'], ['undo_edit', ''], ['publish', 'page'], ['remove_file', 'own'], ['undo', ''], ['publish', 'page'], ['redo', ''], ['remove_file', 'own'], ['remove_file', 'own'], ['publish', 'page']]
+
+export const ENDS = _ENDS.length
+
+export const ended = (forms: Form[], { tables, own }: Facts, at: number): Move | null => {
+        const [name, kind] = _ENDS[at]
+        const form = forms.find((it) => it.name === name)
+        const [page] = Object.keys(tables)
+        const input: Record<string, any> = { '': {}, page: form && 'page' in form.fields ? page && { page } : {}, trash: page && { page, patch: { trashed: true } }, back: page && { page, patch: { trashed: null } }, off: page && { page, on: false }, own: own && { id: own } }
+        return form && input[kind] ? _move('edit', 0, name, input[kind]) : null
+}
+
 const _weighed = (forms: Form[]) => forms.flatMap((form) => Array<Form>(1 + 2 * _HEAVY.filter((it) => it in form.fields).length).fill(form))
 
 const _walked = ({ seed, turns }: Region, at: number, forms: Form[]) => (seed & _HALF ? forms[walkOf((Math.floor(seed / _HALF / 2) * _HALF + (seed % _HALF)) * (turns - 1) + at, forms.length)] : undefined)

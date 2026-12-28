@@ -35,7 +35,7 @@ fn _from([top, low]: [(&str, u8); 2], [image, whole]: [&'static str; 2]) -> Vec<
         out.extend(load(low.1, false));
         out.extend([
                 when(path(top, "size"), ">", _FIRST, whole),
-                put(8, Op::Get, [0u8.into(), top.1.into(), _FIRST.into(), Json::Null]),
+                put(8, Op::Get, [top.1.into(), _FIRST.into(), Json::Null]),
                 need("8", "store stale"),
                 label(whole),
                 put(8, Op::Patch, top.1),
@@ -49,7 +49,7 @@ fn _from([top, low]: [(&str, u8); 2], [image, whole]: [&'static str; 2]) -> Vec<
 }
 
 pub(crate) fn open() -> Vec<Json> {
-        let get = |to: u8, slot: u32| put(to, Op::Get, [0, slot, 0, _FIRST].map(Json::from));
+        let get = |to: u8, slot: u32| put(to, Op::Get, [slot, 0, _FIRST].map(Json::from));
         let mut out = Vec::from([
                 get(1, 0),
                 when("1.tag", "!=", Json::Null, "empty"),

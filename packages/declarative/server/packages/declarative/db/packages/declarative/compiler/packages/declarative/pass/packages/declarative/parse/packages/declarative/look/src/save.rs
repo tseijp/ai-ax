@@ -1,8 +1,6 @@
 use crate::open::load;
 use crate::{jump, label};
-use ai_ax_server_db_compiler_pass_parse_share::{
-        CHUNK, HEADER, IMAGE, Json, Op, PATCH, make, put, raw, say, seen, when,
-};
+use ai_ax_server_db_compiler_pass_parse_share::{CHUNK, HEADER, IMAGE, Json, Op, PATCH, make, put, raw, seen, when};
 use alloc::vec::Vec;
 
 fn _stat(to: u8) -> Json {
@@ -10,7 +8,7 @@ fn _stat(to: u8) -> Json {
 }
 
 fn _fill() -> Vec<Json> {
-        let get = put(2, Op::Get, [0u8.into(), seen("1.image"), 0u8.into(), Json::Null]);
+        let get = put(2, Op::Get, [seen("1.image"), 0u8.into(), Json::Null]);
         let mut out =
                 Vec::from([when("1.lack", ">", 0u8, "filled"), get, when("2.tag", "=", seen("1.root"), "conflict")]);
         out.extend(load(seen("1.image"), true));
@@ -25,7 +23,7 @@ fn _aim(slot: &'static str, tag: &'static str) -> Json {
 fn _sure() -> [Json; 19] {
         [
                 when("1.doubt", "!=", Json::Null, "sure"),
-                put(2, Op::Get, [0u8.into(), seen("1.doubt.slot"), 0u8.into(), HEADER.into()]),
+                put(2, Op::Get, [seen("1.doubt.slot"), 0u8.into(), HEADER.into()]),
                 when("2.gen", "=", seen("1.doubt.gen"), "lost"),
                 when("2.sum", "=", seen("1.doubt.sum"), "lost"),
                 make(Op::Adopt, [seen("1.doubt.slot"), seen("2.tag")]),
@@ -62,7 +60,7 @@ pub(crate) fn save(op: &Json) -> Vec<Json> {
         out.extend([
                 pack(IMAGE, Json::Null),
                 label("put"),
-                put(5, Op::Put, [0u8.into(), seen("3.0"), seen("3.1")]),
+                put(5, Op::Put, [seen("3.0"), seen("3.1")]),
                 when("5", "!=", Json::Null, "conflict"),
                 make(Op::Adopt, [seen("3.0"), seen("5")]),
         ]);
@@ -75,20 +73,6 @@ pub(crate) fn verify() -> Vec<Json> {
         let mut out = Vec::from([_stat(1)]);
         out.extend(_fill());
         out.push(raw(0, "pragma integrity_check"));
-        out.extend(_clash());
-        out
-}
-
-pub(crate) fn publish() -> Vec<Json> {
-        let mut out = Vec::from([_stat(1)]);
-        out.extend(_fill());
-        out.extend([
-                put(2, Op::Get, [1, 0, 0, HEADER].map(Json::from)),
-                put(4, Op::Pack, [IMAGE.into(), seen("2.gen"), Json::Null, Json::Null]),
-                put(5, Op::Put, [1u8.into(), 0u8.into(), seen("2.tag")]),
-                when("5", "!=", Json::Null, "conflict"),
-                say(seen("4")),
-        ]);
         out.extend(_clash());
         out
 }

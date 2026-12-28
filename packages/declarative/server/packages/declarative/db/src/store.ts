@@ -15,7 +15,6 @@ export const r2Store = (bucket: any, prefix: string): Store => ({
                 const saved = await bucket.put(`${prefix}/${key}`, bytes, { onlyIf })
                 return saved ? saved.etag : null
         },
-        delete: (keys) => bucket.delete(keys.map((key) => `${prefix}/${key}`)),
 })
 
 export const isImage = (bytes: Uint8Array) => bytes.length > _HEADER && new DataView(bytes.buffer, bytes.byteOffset).getUint32(0) === _MAGIC
@@ -33,9 +32,6 @@ export const memStore = (seed: Record<number, Part> = {}): Store & { dump(): Rec
                         if ((_objects.get(key)?.tag ?? '') !== tag) return null
                         _objects.set(key, { bytes: bytes.slice(), tag: `t${++_count}` })
                         return _objects.get(key)!.tag
-                },
-                async delete(keys) {
-                        keys.forEach((key) => _objects.delete(key))
                 },
                 dump: () => Object.fromEntries([..._objects].map(([key, part]) => [key, { bytes: part.bytes.slice(), tag: part.tag }])),
         }

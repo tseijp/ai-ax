@@ -10,6 +10,8 @@ export const HIDDEN = '.ax'
 
 export const PUBLIC = '.pub'
 
+export const TRASH = '.trash'
+
 export const TREE = 'tree'
 
 export const TRUST = 'x-ai-ax-trust'

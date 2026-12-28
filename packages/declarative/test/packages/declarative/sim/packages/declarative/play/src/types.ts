@@ -22,6 +22,7 @@ export interface Facts {
         loose: string[]
         strays: string[]
         shown: string[]
+        open: string[]
         busy: number
         own: string | null
         texts: Record<string, [text: string, mime: string, etag: string, isSheet: boolean]>

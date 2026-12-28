@@ -28,11 +28,13 @@ export interface Files {
         list(prefix: string): Promise<Obj[]>
         head(path: string): Promise<Obj | null>
         holds(site: string): Promise<boolean>
+        seal(site: string): Promise<boolean>
         get(path: string, headers?: Headers): Promise<Body | null>
         put(path: string, body: any, meta: Meta): Promise<Obj>
         copy(from: string, to: string): Promise<Obj | null>
         move(from: string, to: string): Promise<number>
         drop(path: string): Promise<number>
+        shut(path: string): Promise<number>
         erase(path: string): Promise<number>
 }
 

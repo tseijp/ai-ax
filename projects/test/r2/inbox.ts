@@ -10,6 +10,7 @@ export const RULES: Record<string, string> = {
         saved: '取り込んだ回答は、開き直しても 1 回だけ入っている',
         clean: '取り込んだ回答と、行き先の無い回答は、受け取り箱に残らない',
         own: '取り込みが失敗しても、元からある行は変わらない',
+        shut: 'page がごみ箱にある form は閉じて公開もできず、それ以外の form は閉じない。form だけが先に閉じても、届いていた回答は今の列に入る',
 }
 
 const PARTS = 100
@@ -17,6 +18,12 @@ const PARTS = 100
 const NOW = Date.parse('2026-01-02T03:04:05Z')
 
 const SENT = ['one', 'two', 'three']
+
+const OPEN = ['open', 'renamed', 'moved', 'less']
+
+const COLS = [['a', 'text'], ['b', 'text']]
+
+const AGAIN = ['open', 'trashed']
 
 const plain = JSON.stringify
 
@@ -33,6 +40,9 @@ const STATES: Record<string, (world: any) => Promise<any>> = {
         moved: ({ run, doc, form }) => run({ type: 'page.name', page: 'p', name: 'q' }).then(() => (doc.getMap(TREE).delete('pages/p'), doc.getMap(TREE).set('pages/q', { id: 'q', form: { a: 'a', b: 'b' } }))),
         less: ({ run, doc }) => run({ type: 'col.del', page: 'p', col: 'b' }).then(() => named(doc, { a: 'a' })),
         gone: ({ run, form, doc }) => form.close().then(() => run({ type: 'page.del', page: 'p' })).then(() => doc.getMap(TREE).delete('pages/p')),
+        shut: ({ run, form, doc }) => form.close().then(() => run({ type: 'col.name', page: 'p', col: 'a', name: 'z' })).then(() => named(doc, { a: 'z', b: 'b' })),
+        short: ({ run, form, doc }) => form.close().then(() => run({ type: 'col.del', page: 'p', col: 'b' })).then(() => named(doc, { a: 'a' })),
+        trashed: async ({ doc }) => void doc.getMap(TREE).set('pages/p', { id: 'p', form: { a: 'a', b: 'b' }, trashed: true }),
 }
 
 // @NOTE node は回答の届いた 1 つの部屋。名前がその部屋の状態で、merge の入力が storage (framework の store) の何回目の呼び出しを壊すか
@@ -59,7 +69,7 @@ const createRoom = async (state: string, store: any) => {
         await run({ type: 'import', page: 'p', names: ['a', 'b'], rows: [['own', '']] })
         named(world.doc, null)
         for (const col of ['a', 'b']) world.doc.getMap(TREE).set(`pages/p/${col}`, { col })
-        named(world.doc, await form.open({ page: 'p', cols: [['a', 'text'], ['b', 'text']], home, doc: world.doc }))
+        named(world.doc, await form.open({ page: 'p', cols: COLS, home, doc: world.doc }))
         for (const text of SENT) await form.send(new Response(plain({ page: 'p', names: ['a', 'b'], rows: [[text, 'b']] })).body)
         await STATES[state]({ ...world, run })
         await run({ type: 'save' })
@@ -75,7 +85,9 @@ const createRoom = async (state: string, store: any) => {
                         return isDone || Promise.reject(new Error('merge failed'))
                 },
                 nap: () => boot().then(() => Object.entries(tree).forEach(([key, value]) => world.doc.getMap(TREE).set(key, value))),
-                dump: async () => ({ rows: await read(), left: left(), calls }),
+                look: () => form.look(world.doc).then(({ isOpen }) => isOpen),
+                open: () => form.open({ page: 'p', cols: COLS, home, doc: world.doc }),
+                dump: async () => ({ rows: await read(), left: left(), calls, isShown: store.keys().includes('pub/s') }),
         }
 }
 
@@ -91,6 +103,9 @@ export const sim = ({ title }: { title: string }) => {
                 const room = t.node(state, 'room')
                 const want = state === 'gone' ? [] : sorted(['own', ...SENT])
                 await room.boot()
+                const isOpen = (await room.feed({ form: 'look', input: {} })).ok
+                check('shut', isOpen === OPEN.includes(state) && (await room.dump()).isShown === isOpen, [state, isOpen])
+                if (AGAIN.includes(state)) check('shut', ((await room.feed({ form: 'open', input: {} })).error === '') === isOpen && (await room.dump()).isShown === isOpen, state)
                 await room.feed({ form: 'merge', input: kind === 'full' ? { isFull: true } : { left, isAfter: kind === 'after' } })
                 const { calls } = await room.dump()
                 if (life === 'woken') await room.nap(1)

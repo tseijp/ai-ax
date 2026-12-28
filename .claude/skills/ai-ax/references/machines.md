@@ -66,12 +66,12 @@
 ### server/db open
 
 ```text
-00 get     [0, 0, 0, 2097152] p5= ⇒ @1
+00 get     [0, 0, 2097152] p5= ⇒ @1
 01 when    [@1.tag, "!=", null] p2=38 p5=
 02 need    [@1.kind, "store corrupt"] p5=
 03 when    [@1.kind, "=", 1] p2=5 p5=
 04 when    [@1.pages, ">", 512] p2=23 p5=
-05 get     [0, 1, 0, 2097152] p5= ⇒ @2
+05 get     [1, 0, 2097152] p5= ⇒ @2
 06 when    [@2.tag, "!=", null] p2=23 p5=
 07 need    [@2.kind, "store corrupt"] p5=
 08 when    [@2.gen, ">", @1.gen] p2=23 p5=
@@ -81,7 +81,7 @@
 12 load    [0, false] p5= ⇒ @9
 13 need    [@9, "store corrupt"] p5=
 14 when    [@2.size, ">", 2097152] p2=17 p5=
-15 get     [0, 1, 2097152, null] p5= ⇒ @8
+15 get     [1, 2097152, null] p5= ⇒ @8
 16 need    [@8, "store stale"] p5=
 17 patch   1 p5= ⇒ @8
 18 need    [@8, "store corrupt"] p5=
@@ -95,7 +95,7 @@
 26 load    [1, false] p5= ⇒ @9
 27 need    [@9, "store corrupt"] p5=
 28 when    [@1.size, ">", 2097152] p2=31 p5=
-29 get     [0, 0, 2097152, null] p5= ⇒ @8
+29 get     [0, 2097152, null] p5= ⇒ @8
 30 need    [@8, "store stale"] p5=
 31 patch   0 p5= ⇒ @8
 32 need    [@8, "store corrupt"] p5=
@@ -124,7 +124,7 @@
 00 stat    p5=[object Object] ⇒ @1
 01 when    [@1.dirty, ">", 0] p2=33 p5=
 02 when    [@1.doubt, "!=", null] p2=12 p5=
-03 get     [0, @1.doubt.slot, 0, 32] p5= ⇒ @2
+03 get     [@1.doubt.slot, 0, 32] p5= ⇒ @2
 04 when    [@2.gen, "=", @1.doubt.gen] p2=8 p5=
 05 when    [@2.sum, "=", @1.doubt.sum] p2=8 p5=
 06 adopt   [@1.doubt.slot, @2.tag] p5=
@@ -144,12 +144,12 @@
 20 jump    p5= → 28
 21 fail    "store full" p5=
 22 when    [@1.lack, ">", 0] p2=27 p5=
-23 get     [0, @1.image, 0, null] p5= ⇒ @2
+23 get     [@1.image, 0, null] p5= ⇒ @2
 24 when    [@2.tag, "=", @1.root] p2=32 p5=
 25 load    [@1.image, true] p5= ⇒ @9
 26 need    [@9, "store corrupt"] p5=
 27 pack    [1, @1.gen, null, @3] p5= ⇒ @4
-28 put     [0, @3.0, @3.1] p5= ⇒ @5
+28 put     [@3.0, @3.1] p5= ⇒ @5
 29 when    [@5, "!=", null] p2=32 p5=
 30 adopt   [@3.0, @5] p5=
 31 jump    p5= → 33
@@ -162,31 +162,13 @@
 ```text
 00 stat    p5= ⇒ @1
 01 when    [@1.lack, ">", 0] p2=6 p5=
-02 get     [0, @1.image, 0, null] p5= ⇒ @2
+02 get     [@1.image, 0, null] p5= ⇒ @2
 03 when    [@2.tag, "=", @1.root] p2=8 p5=
 04 load    [@1.image, true] p5= ⇒ @9
 05 need    [@9, "store corrupt"] p5=
 06 sql     ["pragma integrity_check", []] p5=
 07 jump    p5= → 09
 08 fail    "store conflict" p5=
-```
-
-### server/db publish
-
-```text
-00 stat    p5= ⇒ @1
-01 when    [@1.lack, ">", 0] p2=6 p5=
-02 get     [0, @1.image, 0, null] p5= ⇒ @2
-03 when    [@2.tag, "=", @1.root] p2=12 p5=
-04 load    [@1.image, true] p5= ⇒ @9
-05 need    [@9, "store corrupt"] p5=
-06 get     [1, 0, 0, 32] p5= ⇒ @2
-07 pack    [1, @2.gen, null, null] p5= ⇒ @4
-08 put     [1, 0, @2.tag] p5= ⇒ @5
-09 when    [@5, "!=", null] p2=12 p5=
-10 say     @4 p5=
-11 jump    p5= → 13
-12 fail    "store conflict" p5=
 ```
 
 ### server/db window
@@ -621,23 +603,24 @@
 11 move
 12 drop
 13 purge
-14 mirror
-15 find
-16 free
-17 past
-18 shift
-19 pin
-20 push
-21 pop
-22 set
-23 more
-24 show
-25 splice
-26 scan
-27 grep
-28 replay
-29 say
-30 fail
+14 shut
+15 mirror
+16 find
+17 free
+18 past
+19 shift
+20 pin
+21 push
+22 pop
+23 set
+24 more
+25 show
+26 splice
+27 scan
+28 grep
+29 replay
+30 say
+31 fail
 ```
 
 ### server/r2 sync
@@ -742,11 +725,11 @@
 00 hold    p5=[object Object],[object Object],[object Object]
 01 ready   p5=
 02 find    [$id] p5= ⇒ @1
-03 when    [@1, "!=", null] p2=26 p5=
+03 when    [@1, "!=", null] p2=28 p5=
 04 when    [@1.trashed, "=", true] p2=8 p5=
 05 purge   [$id] p5=
 06 say     {text: "deleted", id: $id, name: @1.name} p5=
-07 jump    p5= → 27
+07 jump    p5= → 29
 08 free    [@1.name, [".trash", "/", @1.parent]] p5= ⇒ @2
 09 taken   [@2, @1.kind] p5= ⇒ @3
 10 when    [@3, "!=", null] p2=12 p5=
@@ -754,18 +737,20 @@
 12 dirs    [@2] p5= ⇒ @6
 13 when    [@6, "!=", null] p2=15 p5=
 14 push    ["undo", {type: "remove", id: @6}, 20, null] p5=
-15 move    [$id, @2] p5= ⇒ @4
-16 when    [@1.kind, "=", "folder"] p2=18 p5=
-17 put     [[@2, "/"], "", {kind: "folder"}] p5=
-18 when    [@4, "=", 0] p2=21 p5=
-19 when    [@1.kind, "!=", "folder"] p2=21 p5=
-20 fail    ["missing: ", $id] p5=
-21 shift   [$id, @2] p5=
-22 push    ["undo", {type: "relocate", id: @2, to: $id}, 20, null] p5=
-23 set     ["redo", []] p5=
-24 say     {text: "trashed", id: @2, name: @1.name} p5=
-25 jump    p5= → 27
-26 say     {text: "not found", id: $id} p5=
+15 shut    [$id] p5=
+16 move    [$id, @2] p5= ⇒ @4
+17 when    [@1.kind, "=", "folder"] p2=19 p5=
+18 put     [[@2, "/"], "", {kind: "folder"}] p5=
+19 when    [@4, "=", 0] p2=22 p5=
+20 when    [@1.kind, "!=", "folder"] p2=22 p5=
+21 fail    ["missing: ", $id] p5=
+22 shift   [$id, @2] p5=
+23 push    ["undo", {type: "relocate", id: @2, to: $id}, 20, null] p5=
+24 set     ["redo", []] p5=
+25 shut    [@2] p5=
+26 say     {text: "trashed", id: @2, name: @1.name} p5=
+27 jump    p5= → 29
+28 say     {text: "not found", id: $id} p5=
 ```
 
 ### server/r2 restore

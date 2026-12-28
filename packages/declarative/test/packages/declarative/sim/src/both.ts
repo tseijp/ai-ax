@@ -3,6 +3,17 @@ import type { createScene } from './scene.ts'
 import type { Form, Move, Write } from '@ai-ax/test-sim-play'
 import type { Sim } from './start.ts'
 
+const _ROW = /^(.*)\/\d+$/
+
+const _pagesOf = (keys: string[]) => keys.flatMap((key) => _ROW.exec(key)?.[1] ?? [])
+
+const _placesOf = (core: Record<string, any>) => Object.keys(core).filter((key) => key.includes('/sections/') && core[key]).map((key): [key: string, over: string, pos: number] => [key, key.slice(0, key.lastIndexOf('/')), core[key].pos])
+
+const _isTied = (core: Record<string, any>) => _placesOf(core).some(([key, over, pos], _, all) => all.some((it) => it[0] !== key && it[1] === over && it[2] === pos))
+
+// @NOTE 取り消しは残った section と項目の番号を詰め直すので、番号ではなく並ぶ順で比べる
+const _ranked = (core: Record<string, any>) => ({ ...core, ...Object.fromEntries(_placesOf(core).map(([key, over, pos], _, all) => [key, { ...core[key], pos: all.filter((it) => it[1] === over && it[2] < pos).length }])) })
+
 export const createBoth = (t: Sim, { facts: _now, flush: _flush, heirs: _heirs, step: _step, told: _told }: ReturnType<typeof createScene>, forms: Form[], seed: number): Record<string, (moves: Move[], at: number) => Promise<any>> => {
         const _isBack = forms.some(({ name }) => name === 'undo_edit')
         const _kinds = (core: Record<string, any>, key: string) => plain((core[key] ?? []).filter(([, , name]: any[]) => name === 'kind'))
@@ -18,9 +29,14 @@ export const createBoth = (t: Sim, { facts: _now, flush: _flush, heirs: _heirs, 
                         if (_touched.some((keys) => keys.length === 0) || _touched[0].some((key) => _touched[1].includes(key))) return
                         // @NOTE 片方が列の並びか列の種類を変えた page は、相手の行と layout の見え方も一緒に変わるので、key ごとの足し合わせでは比べない (cross と ai-ax 自身の世界で確かめる)
                         if ([0, 1].some((at) => _touched[at].some((key) => (key.endsWith('/looks') ? _kinds(_sides[at][0], key) !== _kinds(_sides[at][1], key) : Array.isArray(_sides[at][1][key] ?? _sides[at][0][key])) && _touched[1 - at].some((own) => own.startsWith(`${key.replace(/\/looks$/, '')}/`) || own.startsWith(`pages/${key.replace(/\/looks$/, '')}/`))))) return
+                        // @NOTE 片方が行を途中に入れるか途中から消した page は、後ろの行の番号がずれるので、相手がその page の行を触っていたら比べない
+                        if ([0, 1].some((at) => _pagesOf(_touched[at]).some((page, nth, all) => all.indexOf(page) < nth && _pagesOf(Object.keys(_sides[at][0])).filter((it) => it === page).length !== _pagesOf(Object.keys(_sides[at][1])).filter((it) => it === page).length && _pagesOf(_touched[1 - at]).includes(page)))) return
                         const [_base, _more, _keys] = _isLate ? [_second, _first, _touched[0]] : [_before, _second, _touched[1]]
                         const _want = { ..._base, ...Object.fromEntries(_keys.map((key) => [key, _more[key]])) }
-                        _told([same('two', _want, (await _step(mine.node, _isLate ? 'redo_edit' : 'undo_edit')).core)])
+                        const _found = (await _step(mine.node, _isLate ? 'redo_edit' : 'undo_edit')).core
+                        // @NOTE 2 人が同じ位置に section か項目を足した時は、足し合わせると並ぶ順が決まらないので比べない (ui/pair で確かめる)
+                        if (_isTied(_want)) return
+                        _told([same('two', _ranked(_want), _ranked(_found))])
                 },
                 // @NOTE 相手の改名は、自分の編集の後の table と layout から作り直す (足したばかりの列や page を改名できるようにする)
                 async cross([mine, other], at) {

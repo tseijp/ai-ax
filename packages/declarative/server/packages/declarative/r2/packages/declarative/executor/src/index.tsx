@@ -48,6 +48,7 @@ export const createExecutor = ({ store, doc, quota }: Input) => {
                 put: ([items]) => Promise.all(items.map(([path, body, meta]: [string, any, any]) => store.put(path, body, { ...meta, site: meta.site === true ? crypto.randomUUID() : undefined }).then(_row))),
                 copy: ([from, to]) => store.copy(from, to).then(_row),
                 move: ([from, to]) => store.move(from, to),
+                shut: ([path]) => store.shut(path),
                 erase: ([path]) => store.erase(path),
                 drop: ([paths]) => Promise.all(paths.map((path: string) => store.drop(path))),
                 async scan([source, hits]) {

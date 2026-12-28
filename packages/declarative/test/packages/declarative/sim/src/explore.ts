@@ -1,4 +1,4 @@
-import { PICKS, coreOf, createRand, denied, done, keptOf, next, openOf, plain, regionOf, same, seenOf, shelfOf, stamped, strayed } from '@ai-ax/test-sim-play'
+import { ENDS, PICKS, coreOf, createRand, denied, done, ended, keptOf, next, openOf, plain, regionOf, same, seenOf, shelfOf, stamped, strayed } from '@ai-ax/test-sim-play'
 import { createBoth } from './both.ts'
 import { createScene } from './scene.ts'
 import type { Facts, Form, Move } from '@ai-ax/test-sim-play'
@@ -48,7 +48,7 @@ export const explore = async (t: Sim, { skip }: World, forms: Form[], { seed, tu
                         const [before, held] = [coreOf(_now()), _now()]
                         const { out, core } = await _step(node, form, input)
                         const [isTop, isSame, whole] = [_top === node, plain(before) === plain(core), _wholeOf(_now())]
-                        if (out.error) return _told([same('half', before, core), denied(input, _now(), out.error)])
+                        if (out.error) return _told([same('half', before, core), denied(form, input, _now(), out.error)])
                         if (_wholeOf(held) !== whole) _top = null
                         t.paired(form)
                         if (!_told([...done({ name: form } as Form, input, _now(), held, out.ok), stamped(input, _now(), held, t.now())])) return
@@ -114,9 +114,10 @@ export const explore = async (t: Sim, { skip }: World, forms: Form[], { seed, tu
         for (let at = 0; at < turns && _now().own !== ''; at++) await _went(at)
         t.store('r2').fail('')
         if (_now().own !== '') await scene.rest().then(() => _RUN.restart([], 0))
-        for (let nth = 0; nth < 2 && _now().own; nth++) await _RUN.edit([{ kind: 'edit', node: 0, form: 'remove_file', input: { id: _now().own } }], 1)
-        const late = forms.find(({ name }) => name === 'publish')
-        if (late && _now().own === '') await _step(0, late.name, late.fields.page ? { page: Object.keys(_now().tables)[0] } : {})
+        for (let nth = 0; nth < ENDS; nth++) {
+                const move = ended(forms, _now(), nth)
+                if (move) await (_MOVES.includes(move.form) ? _RUN.edit([move], 1) : _step(0, move.form, move.input))
+        }
         await scene.rest()
         return region
 }

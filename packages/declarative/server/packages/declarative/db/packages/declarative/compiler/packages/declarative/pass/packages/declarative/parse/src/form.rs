@@ -10,11 +10,10 @@ use alloc::string::String;
 const _RULE: &str =
         " (a name has 1 to 64 letters, does not start with _ or sqlite_, is not constructor, and is not repeated)";
 
-pub(crate) const FORMS: [(&str, &[Field]); 37] = [
+pub(crate) const FORMS: [(&str, &[Field]); 36] = [
         ("open", &[]),
         ("save", &[("light", Kind::Flag, false)]),
         ("verify", &[]),
-        ("publish", &[]),
         ("window", &WINDOW),
         ("read", &[PAGE, COLS, SEEN]),
         ("seat", &[PAGE, ROW, SEEN]),

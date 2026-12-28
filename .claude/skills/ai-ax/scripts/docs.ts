@@ -9,14 +9,17 @@ import * as ui from 'ai-ax/server/ui'
 import { test } from 'ai-ax/test'
 import { world as TALK } from '../../../../projects/test/ai/talk.ts'
 import { world as VALUES } from '../../../../projects/test/db/cast.ts'
+import { world as LARGE } from '../../../../projects/test/db/large.ts'
 import { world as TABLE } from '../../../../projects/test/db/desk.ts'
 import { world as TYPING } from '../../../../projects/test/db/type.ts'
 import { world as DOOR } from '../../../../projects/test/door.ts'
 import { world as LINE } from '../../../../projects/test/line.ts'
 import { world as SHELF } from '../../../../projects/test/r2/drive.ts'
 import { world as INBOX } from '../../../../projects/test/r2/inbox.ts'
+import { world as SITE } from '../../../../projects/test/r2/site.ts'
 import { world as SEATS } from '../../../../projects/test/seat.ts'
 import { world as SHAPES } from '../../../../projects/test/ui/page.ts'
+import { world as PAIRS } from '../../../../projects/test/ui/pair.ts'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 
@@ -32,7 +35,7 @@ const FEW = 160
 
 const MOST = 60
 
-const WORLDS: [title: string, world: ReturnType<typeof test>][] = [['service の世界', test()], ['入口', DOOR], ['接続のやり直し', LINE], ['列と記入欄の取り消し', SEATS], ['表の操作', TABLE], ['値の書き込み', VALUES], ['文字の入力', TYPING], ['配置の操作', SHAPES], ['file 一覧の操作', SHELF], ['公開 form の回答', INBOX], ['chat の操作', TALK]]
+const WORLDS: [title: string, world: ReturnType<typeof test>][] = [['service の世界', test()], ['入口', DOOR], ['接続のやり直し', LINE], ['列と記入欄の取り消し', SEATS], ['表の操作', TABLE], ['値の書き込み', VALUES], ['大きい database', LARGE], ['文字の入力', TYPING], ['配置の操作', SHAPES], ['2 人の配置の取り消し', PAIRS], ['file 一覧の操作', SHELF], ['公開 form の回答', INBOX], ['公開した page', SITE], ['chat の操作', TALK]]
 
 const numbers = Object.keys(db).filter((key) => typeof (db as any)[key] === 'number')
 

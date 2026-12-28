@@ -60,16 +60,18 @@ export const r2Form = (bucket: any, key: string) => {
                 },
                 async open({ page, cols, home, doc }: { page: string; cols: string[][]; home: string; doc: any }) {
                         const _tree = _treeOf(doc, page)
+                        if (_tree[`pages/${page}`]?.trashed) return Promise.reject(new Error('the page is in the trash'))
                         const _placed = Object.values(_tree).map((item) => item?.col)
                         const _open = cols.filter(([name]) => _placed.includes(name))
                         await bucket.put(key, JSON.stringify({ page, home, cols: _open, tree: _tree }), { httpMetadata: { contentType: 'application/json' } })
                         return Object.fromEntries(_open.map(([name]) => [name, name]))
                 },
                 close: () => bucket.delete(key).then(() => true),
-                // @NOTE 公開の直後に部屋が落ちると、公開の印だけが保存されずに消える。R2 にある form を正として印を合わせ、置く page が無い form は閉じる
+                // @NOTE 公開の直後に部屋が落ちると、公開の印だけが保存されずに消える。R2 にある form を正として印を合わせ、置く page が無い form と、page がゴミ箱にある form は閉じる
                 async look(doc: any) {
                         const [_spec, _now] = [await _read(), _nowOf(doc)]
-                        const _isKept = !!_spec?.home && (_now.page !== '' || doc.getMap(TREE).has(`pages/${_spec.page}`))
+                        const _head = doc.getMap(TREE).get(`pages/${_now.page || _spec?.page}`)
+                        const _isKept = !!_spec?.home && !!_head && !_head.trashed
                         if (_spec?.home && !_isKept) await bucket.delete(key)
                         if (!_isKept) return { isOpen: false, page: _now.page, names: null }
                         return _now.page ? { isOpen: true, page: '', names: null } : { isOpen: true, page: _spec!.page, names: Object.fromEntries(_spec!.cols.map(([name]) => [name, name])) }

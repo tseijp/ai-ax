@@ -106,9 +106,10 @@ export const seated = (now: Facts, was: Facts): Verdict => {
         return ['seat', lost.length === 0, lost.map((page) => [page, _bareOf(now, page)])]
 }
 
-export const denied = ({ page, id }: any, { tree }: Facts, error: string): Verdict => {
+export const denied = (form: string, { page, id }: any, { tree }: Facts, error: string): Verdict => {
         const isHeld = Object.keys(tree).some((key) => key.startsWith(`pages/${page}/`) && key.endsWith(`/${String(id).split(':').pop()}`))
-        return ['known', !isHeld || !error.includes(`not found: ${id}`), [id, error]]
+        const isShut = error === 'open a file first' && !/^(publish|unpublish|merge_inbox)$/.test(form)
+        return ['known', !isShut && (!isHeld || !error.includes(`not found: ${id}`)), [form, id, error]]
 }
 
 const _WIDE = /_page$|^publish$/

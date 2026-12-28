@@ -1,8 +1,13 @@
 use crate::item::{Items, clear, found, into, join, kept, label, leave, reg, run, say, when};
 use ai_ax_server_r2_share::{FOLDER, Json, Op, TRASH, parent_of};
 
-fn _shifted(given: &Json, dest: &Json) -> Items {
+fn _is_gone(dir: &Json) -> bool {
+        dir.text().and_then(|it| it.strip_prefix(TRASH)).is_some_and(|it| it.is_empty() || it.starts_with('/'))
+}
+
+fn _shifted(given: &Json, dest: &Json, is_gone: bool) -> Items {
         let id = given.part("id");
+        let shut = |at: &Json| is_gone.then(|| run(Op::Shut, [at.clone()])).into_iter().collect::<Items>();
         let mark = [[dest.clone(), "/".into()].into(), "".into(), Json::map([("kind", FOLDER.into())])];
         let moved = [
                 into(Op::Move, 4, [id.clone(), dest.clone()]),
@@ -16,7 +21,7 @@ fn _shifted(given: &Json, dest: &Json) -> Items {
                 run(Op::Shift, [id.clone(), dest.clone()]),
         ];
         let back = [("type", "relocate".into()), ("id", dest.clone()), ("to", id.clone())];
-        join([clear(given, dest), moved.into(), kept(given, back)])
+        join([clear(given, dest), shut(id), moved.into(), kept(given, back), shut(dest)])
 }
 
 fn _free(name: Json, dir: Json) -> Items {
@@ -40,7 +45,7 @@ pub(crate) fn moved(given: &Json) -> Items {
         let body = [
                 [here, when(reg("1.parent"), "!=", dir.clone(), "already")].into(),
                 _free(reg("1.name"), dir.clone()),
-                _shifted(given, &reg("2")),
+                _shifted(given, &reg("2"), _is_gone(dir)),
                 [say(done)].into_iter().chain(leave("already")).chain([same]).collect(),
         ];
         found(given, join(body))
@@ -56,7 +61,7 @@ pub(crate) fn renamed(given: &Json) -> Items {
         let body = [
                 [when(reg("1.name"), "!=", name.clone(), "same")].into(),
                 _free(name.clone(), dir),
-                _shifted(given, &reg("2")),
+                _shifted(given, &reg("2"), false),
                 [done(reg("2"))].into_iter().chain(leave("same")).chain([done(id.clone())]).collect(),
         ];
         found(given, join(body))
@@ -70,18 +75,18 @@ pub(crate) fn removed(given: &Json) -> Items {
                 say([("text", "deleted".into()), ("id", id.clone()), ("name", reg("1.name"))]),
         ];
         let free = _free(reg("1.name"), [TRASH.into(), "/".into(), reg("1.parent")].into());
-        let body = [gone.into(), leave("trash").into(), free, _shifted(given, &reg("2")), _said("trashed")];
+        let body = [gone.into(), leave("trash").into(), free, _shifted(given, &reg("2"), true), _said("trashed")];
         found(given, join(body))
 }
 
 pub(crate) fn restored(given: &Json) -> Items {
         let here = when(reg("1.trashed"), "=", true, "missing");
         let free = _free(reg("1.name"), reg("1.parent"));
-        found(given, join([[here].into(), free, _shifted(given, &reg("2")), _said("restored")]))
+        found(given, join([[here].into(), free, _shifted(given, &reg("2"), false), _said("restored")]))
 }
 
 pub(crate) fn relocated(given: &Json) -> Items {
         let to = given.part("to");
-        let shift = if to == given.part("id") { Items::new() } else { _shifted(given, to) };
+        let shift = if to == given.part("id") { Items::new() } else { _shifted(given, to, _is_gone(to)) };
         found(given, join([shift, [say([("text", "moved".into()), ("id", to.clone())])].into()]))
 }

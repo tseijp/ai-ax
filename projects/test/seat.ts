@@ -17,6 +17,8 @@ export const RULES: Record<string, string> = {
         far: '相手が別の操作をした後に自分の操作を取り消しても、自分の操作で作った記入欄の他は、相手が残した記入欄と、相手が置いた文字の項目が全て残り、相手が作った section の中身は変わらない',
         again: '相手が別の操作をした後に自分の操作を取り消してやり直すと、相手の操作の後の layout と table に戻る',
         free: '相手が変えたのが、自分の操作で変わっていない cell だけなら、自分の取り消しは断られない',
+        stack: '相手が別の操作をした後に自分の操作を取り消しても、やり直しても、縦並びは 2 つ以上の item を持つ',
+        kept: '相手が書き換えた文字は、自分の操作を取り消しても、やり直しても、書き換えた後の文字のまま残る',
         named: '相手が cell を書いた後や、page や列の名前を変えた後に自分の操作を取り消すと、相手だけが操作した時と同じ layout と table になる (解いていた縦並びのラベルは、解く前の文字で戻る)',
 }
 
@@ -47,6 +49,14 @@ const db = (type: string, more: object = {}) => ({ op: { type, page: 'p', ...mor
 // @NOTE PUT は、最後の section (自分が作ったばかりの section のことが多い) の中に、相手が文字の項目を置く
 const PUT = db('item.put')
 
+// @NOTE FILL は、最後の縦並び (自分が作ったばかりの縦並びのことが多い) の中に、相手が文字の項目を置く
+const FILL = db('item.fill')
+
+// @NOTE EDIT は、最後の文字の項目 (自分が動かしたばかりの項目のことが多い) を、相手が書き換える
+const EDIT = db('item.edit')
+
+const LATE = db('item.edit', { text: 'later' })
+
 const [BACK, AGAIN] = ['undo', 'redo'].map((type) => ({ op: { type } }))
 
 const COLS = [['d'], ['d', 'e'], ['a']].flatMap((col) => [{ col }, { col, before: 'a' }])
@@ -68,16 +78,17 @@ const DEEDS = [
         ...['q', 'P'].map((name) => db('page.name', { name })),
         db('page.del'),
         ...[0, 1, 2, 3].flatMap((nth) => ['item.del', 'item.copy', 'item.eject', 'section.del', 'section.copy'].map((type) => ({ op: { type, page: 'p', nth } }))),
+        ...[[0, 1], [1, 0], [2, 0], [0, 3]].map(([nth, to]) => ({ op: { type: 'item.wrap', page: 'p', nth, to, side: 'top' } })),
 ]
 
-const TYPES = [...new Set([...DEEDS, BACK, AGAIN, PUT].map(({ op }) => op.type))]
+const TYPES = [...new Set([...DEEDS, BACK, AGAIN, PUT, FILL, EDIT].map(({ op }) => op.type))]
 
 const fed = ({ op: { type, ...input } }: any) => ({ form: type, input })
 
 // @NOTE WRITTEN は、上の 2 つの cells が同じ値を書いた cell を、相手が後から変える
 const WRITTEN = db('cells', { row: 1, cols: ['a'], rows: [['7']] })
 
-const FARS = [null, WRITTEN, PUT, ...DEEDS.filter(({ op }) => ['col.add', 'col.del', 'col.name', 'section.del', 'section.copy', 'item.copy', 'page.name', 'row.del'].includes(op.type))]
+const FARS = [null, WRITTEN, PUT, FILL, EDIT, ...DEEDS.filter(({ op }) => ['col.add', 'col.del', 'col.name', 'section.del', 'section.copy', 'item.copy', 'item.del', 'item.eject', 'page.name', 'row.del'].includes(op.type))]
 
 // @NOTE 自分が作った page を、相手が改名する
 const RENAMED = db('page.name', { page: 'q', name: 'r' })
@@ -109,15 +120,17 @@ const createDesk = async (bond: string, at: Record<string, string>) => {
                 }
                 return { tree, tables }
         }
-        const act = async ({ nth, ...op }: any, id: string) => {
+        const act = async ({ nth, to, ...op }: any, id: string) => {
                 turn++
                 const all = keysOf(map.toJSON(), 'p').filter((it) => it.includes(':') === op.type.startsWith('item'))
                 // @NOTE service の [列を追加] と同じ 2 手。列を足すと記入欄が 1 つ置かれ、頼んだ場所へ置き直す時にその 1 つが消える
                 if (op.type === 'item.put') return book.grid({ type: 'item.add', page: op.page, item: { kind: 'text', text: 'note' }, container: keysOf(map.toJSON(), 'p').findLast((it) => !it.includes(':')) }, null, turn, id)
+                if (op.type === 'item.fill') return book.grid({ type: 'item.add', page: op.page, item: { kind: 'text', text: 'note' }, container: all.findLast((it) => it.split(':').length === 2 && map.get(`pages/p/sections/${it.replace(':', '/grid/')}`)?.kind === 'group') }, null, turn, id)
+                if (op.type === 'item.edit') return book.grid({ type: 'item.patch', page: op.page, id: all.findLast((it) => map.get(`pages/p/sections/${it.replace(':', '/grid/').replace(':', '/items/')}`)?.kind === 'text') ?? '', patch: { text: op.text ?? 'edited' } }, null, turn, id)
                 if (op.type === 'field.add') await book.db({ type: 'col.add', page: op.page, col: [op.col], id }, null, turn)
                 if (op.type === 'field.add') return book.grid({ type: 'item.add', page: op.page, item: field(op.col), only: true, container: all[0] }, null, turn, id)
                 if (!/^(item|section)\./.test(op.type)) return book.db({ ...op, id }, null, turn)
-                const told = await book.grid({ ...op, id: all[nth] ?? '' }, null, turn, id)
+                const told = await book.grid({ ...op, id: all[nth] ?? '', ...(to === undefined ? {} : { target: all[to] ?? '' }) }, null, turn, id)
                 if (told?.cols?.length) await book.db({ type: 'col.del', page: 'p', col: told.cols, id }, null, turn)
         }
         await base.run({ type: 'open' })
@@ -151,6 +164,12 @@ const movedOf = (want: Seen, seen: Seen) => {
         const [from, to] = [want, seen].map(({ tables }) => Object.fromEntries(Object.entries(tables).flatMap(([page, [cols, ...rows]]) => rows.flatMap(([id, ...row]) => row.map((text, at) => [`${page}/${id}/${cols[at]}`, `${text}`])))))
         return Object.keys({ ...from, ...to }).filter((key) => from[key] !== to[key])
 }
+
+const textsOf = ({ tree }: Seen) => Object.keys(tree).filter((path) => tree[path].kind === 'text').map((path) => [path.split('/').slice(3).join('/'), tree[path].text])
+
+const saidOf = ({ tree }: Seen, word: string) => plain(Object.keys(tree).filter((path) => String(tree[path].text ?? '').includes(word)).map((path) => path.split('/').at(-1)))
+
+const loneOf = ({ tree }: Seen) => Object.keys(tree).filter((path) => tree[path].kind === 'group' && Object.keys(tree).filter((key) => key.startsWith(`${path}/items/`)).length < 2)
 
 const bareOf = (seen: Seen, page: string) => {
         const placed = Object.entries(seen.tree).flatMap(([path, { kind, col }]) => (path.startsWith(`pages/${page}/`) && kind === 'field' ? [col] : []))
@@ -197,18 +216,32 @@ export const sim = ({ title }: { title: string }) => {
                         const fieldsOf = ({ tree }: Seen) => Object.keys(tree).filter((path) => tree[path].kind === 'field')
                         const home = (path: string) => (deed.op.type === 'page.name' ? path.replace(`pages/${deed.op.name}/`, 'pages/p/') : path)
                         const [old, made, kept, left] = [fieldsOf(was).map(named), fieldsOf(now).map(named).map(home), fieldsOf(mid).map(home), fieldsOf(back)]
-                        const lost = kept.filter((path) => (old.includes(path) || !made.includes(path)) && !left.includes(path))
+                        // @NOTE 縦並びが解けると中の項目は 1 つ上へ出るので、同じ section に同じ id で同じ種類の項目が有れば残っていると数える
+                        const isLeft = (path: string, kind: string) => Object.keys(back.tree).some((key) => back.tree[key].kind === kind && key.split('/')[3] === path.split('/')[3] && key.split('/').at(-1) === path.split('/').at(-1))
+                        const lost = kept.filter((path) => (old.includes(path) || !made.includes(path)) && !left.includes(path) && !isLeft(path, 'field'))
                         held(back, 'far')
                         const isTwin = far.op.type === 'page.name' && (deed.op.type.startsWith('page.') || deed.op.page === 'q')
-                        // @NOTE 相手が、自分の足したばかりの列の記入欄を複製していたら、列を取り消すとその複製も消える。列の無い記入欄は置けないので数えない
-                        const isBorrowed = /copy$/.test(far.op.type) && fieldsOf(mid).some((path) => !fieldsOf(now).includes(path) && !colsOf(was, 'p').includes(mid.tree[path].col))
-                        const put = Object.keys(mid.tree).filter((path) => mid.tree[path].kind === 'text' && !Object.keys(now.tree).map(named).includes(path) && !back.tree[home(path)])
+                        // @NOTE 相手が、自分の足したばかりの列の記入欄を複製するか別の場所へ出していたら、列を取り消すとその記入欄も消える。列の無い記入欄は置けないので数えない
+                        const isBorrowed = /copy$|eject$/.test(far.op.type) && fieldsOf(mid).some((path) => !fieldsOf(now).includes(path) && !colsOf(was, 'p').includes(mid.tree[path].col))
+                        const put = Object.keys(mid.tree).filter((path) => mid.tree[path].kind === 'text' && !Object.keys(now.tree).map(named).includes(path) && !isLeft(home(path), 'text'))
                         // @NOTE 相手が作った section の中身は、自分の取り消しで増えも減りもしない
                         const insideOf = ({ tree }: Seen, path: string) => plain(Object.keys(tree).filter((key) => key.startsWith(`${path}/`)).map((key) => key.slice(path.length)))
                         const mixed = Object.keys(mid.tree).filter((path) => /sections\/[^/]+$/.test(path) && !Object.keys(now.tree).map(named).includes(path) && insideOf(mid, path) !== insideOf(back, home(path)))
                         if (!isTwin && !isBorrowed) check('far', lost.length === 0 && put.length === 0 && mixed.length === 0, () => ['', lost, put, mixed, mid, back])
+                        check('stack', loneOf(back).length === 0, () => ['undo', loneOf(back)])
+                        if (far === EDIT) check('kept', saidOf(back, 'edited') === saidOf(mid, 'edited'), () => ['undo', textsOf(mid), textsOf(back)])
                         const { error: stuck } = await me.feed(fed(AGAIN))
                         const again: Seen = await me.dump()
+                        check('stack', loneOf(again).length === 0, () => ['redo', loneOf(again)])
+                        if (far === EDIT) check('kept', saidOf(again, 'edited') === saidOf(mid, 'edited'), () => ['redo', textsOf(mid), textsOf(again)])
+                        // @NOTE 取り消した後で相手が書き換えても、やり直しは相手の文字を古い文字へ戻さない
+                        if ((far === FILL || far === EDIT) && !stuck && !(await me.feed(fed(BACK))).error && !(await you.feed(fed(LATE))).error) {
+                                const late: Seen = await me.dump()
+                                const isDone = !(await me.feed(fed(AGAIN))).error
+                                const last: Seen = await me.dump()
+                                check('kept', saidOf(last, 'later') === saidOf(late, 'later'), () => ['late', isDone, textsOf(late), textsOf(last)])
+                                check('stack', loneOf(last).length === 0, () => ['late', loneOf(last)])
+                        }
                         // @NOTE ばらした記入欄の列を相手が消すと、取り消しで見出しの文字も片付き、やり直しても戻らない。列が無い見出しなので数えない
                         const isCut = deed.op.type === 'item.eject' && colsOf(mid, 'p').length < colsOf(now, 'p').length
                         if (!isCut && !isBorrowed) check('again', plain(again) === plain(stuck ? back : mid), () => [stuck, gapOf(stuck ? back : mid, again)])

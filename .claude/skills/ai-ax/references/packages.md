@@ -93,11 +93,11 @@
 │  │  │  │  └─ wrap  p/e  ts 16  ▇
 │  │  │  └─ step  p/e  rs 400  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  └─ share  p/o  rs 25  ▇
-│  ├─ db  d/o  ts 219  ▇▇▇▇▇▇▇▇▇
+│  ├─ db  d/o  ts 217  ▇▇▇▇▇▇▇▇▇
 │  │  ├─ compiler  d/c  ts 24  ▇
 │  │  │  └─ pass  d/c  rs 73  ▇▇▇
-│  │  │     ├─ parse  d/c  rs 331  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-│  │  │     │  ├─ look  d/c  rs 526  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │     ├─ parse  d/c  rs 330  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │     │  ├─ look  d/c  rs 509  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │     │  ├─ turn  d/c  rs 396  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │     │  │  └─ edit  d/c  rs 881  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │     │  │     ├─ image  d/c  rs 524  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
@@ -105,22 +105,22 @@
 │  │  │     │  └─ share  p/c  rs 300  ▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │     └─ plan  d/c  rs 323  ▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │        └─ emit  p/c  rs 369  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-│  │  ├─ executor  d/e  ts 86  ▇▇▇▇  ← yjs
+│  │  ├─ executor  d/e  ts 83  ▇▇▇▇  ← yjs
 │  │  │  ├─ sqlite  d/e  ts 250  ▇▇▇▇▇▇▇▇▇▇  ← wa-sqlite
 │  │  │  ├─ tree  d/e  ts 34  ▇▇  ← yjs
-│  │  │  └─ step  p/e  rs 508  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │  └─ step  p/e  rs 507  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │     ├─ page  p/e  rs 692  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │     └─ tree  p/e  rs 83  ▇▇▇▇
 │  │  │        ├─ undo  p/e  rs 655  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │        └─ view  p/e  rs 276  ▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  └─ share  p/o  rs 38  ▇▇
-│  ├─ r2  d/o  ts 134  ▇▇▇▇▇▇
+│  ├─ r2  d/o  ts 242  ▇▇▇▇▇▇▇▇▇▇
 │  │  ├─ compiler  d/c  ts 26  ▇▇
 │  │  │  └─ pass  d/c  rs 56  ▇▇▇
 │  │  │     ├─ parse  d/c  rs 280  ▇▇▇▇▇▇▇▇▇▇▇▇
-│  │  │     └─ plan  d/c  rs 461  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-│  │  ├─ executor  d/e  ts 151  ▇▇▇▇▇▇▇  ← yjs
-│  │  │  ├─ step  p/e  rs 190  ▇▇▇▇▇▇▇▇
+│  │  │     └─ plan  d/c  rs 466  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  ├─ executor  d/e  ts 154  ▇▇▇▇▇▇▇  ← yjs
+│  │  │  ├─ step  p/e  rs 191  ▇▇▇▇▇▇▇▇
 │  │  │  │  ├─ text  p/e  rs 104  ▇▇▇▇▇
 │  │  │  │  └─ tree  p/e  rs 394  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │  └─ text  p/e  ts 15  ▇
@@ -129,14 +129,16 @@
 │     ├─ compiler  d/c  ts 24  ▇
 │     │  └─ pass  d/c  rs 66  ▇▇▇
 │     │     ├─ parse  d/c  rs 159  ▇▇▇▇▇▇▇
-│     │     └─ plan  d/c  rs 746  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-│     │        ├─ item  d/c  rs 445  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-│     │        ├─ page  d/c  rs 218  ▇▇▇▇▇▇▇▇▇
+│     │     └─ plan  d/c  rs 780  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│     │        ├─ edit  d/c  rs 12  ▇
+│     │        │  ├─ item  d/c  rs 467  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│     │        │  └─ page  d/c  rs 218  ▇▇▇▇▇▇▇▇▇
+│     │        ├─ turn  d/c  rs 184  ▇▇▇▇▇▇▇▇
 │     │        └─ share  p/c  rs 300  ▇▇▇▇▇▇▇▇▇▇▇▇
 │     └─ executor  d/e  ts 39  ▇▇  ← yjs
-├─ test  d/o  ts 370  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← yjs
-│  ├─ sim  d/o  ts 637  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-│  │  └─ play  d/o  ts 670  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+├─ test  d/o  ts 371  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← yjs
+│  ├─ sim  d/o  ts 674  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  └─ play  d/o  ts 687  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │     ├─ model  d/o  ts 402  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │     └─ shelf  d/o  ts 169  ▇▇▇▇▇▇▇
 │  └─ node  p/o  ts 409  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
@@ -149,13 +151,13 @@
 │  │     └─ share  p/o  rs 215  ▇▇▇▇▇▇▇▇▇
 │  ├─ docs  p/o  ts 241  ▇▇▇▇▇▇▇▇▇▇
 │  └─ lite  p/o  rs 205  ▇▇▇▇▇▇▇▇▇
-│     ├─ test  d/o  rs 760  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│     ├─ test  d/o  rs 744  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │     │  ├─ scene  d/o  rs 600  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │     │  │  └─ shot  d/o  rs 859  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │     │  └─ store  p/o  rs 141  ▇▇▇▇▇▇
 │     └─ native  p/o  rs 65  ▇▇▇
 │        └─ sqlite  p/o  rs 291  ▇▇▇▇▇▇▇▇▇▇▇▇
-└─ share  p/o  ts 99  ▇▇▇▇  ← yjs
+└─ share  p/o  ts 101  ▇▇▇▇▇  ← yjs
    ├─ engine  p/o  ts 86  ▇▇▇▇
    │  ├─ code  p/o  ts 40  ▇▇
    │  │  └─ record  p/o  ts 186  ▇▇▇▇▇▇▇▇
@@ -175,22 +177,22 @@
 
 | kind | role | ts の package | ts の行 | ts の分岐 (if と ?:) | rs の package | rs の行 | rs の分岐 (if と match) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| declarative | compiler | 6 | 256 | 16 | 25 | 10368 | 789 |
+| declarative | compiler | 6 | 256 | 16 | 27 | 10607 | 794 |
 | declarative | executor | 32 | 2927 | 311 | 0 | 0 | 0 |
-| declarative | other | 19 | 3219 | 416 | 8 | 3268 | 196 |
+| declarative | other | 19 | 3380 | 436 | 8 | 3252 | 196 |
 | procedural | compiler | 0 | 0 | 0 | 7 | 1941 | 119 |
 | procedural | executor | 9 | 1730 | 269 | 11 | 3525 | 202 |
-| procedural | other | 18 | 2440 | 265 | 19 | 2689 | 137 |
+| procedural | other | 18 | 2442 | 265 | 19 | 2689 | 137 |
 
 | area | ts の package | rs の package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
 | --- | --- | --- | --- | --- | --- | --- |
 | client | 41 | 11 | 6014 | 3377 | 4790 | 3480 |
 | core | 5 | 3 | 925 | 211 | 488 | 481 |
 | hono | 5 | 3 | 511 | 61 | 267 | 247 |
-| server | 19 | 32 | 7072 | 4664 | 7020 | 3974 |
-| test | 6 | 0 | 2248 | 409 | 0 | 0 |
-| chore | 2 | 13 | 3268 | 1541 | 0 | 0 |
-| share | 6 | 8 | 0 | 2062 | 0 | 0 |
+| server | 19 | 34 | 7417 | 4664 | 7259 | 3974 |
+| test | 6 | 0 | 2303 | 409 | 0 | 0 |
+| chore | 2 | 13 | 3252 | 1541 | 0 | 0 |
+| share | 6 | 8 | 0 | 2064 | 0 | 0 |
 
 ## 幅と深さの上位
 
@@ -224,6 +226,6 @@
 | ai-ax-server-db-compiler-pass-parse-share | 6 |
 | ai-ax-server-r2-share | 6 |
 | @ai-ax/client-r2-share | 5 |
+| ai-ax-server-ui-compiler-pass-plan-share | 5 |
 | @ai-ax/client-ai-share | 4 |
 | ai-ax-chore-gate-rule-share | 4 |
-| ai-ax-client-db-share-compiler-share | 3 |
