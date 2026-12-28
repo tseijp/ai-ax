@@ -108,43 +108,7 @@ A machine is the only place where something happens outside the tree. Server mac
 
 ### The loop
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Browser
-    participant Worker as Worker (hono(ai))
-    participant DO as Durable Object (Server / yjs)
-    participant Claude as Claude API
-
-    Browser->>Worker: websocket /parties/v1/main (session cookie)
-    Worker->>Worker: session → user, own({ sub, path }) → room
-    alt no session or no stored user
-        Worker-->>Browser: 401 (a page request is redirected to sign in)
-    else signed in
-        Worker->>DO: forward, alias rewritten to the owned room
-        DO->>DO: on start, run the open statement
-        DO-->>Browser: yjs sync (tree = screen)
-    end
-
-    Browser->>DO: statement over the doc
-    DO->>DO: run the server instructions on their machines
-    DO-->>Browser: result and tree over the doc
-
-    Browser->>Worker: POST a hook path { prompt } (session cookie)
-    Worker->>Worker: hook mints a grant { sub, path }
-    Worker->>Claude: messages + MCP server { url, authorization_token: grant }
-    loop every tool call
-        Claude->>Worker: POST /api/mcp (Bearer grant)
-        Worker->>Worker: verify the signature, the user, own() → room
-        Worker->>DO: { name, input }
-        DO->>DO: run the same statement the UI calls
-        DO-->>Browser: yjs sync (the agent's move appears on screen)
-        DO-->>Claude: tool result
-    end
-    Claude-->>Worker: streamed reply
-    Worker-->>Browser: stream
-    DO->>DO: after a quiet period, run the save statement
-```
+![The loop: the browser, the worker, the Durable Object and the Claude API exchange 21 messages, from the websocket connection to the save statement](https://unpkg.com/ai-ax/mermaid.svg)
 
 ### Who may enter
 

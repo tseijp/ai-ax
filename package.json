@@ -12,6 +12,8 @@
                 "dev:demo": "cd projects/demo && pnpm exec vite",
                 "dev:docs": "cd projects/docs && pnpm run start",
                 "build": "cd packages/declarative/core && pnpm exec tsdown",
+                "white": "perl -pi -e 's/style=\"max-width/style=\"background:white;max-width/' packages/declarative/core/mermaid.svg",
+                "pre": "pnpm run wasm && pnpm run pkg && pnpm run white && pnpm run build",
                 "pub": "cd packages/declarative/core && npm publish",
                 "ls": "cd packages/declarative/core && npm publish --dry-run",
                 "chore": "tsx packages/procedural/chore/src/cli.ts",
