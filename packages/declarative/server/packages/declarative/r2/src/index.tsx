@@ -34,6 +34,8 @@ export { r2Files } from './files.ts'
 
 export { serve } from './serve.ts'
 
+export { r2Site } from './site.ts'
+
 export type { Op } from '@ai-ax/server-r2-compiler'
 
 export type { Body, Entry, Files, Input, Meta, Obj } from '@ai-ax/server-r2-executor'

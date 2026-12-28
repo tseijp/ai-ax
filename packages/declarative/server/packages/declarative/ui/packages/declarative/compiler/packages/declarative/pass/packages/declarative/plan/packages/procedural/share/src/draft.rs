@@ -73,7 +73,7 @@ impl<'a> Draft<'a> {
         pub fn kids(&self, page: &str, sid: &str, id: &str) -> List {
                 self._under(&kid_path(page, sid, id, ""))
         }
-        // @NOTE id の番号は page ごとに増えるだけで、消した項目の番号を使い回さない。取り消しの控えが古い id を指していても、後から置いた別の項目に当たらない
+        // @NOTE id の番号は page ごとに増えるだけで、削除した item の番号を再利用しない。undo log が古い id を参照していても、後から置いた別の item に一致しない
         pub fn next_id(&mut self, page: &str, kind: &str) -> String {
                 let own = page_path(page);
                 let number = |it: &String| it.rsplit('/').next().and_then(|id| id.strip_prefix(kind)?.parse().ok());

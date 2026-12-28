@@ -2,10 +2,10 @@ import * as Y from 'yjs'
 import { worldOf } from './sim.ts'
 
 export const RULES: Record<string, string> = {
-        calm: 'つながらない server を呼ぶ間隔は空いていき、見ている画面は 1 時間に 61 回まで、見ていない画面は 1 時間に 2 回まで',
-        quick: 'つながっていた画面は、1 度切れても 1 秒以内に戻る',
-        back: 'server が直ると、画面か network が戻った時は 1 秒以内に、何もしなくても見ている画面は 61 秒以内に、見ていない画面は 1 時間以内につながる',
-        shut: '開けないと断られた file は、その後 1 度も呼ばない',
+        calm: '接続できない server への reconnect の間隔は backoff し、visible な画面は 1 時間に 61 回まで、hidden な画面は 1 時間に 2 回まで',
+        quick: '接続していた画面は、1 度切断しても 1 秒以内に reconnect する',
+        back: 'server が復旧すると、画面が visible に戻るか network が online に戻った時は 1 秒以内に、何も起きなくても visible な画面は 61 秒以内に、hidden な画面は 1 時間以内に reconnect する',
+        shut: 'open を拒否された file へは、その後 1 度も reconnect しない',
 }
 
 const [SECOND, HOUR, PARTS] = [1000, 3600000, 100]
@@ -16,7 +16,7 @@ const CASES = ['well', 'down', 'broken', 'crash', 'denied'].flatMap((first) => [
 
 const plain = JSON.stringify
 
-// @NOTE node は本物の client() を開いた 1 つの tab。browser の装置と network の先の server は framework の代用品で、form がその様子を変える
+// @NOTE node は実装の client() を開いた 1 つの tab。browser の API と network の先の server は framework の mock で、form がその状態を変更する
 const createTab = (tab: any) => {
         let ai: any = null
         return {

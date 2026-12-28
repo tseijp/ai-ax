@@ -46,7 +46,7 @@ pub(crate) fn keys_under<T>(tree: &BTreeMap<String, T>, head: &str) -> Vec<Strin
         out
 }
 
-// @NOTE 並び番号が同じなら、作った順 (id の番号の順) に並べる
+// @NOTE 並び順の番号が同じなら、作成順 (id の番号の順) に並べる
 pub(crate) fn ordered(mut list: Vec<Rc<Json>>) -> Vec<Rc<Json>> {
         let pos = |it: &Json| it.part("pos").num().unwrap_or(f64::INFINITY);
         let by_id = |a: &Json, b: &Json| (a.str("id").len(), a.str("id")).cmp(&(b.str("id").len(), b.str("id")));

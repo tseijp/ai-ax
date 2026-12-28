@@ -1,6 +1,5 @@
 use crate::refs::{cols_of, fields, keys_of, states};
-use ai_ax_server_ui_compiler_pass_plan_item::laid;
-use ai_ax_server_ui_compiler_pass_plan_page::paged;
+use ai_ax_server_ui_compiler_pass_plan_edit::edit;
 use ai_ax_server_ui_compiler_pass_plan_share::{Draft, Json, key_path, page_path};
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -57,7 +56,7 @@ fn _renamed<'a>(was: &Json, moves: &'a Json) -> Vec<[&'a Json; 2]> {
         out
 }
 
-// @NOTE 取り消しで戻る列は、控えに記入欄がある時だけ置く。控えに無い列は、消す前から layout に無かった
+// @NOTE undo で戻る列は、undo log に field がある時だけ layout に追加する。undo log に無い列は、削除する前から layout に無かった
 fn _is_noted(moves: &Json, field: &str, col: &Json) -> bool {
         let is_on = |it: &Json| matches!(it, Json::Map(all) if all.iter().any(|it| it.1.part(field) == col));
         moves.list().iter().any(|it| it.str("0") == "tree" && is_on(it.part("2")))
@@ -73,7 +72,7 @@ pub(crate) fn fresh(draft: &mut Draft, op: &Json, was: &Json) {
                 let is_old = was.list().iter().any(|it| it.str("0") == name);
                 let is_made = draft.get(&page_path(name)).is_some();
                 if !is_made {
-                        _ = paged(draft, &Json::map([("type", "page.add".into()), ("page", page.clone())]));
+                        _ = edit(draft, &Json::map([("type", "page.add".into()), ("page", page.clone())]));
                 }
                 let is_kept = |it: &Json| is_back && !_is_noted(moves, field, it);
                 let is_held =
@@ -81,7 +80,7 @@ pub(crate) fn fresh(draft: &mut Draft, op: &Json, was: &Json) {
                 for col in cols_of(schema, name).into_iter().filter(|it| !is_made || is_old && !is_held(it)) {
                         let item = refs.part("fresh").clone().with(String::from(field), col);
                         let op = [("type", "section.add".into()), ("page", page.clone()), ("items", [item].into())];
-                        _ = paged(draft, &Json::map(op));
+                        _ = edit(draft, &Json::map(op));
                 }
         }
 }
@@ -94,7 +93,7 @@ pub(crate) fn only(draft: &mut Draft, op: &Json) {
         let is_twin = |it: &String| draft.get(&key_path(page, it)).is_some_and(|at| at.part(field) == col);
         let twins: Vec<String> = keys_of(draft, page).into_iter().filter(is_twin).collect();
         for id in twins.into_iter().rev().filter(|_| col.is_true()) {
-                laid(draft, &Json::map([("type", "item.del".into()), ("page", Json::word(page)), ("id", id.into())]));
+                edit(draft, &Json::map([("type", "item.del".into()), ("page", Json::word(page)), ("id", id.into())]));
         }
 }
 

@@ -6,8 +6,8 @@ publish.workspace = true
 
 [dependencies]
 ai-ax-server-ui-compiler-pass-plan-share = { path = "packages/procedural/share" }
-ai-ax-server-ui-compiler-pass-plan-item = { path = "packages/declarative/item" }
-ai-ax-server-ui-compiler-pass-plan-page = { path = "packages/declarative/page" }
+ai-ax-server-ui-compiler-pass-plan-edit = { path = "packages/declarative/edit" }
+ai-ax-server-ui-compiler-pass-plan-turn = { path = "packages/declarative/turn" }
 
 [lints]
 workspace = true

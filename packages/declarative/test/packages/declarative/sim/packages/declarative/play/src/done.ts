@@ -98,7 +98,7 @@ export const strayed = (form: string, forms: Form[], facts: Facts, rand: ReturnT
         return open ? drawn(open, facts, rand) : null
 }
 
-// @NOTE 記入欄を 1 つも置かない page (player) では、どの列も layout に無い
+// @NOTE field を 1 つも置かない page (player) では、どの列も layout に無い
 export const seated = (now: Facts, was: Facts): Verdict => {
         const _bareOf = (facts: Facts, page: string) => facts.tables[page].cols.filter((col) => _usesOf(facts, page, col) === 0)
         const grown = Object.keys(now.tables).filter((page) => was.tables[page] && now.tables[page].cols.length > was.tables[page].cols.length)
@@ -106,9 +106,10 @@ export const seated = (now: Facts, was: Facts): Verdict => {
         return ['seat', lost.length === 0, lost.map((page) => [page, _bareOf(now, page)])]
 }
 
-export const denied = ({ page, id }: any, { tree }: Facts, error: string): Verdict => {
+export const denied = (form: string, { page, id }: any, { tree }: Facts, error: string): Verdict => {
         const isHeld = Object.keys(tree).some((key) => key.startsWith(`pages/${page}/`) && key.endsWith(`/${String(id).split(':').pop()}`))
-        return ['known', !isHeld || !error.includes(`not found: ${id}`), [id, error]]
+        const isShut = error === 'open a file first' && !/^(publish|unpublish|merge_inbox)$/.test(form)
+        return ['known', !isShut && (!isHeld || !error.includes(`not found: ${id}`)), [form, id, error]]
 }
 
 const _WIDE = /_page$|^publish$/

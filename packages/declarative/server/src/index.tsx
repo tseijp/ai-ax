@@ -21,7 +21,7 @@ export class Server extends YServer {
         ready: Promise<any> | null = null
         isKept = true
         queue: Promise<any> = Promise.resolve()
-        devices(): Record<string, (payload: any, node: any) => any> {
+        machines(): Record<string, (payload: any, node: any) => any> {
                 return {}
         }
         live(): any[] {
@@ -30,7 +30,7 @@ export class Server extends YServer {
         wire() {
                 if (this.node) return this.node
                 this.node = this.ai.node({ doc: this.document, side: 'server', id: `s:${this.name}`, isAlone: () => this.live().length === 0 })
-                Object.entries(this.devices()).forEach(([name, handler]) => this.node.attach(name, handler))
+                Object.entries(this.machines()).forEach(([name, handler]) => this.node.attach(name, handler))
                 return this.node
         }
         line(job: () => Promise<any>) {
@@ -69,12 +69,12 @@ export class Server extends YServer {
         flush() {
                 return this.ai.layer().statements.save ? this.call('save') : Promise.resolve()
         }
-        // @NOTE 開けないまま接続を残すと、届かなかった入力を client は送り直さない。切ると、つなぎ直した時に全て届く
+        // @NOTE 開けないまま接続を残すと、受信できなかった入力を client は再送しない。切断すると、reconnect した時に全て受信できる
         shut(error: Error) {
                 this.live().forEach((it) => it.close(_LOST, 'not open'))
                 throw error
         }
-        // @NOTE デッドプールさせない: onStart の中で setAlarm、setTimeout、setInterval を呼ばない (起こし続けて高額請求になる)
+        // @NOTE デッドループさせない: onStart の中で setAlarm、setTimeout、setInterval を呼ばない (Durable Object を起動し続けて高額請求になってしまうので)
         async onStart() {
                 await (this.ready ??= super.onStart())
                 this.wire()

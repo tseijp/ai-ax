@@ -1,5 +1,5 @@
-import { FRESH, TRACKS, boxesOf, createSim } from './page.ts'
-import type { Tree } from './page.ts'
+import { FRESH, TRACKS, boxesOf, createSim } from './utils/page.ts'
+import type { Tree } from './utils/page.ts'
 
 const deedsOf = (tree: Tree) => {
         const { all, heads, under } = boxesOf(tree)
@@ -9,6 +9,7 @@ const deedsOf = (tree: Tree) => {
         return [
                 ...items.flatMap(({ key: id }) => [
                         ...['item.del', 'item.copy'].map((type) => ({ type, id })),
+                        ...[1, 4, TRACKS].flatMap((span) => [{ span }, { span, start: 5 }]).map((patch) => ({ type: 'item.patch', id, patch })),
                         ...['', ...secs].map((before) => ({ type: 'item.eject', id, before })),
                         ...boxes.flatMap((container) => ['', ...under(container).map(({ key }) => key)].map((before) => ({ type: 'item.move', id, container, before }))),
                         ...secs.flatMap(under).filter(({ item }) => item.kind !== 'group').flatMap(({ key: target }) => ['top', 'bottom'].map((side) => ({ type: 'item.wrap', id, target, side }))),

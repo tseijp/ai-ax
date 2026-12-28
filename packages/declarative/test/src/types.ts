@@ -10,7 +10,7 @@ export interface Given {
         ai: any
         Server: any
         room?: string
-        devices?: Record<string, (op: any, kit: Kit) => any>
+        machines?: Record<string, (op: any, kit: Kit) => any>
         guest?: (bucket: any) => { read(): Promise<any>; send(body: any): Promise<boolean> }
         remote?: (kit: Kit) => { fetch: (request: Request) => any; destroy?: () => any }
         world?: { known?: Record<string, string>; skip?: string[] }

@@ -109,6 +109,12 @@ pub(crate) fn patch(draft: &mut Draft, op: &Json) -> Made {
         let kept = text.map(|it| carried(from.part("marks").list(), from.str("text"), it));
         let given = kept.into_iter().fold(given.clone(), |given, it| given.with("marks", it));
         let made = _fitted(merged(found, &was.map_or_else(|| given.clone(), |it| blended(it, &given, found))), &given)?;
-        draft.put(key_path(page, key), made.clone());
-        Ok(made.with("key", Json::word(key)).with("section", Json::word(parts(key)[0])))
+        draft.put(key_path(page, key), made);
+        let [sid, id, kid] = parts(key);
+        // @NOTE 幅か位置を変更したら、他の操作と同じく 12 列の 1 段に収め直す。指定された item の幅は維持する
+        if kid.is_empty() && ["span", "start"].iter().any(|it| given.get(it).is_some()) {
+                squeezed(draft, page, sid, id);
+        }
+        let told = draft.get(&key_path(page, key)).map_or(Json::Null, |it| Json::clone(it));
+        Ok(told.with("key", Json::word(key)).with("section", Json::word(sid)))
 }

@@ -1,4 +1,4 @@
-use ai_ax_server_ui_compiler_pass_plan_item::laid;
+use ai_ax_server_ui_compiler_pass_plan_edit::edit;
 use ai_ax_server_ui_compiler_pass_plan_share::{Draft, Json, bare, key_path, page_path};
 use alloc::format;
 use alloc::string::String;
@@ -67,7 +67,7 @@ fn _mended(draft: &mut Draft, page: &str, key: &str, refs: &Json, cols: &[Json])
                 if field == fields[0].text().unwrap_or("") {
                         let id = _beside(draft, refs, page, key, item.part(field)).unwrap_or(key.into());
                         let op = [("type", "item.del".into()), ("page", Json::word(page)), ("id", id.into())];
-                        laid(draft, &Json::map(op));
+                        edit(draft, &Json::map(op));
                         return;
                 }
                 made = if kept == Json::Null { bare(&made, &[field]) } else { made.with(String::from(field), kept) };

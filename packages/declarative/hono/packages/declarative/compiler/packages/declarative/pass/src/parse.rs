@@ -38,7 +38,7 @@ fn _is_static(path: &str) -> bool {
         name.rsplit_once('.').is_some_and(|(_, kind)| _STATIC.iter().any(|it| it.eq_ignore_ascii_case(kind)))
 }
 
-// @MEMO asset は build した file と library が browser に配る .wasm。login 無しで開ける page (open) がある service では、判定に掛けずに通す (掛けると公開 page が真っ白になる)
+// @MEMO asset は build した file と library が browser に配信する .wasm。login 無しで開ける page (open) がある service では、認証の判定をせずに通す (判定すると公開 page が真っ白になる)
 fn _kind(facts: &Json, hook: Option<&Json>) -> &'static str {
         let path = facts.str("path");
         let is_asked = facts.part("isUpgrade").is_true() || facts.str("method") == "GET";

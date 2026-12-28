@@ -1,6 +1,6 @@
 import { test } from 'ai-ax/test'
 
-// @NOTE ai-ax 自身の世界の入口。framework からの依頼 (boot、call、kill) を、kinds が作った node へ回す。feed は form と同じ名前の関数を呼び、無ければ apply を呼ぶ
+// @NOTE ai-ax 自身の状態空間の entry point。framework からの request (boot、call、kill) を、kinds が作った node へ dispatch する。feed は form と同じ名前の関数を呼び、無ければ apply を呼ぶ
 export const worldOf = (rules: Record<string, string>) => {
         const world = test({ rules })
         return {

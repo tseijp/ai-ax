@@ -1,4 +1,4 @@
-import { HIDDEN, PUBLIC } from '@ai-ax/share'
+import { HIDDEN, PUBLIC, TRASH } from '@ai-ax/share'
 import type { Files, Meta, Obj } from '@ai-ax/server-r2-executor'
 
 const _MOST = 1000
@@ -20,13 +20,15 @@ export const r2Files = (bucket: any, root: string): Files => {
                 const _found = await bucket.get(_key(from))
                 return _found && _obj(await bucket.put(_key(to), _found.body, { httpMetadata: _found.httpMetadata, customMetadata: _found.customMetadata }))
         }
+        // @MEMO ゴミ箱の中の file は site を持っていても公開できない
+        const _holds = async (site: string) => (await _page('')).some((found) => found.site === site && !_isUnder(found.path, TRASH))
         const _wipe = async (keys: string[]) => {
                 for (let at = 0; at < keys.length; at += _MOST) await bucket.delete(keys.slice(at, at + _MOST))
         }
         return {
                 list: _page,
                 head: async (path) => bucket.head(_key(path)).then((found: any) => (found ? _obj(found) : null)),
-                holds: async (site) => (await _page('')).some((found) => found.site === site),
+                holds: _holds,
                 async get(path, headers) {
                         const _whole = () => bucket.get(_key(path))
                         const _got = await (headers ? bucket.get(_key(path), { range: headers, onlyIf: headers }).catch(_whole) : _whole())
@@ -44,7 +46,19 @@ export const r2Files = (bucket: any, root: string): Files => {
                         await _wipe(_got.map((object) => _key(object.path)))
                         return _got.length
                 },
-                // @MEMO 木の site は client が書けるので信じない。R2 の metadata にある site の中身と公開側だけを消す。移動が途中で失敗すると同じ site の file が 2 つ残るので、ほかの file が指している site の中身は消さない
+                // @MEMO published object を write した後に呼ぶ。write の間に file がゴミ箱へ移っていたら、published object を削除して reject する
+                async seal(site) {
+                        const _isHeld = await _holds(site)
+                        if (!_isHeld) await _wipe((await _held(`${PUBLIC}/${site}/`)).map(({ key }) => key))
+                        return _isHeld || Promise.reject(new Error('the file is deleted'))
+                },
+                // @MEMO ゴミ箱へ移す file の公開側だけを削除する。内容は残るので、戻した後に再度公開できる。site は R2 の metadata から read する
+                async shut(path) {
+                        const _open = await Promise.all((await _under(path)).flatMap(({ site }) => (site ? _held(`${PUBLIC}/${site}/`) : [])))
+                        await _wipe(_open.flat().map(({ key }) => key))
+                        return _open.flat().length
+                },
+                // @MEMO tree の site は client が write できるので信頼しない。R2 の metadata にある site の内容と公開側だけを削除する。移動が途中で失敗すると同じ site の file が 2 つ残るので、他の file が参照している site の内容は削除しない
                 async erase(path) {
                         const _all = await _page('')
                         const [_got, _rest] = [true, false].map((isGone) => _all.filter((found) => _isUnder(found.path, path) === isGone))

@@ -19,7 +19,7 @@ type Held = (String, Vec<u8>);
 const _PAST: &str = "the requested range is not satisfiable";
 
 pub struct Store {
-        pub slots: [[Option<Held>; 2]; 2],
+        pub slots: [Option<Held>; 2],
         pub fault: Fault,
         pub wait: usize,
         pub is_short: bool,
@@ -32,7 +32,7 @@ pub struct Store {
 
 pub fn store() -> Store {
         Store {
-                slots: [[None, None], [None, None]],
+                slots: [None, None],
                 fault: Fault::None,
                 wait: 0,
                 is_short: false,
@@ -50,19 +50,19 @@ fn _at(value: Option<&Json>) -> Option<usize> {
 
 impl Store {
         fn _get(&mut self, ask: &Json) -> Option<Json> {
-                let from = _at(ask.get("3")).unwrap_or(0);
+                let from = _at(ask.get("2")).unwrap_or(0);
                 self.gets += 1;
-                let (tag, body) = self.slots[_at(ask.get("1"))?][_at(ask.get("2"))?].as_ref()?;
+                let (tag, body) = self.slots[_at(ask.get("1"))?].as_ref()?;
                 let most = if self.is_short && from == 0 { headed(body) } else { body.len() };
-                let end = _at(ask.get("4")).map_or(body.len(), |it| (from + it).min(most));
+                let end = _at(ask.get("3")).map_or(body.len(), |it| (from + it).min(most));
                 Some(body
                         .get(from..end)
                         .filter(|it| !it.is_empty())
                         .map_or(_PAST.into(), |it| [Json::word(tag), Json::Bytes(it.to_vec())].into()))
         }
         fn _put(&mut self, ask: &Json) -> Result<Json, String> {
-                let [_, to, slot, tag, Json::Bytes(body)] = ask.list() else { return Err("bad put".into()) };
-                let slot = &mut self.slots[_at(Some(to)).unwrap_or(0)][_at(Some(slot)).unwrap_or(0)];
+                let [_, slot, tag, Json::Bytes(body)] = ask.list() else { return Err("bad put".into()) };
+                let slot = &mut self.slots[_at(Some(slot)).unwrap_or(0)];
                 let fault = core::mem::replace(&mut self.fault, Fault::None);
                 self.puts += 1;
                 if fault == Fault::Before {

@@ -62,7 +62,7 @@ fn _worn([mut was, mut now]: [&[Json]; 2]) -> Vec<&Json> {
         all
 }
 
-// @NOTE 書いても変わらなかった行と列は、照合からも書き戻しからも外す。相手が後で変えていても取り消しを断らず、相手の値も戻さない
+// @NOTE write しても値が変わらなかった行と列は、照合と書き戻しの対象から外す。他の client が後で変更していても undo を reject せず、他の client の値も戻さない
 fn _changed([from, to]: [Json; 2]) -> [Json; 2] {
         let (names, sides) = (from.part("0").list(), ["1", "2"].map(|at| [&from, &to].map(|it| it.part(at).list())));
         let [[was, now], marks] = sides;

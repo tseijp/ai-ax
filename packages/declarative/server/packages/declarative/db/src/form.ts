@@ -22,7 +22,7 @@ const _isSent = ({ page, cols }: Spec, sent: any) => {
         return isShaped && new Set(sent.names).size === sent.names.length && sent.names.every((name: any) => open.includes(name)) && sent.rows[0].length === sent.names.length && sent.rows[0].every(_isText)
 }
 
-// @NOTE 送信者の示す長さを信じず、上限を超えた所で受け取りをやめる
+// @NOTE 送信者が申告した length を信頼せず、上限を超えた時点で受信を中止する
 const _textOf = async (body: any): Promise<string> => {
         const decoder = new TextDecoder()
         let [text, size] = ['', 0]
@@ -36,7 +36,7 @@ const _textOf = async (body: any): Promise<string> => {
 
 const _treeOf = (doc: any, page: string) => Object.fromEntries([...doc.getMap(TREE).entries()].filter(([name]) => name === `pages/${page}` || name.startsWith(`pages/${page}/`)))
 
-// @MEMO 公開している page は、公開した列の名前から今の名前への表を form に持つ。改名と削除のときは layout の compiler が書き換える
+// @MEMO 公開中の page は、公開した列名から現在の列名への対応表を form に持つ。rename と削除の時は layout の compiler が書き換える
 const _nowOf = (doc: any) => {
         const page = [...doc.getMap(TREE).entries()].find(([name, item]) => name.startsWith('pages/') && item?.form)?.[1]
         return { page: page?.id ?? '', cols: page?.form ?? {} }
@@ -60,16 +60,18 @@ export const r2Form = (bucket: any, key: string) => {
                 },
                 async open({ page, cols, home, doc }: { page: string; cols: string[][]; home: string; doc: any }) {
                         const _tree = _treeOf(doc, page)
+                        if (_tree[`pages/${page}`]?.trashed) return Promise.reject(new Error('the page is in the trash'))
                         const _placed = Object.values(_tree).map((item) => item?.col)
                         const _open = cols.filter(([name]) => _placed.includes(name))
                         await bucket.put(key, JSON.stringify({ page, home, cols: _open, tree: _tree }), { httpMetadata: { contentType: 'application/json' } })
                         return Object.fromEntries(_open.map(([name]) => [name, name]))
                 },
                 close: () => bucket.delete(key).then(() => true),
-                // @NOTE 公開の直後に部屋が落ちると、公開の印だけが保存されずに消える。R2 にある form を正として印を合わせ、置く page が無い form は閉じる
+                // @NOTE 公開の直後に room が crash すると、公開 flag だけが保存されずに失われる。R2 にある form を正として flag を同期し、対応する page が無い form と、page がゴミ箱にある form は閉じる
                 async look(doc: any) {
                         const [_spec, _now] = [await _read(), _nowOf(doc)]
-                        const _isKept = !!_spec?.home && (_now.page !== '' || doc.getMap(TREE).has(`pages/${_spec.page}`))
+                        const _head = doc.getMap(TREE).get(`pages/${_now.page || _spec?.page}`)
+                        const _isKept = !!_spec?.home && !!_head && !_head.trashed
                         if (_spec?.home && !_isKept) await bucket.delete(key)
                         if (!_isKept) return { isOpen: false, page: _now.page, names: null }
                         return _now.page ? { isOpen: true, page: '', names: null } : { isOpen: true, page: _spec!.page, names: Object.fromEntries(_spec!.cols.map(([name]) => [name, name])) }

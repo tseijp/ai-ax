@@ -1,4 +1,4 @@
-import { HIDDEN, PUBLIC, TREE, TRUST } from '@ai-ax/share'
+import { HIDDEN, PUBLIC, TRASH, TREE, TRUST } from '@ai-ax/share'
 import { createHost, envOf } from '@ai-ax/test-node'
 import { FAR } from '@ai-ax/test-sim'
 import { checked, tables } from './db.ts'
@@ -18,7 +18,7 @@ export const createRoom = ({ ai, Server, room = 'u1', remote }: Given, kit: Kit,
         const _remotes = new Map<string, any>()
         const [_seen, _used] = [new Set<string>(), new Set<string>()]
         const _held: [far: any, data: any][] = []
-        let _devices: Record<string, any> = {}
+        let _machines: Record<string, any> = {}
         let _saves: Promise<any>[] = []
         let _id = ''
         let _isWaking = false
@@ -33,8 +33,8 @@ export const createRoom = ({ ai, Server, room = 'u1', remote }: Given, kit: Kit,
         const _remoteOf = (key: string) => _remotes.get(key) ?? _remotes.set(key, remote?.({ ...kit, name: key }) ?? _LOST).get(key)
         const _made = (ctx: any) => {
                 const _instance = new Server(ctx, envOf({ bucket: _bucket, remote: _remoteOf }))
-                const [_tools, _save, _start] = ['devices', 'onSave', 'onStart'].map((name) => _instance[name].bind(_instance))
-                _instance.devices = () => (_devices = _tools())
+                const [_tools, _save, _start] = ['machines', 'onSave', 'onStart'].map((name) => _instance[name].bind(_instance))
+                _instance.machines = () => (_machines = _tools())
                 _instance.onSave = () => _saves[_saves.push(_save()) - 1]
                 _instance.onStart = () => _start().finally(() => void (_blows = Math.max(_blows - 1, 0)))
                 return _instance
@@ -60,7 +60,8 @@ export const createRoom = ({ ai, Server, room = 'u1', remote }: Given, kit: Kit,
                 const _homes = _objects.flatMap(({ key }: any) => [_HOME.exec(key) ?? []]).filter(([, site]: string[]) => _seen.has(site) && !_sites.includes(site))
                 const _isOwn = (key: string) => key.startsWith(_head) || (key.startsWith(`${PUBLIC}/`) && _seen.has(key.split('/')[1]))
                 const _shown = ['form', 'home'].filter((name) => _site && _objects.some(({ key }: any) => key === `${PUBLIC}/${_site}/${name}`))
-                return { shown: _shown, strays: [...[..._used].filter((key) => !_isOwn(key)), ..._sites.filter((site: string) => site === FAR)], files: _own.map(({ key }: any) => key).filter((key: string) => key && !key.startsWith(HIDDEN)), own: _site ? (_held.find(({ site }: any) => site === _site)?.key ?? '') : null, loose: [...new Set(_homes.map(([home]: string[]) => home))] }
+                const _posted = _objects.map(({ key }: any) => key).filter((key: string) => _shown.includes('home') && key.startsWith(`${PUBLIC}/${_site}/`))
+                return { shown: _shown, posted: _posted, strays: [...[..._used].filter((key) => !_isOwn(key)), ..._sites.filter((site: string) => site === FAR)], files: _own.map(({ key }: any) => key).filter((key: string) => key && !key.startsWith(HIDDEN)), own: _site ? (_held.filter(({ site }: any) => site === _site).map(({ key }: any) => key).sort((a: string, b: string) => Number(a.startsWith(`${TRASH}/`)) - Number(b.startsWith(`${TRASH}/`)))[0] ?? '') : null, loose: [...new Set(_homes.map(([home]: string[]) => home))] }
         }
         return {
                 host: _host,
@@ -108,10 +109,10 @@ export const createRoom = ({ ai, Server, room = 'u1', remote }: Given, kit: Kit,
                         await _host.instance().line(() => null)
                         const _treeOf = () => Object.fromEntries(_host.instance().document.getMap(TREE).entries())
                         const _tree = _treeOf()
-                        const _found = _devices.db ? await tables(_devices.db) : {}
-                        if (_devices.grid) await _devices.grid({ type: 'mend' })
+                        const _found = _machines.db ? await tables(_machines.db) : {}
+                        if (_machines.grid) await _machines.grid({ type: 'mend' })
                         return { base: ai.layer().state, tree: _tree, mended: _treeOf(), tables: _found, busy: _busy, ...(await _files()) }
                 },
-                verify: async () => (_devices.db ? checked(_devices.db) : 'ok'),
+                verify: async () => (_machines.db ? checked(_machines.db) : 'ok'),
         }
 }

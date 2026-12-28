@@ -15,7 +15,7 @@ export const statements = (sides: Record<string, string>, listed: Record<string,
         const shown = { sides: Object.fromEntries(names.flatMap((name) => calls(name).map((row) => [row[6], letter(String(row[5][0]))]))) }
         return [
                 '## 経路と lock',
-                '経路は machine を呼ぶ順で、S は server、C は client、· は呼んだ側。hop は side をまたぐ回数。lock は server の区間で握る machine。',
+                '経路は machine を呼ぶ順で、S は server、C は client、· は caller。hop は side をまたぐ回数。lock は server の区間で保持する machine。',
                 table(['statement', '経路', 'hop', 'lock'], names.map((name) => [name, lanes(name) ? `${lanes(name)}]` : '-', cost(name), lock(name) || '-'])),
                 '## machine を使う statement',
                 table(['machine', 'side', 'statement'], Object.keys(sides).map((device) => [device, sides[device], names.filter((name) => devices(name).includes(device)).join(' ') || '-'])),

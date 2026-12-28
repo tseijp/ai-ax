@@ -6,17 +6,17 @@ import { createDB, memStore } from 'ai-ax/server/db'
 import { clockOf, reached } from 'ai-ax/share'
 import { NEXT, boundsOf, filled, followed, inked, inkOf, pinned, ranked, shifted, slid, textOf } from './model.ts'
 import type { Model, Shift, Table } from './model.ts'
-import { worldOf } from '../sim.ts'
+import { worldOf } from '../../sim.ts'
 
 export const RULES: Record<string, string> = {
-        cursor: '枠と範囲は、押した key と click のとおりの行と列に出る',
-        shown: '表に出ている行は、同じ条件で選び、数、文字、空の順に並べた行と一致する',
-        typed: '入力は、選んでいる cell と範囲だけを変える',
-        copy: 'copy した内容は、選んだ範囲の全ての行と列と一致する',
-        ink: '太字と塗りは、選んだ範囲の全ての cell に付き、入力し直しても残る',
-        undo: '元に戻すと編集の前と、やり直すと編集の後と一致する',
-        taken: '表の画面から出た操作は、行の数、絞り込み、選択がどの組でも断られない',
-        hidden: '絞り込みで見えていない行は、どの操作でも変わらない',
+        cursor: '選択の枠と範囲は、入力した key と click のとおりの行と列に表示される',
+        shown: '表に表示される行は、同じ条件で filter し、数値、文字列、空の順に sort した行と一致する',
+        typed: '入力は、選択中の cell と範囲だけを変更する',
+        copy: 'copy した内容は、選択した範囲の全ての行と列と一致する',
+        ink: '太字と塗りつぶしは、選択した範囲の全ての cell に適用され、再入力しても残る',
+        undo: 'undo すると編集の前と、redo すると編集の後と一致する',
+        taken: '表の画面から送信した操作は、行数、filter、選択のどの組合せでも reject されない',
+        hidden: 'filter で非表示の行は、どの操作でも変わらない',
 }
 
 const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite.wasm')))
@@ -29,7 +29,7 @@ export const plain = (value: any) => JSON.stringify(value)
 
 export const { world, start } = worldOf(RULES)
 
-// @NOTE node は表を開いた 1 つの tab と、その先の database。form は操作の名前で、入力の events を順に画面へ渡す (null は 1 拍待つ)。clip は framework の browser の clipboard
+// @NOTE node は表を開いた 1 つの tab と、その先の database。form は操作の名前で、入力の events を順に画面へ dispatch する (null は tick を 1 回待つ)。clip は framework の browser の clipboard
 export const createDesk = (below: (count: number) => number, node: any, check: (axis: string, isKept: boolean, seen: () => any) => boolean, clip: { text: string; looks: any[][] }) => {
         const [store, near] = [memStore(), new Y.Doc()]
         const model: Model = { ids: [], cols: [], cur: null, far: null, start: 0 }

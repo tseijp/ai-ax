@@ -24,11 +24,19 @@ const _bodyOf = (held: Held, bytes: Uint8Array) => {
 
 export const createStore = (now: () => number) => {
         const _held = new Map<string, Held>()
+        const _seen: ((isMet: boolean) => void)[] = []
+        const _frees: (() => void)[] = []
         let [_fault, _left, _calls, _puts] = ['', 1, 0, 0]
         const _met = (kind: string) => {
                 if (_fault !== kind || --_left > 0) return
                 _fault = ''
                 throw new Error(`store is down: ${kind}`)
+        }
+        const _stalled = () => {
+                if (_fault !== 'hold' || --_left > 0) return
+                _fault = ''
+                _seen.splice(0).forEach((seen) => seen(true))
+                return new Promise<void>((free) => void _frees.push(free))
         }
         const _put = async (key: string, value: any, options: any = {}) => {
                 const _bytes = await _bytesOf(value)
@@ -63,8 +71,8 @@ export const createStore = (now: () => number) => {
                         return { objects: _got.map(_headOf), truncated: false, delimitedPrefixes: [] }
                 },
         }
-        // @NOTE call は nth 回目の呼び出しを何もせずに断り、done は済ませてから断る (before、after、read は次の put と読み出しだけ)
-        const bucket = Object.fromEntries(Object.entries(_raw).map(([name, run]: [string, (...args: any[]) => Promise<any>]) => [name, (...args: any[]) => Promise.resolve(void _calls++).then(() => _met('call')).then(() => run(...args)).then((out) => (_met('done'), out))])) as typeof _raw
+        // @NOTE call は nth 回目の呼び出しを何も実行せずに失敗させ、done は実行してから失敗させる (before、after、read は次の put と read だけ)。hold は nth 回目の呼び出しを free まで待機させ、その間に別の操作を interleave させる (held は待機させた時に true、待機させる前に fail を設定し直した時に false を返す)
+        const bucket = Object.fromEntries(Object.entries(_raw).map(([name, run]: [string, (...args: any[]) => Promise<any>]) => [name, (...args: any[]) => Promise.resolve(void _calls++).then(() => _met('call')).then(_stalled).then(() => run(...args)).then((out) => (_met('done'), out))])) as typeof _raw
         return {
                 bucket,
                 texts(files: string[]) {
@@ -72,9 +80,15 @@ export const createStore = (now: () => number) => {
                         const _isOwn = (key: string) => !key.endsWith('/') && !key.startsWith('.') && files.includes(key.slice(key.indexOf('/') + 1))
                         return Object.fromEntries([..._held.values()].filter(({ key, bytes }) => _isOwn(key) && !bytes.includes(0)).map(_read))
                 },
+                peek: (keys: string[]) => keys.map((key) => new TextDecoder().decode(_held.get(key)!.bytes)),
                 puts: () => _puts,
                 keys: () => [..._held.keys()].sort(),
                 calls: () => _calls,
-                fail: (kind: string, nth = 1) => void ([_fault, _left, _calls] = [kind, nth, 0]),
+                fail(kind: string, nth = 1) {
+                        _seen.splice(0).forEach((seen) => seen(false))
+                        ;[_fault, _left, _calls] = [kind, nth, 0]
+                },
+                held: () => new Promise<boolean>((seen) => void _seen.push(seen)),
+                free: () => void _frees.shift()?.(),
         }
 }

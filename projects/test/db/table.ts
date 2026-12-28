@@ -1,6 +1,6 @@
-import { createDesk, plain, start } from './desk.ts'
-import { NEXT, areaOf, boundsOf, inked, inkOf, laid, looksOf, painted, pasted, put, sheetOf, stepped, textOf } from './model.ts'
-import type { Key, Shift, Table } from './model.ts'
+import { createDesk, plain, start } from './utils/desk.ts'
+import { NEXT, areaOf, boundsOf, inked, inkOf, laid, looksOf, painted, pasted, put, sheetOf, stepped, textOf } from './utils/model.ts'
+import type { Key, Shift, Table } from './utils/model.ts'
 
 const KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End']
 

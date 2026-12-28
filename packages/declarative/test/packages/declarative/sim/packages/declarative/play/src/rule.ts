@@ -8,36 +8,36 @@ const _LAID = /^pages\/[^/]+$/
 const _KEPT = /^(pages|site)\//
 
 export const RULES: Record<string, string> = {
-        done: '受け付けた入力の値は table か layout に有り、名前を変えた後と消した後の参照は付いていく',
-        half: '断られた入力は、table と layout を変えない',
-        known: '有る item を指した入力は、見つからないとは断られない',
-        state: '画面の状態は、どの項目も service が宣言した初期値と同じ形を保つ',
-        near: '開いている全ての client の tree が、server の tree と一致する',
+        done: 'accept した入力の値は table か layout に有り、rename した後と削除した後の参照は追従する',
+        half: 'reject された入力は、table と layout を変更しない',
+        known: '存在する item を指定した入力は、見つからないという理由で reject されない。公開に関わらない入力は、file を開いていないことを理由に reject されない',
+        state: '画面の state は、どの key も service が宣言した初期値と同じ型を保つ',
+        near: '接続中の全ての client の tree が、server の tree と一致する',
         pair: 'layout の page と table は一対一になる',
         home: 'ホームページは、file に 1 つまで',
-        copy: '行と列の写しは、table と一致する',
-        refs: '参照は全て、有る page、行、列、item を指す',
+        copy: 'tree が持つ行と列の copy は、table と一致する',
+        refs: '参照は全て、存在する page、行、列、item を指す',
         stack: '縦並びは、2 つ以上の item を持つ',
-        seat: '記入欄を置いた page に足した列は、layout にも記入欄ができる',
-        fence: '自分の file と自分の公開先の外は、読まず、書かず、消さない。隣の人の公開 id を知っていても、自分の file には付けられない',
-        link: '公開中の表示と、外から開ける公開物は一致する。消した file や page の公開は残らない',
-        undo: '自分の編集を取り消すと、編集の前と一致する',
-        redo: '取り消した編集をやり直すと、編集の後と一致する。取り消した後に編集し直したら、やり直しは何もしない',
-        vain: '何も変えなかった入力は、取り消しの 1 段を使わない',
-        shelf: 'file の一覧は store の中身と一致し、pin は有る file を指す',
-        both: '同じ文を 2 人が同時に打つと、両方の入力が残る (数値・日付・選択の列は後から書いた値になる)',
-        two: '自分の編集を取り消しても相手の編集は残り、相手が編集した後でも自分の取り消しはやり直せる。相手が page や列の名前を変えた後でも、2 人とも取り消すと 2 人の編集の前と一致する',
-        open: '開いている行は、他の行の追加と削除や page の改名を取り消した後も、同じ行のまま',
-        woken: 'server が眠っている間も開いていた画面の操作は、server を起こした物でも残る',
-        back: '切れていた画面が戻っても、その間に変わった table と layout と file は元に戻らない',
-        durable: '開き直した内容は、最後に保存した内容か、その後に画面に出た内容のどれかと一致する',
-        once: '変更の無い保存は、store に書かない',
-        still: '開いたまま何もしない間は、通信も store の読み書きも 0 回で、server に待ち時間の予約が残らない',
-        frame: 'page を指した入力は、その page の外の table と layout を変えない',
-        blind: '値か layout を変えた入力には、その入力専用の判定がある',
-        stamp: '更新日時は、値が変わった行だけで今になる',
-        guest: 'form から届いた回答は、公開した後に列や page を改名しても、取り込むと 1 行だけになり、今の列に入る。form に無い列への回答は断る',
-        intact: 'database の検査は、ok を返す',
+        seat: 'field を置いた page に追加した列は、layout にも field が作られる',
+        fence: '自分の file と自分の公開先の外は、read も write も delete もしない。他人の公開 id を知っていても、自分の file には設定できない',
+        link: '公開中の表示と、外部から開ける published object は一致する。削除した file や page と、ゴミ箱へ移した file や page の公開は残らない',
+        undo: '自分の編集を undo すると、編集の前と一致する',
+        redo: 'undo した編集を redo すると、編集の後と一致する。undo した後に新しく編集したら、redo は何もしない',
+        vain: '何も変更しなかった入力は、undo の履歴を 1 段も消費しない',
+        shelf: 'file の一覧は store の内容と一致し、pin は存在する file を指す',
+        both: '同じ文を 2 人が concurrent に編集すると、両方の入力が残る (数値・日付・選択の列は後から書いた値になる)',
+        two: '自分の編集を undo しても他の client の編集は残り、他の client が編集した後でも自分の undo は redo できる。他の client が page や列を rename した後でも、2 人とも undo すると 2 人の編集の前と一致する',
+        open: '開いている行は、他の行の追加と削除や page の rename を undo した後も、同じ行のまま',
+        woken: 'server の hibernation 中も開いていた画面の操作は、server を復帰させた操作も含めて残る',
+        back: '切断していた画面が reconnect しても、その間に変わった table と layout と file は元に戻らない',
+        durable: 'reopen した内容は、最後に保存した内容か、その後に画面に表示された内容のどれかと一致する',
+        once: '変更の無い保存は、store に write しない',
+        still: '接続したまま操作が無い間は、通信も store の read と write も 0 回で、server に timer の予約が残らない',
+        frame: 'page を指定した入力は、その page 以外の table と layout を変更しない',
+        blind: '値か layout を変更した入力には、その入力専用の判定がある',
+        stamp: '更新日時は、値が変わった行だけが現在時刻になる',
+        guest: 'form から受信した回答は、公開した後に列や page を rename しても、import すると 1 行だけになり、現在の列に入る。form に無い列への回答は reject する',
+        intact: 'database の整合性の検査 (integrity check) は、ok を返す',
 }
 
 const _sorted = (value: any): any => {
@@ -51,7 +51,7 @@ const _keys = (from: Record<string, any>, to: Record<string, any>) => [...new Se
 
 const _gap = (from: Record<string, any>, to: Record<string, any>): Json => _keys(from, to).slice(0, 3).map((key) => [key, plain(from[key])?.slice(0, 160) ?? null, plain(to[key])?.slice(0, 160) ?? null])
 
-// @NOTE 空の cell は載せない。列の有無は cols で比べるので、相手の行に写った自分の列の空の cell を違いに数えない
+// @NOTE 空の cell は含めない。列の有無は cols で比較するので、他の client の行に追加された自分の列の空の cell を差分に数えない
 export const coreOf = ({ tree, tables }: Facts): Record<string, any> => {
         const isDate = (page: string, col: string) => tables[page].looks.some(([, on, name, value]) => on === col && name === 'kind' && _DATES.includes(value))
         const looksOf = (page: string, row: Json) => tables[page].looks.filter(([on]) => on === row)
@@ -74,11 +74,13 @@ const _copied = ({ tree, tables }: Facts): Verdict[] => Object.keys(tables).filt
         return same('copy', want, { cols: named, rows: held.map((row) => [row._id, ...cols.map((col) => row[col] ?? null)]) })
 })
 
-const _linked = ({ tree, shown, own }: Facts): Verdict => {
+const _linked = ({ tree, shown, open, own }: Facts): Verdict => {
         if (own === '') return ['link', shown.length === 0, { shown }]
         const forms = Object.keys(tree).filter((key) => _LAID.test(key) && tree[key].form)
         const isShown = forms.length === (shown.includes('form') ? 1 : 0) && !!tree.published === shown.length > 0
-        return ['link', isShown, { shown, published: !!tree.published, forms }]
+        const isShut = shown.length === 0 || (!own?.startsWith('.trash/') && forms.every((key) => !tree[key].trashed))
+        const stray = open.filter((name) => !Object.keys(tree).some((key) => tree[key] === name && key.startsWith('links/') && tree[`pages/${key.slice(6)}`] && !tree[`pages/${key.slice(6)}`].trashed))
+        return ['link', isShown && isShut && stray.length === 0, { shown, published: !!tree.published, forms, own, stray }]
 }
 
 export const settled = (facts: Facts): Verdict[] => {

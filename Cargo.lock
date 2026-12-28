@@ -446,13 +446,22 @@ dependencies = [
 name = "ai-ax-server-ui-compiler-pass-plan"
 version = "0.1.0"
 dependencies = [
- "ai-ax-server-ui-compiler-pass-plan-item",
- "ai-ax-server-ui-compiler-pass-plan-page",
+ "ai-ax-server-ui-compiler-pass-plan-edit",
+ "ai-ax-server-ui-compiler-pass-plan-share",
+ "ai-ax-server-ui-compiler-pass-plan-turn",
+]
+
+[[package]]
+name = "ai-ax-server-ui-compiler-pass-plan-edit"
+version = "0.1.0"
+dependencies = [
+ "ai-ax-server-ui-compiler-pass-plan-edit-item",
+ "ai-ax-server-ui-compiler-pass-plan-edit-page",
  "ai-ax-server-ui-compiler-pass-plan-share",
 ]
 
 [[package]]
-name = "ai-ax-server-ui-compiler-pass-plan-item"
+name = "ai-ax-server-ui-compiler-pass-plan-edit-item"
 version = "0.1.0"
 dependencies = [
  "ai-ax-server-ui-compiler-pass-plan-share",
@@ -460,7 +469,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "ai-ax-server-ui-compiler-pass-plan-page"
+name = "ai-ax-server-ui-compiler-pass-plan-edit-page"
 version = "0.1.0"
 dependencies = [
  "ai-ax-server-ui-compiler-pass-plan-share",
@@ -471,6 +480,13 @@ name = "ai-ax-server-ui-compiler-pass-plan-share"
 version = "0.1.0"
 dependencies = [
  "ai-ax-share-engine-port",
+]
+
+[[package]]
+name = "ai-ax-server-ui-compiler-pass-plan-turn"
+version = "0.1.0"
+dependencies = [
+ "ai-ax-server-ui-compiler-pass-plan-share",
 ]
 
 [[package]]

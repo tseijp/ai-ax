@@ -1,13 +1,13 @@
 type Told = [status: number, isOpen: boolean, isSynced: boolean, lasts: number]
 
-// @NOTE network の先の server の様子。broken は partyserver の実際の動きで、開けない部屋の websocket も 1 度受け付けて、error を送ってから閉じる
+// @NOTE network の先の server の状態。broken は partyserver の実際の挙動で、開けない room の websocket も 1 度 accept して、error を送ってから close する
 const _SERVERS: Record<string, Told> = { well: [404, true, true, Infinity], down: [0, false, false, 0], broken: [500, true, false, 5], crash: [404, true, true, 1000], denied: [403, false, false, 0] }
 
 const _REPLY = new Uint8Array([0, 1, 2, 0, 0]).buffer
 
 const _GLOBAL: any = globalThis
 
-// @NOTE y-partyserver も装置の code も、読み込んだ時の class と作った instance を持ち続けるので、class は 1 つだけ作り、中身は今の window へ回す
+// @NOTE y-partyserver も device を使う code も、load した時の class と作成した instance を保持し続けるので、class は 1 つだけ作り、処理は現在の window へ委譲する
 const _Socket: any = function () {
         return _GLOBAL.window.dialed()
 }
@@ -26,7 +26,7 @@ const _Item: any = function (kinds: any) {
 
 const _looked = (html: string) => JSON.parse((html.match(/data-ai-ax="([^"]*)"/)?.[1] ?? '[]').replace(/&#(\d+);/g, (_, code) => String.fromCharCode(code)))
 
-// @NOTE browser にしか無い装置の代用品。1 つの tab の見え方、network の先、clipboard、mic、読み上げ、返答の stream を持ち、時刻は tab を開いた時からの ms
+// @NOTE browser にしか無い API の mock。1 つの tab の visibility、network の先、clipboard、mic、読み上げ、LLM の response の stream を持ち、時刻は tab を開いた時からの ms
 export const createBrowser = () => {
         const calls: number[] = []
         const joins: number[] = []
@@ -45,7 +45,7 @@ export const createBrowser = () => {
                 on.readyState = 3
                 on.tell('close', { code })
         }
-        // @NOTE 返答の stream は、最初の part、end、cut で 200 として開き、refuse なら開かずに断る
+        // @NOTE response の stream は、最初の part、end、cut で 200 として開き、refuse なら開かずに reject する
         const _flowing = (job: (feed: any) => any) => {
                 const _stream = posts.at(-1)
                 if (!_stream?.isOpen) return

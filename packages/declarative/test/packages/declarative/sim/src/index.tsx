@@ -4,7 +4,7 @@ import { start } from './start.ts'
 import type { Form, Region } from '@ai-ax/test-sim-play'
 import type { Input, World } from './start.ts'
 
-// @NOTE createRand、hashOf、createStore は、start の返り値の型を外から名指しできるように出す (使う道は test の 1 本)
+// @NOTE createRand、hashOf、createStore は、start の返り値の型を外部から参照できるように export する (使う export は test の 1 つ)
 export { FAR, createRand } from '@ai-ax/test-sim-play'
 
 export { hashOf } from './clock.ts'

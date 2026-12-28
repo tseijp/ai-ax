@@ -1,6 +1,87 @@
-# compiler が executor に渡す命令
+# compiler が executor に渡す命令 (生存性の定量化)
 
 コードから生成した file。直接は編集しない。
+
+`reductions.md` の命令と 1 行ずつ対応する。右の列はコードから取った根拠で、「判定なし」は機械でまだ確かめていない命令。
+
+## 記述の削減
+
+| 命令 | 計測値 |
+| --- | --- |
+| 1 file は 100 行を目安にし、130 行を超えないでください | 130 行を超える file 0 件 |
+| 1 package は src に entry point の他 7 file まで、Directed Acyclic Graph の edge は 3 本までにしてください | src の file 最大 7 (上限 7)、edge 最大 3 (上限 3)、share の違反 0 件 |
+| package tree 全体で、宣言的な declarative code を 250K token までにしてください | depth 最大 8 (上限 8)、package 156、declarative 20425 行 (token は未計測) |
+| 同じような機能を 2 箇所のコードに実装しないでください | 判定なし |
+| 同じ階層の declarative と procedural は、行数の比を 1 : 1 に近づけてください | declarative 20425 行 : procedural 12341 行 = 1 : 0.60、compiler 12804 行 : executor 8182 行 = 1 : 0.64 |
+| 行数が増える変更は、同じ変更で削除した行数を machines.md の計測値で示せない限り採用しないでください | 判定なし |
+
+## 成果物の削減
+
+| 命令 | 計測値 |
+| --- | --- |
+| wasm の binary size は virtual machine ごとに計測し、増加した変更は増分を報告してください | wasm 17 個、合計 3501409 bytes、最大 684732 bytes (db/packages/declarative/compiler) |
+| executor の opcode は、backend の primitive operation と同数までにしてください | core 15 種、server/db 36 種、server/r2 32 種、server/ui 6 種 |
+| logical な命令 1 つが compile される program の instruction 数を計測してください | server/db 36 本、instruction 339 行、server/r2 18 本、instruction 264 行 |
+| 外部の dependency は、package tree の中で import する package を 1 つに限定してください | 外部の package 12 種、2 つ以上の package から直接使われる外部の package 4 種 |
+| runtime に保持する量 (memory、page cache、undo log) に上限を置いてください | 判定なし |
+| wasm の binary size、opcode の種類、program の instruction 数のどれかが増える変更は、machines.md の変更前後の計測値を並べて報告してください | 判定なし |
+
+## 行数と分岐
+
+| kind | role | ts の package | ts の行 | ts の分岐 (if と ?:) | rs の package | rs の行 | rs の分岐 (if と match) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| declarative | compiler | 6 | 256 | 16 | 27 | 10607 | 794 |
+| declarative | executor | 32 | 2927 | 311 | 0 | 0 | 0 |
+| declarative | other | 19 | 3380 | 436 | 8 | 3255 | 196 |
+| procedural | compiler | 0 | 0 | 0 | 7 | 1941 | 119 |
+| procedural | executor | 9 | 1730 | 269 | 11 | 3525 | 202 |
+| procedural | other | 18 | 2456 | 267 | 19 | 2689 | 137 |
+
+| area | ts の package | rs の package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
+| --- | --- | --- | --- | --- | --- | --- |
+| client | 41 | 11 | 6014 | 3377 | 4790 | 3480 |
+| core | 5 | 3 | 925 | 211 | 488 | 481 |
+| hono | 5 | 3 | 511 | 61 | 267 | 247 |
+| server | 19 | 34 | 7417 | 4664 | 7259 | 3974 |
+| test | 6 | 0 | 2303 | 409 | 0 | 0 |
+| chore | 2 | 13 | 3255 | 1555 | 0 | 0 |
+| share | 6 | 8 | 0 | 2064 | 0 | 0 |
+
+## 幅と depth の上位
+
+entry point の file を除く。1 つの src に 8 file 以上、depth 9 以上、package の edge 4 本以上、file 同士の循環は規則の違反。
+
+| package | file | 1 file が使う file の最大 | 1 file を使う file の最大 | depth | package の edge |
+| --- | --- | --- | --- | --- | --- |
+| ai-ax-chore-lite-test-scene | 7 | 6 | 5 | 4 | 2 |
+| ai-ax-client-db-share-compiler-view | 7 | 6 | 6 | 5 | 1 |
+| @ai-ax/client-ui-slide-executor-board-gesture | 7 | 5 | 5 | 6 | 3 |
+| @ai-ax/test | 7 | 5 | 3 | 1 | 3 |
+| ai-ax-client-db-share-compiler-write | 7 | 5 | 4 | 5 | 1 |
+| ai-ax-client-r2-share-compiler | 7 | 5 | 5 | 4 | 1 |
+| ai-ax-server-db-executor-step-tree-undo | 7 | 5 | 4 | 6 | 1 |
+| ai-ax-server-ui-compiler-pass-plan | 7 | 5 | 4 | 5 | 3 |
+| @ai-ax/client-share-view | 7 | 4 | 1 | 3 | 3 |
+| @ai-ax/test-sim-play | 7 | 4 | 6 | 3 | 2 |
+| ai-ax-client-ai-share-compiler | 7 | 4 | 5 | 4 | 2 |
+| ai-ax-client-ui-slide-share-compiler | 7 | 4 | 5 | 5 | 2 |
+
+## import される本数の上位
+
+| package | 本数 |
+| --- | --- |
+| @ai-ax/share | 32 |
+| @ai-ax/client-share | 20 |
+| ai-ax-share-engine-port | 18 |
+| ai-ax-server-db-share | 9 |
+| ai-ax-client-share-patch | 7 |
+| @ai-ax/client-db-share | 6 |
+| ai-ax-server-db-compiler-pass-parse-share | 6 |
+| ai-ax-server-r2-share | 6 |
+| @ai-ax/client-r2-share | 5 |
+| ai-ax-server-ui-compiler-pass-plan-share | 5 |
+| @ai-ax/client-ai-share | 4 |
+| ai-ax-chore-gate-rule-share | 4 |
 
 ## core
 
@@ -66,12 +147,12 @@
 ### server/db open
 
 ```text
-00 get     [0, 0, 0, 2097152] p5= ⇒ @1
+00 get     [0, 0, 2097152] p5= ⇒ @1
 01 when    [@1.tag, "!=", null] p2=38 p5=
 02 need    [@1.kind, "store corrupt"] p5=
 03 when    [@1.kind, "=", 1] p2=5 p5=
 04 when    [@1.pages, ">", 512] p2=23 p5=
-05 get     [0, 1, 0, 2097152] p5= ⇒ @2
+05 get     [1, 0, 2097152] p5= ⇒ @2
 06 when    [@2.tag, "!=", null] p2=23 p5=
 07 need    [@2.kind, "store corrupt"] p5=
 08 when    [@2.gen, ">", @1.gen] p2=23 p5=
@@ -81,7 +162,7 @@
 12 load    [0, false] p5= ⇒ @9
 13 need    [@9, "store corrupt"] p5=
 14 when    [@2.size, ">", 2097152] p2=17 p5=
-15 get     [0, 1, 2097152, null] p5= ⇒ @8
+15 get     [1, 2097152, null] p5= ⇒ @8
 16 need    [@8, "store stale"] p5=
 17 patch   1 p5= ⇒ @8
 18 need    [@8, "store corrupt"] p5=
@@ -95,7 +176,7 @@
 26 load    [1, false] p5= ⇒ @9
 27 need    [@9, "store corrupt"] p5=
 28 when    [@1.size, ">", 2097152] p2=31 p5=
-29 get     [0, 0, 2097152, null] p5= ⇒ @8
+29 get     [0, 2097152, null] p5= ⇒ @8
 30 need    [@8, "store stale"] p5=
 31 patch   0 p5= ⇒ @8
 32 need    [@8, "store corrupt"] p5=
@@ -124,7 +205,7 @@
 00 stat    p5=[object Object] ⇒ @1
 01 when    [@1.dirty, ">", 0] p2=33 p5=
 02 when    [@1.doubt, "!=", null] p2=12 p5=
-03 get     [0, @1.doubt.slot, 0, 32] p5= ⇒ @2
+03 get     [@1.doubt.slot, 0, 32] p5= ⇒ @2
 04 when    [@2.gen, "=", @1.doubt.gen] p2=8 p5=
 05 when    [@2.sum, "=", @1.doubt.sum] p2=8 p5=
 06 adopt   [@1.doubt.slot, @2.tag] p5=
@@ -144,12 +225,12 @@
 20 jump    p5= → 28
 21 fail    "store full" p5=
 22 when    [@1.lack, ">", 0] p2=27 p5=
-23 get     [0, @1.image, 0, null] p5= ⇒ @2
+23 get     [@1.image, 0, null] p5= ⇒ @2
 24 when    [@2.tag, "=", @1.root] p2=32 p5=
 25 load    [@1.image, true] p5= ⇒ @9
 26 need    [@9, "store corrupt"] p5=
 27 pack    [1, @1.gen, null, @3] p5= ⇒ @4
-28 put     [0, @3.0, @3.1] p5= ⇒ @5
+28 put     [@3.0, @3.1] p5= ⇒ @5
 29 when    [@5, "!=", null] p2=32 p5=
 30 adopt   [@3.0, @5] p5=
 31 jump    p5= → 33
@@ -162,31 +243,13 @@
 ```text
 00 stat    p5= ⇒ @1
 01 when    [@1.lack, ">", 0] p2=6 p5=
-02 get     [0, @1.image, 0, null] p5= ⇒ @2
+02 get     [@1.image, 0, null] p5= ⇒ @2
 03 when    [@2.tag, "=", @1.root] p2=8 p5=
 04 load    [@1.image, true] p5= ⇒ @9
 05 need    [@9, "store corrupt"] p5=
 06 sql     ["pragma integrity_check", []] p5=
 07 jump    p5= → 09
 08 fail    "store conflict" p5=
-```
-
-### server/db publish
-
-```text
-00 stat    p5= ⇒ @1
-01 when    [@1.lack, ">", 0] p2=6 p5=
-02 get     [0, @1.image, 0, null] p5= ⇒ @2
-03 when    [@2.tag, "=", @1.root] p2=12 p5=
-04 load    [@1.image, true] p5= ⇒ @9
-05 need    [@9, "store corrupt"] p5=
-06 get     [1, 0, 0, 32] p5= ⇒ @2
-07 pack    [1, @2.gen, null, null] p5= ⇒ @4
-08 put     [1, 0, @2.tag] p5= ⇒ @5
-09 when    [@5, "!=", null] p2=12 p5=
-10 say     @4 p5=
-11 jump    p5= → 13
-12 fail    "store conflict" p5=
 ```
 
 ### server/db window
@@ -621,23 +684,24 @@
 11 move
 12 drop
 13 purge
-14 mirror
-15 find
-16 free
-17 past
-18 shift
-19 pin
-20 push
-21 pop
-22 set
-23 more
-24 show
-25 splice
-26 scan
-27 grep
-28 replay
-29 say
-30 fail
+14 shut
+15 mirror
+16 find
+17 free
+18 past
+19 shift
+20 pin
+21 push
+22 pop
+23 set
+24 more
+25 show
+26 splice
+27 scan
+28 grep
+29 replay
+30 say
+31 fail
 ```
 
 ### server/r2 sync
@@ -742,11 +806,11 @@
 00 hold    p5=[object Object],[object Object],[object Object]
 01 ready   p5=
 02 find    [$id] p5= ⇒ @1
-03 when    [@1, "!=", null] p2=26 p5=
+03 when    [@1, "!=", null] p2=28 p5=
 04 when    [@1.trashed, "=", true] p2=8 p5=
 05 purge   [$id] p5=
 06 say     {text: "deleted", id: $id, name: @1.name} p5=
-07 jump    p5= → 27
+07 jump    p5= → 29
 08 free    [@1.name, [".trash", "/", @1.parent]] p5= ⇒ @2
 09 taken   [@2, @1.kind] p5= ⇒ @3
 10 when    [@3, "!=", null] p2=12 p5=
@@ -754,18 +818,20 @@
 12 dirs    [@2] p5= ⇒ @6
 13 when    [@6, "!=", null] p2=15 p5=
 14 push    ["undo", {type: "remove", id: @6}, 20, null] p5=
-15 move    [$id, @2] p5= ⇒ @4
-16 when    [@1.kind, "=", "folder"] p2=18 p5=
-17 put     [[@2, "/"], "", {kind: "folder"}] p5=
-18 when    [@4, "=", 0] p2=21 p5=
-19 when    [@1.kind, "!=", "folder"] p2=21 p5=
-20 fail    ["missing: ", $id] p5=
-21 shift   [$id, @2] p5=
-22 push    ["undo", {type: "relocate", id: @2, to: $id}, 20, null] p5=
-23 set     ["redo", []] p5=
-24 say     {text: "trashed", id: @2, name: @1.name} p5=
-25 jump    p5= → 27
-26 say     {text: "not found", id: $id} p5=
+15 shut    [$id] p5=
+16 move    [$id, @2] p5= ⇒ @4
+17 when    [@1.kind, "=", "folder"] p2=19 p5=
+18 put     [[@2, "/"], "", {kind: "folder"}] p5=
+19 when    [@4, "=", 0] p2=22 p5=
+20 when    [@1.kind, "!=", "folder"] p2=22 p5=
+21 fail    ["missing: ", $id] p5=
+22 shift   [$id, @2] p5=
+23 push    ["undo", {type: "relocate", id: @2, to: $id}, 20, null] p5=
+24 set     ["redo", []] p5=
+25 shut    [@2] p5=
+26 say     {text: "trashed", id: @2, name: @1.name} p5=
+27 jump    p5= → 29
+28 say     {text: "not found", id: $id} p5=
 ```
 
 ### server/r2 restore

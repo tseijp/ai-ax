@@ -48,7 +48,7 @@ impl<N: Node> World<N> {
                 let gets = self.store.gets - gets;
                 self.report.is("open", found.is_ok(), || format!("{found:?}"));
                 let is_part = self.store.is_short || self.store.is_worn;
-                let sizes = self.store.slots[0].iter().flatten().map(|it| it.1.len().div_ceil(_SPAN));
+                let sizes = self.store.slots.iter().flatten().map(|it| it.1.len().div_ceil(_SPAN));
                 let most = _WHOLE.max(sizes.max().unwrap_or(0) + 2);
                 self.report.is("count", gets <= most || is_part, || format!("open get {gets} of {most}"));
         }

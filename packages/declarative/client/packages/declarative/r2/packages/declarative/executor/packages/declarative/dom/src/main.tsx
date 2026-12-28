@@ -52,7 +52,7 @@ const _Steps = ({ steps, item, step, children, ...rest }: Props) => (
         </div>
 )
 
-// @MEMO Tabs の先頭の空の要素 (幅 = 全ての tab を並べたときの幅) を消さないこと。Tabs を flex item の中に置くと、この幅を希望して、足りなければ縮む。利用側はその縮んだ幅を room として渡す (隣の要素の幅を測らずに、入るだけ tab を並べられる)
+// @MEMO Tabs の先頭の空の要素 (幅 = 全ての tab を並べたときの幅) を消さないこと。Tabs を flex item の中に置くと、この幅を要求して、足りなければ縮む。利用側はその縮んだ幅を room として渡す (隣の要素の幅を測らずに、入るだけ tab を並べられる)
 const _Tabs = ({ id = 'tabs', names, value, room, spare = 0, pick, move, tab, more, panel, chip, after, children, ...rest }: Props) => {
         const [[from, to, isWide, ideal, wide], widths] = tabsOf(names, value, room, spare)
         const popup = (trigger: ReactNode) => (

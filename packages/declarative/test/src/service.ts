@@ -82,7 +82,7 @@ export const service = (given: Given) => {
                         const [_server, _client] = [_t.node(_SERVER, 'server'), _t.node(_CLIENT, 'client')]
                         const _say: Say = async (form, input = {}) => {
                                 const _out = await _client.feed({ form, input })
-                                _t.check('expect', _out.error === '', `${form} が通る`, _out)
+                                _t.check('expect', _out.error === '', `${form} が成功する`, _out)
                                 if (_out.error) throw new Error(`${name} ${form}: ${_out.error}`)
                                 return _out.ok
                         }
@@ -110,7 +110,7 @@ export const service = (given: Given) => {
                         const _before = await _server.dump()
                         await _server.kill()
                         await _server.boot()
-                        _t.check('expect', JSON.stringify((await _server.dump()).tables) === JSON.stringify(_before.tables), '保存した内容が開き直しても同じ', _before.tables)
+                        _t.check('expect', JSON.stringify((await _server.dump()).tables) === JSON.stringify(_before.tables), 'reopen しても保存した内容と一致する', _before.tables)
                         await _server.audit()
                         const _report = await _t.done()
                         if (_kept && given.to && _report.fails.length === 0) keep(new URL(name, given.to).href, new Uint8Array(await _kept.arrayBuffer()), _before.tables)

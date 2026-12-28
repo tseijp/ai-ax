@@ -1,5 +1,7 @@
+use crate::mend::settled;
 use crate::refs::{group, keys_of};
-use ai_ax_server_ui_compiler_pass_plan_share::{Draft, Json, Text, key_path, page_path};
+use ai_ax_server_ui_compiler_pass_plan_share::{Draft, Json, Text, Tree, bare, key_path, page_path};
+use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
 
@@ -81,4 +83,47 @@ pub(crate) fn back(by: &Json) -> Json {
 pub(crate) fn renamed(side: &Json, refs: &Json, names: &[Json]) -> Json {
         let Json::Map(all) = side else { return Json::Null };
         Json::Map(all.iter().cloned().map(|it| names.iter().fold(it, |it, by| cast(it, refs, by))).collect())
+}
+
+pub(crate) fn seen(draft: &Draft) -> BTreeMap<String, Json> {
+        draft.whole("pages").into_iter().filter_map(|it| Some((it.clone(), bare(draft.get(&it)?, &["seq"])))).collect()
+}
+
+// @NOTE cleanup (列の無い field や空の section の削除) で変わった path も undo log に追加する。追加しないと、redo が親の無い場所へ戻そうとして item を失う
+pub(crate) fn swept(draft: &mut Draft, op: &Json, told: &mut [Json], base: &BTreeMap<String, Json>) {
+        let was = seen(draft);
+        settled(draft, op.part("refs"), op.part("schema"));
+        let now = seen(draft);
+        let Some(last) = told.last_mut() else { return };
+        let mut made = if let Json::Map(all) = last { core::mem::take(all) } else { Vec::new() };
+        for path in was.keys().chain(now.keys()).filter(|it| was.get(*it) != now.get(*it)) {
+                let [old, new] = [base, &now].map(|side| side.get(path).cloned().unwrap_or_default());
+                match made.iter_mut().find(|it| *it.0 == **path) {
+                        Some(it) => it.1 = [it.1.part("0").clone(), new].into(),
+                        None => made.push((Text::from(path.clone()), [old, new].into())),
+                }
+        }
+        if !made.is_empty() {
+                *last = Json::Map(made);
+        }
+}
+
+// @NOTE rename は、undo する時に rename の命令が元へ戻すので、undo log には rename を適用した後の差分だけを残す
+pub(crate) fn noted(log: &Json, op: &Json) -> Option<Json> {
+        let (from, none) = (renamed(log.part("0"), op.part("refs"), op.part("moves").list()), Tree::new());
+        let [was, now] = [&from, log.part("1")].map(|side| {
+                let mut all = Draft::new(&none);
+                let Json::Map(pairs) = side else { return all };
+                for (path, item) in pairs.iter().filter(|it| it.1 != Json::Null) {
+                        all.put((**path).into(), item.clone());
+                }
+                all
+        });
+        let of = |all: &Draft, path: &str| all.get(path).map_or(Json::Null, |it| Json::clone(it));
+        let mut paths = was.whole("pages");
+        paths.extend(now.whole("pages"));
+        let pairs =
+                paths.into_iter().map(|it| (of(&was, &it), of(&now, &it), Text::from(it))).filter(|it| it.0 != it.1);
+        let (from, to): (Vec<_>, Vec<_>) = pairs.map(|(old, new, path)| ((path.clone(), old), (path, new))).unzip();
+        (!to.is_empty()).then(|| [Json::Map(from), Json::Map(to)].into())
 }

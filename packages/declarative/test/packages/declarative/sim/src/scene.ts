@@ -8,6 +8,9 @@ const _IDLE = 10
 
 const _WAKES = 5
 
+// @NOTE 公開側に置いた object の全ての内容から page の名前を検索する。非公開の page の内容が残っていても検出できる
+const _PAGE = /"pages\/((?:[^"\\/]|\\.)*)":/g
+
 interface Known {
         isListed: boolean
         isShelf: boolean
@@ -25,12 +28,12 @@ export const createScene = (t: Sim, nodes: ReturnType<Sim['node']>[], { isListed
                 if (_isLate) await _dumped()
                 _isLate = false
                 const [_server, ..._near] = await _dumped()
-                _facts = { ..._server, near: _near.map((it) => it.tree), texts: t.store('r2').texts(_server.files) }
+                _facts = { ..._server, near: _near.map((it) => it.tree), texts: t.store('r2').texts(_server.files), open: t.store('r2').peek(_server.posted).flatMap((text) => [...text.matchAll(_PAGE)].map(([, name]) => JSON.parse(`"${name}"`))) }
                 told([...settled(_facts).filter(([axis]) => axis !== 'link' || !_isTorn), ...(isShelf ? [stocked(_facts)] : [])])
                 _marks.push(plain(coreOf(_facts)))
                 return coreOf(_facts)
         }
-        // @NOTE 公開した列が今どの名前かを、table の列の並びだけから追う。取り消しとやり直しは、同じ並びだった時の答えに戻す
+        // @NOTE 公開した列の現在の名前を、table の列の並び順だけから追跡する。undo と redo は、同じ並び順だった時の結果に戻す
         const _traced = (form: string, input: any, from: Facts['tables']) => {
                 const _shape = plain(Object.entries(_facts.tables).map(([page, { cols }]) => [page, cols]))
                 const _isBack = /^(undo|redo)/.test(form) && _known.has(_shape)
@@ -54,7 +57,7 @@ export const createScene = (t: Sim, nodes: ReturnType<Sim['node']>[], { isListed
                         if (!_out.error) _marks = [plain(await look())]
                         return _out
                 },
-                // @NOTE 眠った server は、R2 が続けて失敗して何度か起きられないことがある
+                // @NOTE hibernation から復帰する server は、R2 の連続した失敗で何度か起動に失敗することがある
                 async nap(at: number) {
                         await nodes[0].flush()
                         await t.tick(_IDLE)

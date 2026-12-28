@@ -7,15 +7,15 @@ import { createDB, memStore } from 'ai-ax/server/db'
 import { worldOf } from '../sim.ts'
 
 export const RULES: Record<string, string> = {
-        same: '全員の画面と保存した文が、打ち終わると一致する',
-        kept: '保存すると、足した文字は 1 回だけ入り、消した文字だけが消え、他の人の文字は変わらない',
-        auto: '行頭の - や 1. の後の空白は list に、打った URL は link になる',
-        held: '他の人の変更が届いても、保存前の自分の入力は残る',
-        mine: '元に戻す操作は、自分が足した文字と消した文字だけを変える',
-        caret: '他の人の変更が届いても、cursor の左の文字は変わらない',
-        ink: '文字を選ばずに書式を押すと、次に打つ文字に付く',
-        again: '元に戻した数だけやり直すと、戻す前の文と装飾に戻る',
-        back: '保存した順の逆に元に戻すと、最初の文と装飾に戻る',
+        same: '全員の画面と保存した文は、入力が終わると一致する',
+        kept: '保存すると、追加した文字は 1 回だけ入り、削除した文字だけが消え、他の client の文字は変わらない',
+        auto: '行頭の - や 1. の後の空白は list に、入力した URL は link になる',
+        held: '他の client の変更を受信しても、保存前の自分の入力は残る',
+        mine: 'undo は、自分が追加した文字と削除した文字だけを変更する',
+        caret: '他の client の変更を受信しても、cursor の左の文字は変わらない',
+        ink: '文字を選択せずに書式を指定すると、次に入力する文字に適用される',
+        again: 'undo と同じ回数だけ redo すると、undo する前の文と装飾に戻る',
+        back: '保存した順の逆に undo すると、最初の文と装飾に戻る',
 }
 
 const FLOW = ['type', 'type', 'type', 'type', 'auto', 'erase', 'mark', 'line', 'move', 'blur', 'undo', 'redo', 'agent', 'send', 'send', 'send', 'see', 'see', 'see', 'see', 'see']
@@ -38,7 +38,7 @@ const lack = (from: string, to: string) => lettersOf(from).filter((it) => !to.in
 
 export const { world, start } = worldOf(RULES)
 
-// @NOTE node は同じ cell を打つ 1 人ずつ (form は打ち方) と、その先の database (form は届いた操作の種類)
+// @NOTE node は同じ cell に入力する client (form は入力の方法) と、その先の database (form は受信した操作の種類)
 export const sim = ({ title }: { title: string }) => {
         let [region, isSound, stir, post]: [any, boolean, (id: string, form: string) => any, (op: any) => any] = [null, true, () => null, () => null]
         const t = start(title, { person: (id) => ({ apply: ({ form }: any) => stir(id, form) }), database: () => ({ apply: ({ input }: any) => post(input) }) })

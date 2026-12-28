@@ -14,11 +14,10 @@ interface Ran {
         value?: any
 }
 
-export const createExecutor = ({ wasm, store, doc, mirror }: Input) => {
+export const createExecutor = ({ wasm, store, doc }: Input) => {
         const _engine = createEngine(core)
         const _sqlite = createSqlite(wasm, _engine)
         const _tree = createTree(doc)
-        const _storeOf = (at: number) => [store, mirror][at] ?? Promise.reject(new Error('no mirror'))
         const _pump = createPump()
         let _kept: any
         const _DEVICES = {
@@ -30,14 +29,14 @@ export const createExecutor = ({ wasm, store, doc, mirror }: Input) => {
                 },
                 read: _sqlite.read,
                 open: () => _sqlite.open().then(({ error, value }) => (error === undefined ? value : Promise.reject(new Error(error)))),
-                async get([at, slot, from, size]: any[]) {
-                        const _found = await (await _storeOf(at)).get(slot, from, size ?? undefined)
+                async get([slot, from, size]: any[]) {
+                        const _found = await store.get(slot, from, size ?? undefined)
                         return _found ? [_found.tag, _found.bytes] : null
                 },
-                async put([at, slot, tag, sizes]: any[]) {
+                async put([slot, tag, sizes]: any[]) {
                         const _bytes = new Uint8Array(sizes.reduce((sum: number, size: number) => sum + size, 0))
                         sizes.reduce((from: number, size: number, index: number) => (_bytes.set(_engine.told(_engine.call('page_piece', index)), from), from + size), 0)
-                        return (await _storeOf(at)).put(slot, _bytes, tag ?? '')
+                        return store.put(slot, _bytes, tag ?? '')
                 },
         }
         const _told = ({ error, value }: any) => (error === undefined ? _engine.ask(_KIND.answer, value) : _engine.ask(_KIND.reject, error))

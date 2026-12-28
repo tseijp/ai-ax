@@ -1,4 +1,4 @@
-import { createDesk, plain, start } from './desk.ts'
+import { createDesk, plain, start } from './utils/desk.ts'
 
 const PARTS = 100
 

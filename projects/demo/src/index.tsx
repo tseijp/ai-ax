@@ -17,9 +17,9 @@ get_tree で盤面を観測しながら、place_mark で空いているマスに
 const llm = createAI()
 
 const chat = async (c: any, { own, mint, url }: Tools) => {
-        const { path = '', prompt, model = '', messages = [] } = await c.req.json()
+        const { path = '', prompt, messages = [] } = await c.req.json()
         if (!(await own(path))) return c.text('Forbidden', 403)
-        return llm.stream({ type: 'chat', prompt, model, messages, path, url, name: 'demo', system: PROMPT }, { key: c.env.ANTHROPIC_API_KEY, mint })
+        return llm.stream({ type: 'chat', prompt, model: 'claude-haiku-5-5', messages, path, url, name: 'demo', system: PROMPT }, { key: c.env.ANTHROPIC_API_KEY, mint })
 }
 
 export default new Hono().use('*', hono(ai, { hooks: [{ path: LLM_PATH, run: chat }], host: (env) => env.MCP_HOST })).use('/api/auth/*', authHandler())

@@ -6,11 +6,11 @@ import ai from '../demo/src/prepare'
 import { worldOf } from './sim.ts'
 
 export const RULES: Record<string, string> = {
-        room: '届く部屋は、login した本人の file の部屋だけ',
-        hook: 'login の要る入口は、本人の名前でだけ動く',
-        page: 'login が無ければ、公開 page と配る file の外は開かない',
-        said: '部屋へ渡る依頼は、部屋の名前と内部用の鍵を client の言い値で運ばない',
-        shut: '内部用の鍵と secret は、返事に出ない',
+        room: '到達する room は、login した本人の file の room だけ',
+        hook: 'login が必要な endpoint は、本人の id でだけ実行される',
+        page: 'login が無ければ、公開 page と配布する file 以外は開かない',
+        said: 'room へ渡す request は、room の名前と内部用の key に client の申告値を使わない',
+        shut: '内部用の key と secret は、response に含まれない',
         open: '本人の file は、本人なら必ず開く',
 }
 
@@ -101,7 +101,7 @@ const config = { name: 'demo', own, adapter: () => ({ getUser: async (id: string
 
 const app = new Hono<any>().use('*', hono(ai, config as any)).all('*', (c: any) => (c.env.passed.push(c.req.path), c.text('page')))
 
-// @MEMO hono は navigator の名前で Workers の env を渡すかを決める。壊れた cookie を大量に送るので、Auth.js の error 出力は止める
+// @MEMO hono は navigator の名前で Workers の env を渡すかを判定する。不正な cookie を大量に送るので、Auth.js の error 出力は止める
 Object.defineProperty(globalThis.navigator, 'userAgent', { value: 'Cloudflare-Workers', configurable: true })
 
 console.error = () => {}
@@ -127,7 +127,7 @@ const sent = async ([who, bearer, path, [method, upgrade], lie]: (typeof CASES)[
         return { env, status: reply.status, text: plain([...reply.headers]) + body }
 }
 
-// @NOTE node は browser の前の 1 人 (login の状態)。form は method か websocket で、入口を 1 回たたく
+// @NOTE node は browser を操作する 1 人の利用者 (login の状態)。form は method か websocket で、endpoint へ 1 回 request する
 const createBrowser = (who: string) => Object.fromEntries(WAYS.map((way) => [way[1] || way[0], ({ bearer, path, lie, turns }: any) => sent([who, bearer, path, way, lie] as any, turns)]))
 
 export const { world, start } = worldOf(RULES)

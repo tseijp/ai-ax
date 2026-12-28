@@ -31,7 +31,7 @@ const _useTall = (): [ref: any, tall: number] => {
         return [ref, tall]
 }
 
-// @MEMO _useMore は一覧の終わりが近づくたびに _STEP 枚ずつ足す。枚数は増えるだけで減らさないこと (減らすと高さが変わり、足す / 減らすを繰り返す)。印刷する時 (isWhole) は全てを描く
+// @MEMO _useMore は一覧の終わりが近づくたびに _STEP 枚ずつ追加する。枚数は増えるだけで減らさないこと (減らすと高さが変わり、追加と削除を繰り返す)。印刷する時 (isWhole) は全てを描く
 const _useMore = (count: number, isWhole: boolean): [ref: any, shown: number] => {
         const ref = useRef<HTMLDivElement>(null)
         const [limit, setLimit] = useState(_STEP)
