@@ -39,15 +39,18 @@ const _used = (parts: Made[]) => {
         return rows.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, _TOP)
 }
 
-export const shape = (parts: Made[], errors: string[]) => {
+// @NOTE half は laid (守れているか: 違反と木) か weighed (どれだけか: 行数と幅)。空なら両方を返す
+export const shape = (parts: Made[], errors: string[], half = '') => {
         const nodes = _nodesOf(parts)
-        return [
+        const laid = [
                 '## 規則の違反',
                 `${errors.length} 件。規則は packages/procedural/chore/packages/declarative/gate/packages/declarative/rule/packages/declarative/judge が木から判定し、1 件でもあれば pkg、wasm、cargo build は error で終わる。`,
                 fence(errors),
                 '## 木',
                 '`名前  kind/role  行数  ← 外部の package`。kind は d = declarative、p = procedural。role は c = compiler、e = executor、o = その他。▇ 1 つが 25 行。ts は package.json、rs は Cargo.toml を持つ package。同じ名前が declarative と procedural の両方にあるものは | で並べる。',
                 fence(tree(nodes[''], (key: string) => nodes[key], (key: string) => _labelOf(parts, key))),
+        ]
+        const weighed = [
                 '## 行数と分岐',
                 table(['kind', 'role', 'ts の package', 'ts の行', 'ts の分岐 (if と ?:)', 'rs の package', 'rs の行', 'rs の分岐 (if と match)'], amounts(parts)),
                 table(['area', 'ts の package', 'rs の package', 'declarative の行', 'procedural の行', 'compiler の行', 'executor の行'], areas(parts)),
@@ -57,4 +60,7 @@ export const shape = (parts: Made[], errors: string[]) => {
                 '## import される本数の上位',
                 table(['package', '本数'], _used(parts)),
         ]
+        if (half === 'laid') return laid
+        if (half === 'weighed') return weighed
+        return [...laid, ...weighed]
 }

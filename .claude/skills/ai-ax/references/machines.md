@@ -1,6 +1,87 @@
-# compiler が executor に渡す命令
+# compiler が executor に渡す命令 (生存性の定量化)
 
 コードから生成した file。直接は編集しない。
+
+`reductions.md` の命令と 1 行ずつ対応する。右の列はコードから取った根拠で、「判定なし」は機械でまだ確かめていない命令。
+
+## 記述の削減
+
+| 命令 | 数 |
+| --- | --- |
+| 1 file は 100 行を目安にし、130 行を超えないでください | 130 行を超える file 0 件 |
+| 1 package は src に入口の他 7 file まで、辺は 3 本までにしてください | src の file 最大 7 (上限 7)、辺 最大 3 (上限 3)、share の違反 0 件 |
+| 木の全体は、宣言的な declarative code を 250K token までにしてください | 深さ 最大 8 (上限 8)、package 156、declarative 20422 行 (token は未計測) |
+| 同じ機能を 2 つの場所に書かないでください | 判定なし |
+| 同じ階層の declarative と procedural は、同じくらいの行数に保ってください | declarative 20422 行 : procedural 12341 行 = 1 : 0.60、compiler 12804 行 : executor 8182 行 = 1 : 0.64 |
+| 行数が増える変更は、同じ変更で消した行数を machines.md の数で示せない限り入れないでください | 判定なし |
+
+## 成果物の削減
+
+| 命令 | 数 |
+| --- | --- |
+| wasm は machine ごとに bytes を数え、増えた変更は増えた量を報告してください | wasm 17 個、合計 3501409 bytes、最大 684732 bytes (db/packages/declarative/compiler) |
+| executor が受ける命令の種類は、装置への操作の数だけにしてください | core 15 種、server/db 36 種、server/r2 32 種、server/ui 6 種 |
+| logical な命令 1 つが作る program の長さを数えてください | server/db 36 本、命令 339 行、server/r2 18 本、命令 264 行 |
+| 外部の package は、木の中で使う場所を 1 つに決めてください | 外部の package 12 種、2 つ以上の package から直接使われる外部の package 4 種 |
+| 動いている間に持つ量 (memory、page、控え) に上限を置いてください | 判定なし |
+| wasm の bytes、命令の種類、program の長さのどれかが増える変更は、machines.md の前後の数を並べて報告してください | 判定なし |
+
+## 行数と分岐
+
+| kind | role | ts の package | ts の行 | ts の分岐 (if と ?:) | rs の package | rs の行 | rs の分岐 (if と match) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| declarative | compiler | 6 | 256 | 16 | 27 | 10607 | 794 |
+| declarative | executor | 32 | 2927 | 311 | 0 | 0 | 0 |
+| declarative | other | 19 | 3380 | 436 | 8 | 3252 | 196 |
+| procedural | compiler | 0 | 0 | 0 | 7 | 1941 | 119 |
+| procedural | executor | 9 | 1730 | 269 | 11 | 3525 | 202 |
+| procedural | other | 18 | 2456 | 267 | 19 | 2689 | 137 |
+
+| area | ts の package | rs の package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
+| --- | --- | --- | --- | --- | --- | --- |
+| client | 41 | 11 | 6014 | 3377 | 4790 | 3480 |
+| core | 5 | 3 | 925 | 211 | 488 | 481 |
+| hono | 5 | 3 | 511 | 61 | 267 | 247 |
+| server | 19 | 34 | 7417 | 4664 | 7259 | 3974 |
+| test | 6 | 0 | 2303 | 409 | 0 | 0 |
+| chore | 2 | 13 | 3252 | 1555 | 0 | 0 |
+| share | 6 | 8 | 0 | 2064 | 0 | 0 |
+
+## 幅と深さの上位
+
+入口の file を除く。1 つの src に 8 file 以上、深さ 9 以上、package の辺 4 本以上、file 同士の循環は規則の違反。
+
+| package | file | 1 file が使う file の最大 | 1 file を使う file の最大 | 深さ | package の辺 |
+| --- | --- | --- | --- | --- | --- |
+| ai-ax-chore-lite-test-scene | 7 | 6 | 5 | 4 | 2 |
+| ai-ax-client-db-share-compiler-view | 7 | 6 | 6 | 5 | 1 |
+| @ai-ax/client-ui-slide-executor-board-gesture | 7 | 5 | 5 | 6 | 3 |
+| @ai-ax/test | 7 | 5 | 3 | 1 | 3 |
+| ai-ax-client-db-share-compiler-write | 7 | 5 | 4 | 5 | 1 |
+| ai-ax-client-r2-share-compiler | 7 | 5 | 5 | 4 | 1 |
+| ai-ax-server-db-executor-step-tree-undo | 7 | 5 | 4 | 6 | 1 |
+| ai-ax-server-ui-compiler-pass-plan | 7 | 5 | 4 | 5 | 3 |
+| @ai-ax/client-share-view | 7 | 4 | 1 | 3 | 3 |
+| @ai-ax/test-sim-play | 7 | 4 | 6 | 3 | 2 |
+| ai-ax-client-ai-share-compiler | 7 | 4 | 5 | 4 | 2 |
+| ai-ax-client-ui-slide-share-compiler | 7 | 4 | 5 | 5 | 2 |
+
+## import される本数の上位
+
+| package | 本数 |
+| --- | --- |
+| @ai-ax/share | 32 |
+| @ai-ax/client-share | 20 |
+| ai-ax-share-engine-port | 18 |
+| ai-ax-server-db-share | 9 |
+| ai-ax-client-share-patch | 7 |
+| @ai-ax/client-db-share | 6 |
+| ai-ax-server-db-compiler-pass-parse-share | 6 |
+| ai-ax-server-r2-share | 6 |
+| @ai-ax/client-r2-share | 5 |
+| ai-ax-server-ui-compiler-pass-plan-share | 5 |
+| @ai-ax/client-ai-share | 4 |
+| ai-ax-chore-gate-rule-share | 4 |
 
 ## core
 

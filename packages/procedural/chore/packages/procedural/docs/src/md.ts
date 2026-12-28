@@ -46,6 +46,9 @@ const _cell = (text: any) => String(text).replace(/\|/g, '\\|').replace(/\n/g, '
 
 export const table = (head: string[], rows: any[][]): string[] => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((row) => `| ${row.map(_cell).join(' | ')} |`)]
 
+// @NOTE 命令の file (guidelines.md と同じ形) から、### の題と、その下の先頭の命令文を取り出す。生成する file が命令と 1 行ずつ対応するのに使う
+export const commands = (text: string) => text.split(/^### /m).slice(1).map((part) => ({ title: part.split('\n')[0].trim(), lines: part.split('\n').filter((line) => line.startsWith('- ')).map((line) => line.slice(2)) }))
+
 export const fence = (lines: string[]): string[] => ['```text', ...(lines.length ? lines : ['なし']), '```']
 
 export const tree = <T>(roots: T[], kids: (node: T) => T[], label: (node: T) => string, lead = ''): string[] =>

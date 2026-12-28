@@ -6,7 +6,7 @@ import { createDB, memStore } from 'ai-ax/server/db'
 import { clockOf, reached } from 'ai-ax/share'
 import { NEXT, boundsOf, filled, followed, inked, inkOf, pinned, ranked, shifted, slid, textOf } from './model.ts'
 import type { Model, Shift, Table } from './model.ts'
-import { worldOf } from '../sim.ts'
+import { worldOf } from '../../sim.ts'
 
 export const RULES: Record<string, string> = {
         cursor: '枠と範囲は、押した key と click のとおりの行と列に出る',

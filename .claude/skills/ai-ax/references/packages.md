@@ -1,6 +1,30 @@
-# package の木
+# package の木 (生存性の定性化)
 
 コードから生成した file。直接は編集しない。
+
+`guidelines.md` の命令と 1 行ずつ対応する。右の列はコードから取った根拠で、「判定なし」は機械でまだ確かめていない命令。
+
+## プロシージャ分離
+
+| 命令 | 判定 |
+| --- | --- |
+| アプリケーション要件ではないコードはすべて src 直下ではなく packages に package 分離してください | 違反 0 件 (規則 3 種: is in a directory under src / must not leave src / files under src over) |
+| 宣言的な declarative code で 逐次的な procedural code を一覧化してください | 違反 0 件 (規則 1 種: is not an entry) |
+| packages 分離したファイルから大量に export するとたくさんの道で繋がってしまいスパゲッティコードになります | 違反 0 件 (規則 2 種: edges over / children over) |
+| packages が他の packages を import しないように 分離した packages は違いに独立を保ってください | 違反 0 件 (規則 4 種: must not import / share has / share must be /  imports ) |
+| package 1 つが利用する packages は packages/{declarative \| procedural}/{パッケージ名}/src/ に分割してください | 違反 0 件 (規則 3 種: place must be / packages deep over / two packages have this name) |
+| declarative / procedural の package 間の通信は全て `type Json = number \| string \| boolean \| null \| Json[] \| { [k: string]: Json };` または binary のみを引数とし、関数の受け渡しを禁止する | 違反 0 件 (規則 1 種: a function passed) |
+
+## コンパイラ分離
+
+| 命令 | 判定 |
+| --- | --- |
+| 入力された logical な命令を physical な命令の列に変える compiler と、physical な命令だけを実行する executor に分離してください | 違反 0 件 (規則 1 種: compiler and executor are in one memory) |
+| sqlite 自身も、SQL を bytecode に変える compiler (parser → code generator → virtual machine) と、その下の storage engine (b-tree → pager → os interface) に分かれています | 判定なし |
+| 例で例えると、`カレーを飲む` というのが logical な命令で、compiler が実際に体を動かすための physical な命令を生成します | 判定なし |
+| 全体のコードの流れが b-tree のように、root の packages から処理の順番に分離し、leaf の packages では実行順で sort されるようにしてください | 違反 0 件 (規則 1 種: files import each other) |
+| 宣言的な declarative code のみを llm に見せて実装できるように、declarative と procedural を分けてください | 判定なし |
+| compiler と executor の package 間の通信は全て binary code のみでデータフローの命令指示を通信してください | 違反 0 件 (規則 2 種: joins typescript by no wasm / wasm entries over) |
 
 ## 規則の違反
 
@@ -142,14 +166,14 @@
 │  │     ├─ model  d/o  ts 402  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │     └─ shelf  d/o  ts 169  ▇▇▇▇▇▇▇
 │  └─ node  p/o  ts 409  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-├─ chore  p/o  ts 383  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+├─ chore  p/o  ts 388  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  ├─ gate  d/o  rs 55  ▇▇▇
 │  │  └─ rule  d/o  rs 140  ▇▇▇▇▇▇
 │  │     ├─ judge  d/o  rs 366  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │     │  └─ typed  d/o  rs 308  ▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │     ├─ write  d/o  rs 180  ▇▇▇▇▇▇▇▇
 │  │     └─ share  p/o  rs 215  ▇▇▇▇▇▇▇▇▇
-│  ├─ docs  p/o  ts 241  ▇▇▇▇▇▇▇▇▇▇
+│  ├─ docs  p/o  ts 250  ▇▇▇▇▇▇▇▇▇▇
 │  └─ lite  p/o  rs 205  ▇▇▇▇▇▇▇▇▇
 │     ├─ test  d/o  rs 744  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │     │  ├─ scene  d/o  rs 600  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
@@ -172,60 +196,3 @@
    └─ view  p/o  ts 42  ▇▇
       └─ drag  p/o  ts 119  ▇▇▇▇▇
 ```
-
-## 行数と分岐
-
-| kind | role | ts の package | ts の行 | ts の分岐 (if と ?:) | rs の package | rs の行 | rs の分岐 (if と match) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| declarative | compiler | 6 | 256 | 16 | 27 | 10607 | 794 |
-| declarative | executor | 32 | 2927 | 311 | 0 | 0 | 0 |
-| declarative | other | 19 | 3380 | 436 | 8 | 3252 | 196 |
-| procedural | compiler | 0 | 0 | 0 | 7 | 1941 | 119 |
-| procedural | executor | 9 | 1730 | 269 | 11 | 3525 | 202 |
-| procedural | other | 18 | 2442 | 265 | 19 | 2689 | 137 |
-
-| area | ts の package | rs の package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
-| --- | --- | --- | --- | --- | --- | --- |
-| client | 41 | 11 | 6014 | 3377 | 4790 | 3480 |
-| core | 5 | 3 | 925 | 211 | 488 | 481 |
-| hono | 5 | 3 | 511 | 61 | 267 | 247 |
-| server | 19 | 34 | 7417 | 4664 | 7259 | 3974 |
-| test | 6 | 0 | 2303 | 409 | 0 | 0 |
-| chore | 2 | 13 | 3252 | 1541 | 0 | 0 |
-| share | 6 | 8 | 0 | 2064 | 0 | 0 |
-
-## 幅と深さの上位
-
-入口の file を除く。1 つの src に 8 file 以上、深さ 9 以上、package の辺 4 本以上、file 同士の循環は規則の違反。
-
-| package | file | 1 file が使う file の最大 | 1 file を使う file の最大 | 深さ | package の辺 |
-| --- | --- | --- | --- | --- | --- |
-| ai-ax-chore-lite-test-scene | 7 | 6 | 5 | 4 | 2 |
-| ai-ax-client-db-share-compiler-view | 7 | 6 | 6 | 5 | 1 |
-| @ai-ax/client-ui-slide-executor-board-gesture | 7 | 5 | 5 | 6 | 3 |
-| @ai-ax/test | 7 | 5 | 3 | 1 | 3 |
-| ai-ax-client-db-share-compiler-write | 7 | 5 | 4 | 5 | 1 |
-| ai-ax-client-r2-share-compiler | 7 | 5 | 5 | 4 | 1 |
-| ai-ax-server-db-executor-step-tree-undo | 7 | 5 | 4 | 6 | 1 |
-| ai-ax-server-ui-compiler-pass-plan | 7 | 5 | 4 | 5 | 3 |
-| @ai-ax/client-share-view | 7 | 4 | 1 | 3 | 3 |
-| @ai-ax/test-sim-play | 7 | 4 | 6 | 3 | 2 |
-| ai-ax-client-ai-share-compiler | 7 | 4 | 5 | 4 | 2 |
-| ai-ax-client-ui-slide-share-compiler | 7 | 4 | 5 | 5 | 2 |
-
-## import される本数の上位
-
-| package | 本数 |
-| --- | --- |
-| @ai-ax/share | 32 |
-| @ai-ax/client-share | 20 |
-| ai-ax-share-engine-port | 18 |
-| ai-ax-server-db-share | 9 |
-| ai-ax-client-share-patch | 7 |
-| @ai-ax/client-db-share | 6 |
-| ai-ax-server-db-compiler-pass-parse-share | 6 |
-| ai-ax-server-r2-share | 6 |
-| @ai-ax/client-r2-share | 5 |
-| ai-ax-server-ui-compiler-pass-plan-share | 5 |
-| @ai-ax/client-ai-share | 4 |
-| ai-ax-chore-gate-rule-share | 4 |

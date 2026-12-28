@@ -111,8 +111,13 @@ export const sync = (project: Project): string => {
         return text
 }
 
-export const structure = (scope: string, root: string) => {
-        const main = existsSync(join(root, _CORE)) ? JSON.parse(readFileSync(join(root, _CORE), 'utf8')).name : ''
-        const { parts, errors } = gate(dirname(root), scope, main)
-        return shape(parts.filter((it) => it.counts.lines), errors)
+// @NOTE 違反の文と package ごとの数。docs の側が命令の file と 1 行ずつ並べるのにも使う
+export const measure = (scope: string, root: string) => {
+        const { parts, errors } = gate(dirname(root), scope, existsSync(join(root, _CORE)) ? JSON.parse(readFileSync(join(root, _CORE), 'utf8')).name : '')
+        return { errors, parts: parts.filter((it) => it.counts.lines) }
+}
+
+export const structure = (scope: string, root: string, half = '') => {
+        const { parts, errors } = measure(scope, root)
+        return shape(parts, errors, half)
 }

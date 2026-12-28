@@ -1,7 +1,7 @@
 import * as Y from 'yjs'
 import { createUI } from 'ai-ax/server/ui'
 import { TREE } from 'ai-ax/share'
-import { worldOf } from '../sim.ts'
+import { worldOf } from '../../sim.ts'
 
 export type Tree = Record<string, any>
 

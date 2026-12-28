@@ -5,7 +5,16 @@ description: ai-ax の package の木、compiler が executor に渡す bytecode
 
 # ai-ax
 
-references はコードを import して作る。直接は編集しない。コードを変えたら作り直す。
+references は、人が管理する命令の 4 file と、コードを import して作る 4 file が一対一に対応する。作る file は直接は編集しない。コードか命令を変えたら作り直す。
+
+| 軸 | 命令の file (人が管理する) | 作る file (コードから生成する) |
+|---|---|---|
+| 生存性の定性化 (コードの分け方) | references/guidelines.md | references/packages.md |
+| 生存性の定量化 (コードの量) | references/reductions.md | references/machines.md |
+| 安全性の定量化 (費用の回数と検証の量) | references/allocations.md | references/scenarios.md |
+| 安全性の定性化 (起きてはならないことの規則) | references/coverages.md | references/simulates.md |
+
+作る file の先頭の表は、命令 1 行ごとにコードから取った根拠を 1 つ並べ、根拠の無い命令を「判定なし」と出す。対応は `scripts/docs.ts` の `GATES` (違反の文)、`sized` (数)、`spent` (動かした結果の数)、`COVERS` (規則) に宣言する。
 
 ```text
 packages/**/src + projects/test ─▶ scripts/docs.ts ─▶ ai-ax/chore ─▶ references/*.md

@@ -1,6 +1,6 @@
 import { slide } from 'ai-ax/client/ui'
-import { TRACKS, boxesOf, createSim, placesOf, plain } from './page.ts'
-import type { Tree } from './page.ts'
+import { TRACKS, boxesOf, createSim, placesOf, plain } from './utils/page.ts'
+import type { Tree } from './utils/page.ts'
 
 interface Cell {
         key: string
