@@ -1,4 +1,4 @@
-export { pickedOf, pointAt, textOf } from './caret.ts'
+export { pickedOf, select, textOf } from './caret.ts'
 
 export { clipped, copied, givenOf, readText, richOf } from './clip.ts'
 
@@ -9,6 +9,8 @@ export { createPast } from './past.ts'
 export { released } from './press.ts'
 
 export { createRoll } from './roll.ts'
+
+export { createView } from './view.ts'
 
 export { blockCss, cssOf, linesOf } from '@ai-ax/client-db-executor-dom-touch-ink'
 

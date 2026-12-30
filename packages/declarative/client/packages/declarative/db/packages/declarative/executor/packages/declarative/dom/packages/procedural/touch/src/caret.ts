@@ -26,7 +26,7 @@ const _within = (line: Node, rest: number): [Node, number] => {
         return [line, 0]
 }
 
-export const pointAt = (root: HTMLElement, offset: number): [Node, number] => {
+const _pointAt = (root: HTMLElement, offset: number): [Node, number] => {
         let rest = offset
         for (const line of _linesOf(root)) {
                 if (rest <= _sizeOf(line)) return _within(line, rest)
@@ -40,4 +40,9 @@ export const pickedOf = (root: HTMLElement | null, fallback: [number, number]): 
         const range = found?.rangeCount ? found.getRangeAt(0) : null
         if (!root || !range || !root.contains(range.startContainer)) return fallback
         return [_offsetOf(root, range.startContainer, range.startOffset), _offsetOf(root, range.endContainer, range.endOffset)]
+}
+
+export const select = (root: HTMLElement, start: number, stop: number) => {
+        root.focus({ preventScroll: true })
+        getSelection()?.setBaseAndExtent(..._pointAt(root, start), ..._pointAt(root, stop))
 }
