@@ -221,7 +221,7 @@ export const sim = ({ title }: { title: string }) => {
                                         const row = Math.min(aim?.row ?? -1, model.ids.length)
                                         if (row >= 0) check('cursor', row >= first() && row < first() + snap().tall, () => ['hidden', aim, first(), snap().at, snap().far])
                                         const { lefts, left, wide, sel } = snap()
-                                        if (sel && isMoved) check('cursor', lefts[sel[1]] >= left && Math.min(lefts[sel[1] + 1], lefts[sel[1]] + wide) <= left + wide, () => ['aside', sel, left, wide, lefts])
+                                        if (sel && isMoved) check('cursor', lefts[sel[1]] >= left && lefts[sel[1] + 1] > lefts[sel[1]] && Math.min(lefts[sel[1] + 1], lefts[sel[1]] + wide) <= left + wide, () => ['aside', sel, left, wide, lefts])
                                 },
                                 async click() {
                                         const spot = () => ({ slot: below(Math.min(snap().rows.length, snap().tall)), index: below(model.cols.length) })

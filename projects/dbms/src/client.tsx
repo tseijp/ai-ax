@@ -108,6 +108,7 @@ const Paper = () => (
                 <Sheet.Letters className={LABEL} />
                 <Sheet.Heads className={`${CELL} bg-[#f1f1f1] font-medium text-[#5f6368]`} handle="z-10 w-[5px] cursor-col-resize hover:bg-[#4185f4]" />
                 <Sheet.Cells className={`${CELL} bg-white`} />
+                <Sheet.Edges className="[&>*]:invisible hover:[&>*]:visible data-[on=true]:[&>*]:visible">{() => <span className="flex size-full cursor-pointer items-center justify-center rounded border border-[#d9d9d9] bg-white text-[#5f6368]">+</span>}</Sheet.Edges>
                 <Sheet.Numbers className={`${LABEL} bg-[#f7f7f7]`} />
                 <Sheet.Select className="z-10 border-2 border-black" />
                 <Sheet.Editor className="z-20 border-2 border-[#4185f4] bg-white px-1 outline-none" />

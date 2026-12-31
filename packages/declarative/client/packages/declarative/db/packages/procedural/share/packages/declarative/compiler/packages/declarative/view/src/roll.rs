@@ -46,9 +46,8 @@ pub(crate) fn committed(snap: &Snap) -> Vec<Json> {
         let laid = if is_new { snap.laned(cols, rows) } else { [("cols", cols.into()), ("rows", rows.into())] };
         let own = Json::map(laid).with("type", "cells").with(id.0, id.1).with(page.0, page.1).with("looks", looks);
         let own = if is_more { own.with("grow", true) } else { own };
-        let on = if *over == WAIT.into() { "ends".into() } else { row.clone() };
-        if on != Json::Null {
-                return one(told(own.with("row", on), "", Json::Null));
+        if *over == WAIT.into() {
+                return one(told(own.with("row", "ends"), "", Json::Null));
         }
         if is_new {
                 return text.is_true().then(|| told(own, "ends", Json::Null)).into_iter().collect();

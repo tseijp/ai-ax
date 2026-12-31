@@ -51,15 +51,15 @@
 │  │        └─ text  p/c  rs 170  ▇▇▇▇▇▇▇
 │  ├─ db  d/o  ts 46  ▇▇  ← react
 │  │  ├─ executor  d/e  ts 34  ▇▇
-│  │  │  ├─ dom  d/e  ts 544  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← react react-dom
+│  │  │  ├─ dom  d/e  ts 563  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← react react-dom
 │  │  │  │  └─ touch  p/e  ts 327  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │  │     └─ ink  p/e  ts 301  ▇▇▇▇▇▇▇▇▇▇▇▇▇
-│  │  │  └─ state  d/e  ts 92  ▇▇▇▇
+│  │  │  └─ state  d/e  ts 93  ▇▇▇▇
 │  │  │     └─ wire  d/e  ts 18  ▇
-│  │  └─ share  p/o  ts 105  ▇▇▇▇▇  ← yjs
-│  │     └─ compiler  d/c  rs 483  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-│  │        ├─ view  d/c  rs 871  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
-│  │        ├─ write  d/c  rs 656  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  └─ share  p/o  ts 108  ▇▇▇▇▇  ← yjs
+│  │     └─ compiler  d/c  rs 474  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │        ├─ view  d/c  rs 893  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+│  │        ├─ write  d/c  rs 662  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │        └─ share  p/c  rs 300  ▇▇▇▇▇▇▇▇▇▇▇▇
 │  │           └─ text  p/c  rs 300  ▇▇▇▇▇▇▇▇▇▇▇▇
 │  ├─ r2  d/o  ts 15  ▇
