@@ -51,8 +51,8 @@
 │  │        └─ text  p/c  rs 170  ▇▇▇▇▇▇▇
 │  ├─ db  d/o  ts 46  ▇▇  ← react
 │  │  ├─ executor  d/e  ts 34  ▇▇
-│  │  │  ├─ dom  d/e  ts 536  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← react
-│  │  │  │  └─ touch  p/e  ts 281  ▇▇▇▇▇▇▇▇▇▇▇▇
+│  │  │  ├─ dom  d/e  ts 544  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  ← react react-dom
+│  │  │  │  └─ touch  p/e  ts 327  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │  │     └─ ink  p/e  ts 301  ▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  │  │  └─ state  d/e  ts 92  ▇▇▇▇
 │  │  │     └─ wire  d/e  ts 18  ▇
@@ -91,7 +91,7 @@
 │     └─ view  p/o  ts 300  ▇▇▇▇▇▇▇▇▇▇▇▇  ← react
 │        ├─ area  p/o  ts 122  ▇▇▇▇▇  ← react
 │        └─ drop  p/o  ts 71  ▇▇▇
-├─ core  d/o  ts 135  ▇▇▇▇▇▇  ← yjs
+├─ core  d/o  ts 134  ▇▇▇▇▇▇  ← yjs
 │  ├─ compiler  d/c  ts 133  ▇▇▇▇▇▇  ← zod
 │  │  └─ pass  d/c  rs 355  ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
 │  ├─ executor  d/e  ts 80  ▇▇▇▇
