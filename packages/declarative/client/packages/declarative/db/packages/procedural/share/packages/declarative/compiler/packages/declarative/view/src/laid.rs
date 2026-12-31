@@ -1,5 +1,6 @@
-use crate::ask::{answered, is_lost, is_typed, open, slot_of};
-use crate::land::{first, found, is_known, is_past, last, picked, walk};
+use crate::ask::{answered, grown, is_lost, is_typed, open, slot_of};
+use crate::land::{WIDTH, first, found, is_known, is_past, last, picked, walk};
+use crate::moved::popped;
 use ai_ax_client_db_share_compiler_share::{Json, MADE, NEW, Snap, WAIT, said, spot};
 use alloc::string::String;
 use alloc::vec;
@@ -43,7 +44,8 @@ fn _kept(key: &'static str, snap: &Snap) -> Json {
         let (aim, side) = (snap.facts.part(key), snap.cols.len() as f64 - 1.0);
         let Some((place, index)) = snap.pair(key).filter(|_| side >= 0.0) else { return aim.clone() };
         let (was, start) = (index, aim.part("2").num().unwrap_or(index));
-        let index = snap.index_of(aim.part("3")).unwrap_or(index.min(side));
+        let is_more = key == "at" && *aim.part("3") == Json::Null;
+        let index = snap.index_of(aim.part("3")).unwrap_or(index.min(side + f64::from(u8::from(is_more))));
         let start = if start == was { index } else { start.min(side) };
         let (over, held) = (aim.part("5").num().filter(|_| place > 0.0), snap.facts.part("at").part("5"));
         let is_gone = over.is_some_and(|it| is_known(place, snap) && is_past(place, it, snap));
@@ -86,16 +88,7 @@ fn _whole([at, far]: [Json; 2], snap: &Snap) -> [Json; 2] {
         [tall(wide(at, 0.0), first(snap)), [far.list(), core::slice::from_ref(kind)].concat().into()]
 }
 
-fn _popped(snap: &Snap) -> Json {
-        let menu = snap.facts.part("menu");
-        let [row, col] = ["row", "col"].map(|it| Some(menu.part(it)).filter(|it| **it != Json::Null));
-        let slot = row.map_or(menu.part("slot").num(), |it| found(it, snap));
-        let index = col.map_or(menu.part("index").num(), |it| snap.index_of(it));
-        let found = slot.zip(index).filter(|_| menu.is_true());
-        found.map_or(Json::Null, |it| menu.clone().with("slot", it.0).with("index", it.1))
-}
-
-pub fn laid(facts: &Json) -> Json {
+pub fn laid(facts: &Json, next: Json) -> Json {
         let is_calm = facts.part("moved").list().is_empty();
         let is_still = is_calm && facts.part("shown").is_true();
         let facts = &if is_calm { answered(facts) } else { facts.clone() };
@@ -103,7 +96,7 @@ pub fn laid(facts: &Json) -> Json {
         let held = |it| if is_still { _kept(it, &was) } else { facts.part(it).clone() };
         let ends = ["at", "far"].map(held);
         let [at, far] = if is_still { _whole(ends, &was) } else { ends };
-        let menu = if is_still { _popped(&was) } else { facts.part("menu").clone() };
+        let menu = if is_still { popped(&was) } else { facts.part("menu").clone() };
         let facts = &facts.clone().with("at", at.clone()).with("far", far.clone());
         let snap = Snap::of(facts);
         let lost = ["at", "far"].into_iter().find(|it| is_still && is_lost(facts.part(it), &snap)).unwrap_or("");
@@ -116,6 +109,10 @@ pub fn laid(facts: &Json) -> Json {
                 left += _wide(facts, at, col);
                 lefts.push(left.into());
         }
+        let more = grown(&at, slot, next, &snap);
+        if more.part("col").is_true() {
+                lefts.push((left + WIDTH).into());
+        }
         for it in open(facts, "cell") {
                 let key = spot(it.part("row"), it.part("col"));
                 held.retain(|had| had.0 != key);
@@ -125,6 +122,6 @@ pub fn laid(facts: &Json) -> Json {
         let [sel, range] =
                 [sel.map(Json::from), _seen(&snap).map(|it| it.map(Json::from).into())].map(Option::unwrap_or_default);
         let made = Json::map([("lefts", lefts.into()), ("held", Json::Map(held)), ("sel", sel), ("range", range)]);
-        let made = made.with("at", at).with("far", far).with("menu", menu).with("lost", lost);
+        let made = made.with("at", at).with("far", far).with("menu", menu).with("lost", lost).with("more", more);
         made.with("keep", facts.part("keep").clone()).with("picked", picked(&snap).map(Json::Num))
 }

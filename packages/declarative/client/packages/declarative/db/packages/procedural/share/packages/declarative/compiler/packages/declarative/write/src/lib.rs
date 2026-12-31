@@ -10,4 +10,5 @@ mod paste;
 mod span;
 mod write;
 
+pub use line::next_col;
 pub use write::write;

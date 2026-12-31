@@ -12,7 +12,7 @@ use ai_ax_client_db_share_compiler_share::{
         FAR, Json, Snap, marked, merged, pasted, shifted, state, to_looks, to_sheet,
 };
 use ai_ax_client_db_share_compiler_view::{laid, to_plain, view};
-use ai_ax_client_db_share_compiler_write::write;
+use ai_ax_client_db_share_compiler_write::{next_col, write};
 use alloc::vec::Vec;
 
 fn _touched(op: &Json, snap: &Snap) -> Vec<Json> {
@@ -61,7 +61,7 @@ fn _sheet(found: &Json, cols: &Json) -> Json {
 
 fn _seen(name: &str, facts: &Json, args: &Json) -> Option<Json> {
         match name {
-                "laid" => Some(laid(facts)),
+                "laid" => Some(laid(facts, next_col(facts))),
                 "sheet" => Some(_sheet(facts, args)),
                 "keyed" => Some(ink::keyed(args)),
                 "marked" => Some(marked(args)),

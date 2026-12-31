@@ -32,6 +32,7 @@ export const sim = ({ title }: { title: string }) => {
                         let [isVague, shelf]: [boolean, string[][]] = [false, []]
                         const isFlat = () => !desk.look().by && !desk.look().search
                         const isNext = () => model.cur?.row === NEXT
+                        const isMore = () => !!model.cur && model.cur.col >= model.cols.length
                         const isBare = () => !model.cur || model.cur.row < 0 || isNext() || !model.ids.length
                         const key = (key: string, more: object = {}) => ({ type: 'key', key, ...more })
                         const written = async (name: string, want: Table, events: any[], shifts: Shift[] = [], prior: Table | null = table()) => {
@@ -214,10 +215,13 @@ export const sim = ({ title }: { title: string }) => {
                                         const isPast = move.key === 'PageDown' && isFlat() && table().ids.at(-1) !== table().ids.length && edge - first() + snap().tall >= snap().rows.length
                                         if (!isKnown || isPast) return STEPS.click()
                                         if (model.cur || !snap().at) Object.assign(model, model.cur ? stepped(model, move, [first(), snap().tall, snap().at?.[5] === 'made']) : { cur: { row: first(), col: 0 }, far: null, start: 0, all: null })
+                                        const isMoved = !!snap().at && !move.shift
                                         await act('key', key(move.key, move))
                                         const aim = move.shift ? model.far : model.cur
                                         const row = Math.min(aim?.row ?? -1, model.ids.length)
                                         if (row >= 0) check('cursor', row >= first() && row < first() + snap().tall, () => ['hidden', aim, first(), snap().at, snap().far])
+                                        const { lefts, left, wide, sel } = snap()
+                                        if (sel && isMoved) check('cursor', lefts[sel[1]] >= left && lefts[sel[1] + 1] > lefts[sel[1]] && Math.min(lefts[sel[1] + 1], lefts[sel[1]] + wide) <= left + wide, () => ['aside', sel, left, wide, lefts])
                                 },
                                 async click() {
                                         const spot = () => ({ slot: below(Math.min(snap().rows.length, snap().tall)), index: below(model.cols.length) })
@@ -230,8 +234,27 @@ export const sim = ({ title }: { title: string }) => {
                                 async blank() {
                                         const [index, slot] = [below(model.cols.length), snap().rows.length]
                                         if (slot >= snap().tall || (isNext() && model.cur!.col === index)) return
-                                        Object.assign(model, { cur: { row: NEXT, col: index }, far: null, start: index, all: null })
+                                        Object.assign(model, { cur: null, far: null })
                                         await act('blank', { type: 'press', isCell: false, slot: slot + below(3), index })
+                                        seen()
+                                        Object.assign(model, { cur: { row: NEXT, col: index }, far: null, start: index, all: null })
+                                        await act('blank', { type: 'pick', slot, index })
+                                },
+                                async more() {
+                                        const [{ row, col }, id, text] = [model.cur!, aimed(), pick(['7', 'abc', '予定', ''])]
+                                        const way = pick(row !== NEXT && (row < 0 || id) && isFlat() ? ['type', 'type', 'paste', 'leave', 'back'] : ['leave', 'back'])
+                                        check('cursor', snap().more.col !== null && snap().cols.length === col, () => ['more', snap().more, snap().at])
+                                        await act('more', { type: 'tap', kind: 'head', slot: -1, index: col, box: [0, 0, 0, 0], moved: 0 })
+                                        check('cursor', snap().menu === null, () => ['menu', snap().menu])
+                                        if (way === 'back') Object.assign(model, { cur: { row, col: col - 1 }, far: null, start: col - 1 })
+                                        if (way === 'back') return act('more', key('ArrowLeft'))
+                                        if (way === 'leave') Object.assign(model, { cur: null, far: null })
+                                        if (way === 'leave') return act('more', { type: 'press', isCell: false, slot: snap().rows.length + below(3), index: col })
+                                        const said = row < 0 && text ? `n${++names}` : text
+                                        const rows = table().rows.map((line, at) => [...line, row >= 0 && table().ids[at] === id ? text : ''])
+                                        const typed = said ? [key(said[0]), { type: 'type', text: said, start: said.length, stop: said.length }, key('Tab')] : [key('F2'), key('Tab')]
+                                        const isPasted = way === 'paste' && row >= 0 && said !== ''
+                                        await written(isPasted ? 'paste' : 'type', said ? { ...table(), cols: [...table().cols, row < 0 ? said : '列'], rows } : table(), isPasted ? [{ type: 'paste', text: said, looks: null }] : typed, [], said ? table() : null)
                                 },
                                 async race() {
                                         if (region.use !== 'crowd' || !isNext()) return
@@ -454,6 +477,7 @@ export const sim = ({ title }: { title: string }) => {
                                 if (isVague) await STEPS.click()
                                 isVague = false
                                 seen()
+                                while (isMore() && isSound) await STEPS.more().then(seen)
                                 if (region.use === 'crowd' && below(5) === 0 && isSound) await stirred()
                         }
                         if (isSound) await dropped()

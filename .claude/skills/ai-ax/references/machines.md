@@ -10,16 +10,16 @@
 | --- | --- |
 | 1 file は 100 行を目安にし、130 行を超えないでください | 130 行を超える file 0 件 |
 | 1 package は src に entry point の他 7 file まで、Directed Acyclic Graph の edge は 3 本までにしてください | src の file 最大 7 (上限 7)、edge 最大 3 (上限 3)、share の違反 0 件 |
-| package tree 全体で、宣言的な declarative code を 250K token までにしてください | depth 最大 8 (上限 8)、package 156、declarative 20432 行 (token は未計測) |
+| package tree 全体で、宣言的な declarative code を 250K token までにしてください | depth 最大 8 (上限 8)、package 156、declarative 20471 行 (token は未計測) |
 | 同じような機能を 2 箇所のコードに実装しないでください | 判定なし |
-| 同じ階層の declarative と procedural は、行数の比を 1 : 1 に近づけてください | declarative 20432 行 : procedural 12387 行 = 1 : 0.61、compiler 12804 行 : executor 8236 行 = 1 : 0.64 |
+| 同じ階層の declarative と procedural は、行数の比を 1 : 1 に近づけてください | declarative 20471 行 : procedural 12390 行 = 1 : 0.61、compiler 12823 行 : executor 8256 行 = 1 : 0.64 |
 | 行数が増える変更は、同じ変更で削除した行数を machines.md の計測値で示せない限り採用しないでください | 判定なし |
 
 ## 成果物の削減
 
 | 命令 | 計測値 |
 | --- | --- |
-| wasm の binary size は virtual machine ごとに計測し、増加した変更は増分を報告してください | wasm 17 個、合計 3501409 bytes、最大 684732 bytes (db/packages/declarative/compiler) |
+| wasm の binary size は virtual machine ごとに計測し、増加した変更は増分を報告してください | wasm 17 個、合計 3502549 bytes、最大 684732 bytes (db/packages/declarative/compiler) |
 | executor の opcode は、backend の primitive operation と同数までにしてください | core 15 種、server/db 36 種、server/r2 32 種、server/ui 6 種 |
 | logical な命令 1 つが compile される program の instruction 数を計測してください | server/db 36 本、instruction 339 行、server/r2 18 本、instruction 264 行 |
 | 外部の dependency は、package tree の中で import する package を 1 つに限定してください | 外部の package 12 種、2 つ以上の package から直接使われる外部の package 5 種 |
@@ -30,16 +30,16 @@
 
 | kind | role | ts の package | ts の行 | ts の分岐 (if と ?:) | rs の package | rs の行 | rs の分岐 (if と match) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| declarative | compiler | 6 | 256 | 16 | 27 | 10607 | 794 |
-| declarative | executor | 32 | 2935 | 313 | 0 | 0 | 0 |
+| declarative | compiler | 6 | 256 | 16 | 27 | 10626 | 798 |
+| declarative | executor | 32 | 2955 | 319 | 0 | 0 | 0 |
 | declarative | other | 19 | 3379 | 436 | 8 | 3255 | 196 |
 | procedural | compiler | 0 | 0 | 0 | 7 | 1941 | 119 |
 | procedural | executor | 9 | 1776 | 270 | 11 | 3525 | 202 |
-| procedural | other | 18 | 2456 | 267 | 19 | 2689 | 137 |
+| procedural | other | 18 | 2459 | 267 | 19 | 2689 | 137 |
 
 | area | ts の package | rs の package | declarative の行 | procedural の行 | compiler の行 | executor の行 |
 | --- | --- | --- | --- | --- | --- | --- |
-| client | 41 | 11 | 6022 | 3423 | 4790 | 3534 |
+| client | 41 | 11 | 6061 | 3426 | 4809 | 3554 |
 | core | 5 | 3 | 924 | 211 | 488 | 481 |
 | hono | 5 | 3 | 511 | 61 | 267 | 247 |
 | server | 19 | 34 | 7417 | 4664 | 7259 | 3974 |

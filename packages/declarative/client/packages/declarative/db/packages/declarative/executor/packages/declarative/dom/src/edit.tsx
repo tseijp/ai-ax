@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
-import { SQUARE } from '@ai-ax/client-db-share'
+import { GUTTER, SQUARE } from '@ai-ax/client-db-share'
 import { rectOf } from '@ai-ax/client-db-executor-dom-touch'
 import { useGrid } from './cell.tsx'
-import { boxOf } from './box.ts'
+import { boxOf, labelBox, rangeBox, spanOf } from './box.ts'
 
 type Props = Record<string, any>
 
@@ -30,4 +30,24 @@ export const Editor = ({ className, scale = 1 }: Props) => {
         }
         const fill = snap.styles[`${snap.rows[slot]?.[0]}/${snap.cols[index][0]}/fill`] || undefined
         return <input ref={input} data-part={isLive ? 'editor' : 'idle'} aria-hidden={!isLive} value={snap.edit?.text ?? ''} onChange={isLive ? onType : onStart} onSelect={isLive ? onType : undefined} onContextMenu={isLive ? undefined : onMenu} onBlur={() => void (isLive && dispatch({ type: 'commit', dx: 0, dy: 0 }))} className={className} style={{ ...box, width: box.width / scale, height: SQUARE / scale, transform: `scale(${scale})`, transformOrigin: 'top left', background: fill, ...(isLive && snap.sel ? {} : { opacity: 0, pointerEvents: 'none' }) }} />
+}
+
+// @MEMO Edges は table の下と右に、行と列を追加する button を置く。列幅の handle と同じく常に描画して data-on を付け、hover した時と data-on の時だけ見せるのは利用側の class で決める。button の外側の click は選択を外すだけにすること
+// @MEMO 追加は選択だけを送り、値を確定するまで行も列も作らない。指で触る画面は hover が無いので、見えている範囲の中央に常に出す (位置は、描いた後の行や列の cell を tap して選ぶ)
+export const Edges = ({ className, children }: Props) => {
+        const { snap, dispatch } = useGrid()
+        const { cols, lefts, left, wide, sel, more } = snap
+        const [tall, side, end, isTouch] = [Math.min(snap.rows.length, snap.tall), cols.length, lefts[cols.length] - left, _isTouch()]
+        const isShown = side > 0 && snap.shown === snap.page
+        const right = (slot: number, height: number) => ({ ...labelBox(end + GUTTER, slot + 2, wide - end), height: height * SQUARE })
+        const edge = (kind: string, slot: number, index: number, isOn: boolean, box: Props) => (
+                <div key={`${kind}/${slot}/${index}`} data-part="edge" data-on={isOn || isTouch} className={className} style={box}>
+                        <div data-part="more" data-kind={kind} style={{ position: 'absolute', left: kind === 'row' ? (box.width - SQUARE) / 2 : 0, top: kind === 'row' ? 0 : (box.height - SQUARE) / 2, width: SQUARE, height: SQUARE }} onClick={() => void dispatch({ type: 'pick', slot, index })}>
+                                {children(kind)}
+                        </div>
+                </div>
+        )
+        const rows = isTouch ? [edge('row', tall, 0, true, rangeBox(snap, [tall, 0, snap.tall - 1, side - 1]))] : spanOf(snap, left, wide).map((index) => edge('row', tall, index, sel?.[0] === tall - 1 && sel[1] === index, rangeBox(snap, [tall, index, snap.tall - 1, index])))
+        const over = isTouch ? [edge('col', Math.min(0, tall - 1), side, true, right(-1, tall + 1))] : Array.from({ length: tall + 1 }, (_, at) => edge('col', at - 1, side, sel?.[1] === side - 1 && sel[0] === at - 1, right(at - 1, 1)))
+        return [isShown && !more.row && tall < snap.tall && rows, isShown && !more.col && end < wide && over]
 }

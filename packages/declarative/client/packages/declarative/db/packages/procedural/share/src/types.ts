@@ -3,6 +3,7 @@ import type * as Y from 'yjs'
 export interface Input {
         doc: Y.Doc
         id: string
+        base?: string
         send: (op: object) => Promise<any>
 }
 
@@ -59,11 +60,13 @@ export interface State {
 
 export interface Snap extends State {
         lefts: number[]
+        more: { row: any[] | null; col: Col | null }
         sel: [slot: number, index: number] | null
         picked: [rows: number, cols: number]
         range: [slot: number, index: number, slot: number, index: number] | null
         held: Record<string, { text?: string; marks?: any[][] }>
         id: string
+        base: string
         open: Event[]
         pages: string[]
         fields: Col[]

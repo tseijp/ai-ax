@@ -64,7 +64,7 @@ export const stepped = ({ ids, cols, cur, far, start, all }: Model, { key, shift
         if (key === 'PageDown') return _to(_down(tall), from.col)
         if (key === 'PageUp') return _to(from.row < 0 ? -1 : _held(from.row - tall, last), from.col)
         const [down, right] = _ARROWS[key]
-        if (right) return _to(_under(from.row), meta ? (right > 0 ? side : 0) : _held(from.col + right, side))
+        if (right) return _to(_under(from.row), meta ? (right > 0 ? side : 0) : _held(from.col + right, side + Number(!shift)))
         if (meta) return _to(down < 0 ? 0 : isNext ? NEXT : last, from.col)
         if (down > 0) return _to(_down(1), from.col)
         const isHead = from.row < 0 || (from.row === 0 && !shift && isSeen)
@@ -94,7 +94,7 @@ export const filled = (model: Model): Model => {
 }
 
 export const followed = ({ ids, cols, cur, far, start }: Model, next: { ids: number[]; cols: string[] }, to: (id: number) => number, near: (row: number) => number): Partial<Model> => {
-        const _col = (col: number) => (next.cols.includes(cols[col]) ? next.cols.indexOf(cols[col]) : Math.min(col, next.cols.length - 1))
+        const _col = (col: number) => (next.cols.includes(cols[col]) ? next.cols.indexOf(cols[col]) : Math.min(col, next.cols.length - Number(col < cols.length)))
         const _row = (row: number) => (row === NEXT ? NEXT : next.ids.includes(to(ids[row])) ? next.ids.indexOf(to(ids[row])) : _held(near(row), next.ids.length - 1))
         const [_cur, _far] = [cur, far].map((aim) => aim && { row: aim.row < 0 ? -1 : _row(aim.row), col: _col(aim.col) })
         return { ...next, cur: _cur, far: _far, start: _cur && start === cur?.col ? _cur.col : Math.min(start, next.cols.length - 1) }

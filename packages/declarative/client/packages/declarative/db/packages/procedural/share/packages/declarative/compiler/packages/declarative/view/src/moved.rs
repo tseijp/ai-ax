@@ -1,4 +1,4 @@
-use crate::land::last;
+use crate::land::{found, last};
 use ai_ax_client_db_share_compiler_share::{Json, Snap, fresh, state};
 use alloc::vec::Vec;
 
@@ -107,4 +107,13 @@ pub(crate) fn followed(snap: &Snap) -> Vec<Json> {
         let made = Json::map([("page", held.page), ("look", held.look), ("edit", edit), ("menu", menu)]);
         let made = made.with("at", at).with("far", far).with("keep", held.keep).with("moved", Vec::new());
         [["state".into(), made].into()].into()
+}
+
+pub(crate) fn popped(snap: &Snap) -> Json {
+        let menu = snap.facts.part("menu");
+        let [row, col] = ["row", "col"].map(|it| Some(menu.part(it)).filter(|it| **it != Json::Null));
+        let slot = row.map_or(menu.part("slot").num(), |it| found(it, snap));
+        let index = col.map_or(menu.part("index").num(), |it| snap.index_of(it));
+        let found = slot.zip(index).filter(|_| menu.is_true());
+        found.map_or(Json::Null, |it| menu.clone().with("slot", it.0).with("index", it.1))
 }

@@ -8,7 +8,7 @@ use alloc::vec::Vec;
 fn _cols(event: &Json, snap: &Snap, (index, wide): (f64, usize)) -> Vec<Json> {
         let kept = snap.cols.iter().skip(index.max(0.0) as usize).take(wide);
         let cols: Vec<Json> = kept.map(|it| it.part("0").clone()).collect();
-        let more = to_more(&based(event, &"列".into()), &mut fields(snap), wide - cols.len());
+        let more = to_more(&based(event, snap.facts.part("base")), &mut fields(snap), wide - cols.len());
         [cols, more].concat()
 }
 
@@ -66,7 +66,8 @@ pub(crate) fn paste(event: &Json, snap: &Snap) -> Vec<Json> {
         if index < 0.0 || place < -1.0 || (place < 0.0 && !is_head) {
                 return one(shut());
         }
-        let is_bare = !is_head && !snap.is_open() && *event.part("looks") == Json::Null;
+        let is_bare =
+                !is_head && !snap.is_open() && index < snap.cols.len() as f64 && *event.part("looks") == Json::Null;
         if let Some(slot) = snap.slot_at(place).filter(|_| is_bare && grid.len() == 1 && grid[0].len() == 1) {
                 return [written(snap, (slot, index), grid.remove(0).remove(0), Json::Null), one(shut())].concat();
         }
