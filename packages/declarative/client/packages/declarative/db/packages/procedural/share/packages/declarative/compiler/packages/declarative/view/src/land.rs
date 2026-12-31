@@ -1,8 +1,10 @@
-use ai_ax_client_db_share_compiler_share::{FAR, Json, Snap};
+use ai_ax_client_db_share_compiler_share::{FAR, Json, MADE, NEW, Snap, WAIT};
 use alloc::string::String;
 use alloc::vec::Vec;
 
 const _SEPS: [char; 5] = [',', '、', '，', '،', '\\'];
+
+pub(crate) const WIDTH: f64 = 4.0;
 
 type Land = (f64, Option<f64>);
 
@@ -21,7 +23,8 @@ pub(crate) fn lefts(snap: &Snap) -> Vec<f64> {
 }
 
 pub(crate) fn left(index: f64, snap: &Snap) -> f64 {
-        let (ends, left, at) = (lefts(snap), snap.num("left"), index as usize);
+        let (mut ends, left, at) = (lefts(snap), snap.num("left"), index as usize);
+        ends.push(ends.last().unwrap_or(&0.0) + WIDTH);
         if index < 0.0 || at + 1 >= ends.len() {
                 return left;
         }
@@ -58,6 +61,16 @@ pub(crate) fn picked(snap: &Snap) -> [f64; 2] {
         let is_near = snap.rows.iter().filter(is_end).count() == 2;
         let tall = if is_near { snap.slot(to) - snap.slot(from) } else { to - from };
         [if snap.is_flat() { tall.max(0.0) + 1.0 } else { 1.0 }, right - left + 1.0]
+}
+
+pub(crate) fn opening(dy: f64, snap: &Snap) -> Option<&'static str> {
+        let (at, edit) = (snap.facts.part("at"), snap.facts.part("edit"));
+        if !snap.is_open() {
+                let is_last = snap.at().is_some_and(|it| it.0 >= first(snap) && it.0 == snap.num("last"));
+                return ((is_last || at.str("5") == MADE) && dy == 1.0).then_some(NEW);
+        }
+        let is_made = at.str("5") == WAIT || (edit.str("over") == NEW && edit.part("text").is_true());
+        (dy >= 0.0).then_some(if is_made && dy == 0.0 { WAIT } else { NEW })
 }
 
 pub(crate) fn below(snap: &Snap) -> f64 {

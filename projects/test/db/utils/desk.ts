@@ -114,6 +114,7 @@ export const createDesk = (below: (count: number) => number, node: any, check: (
                         check('ink', plain(dyed) === plain(want), () => [dyed.flat().filter((it) => !want.flat().includes(it)).slice(0, 4), want.flat().filter((it) => !dyed.flat().includes(it)).slice(0, 4)])
                         check('shown', plain(snap.rows.map(([id, ...row]) => [id, ...row.map((text) => text ?? '')])) === plain(want.map(([id, ...row]) => [id, ...row.map(textOf)])), () => [snap.rows.map(([id]) => id), want.map(([id]) => id), keep, snap.note])
                         const isNext = model.cur?.row === NEXT
+                        check('cursor', (snap.more.col !== null) === (!!model.cur && model.cur.col >= model.cols.length), () => ['more', snap.more, model.cur, snap.at])
                         if (!model.cur || (model.cur.row >= 0 && !model.ids.length && !isNext)) return check('cursor', snap.sel === null, () => [snap.sel, snap.at])
                         const slot = model.cur.row < 0 ? -1 : isNext ? snap.rows.length : model.cur.row - first()
                         const isEnd = snap.rows.length < snap.tall + 10

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { dropEvent } from '@ai-ax/client-share'
 import { GUTTER, SQUARE } from '@ai-ax/client-db-share'
 import { createRoll, givenOf, pressed, readText } from '@ai-ax/client-db-executor-dom-touch'
-import { spotAt } from './box.ts'
+import { grownOf, spotAt } from './box.ts'
 import { Scope } from './cell.tsx'
 import { aim, linked } from './text.tsx'
 import type { KeyboardEvent, ReactNode } from 'react'
@@ -14,7 +14,7 @@ export { textAt } from './box.ts'
 
 export { Cells, Heads, Select, useGrid } from './cell.tsx'
 
-export { Editor } from './edit.tsx'
+export { Edges, Editor } from './edit.tsx'
 
 export { Letters, Numbers } from './label.tsx'
 
@@ -66,11 +66,7 @@ export const View = ({ snap, dispatch, className, paper, children }: ViewProps) 
                 const event = roll.turn(e.deltaX, e.deltaY, e.shiftKey)
                 if (event) dispatch(event)
         }
-        const press = (e: any) => {
-                const isCell = !!e.target.closest('[data-part="cell"], [data-part="editor"], [data-part="number"], [data-part="letter"], [data-part="head"]')
-                const [slot, index] = root.current!.contains(e.target) ? spotAt(snap, root.current!, e) : []
-                dispatch({ type: 'press', isCell, slot, index })
-        }
+        const press = (e: any) => void dispatch({ type: 'press', isCell: !!e.target.closest('[data-part="cell"], [data-part="editor"], [data-part="number"], [data-part="letter"], [data-part="head"], [data-part="more"]') })
         const onDown = (e: any) => {
                 setKeyed(false)
                 const isMoving = roll.start(e.timeStamp)
@@ -123,7 +119,7 @@ export const View = ({ snap, dispatch, className, paper, children }: ViewProps) 
         return (
                 <div ref={root} tabIndex={0} data-part="grid" onPointerDownCapture={() => aim(mark)} onPointerDown={onDown} onClick={(e) => void (touch.current?.[2] === 0 && press(e))} onPointerMove={onMove} onPointerUp={() => void (touch.current?.[2] && requestAnimationFrame(coast))} onKeyDown={onKey} onFocus={onFocus} onPaste={onPaste} className={className} style={{ overflow: 'hidden', outline: 'none', touchAction: 'none' }}>
                         <div data-part="paper" className={paper} style={{ position: 'relative', userSelect: 'none', width: (snap.wide + GUTTER) * SQUARE, height: (snap.tall + 2) * SQUARE }}>
-                                <Scope.Provider value={{ snap, dispatch, touch, isKeyed: isKeyed && !snap.edit }}>{children}</Scope.Provider>
+                                <Scope.Provider value={{ snap: grownOf(snap), dispatch, touch, isKeyed: isKeyed && !snap.edit }}>{children}</Scope.Provider>
                         </div>
                 </div>
         )

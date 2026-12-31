@@ -28,6 +28,7 @@ const PICKS: Record<string, object[]> = {
         cell: [CELL],
         last: [CELL, END],
         next: [CELL, END, key('ArrowDown')],
+        more: [CELL, key('End'), key('ArrowRight')],
         head: [pick(-1, 1)],
         col: [CELL, key(' ', { meta: true })],
         row: [CELL, key(' ', { shift: true })],

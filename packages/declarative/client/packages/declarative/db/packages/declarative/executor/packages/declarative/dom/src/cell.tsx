@@ -85,7 +85,7 @@ export const Heads = ({ className, handle, children }: Props & { children?: (fie
                                         <div key={snap.cols[index][0]} data-part="head" data-kind={snap.cols[index][2]} className={className} style={box} {..._heads(grid, index)}>
                                                 {children ? children(_fieldOf(snap, index)) : _fieldOf(snap, index).label}
                                         </div>,
-                                        <_Handle key={`handle:${snap.cols[index][0]}`} index={index} width={snap.cols[index][1]} at={box.left + box.width} half={Math.min(12, box.width / 4, next / 4)} tall={(snap.tall + 1) * SQUARE} isOn={snap.drag?.[0] === index} className={handle} />,
+                                        snap.cols[index] !== snap.more.col && <_Handle key={`handle:${snap.cols[index][0]}`} index={index} width={snap.cols[index][1]} at={box.left + box.width} half={Math.min(12, box.width / 4, next / 4)} tall={(snap.tall + 1) * SQUARE} isOn={snap.drag?.[0] === index} className={handle} />,
                                 ]
                         })}
                 </>
@@ -112,7 +112,7 @@ export const Select = ({ className, children }: Props) => {
                         {snap.range && <div data-part="range" style={{ ...rangeBox(snap, snap.range), zIndex: 9, pointerEvents: 'none', background: 'rgba(65, 133, 244, 0.12)', outline: '1px solid #4185f4', outlineOffset: -1 }} />}
                         {isSeen && (
                                 <div data-part="select" className={className} style={{ ...boxOf(snap, snap.sel![0], snap.sel![1]), pointerEvents: 'none' }}>
-                                        {typeof children === 'function' ? children({ slot: snap.sel![0], index: snap.sel![1], isKeyed: isKeyed || !!snap.range }) : children}
+                                        {typeof children === 'function' ? children({ slot: snap.sel![0], index: snap.sel![1], isKeyed: isKeyed || !!snap.range || !!snap.more.row || !!snap.more.col }) : children}
                                 </div>
                         )}
                 </>

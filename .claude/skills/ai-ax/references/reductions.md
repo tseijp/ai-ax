@@ -13,6 +13,7 @@
   - コードを追加した変更は、同じ変更で削除した行数と bytes を合わせて報告してください
   - 計測値は手で書かず、コードから生成した machines.md の値だけを根拠にしてください
   - 上限を超えた計測値は machines.md に違反として列挙し、列挙された行を次の変更で先に削減してください
+  - icon や css のような見た目に関する設定のコードを削除し、library user が自由に styling できるようにしてください
 - 以下の記述の削減と成果物の削減を厳守してください
   - 人と LLM が読む source の量 (行、token、file) と、機械が load して実行する artifact の量 (bytes、instruction、memory) を分けて計測してください
   - どちらの量も、前回の machines.md からの増加を regression として先に調べてください

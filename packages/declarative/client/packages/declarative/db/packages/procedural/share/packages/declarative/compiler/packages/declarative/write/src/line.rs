@@ -1,4 +1,4 @@
-use crate::name::to_more;
+use crate::name::{to_more, to_next};
 use ai_ax_client_db_share_compiler_share::{Json, Snap, rested, said, state, told};
 use alloc::vec::Vec;
 
@@ -15,6 +15,10 @@ pub(crate) fn written(snap: &Snap, (slot, index): (f64, f64), text: Json, marks:
 
 pub(crate) fn fields(snap: &Snap) -> Vec<Json> {
         snap.facts.part("fields").list().iter().map(|it| it.part("0").clone()).collect()
+}
+
+pub fn next_col(facts: &Json) -> Json {
+        to_next(facts.part("base"), &fields(&Snap::of(facts)))
 }
 
 pub(crate) fn calm() -> Json {

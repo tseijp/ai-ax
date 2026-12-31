@@ -1,17 +1,7 @@
-use crate::land::{below, first, is_known, landed, last, left, seen_from, to_plain};
+use crate::land::{below, first, is_known, landed, last, left, opening, seen_from, to_plain};
 use crate::roll::committed;
-use ai_ax_client_db_share_compiler_share::{Json, MADE, NEW, Snap, Target, WAIT, one, said, state};
+use ai_ax_client_db_share_compiler_share::{Json, NEW, Snap, Target, one, said, state};
 use alloc::vec::Vec;
-
-fn _opening(dy: f64, snap: &Snap) -> Option<&'static str> {
-        let (at, edit) = (snap.facts.part("at"), snap.facts.part("edit"));
-        if !snap.is_open() {
-                let is_last = snap.at().is_some_and(|it| it.0 >= first(snap) && it.0 == snap.num("last"));
-                return ((is_last || at.str("5") == MADE) && dy == 1.0).then_some(NEW);
-        }
-        let is_made = at.str("5") == WAIT || (edit.str("over") == NEW && edit.part("text").is_true());
-        (dy >= 0.0).then_some(if is_made && dy == 0.0 { WAIT } else { NEW })
-}
 
 fn _shown(from: f64, index: f64, snap: &Snap) -> Json {
         Json::map([(snap.key(), from.into()), ("left", left(index, snap).into()), ("far", Json::Null)])
@@ -25,11 +15,13 @@ pub(crate) fn moved(event: &Json, snap: &Snap) -> Vec<Json> {
         let [dx, dy] = ["dx", "dy"].map(|it| event.part(it).num().unwrap_or(0.0));
         let side = (snap.cols.len() as f64 - 1.0).max(0.0);
         let start = snap.facts.part("at").get("2").and_then(Json::num).filter(|_| is_tab);
-        let index = start.filter(|_| dy != 0.0).unwrap_or((index + dx).min(side).max(0.0));
+        let is_more = index > side || (dx == 1.0 && !is_tab);
+        let edge = side + f64::from(u8::from(is_more && !is_reach && dx <= 1.0 && !snap.cols.is_empty()));
+        let index = start.filter(|_| dy != 0.0).unwrap_or((index + dx).min(edge).max(0.0));
         if is_reach && snap.is_open() {
                 return Vec::new();
         }
-        if let Some(kind) = _opening(dy, snap).filter(|_| !is_reach) {
+        if let Some(kind) = opening(dy, snap).filter(|_| !is_reach) {
                 let at = snap.opened(index, start.unwrap_or(index), kind);
                 return one(["state".into(), _shown(below(snap), index, snap).with("at", at)].into());
         }
@@ -68,8 +60,9 @@ pub(crate) fn picked(event: &Json, snap: &Snap) -> Vec<Json> {
         }
         let aim = snap.aimed(snap.place(slot), index, index);
         let [at, far] = if is_reach { [snap.facts.part("at").clone(), aim] } else { [aim, Json::Null] };
+        let left = if index < snap.cols.len() as f64 { snap.num("left") } else { left(index, snap) };
         let next = [("at", at), ("far", far), ("edit", Json::Null), ("menu", Json::Null), ("note", "".into())];
-        [committed(snap), one(state(next))].concat()
+        [committed(snap), one(["state".into(), Json::map(next).with("left", left)].into())].concat()
 }
 
 pub(crate) fn whole(event: &Json, snap: &Snap) -> Vec<Json> {
@@ -95,15 +88,18 @@ fn _worn(marks: &[Json], old: &str) -> Json {
 }
 
 fn _brought(event: &Json, snap: &Snap) -> Option<Vec<Json>> {
-        let ((place, index), is_open) = (snap.at()?, snap.is_open());
-        let text = event.get("text").filter(|it| **it != Json::Null).cloned().or(is_open.then(|| "".into()));
+        let ((place, index), is_open, was) = (snap.at()?, snap.is_open(), snap.num(snap.key()));
+        let more = Some(snap.facts.part("more").part("col").part("0")).filter(|it| it.is_true());
+        let is_new = is_open || more.is_some();
+        let text = event.get("text").filter(|it| **it != Json::Null).cloned().or(is_new.then(|| "".into()));
         let [row, over] = ["4", "5"].map(|it| snap.facts.part("at").part(it).clone());
-        let col = snap.col(index)?.clone();
-        let at = [("row", row), ("over", over), ("place", place.into()), ("col", col), ("marks", Json::Null)];
+        let row = if place < 0.0 { 0.0.into() } else { row };
+        let col = snap.col(index).or(more)?.clone();
+        let at = [("row", row), ("over", over), ("place", place.into()), ("col", col), ("more", more.is_some().into())];
         let edit = |it: &Json| Json::map(at).with("text", it.clone()).with("start", 0.0).with("stop", 0.0);
-        let from = if is_open { below(snap) } else { seen_from(place, snap.num(snap.key()), snap) };
+        let from = if is_open { below(snap) } else { seen_from(if place < 0.0 { was } else { place }, was, snap) };
         let next = _shown(from, index, snap).with("edit", text.as_ref().map_or(Json::Null, edit));
-        let is_on = is_open || snap.facts.part("at").part("4").is_true() || !snap.rows.is_empty();
+        let is_on = is_new || snap.facts.part("at").part("4").is_true() || !snap.rows.is_empty();
         is_on.then(|| one(["state".into(), next.with("menu", Json::Null)].into()))
 }
 

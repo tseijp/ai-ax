@@ -21,14 +21,16 @@ pub(crate) fn committed(snap: &Snap) -> Vec<Json> {
         let edit = snap.facts.part("edit");
         let [text, marks, row, col, over] = ["text", "marks", "row", "col", "over"].map(|it| edit.part(it));
         let [id, page] = ["id", "page"].map(|it| (it, snap.facts.part(it).clone()));
-        if !edit.is_true() || !col.is_true() {
+        let is_more = edit.part("more").is_true();
+        if !edit.is_true() || !col.is_true() || (is_more && !text.is_true()) {
                 return Vec::new();
         }
         if *row == Json::Num(0.0) {
-                let named = || send("col.name", [page, ("col", col.clone()), ("name", text.clone())]);
-                return (text != col).then(named).into_iter().collect();
+                let named = || send("col.name", [page.clone(), ("col", col.clone()), ("name", text.clone())]);
+                let made = || send("col.add", [page.clone(), ("col", text.clone())]);
+                return if is_more { one(made()) } else { (text != col).then(named).into_iter().collect() };
         }
-        if *row != Json::Null {
+        if *row != Json::Null && !is_more {
                 let is_here = snap.sel().and_then(|it| snap.row(it.0)) == Some(row);
                 let kind = snap.index_of(col).map_or("", |it| snap.cols[it as usize].str("2"));
                 let was = said(&snap.said());
@@ -40,16 +42,15 @@ pub(crate) fn committed(snap: &Snap) -> Vec<Json> {
         let looks = marks.list().iter().map(|it| Json::List([&[0.0.into(), 0.0.into()], it.list()].concat()));
         let looks = Some(looks.collect::<Vec<Json>>()).filter(|it| !it.is_empty()).map_or(Json::Null, Json::List);
         let (cols, rows): (Vec<Json>, Vec<Json>) = ([col.clone()].into(), [[text.clone()].into()].into());
-        let laid = if *over == NEW.into() {
-                snap.laned(cols, rows)
-        } else {
-                [("cols", cols.into()), ("rows", rows.into())]
-        };
+        let is_new = *over == NEW.into();
+        let laid = if is_new { snap.laned(cols, rows) } else { [("cols", cols.into()), ("rows", rows.into())] };
         let own = Json::map(laid).with("type", "cells").with(id.0, id.1).with(page.0, page.1).with("looks", looks);
-        if *over == WAIT.into() {
-                return one(told(own.with("row", "ends"), "", Json::Null));
+        let own = if is_more { own.with("grow", true) } else { own };
+        let on = if *over == WAIT.into() { "ends".into() } else { row.clone() };
+        if on != Json::Null {
+                return one(told(own.with("row", on), "", Json::Null));
         }
-        if *over == NEW.into() {
+        if is_new {
                 return text.is_true().then(|| told(own, "ends", Json::Null)).into_iter().collect();
         }
         one(told(own.with("view", snap.view_at(edit.part("place").clone(), over.num().unwrap_or(0.0))), "", Json::Null))

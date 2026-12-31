@@ -29,4 +29,7 @@ export const spotAt = (snap: Snap, root: Element, { clientX, clientY }: { client
 
 export const letterOf = (index: number): string => (index < 0 ? '' : letterOf(Math.floor(index / _LETTERS) - 1) + String.fromCharCode(65 + (index % _LETTERS)))
 
-export const textAt = ({ rows, head, held }: Snap, slot: number, name: string) => held[`${rows[slot]?.[0]}/${name}`]?.text ?? rows[slot]?.[head.indexOf(name) + 1] ?? ''
+export const textAt = ({ rows, head, held }: Snap, slot: number, name: string) => held[`${rows[slot]?.[0]}/${name}`]?.text ?? (head.includes(name) ? rows[slot]?.[head.indexOf(name) + 1] : '') ?? ''
+
+// @MEMO まだ追加していない行と列 (snap.more) は描画する時だけ rows と cols に足すこと。追加は値を確定した時の 1 回の操作で行い、何も入力せずに選択を外せば何も残らない
+export const grownOf = (snap: Snap): Snap => ({ ...snap, rows: snap.more.row ? [...snap.rows, snap.more.row] : snap.rows, cols: snap.more.col ? [...snap.cols, snap.more.col] : snap.cols })

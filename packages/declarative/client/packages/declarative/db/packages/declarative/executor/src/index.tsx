@@ -3,7 +3,7 @@ import { createState } from '@ai-ax/client-db-executor-state'
 import { clipped } from '@ai-ax/client-db-executor-dom'
 import type { Event, Input, State } from '@ai-ax/client-db-share'
 
-export { Cells, Editor, Heads, Letters, Menu, Numbers, Rich, Select, Text, Tool, View, format, useGrid } from '@ai-ax/client-db-executor-dom'
+export { Cells, Edges, Editor, Heads, Letters, Menu, Numbers, Rich, Select, Text, Tool, View, format, useGrid } from '@ai-ax/client-db-executor-dom'
 
 export type { Field, Spot } from '@ai-ax/client-db-executor-dom'
 

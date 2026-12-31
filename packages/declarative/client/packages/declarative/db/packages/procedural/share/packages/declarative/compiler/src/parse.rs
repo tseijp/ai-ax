@@ -23,23 +23,14 @@ fn _wheel(event: &Json) -> Option<Json> {
 
 fn _tap(event: &Json, snap: &Snap) -> Option<Json> {
         let (is_row, slot) = (event.str("kind") == "row", event.part("slot").num().unwrap_or(-1.0));
-        let is_lost = is_row && (slot < 0.0 || slot as usize >= snap.rows.len());
+        let is_more = event.part("index").num() >= Some(snap.cols.len() as f64);
+        let is_lost = is_more || (is_row && (slot < 0.0 || slot as usize >= snap.rows.len()));
         let at = |at: &str| event.part("box").part(at).clone();
         if event.part("moved").is_true() || is_lost {
                 return None;
         }
         let [x, y] = if is_row { [at("2"), at("1")] } else { [at("0"), at("3")] };
         Some(asked(event, "menu", &["kind", "slot", "index"]).with("x", x).with("y", y))
-}
-
-fn _press(event: &Json, snap: &Snap) -> Option<Json> {
-        let (slot, index) = (event.part("slot").num()?, event.part("index").num().filter(|it| *it >= 0.0)?);
-        let is_shown = snap.is_end() && snap.facts.part("shown") == snap.facts.part("page");
-        let is_same = snap.is_open() && snap.at().is_some_and(|it| it.1 == index);
-        if !is_shown || slot < snap.rows.len() as f64 {
-                return None;
-        }
-        if is_same { made("edit", []) } else { Some(asked(event, "pick", &["slot", "index"])) }
 }
 
 const _MARKS: [char; 3] = [';', '\t', ','];
@@ -71,7 +62,7 @@ pub(crate) fn parse(event: Json, snap: &Snap) -> Option<Json> {
                 "key" => key(&event, snap),
                 "wheel" => _wheel(&event),
                 "press" if event.part("isCell").is_true() => None,
-                "press" => _press(&event, snap).or_else(|| made("leave", [])),
+                "press" => made("leave", []),
                 "tap" => _tap(&event, snap),
                 "file" => _file(&event),
                 "bold" => made("mark", [("name", "bold".into())]),

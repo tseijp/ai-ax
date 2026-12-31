@@ -1,7 +1,7 @@
 const _HELD: &[&str] = &[
         "id", "page", "at", "far", "sel", "edit", "menu", "cols", "rows", "head", "marks", "held", "look", "shown",
         "fields", "top", "skip", "from", "above", "tail", "first", "last", "keep", "tall", "wide", "left", "lefts",
-        "asked", "picked", "open", "styles", "pages",
+        "asked", "picked", "open", "styles", "pages", "more", "base",
 ];
 
 const _NAMED: &[&str] = &[

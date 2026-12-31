@@ -1,4 +1,4 @@
-use crate::land::{found, lefts, seen_from};
+use crate::land::{WIDTH, found, lefts, seen_from};
 use ai_ax_client_db_share_compiler_share::{Json, MADE, NEW, Snap, WAIT, state, told, view_of};
 use alloc::vec::Vec;
 
@@ -116,4 +116,11 @@ pub(crate) fn slot_of(at: &Json, snap: &Snap) -> Option<f64> {
         let is_late = at.part("5").num().is_some() && place > snap.num("last") && snap.is_flat();
         let is_under = is_late || [NEW, WAIT].contains(&at.str("5"));
         if is_under { snap.is_end().then_some(snap.rows.len() as f64) } else { snap.slot_at(place) }
+}
+
+pub(crate) fn grown(at: &Json, slot: Option<f64>, next: Json, snap: &Snap) -> Json {
+        let is_last = !snap.cols.is_empty() && at.part("1").num() == Some(snap.cols.len() as f64);
+        let row = (slot == Some(snap.rows.len() as f64)).then(|| Json::from([at.part("0").clone()]));
+        let col = (is_last && *at.part("3") == Json::Null).then(|| Json::from([next, WIDTH.into(), "text".into()]));
+        Json::map([("row", row.unwrap_or_default()), ("col", col.unwrap_or_default())])
 }

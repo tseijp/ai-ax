@@ -1,10 +1,10 @@
 import { createElement, useSyncExternalStore } from 'react'
-import { Cells, Editor, Heads, Letters, Menu, Numbers, Rich, Select, Text, Tool, View, createExecutor, format } from '@ai-ax/client-db-executor'
+import { Cells, Edges, Editor, Heads, Letters, Menu, Numbers, Rich, Select, Text, Tool, View, createExecutor, format } from '@ai-ax/client-db-executor'
 import { COMPILER } from '@ai-ax/client-db-share'
 import type { ReactNode } from 'react'
 import type { Event, Input } from '@ai-ax/client-db-share'
 
-export const Sheet = { Letters, Numbers, Heads, Cells, Select, Editor, Menu, Text, Rich, Tool }
+export const Sheet = { Letters, Numbers, Heads, Cells, Select, Editor, Edges, Menu, Text, Rich, Tool }
 
 export { format }
 
