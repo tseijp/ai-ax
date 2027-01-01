@@ -60,11 +60,13 @@ const DEEDS: [name: string, events: object[]][] = [
 
 const CASES = Object.keys(ROWS).flatMap((size) => Object.keys(LOOKS).flatMap((look) => Object.keys(PICKS).flatMap((at) => DEEDS.map((deed) => [size, look, at, ...deed] as const))))
 
+const ALL = [...CASES.map((one) => [[] as string[], ...one] as const), ...CASES.filter(([size, look]) => size === 'many' && look === 'flat').map((one) => [['d'], ...one] as const)]
+
 export const sim = ({ title }: { title: string }) => {
         let [desk, region]: [ReturnType<typeof createDesk>, any] = [{} as any, null]
         const t = start(title, { tab: () => ({ apply: desk.apply, nap: desk.nap }) })
         const check = (axis: string, isKept: boolean, seen: () => any) => t.check(axis, isKept, undefined, isKept || seen())
-        const played = async ([size, look, at, name, events]: (typeof CASES)[number]) => {
+        const played = async ([hidden, size, look, at, name, events]: (typeof ALL)[number]) => {
                 const query = (text: string) => desk.run({ type: 'query', text })
                 const drawn = async () => {
                         const cols = ['_id', ...desk.snap().fields.map(([col]) => col)]
@@ -84,6 +86,7 @@ export const sim = ({ title }: { title: string }) => {
                 const bodies = now.rows.map((row) => bodyOf(now, row))
                 const lost = was.rows.filter((row) => !isSeen(row) && !bodies.includes(bodyOf(was, row)))
                 check('taken', !desk.snap().note, () => desk.snap().note)
+                check('aside', !desk.snap().cols.some(([col]) => hidden.includes(col)), () => desk.snap().cols)
                 check('hidden', lost.length === 0, () => lost)
                 if (plain(was) === plain(now)) return
                 await desk.act('undo', { type: 'undo' })
@@ -97,11 +100,11 @@ export const sim = ({ title }: { title: string }) => {
                 ...t,
                 async explore({ seed, turns }: { seed: number; turns: number }) {
                         region = { seed, turns, use: 'calm', event: 'small', text: 'plain' }
-                        for (const one of CASES.filter((_, at) => at % PARTS === seed % PARTS)) {
+                        for (const one of ALL.filter((_, at) => at % PARTS === seed % PARTS)) {
                                 const node = t.node('tab', 'tab')
-                                desk = createDesk(() => 1, node, check, t.browser().clip)
+                                desk = createDesk(() => 1, node, check, t.browser().clip, one[0])
                                 await node.boot()
-                                t.note(one.slice(0, 4).join(' / '))
+                                t.note(one.slice(0, 5).join(' / '))
                                 await played(one)
                                 await node.kill()
                         }

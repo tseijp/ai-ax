@@ -8,7 +8,7 @@ const TEXTS = ['x', '予定', 'a\tb', '"q"', '12', 'line\nline', '2026/9/1', '20
 
 const LOOKS = [{ by: '', desc: false, search: '' }, { by: 'a', desc: false, search: '' }, { by: 'b', desc: true, search: '' }, { by: '', desc: false, search: '1' }]
 
-const FLOW = ['key', 'key', 'key', 'key', 'click', 'click', 'wheel', 'type', 'type', 'ink', 'ink', 'copy', 'wipe', 'paste', 'down', 'across', 'undo', 'look', 'whole', 'menu', 'menu', 'name', 'title', 'blank', 'race', 'held']
+const FLOW = ['key', 'key', 'key', 'key', 'click', 'click', 'wheel', 'type', 'type', 'ink', 'ink', 'copy', 'wipe', 'paste', 'down', 'across', 'undo', 'look', 'shown', 'whole', 'menu', 'menu', 'name', 'title', 'blank', 'race', 'held']
 
 const wedged = <T>(all: T[], at: number, more: T[], gone = 0) => [...all.slice(0, at), ...more, ...all.slice(at + gone)]
 
@@ -401,6 +401,9 @@ export const sim = ({ title }: { title: string }) => {
                                         await act('look', { type: 'look', ...next })
                                         await read()
                                         if (plain(next) !== was) Object.assign(model, { cur: null, far: null })
+                                },
+                                async shown() {
+                                        for (const shown of [table().cols, []]) await act('look', { type: 'look', shown }).then(seen)
                                 },
                                 async whole() {
                                         const [kind, last, { cur }] = [pick(['page', 'row', 'col']), model.ids.length - 1, model]

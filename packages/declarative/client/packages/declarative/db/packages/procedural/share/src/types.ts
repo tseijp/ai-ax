@@ -4,6 +4,7 @@ export interface Input {
         doc: Y.Doc
         id: string
         base?: string
+        hidden?: string[]
         send: (op: object) => Promise<any>
 }
 

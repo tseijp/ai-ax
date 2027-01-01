@@ -92,7 +92,9 @@ fn _stayed(look: &Json, snap: &Snap) -> Option<Json> {
 }
 
 fn _looked(look: Json, snap: &Snap) -> Vec<Json> {
-        if let Some(it) = _stayed(&look, snap) {
+        let was = snap.facts.part("look").clone().with("shown", look.part("shown").clone());
+        let wide = (was == look).then(|| Json::map([("look", look.clone())]));
+        if let Some(it) = wide.or_else(|| _stayed(&look, snap)) {
                 return one(["state".into(), it].into());
         }
         let next = rested([("look", look), ("top", 1.0.into()), ("skip", 0.0.into()), ("keep", Json::Null)]);

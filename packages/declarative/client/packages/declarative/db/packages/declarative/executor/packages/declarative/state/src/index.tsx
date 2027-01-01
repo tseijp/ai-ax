@@ -12,7 +12,7 @@ const _LOST = '編集中の cell が無くなりました'
 
 const _LAID = ['page', 'cols', 'drag', 'open', 'moved', 'at', 'far', 'ends', 'menu', 'look', 'keep', 'fields', 'top', 'skip', 'from', 'above', 'tail', 'first', 'last', 'tall', 'shown', 'base'] as const
 
-export const createState = ({ doc, id, base = '列', send }: Input) => {
+export const createState = ({ doc, id, base = '列', hidden = [], send }: Input) => {
         const _wire = createWire(send)
         const _view = doc.getMap<any[]>('view')
         const _listeners = new Set<() => void>()
@@ -40,7 +40,7 @@ export const createState = ({ doc, id, base = '列', send }: Input) => {
         const _render = () => {
                 _seen = _found.shown === '' && _seen.shown === _state.page ? _seen : _found
                 _late = _found.shown === '' ? _late : []
-                const _open = _seen.fields.filter(([, , kind]) => kind !== _HIDDEN)
+                const _open = _seen.fields.filter(([name, , kind]) => kind !== _HIDDEN && !hidden.includes(name))
                 const _picked = _open.filter(([name]) => _state.look.shown.includes(name))
                 const _tree = {
                         ..._state,
