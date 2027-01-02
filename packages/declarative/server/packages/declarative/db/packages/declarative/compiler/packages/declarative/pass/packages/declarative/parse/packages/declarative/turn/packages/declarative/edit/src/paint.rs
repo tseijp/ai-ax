@@ -19,9 +19,10 @@ pub(crate) fn none_of(op: &Json) -> String {
 pub(crate) fn looks(op: &Json, names: &[String], rows: &[Json], is_text: bool) -> Json {
         let num = |it: &Json, at: &str| it.part(at).num().unwrap_or(0.0);
         let tail = |it: &Json| it.list()[it.list().len() - 2..].to_vec();
+        // @MEMO mark の終端は、末尾が改行の文字列では文字数 + 1 まで認めること (cell.put が保存する終端と同じにする)
         let size = |it: &Json| {
-                let row = rows.get(num(it, "0") as usize)?.list();
-                Some(row.get(num(it, "1") as usize)?.text()?.encode_utf16().count() as f64)
+                let text = rows.get(num(it, "0") as usize)?.list().get(num(it, "1") as usize)?.text()?;
+                Some((text.encode_utf16().count() + usize::from(text.ends_with('\n'))) as f64)
         };
         let line = |it: &Json| {
                 let on = [it.part("0").clone(), Json::word(names.get(num(it, "1") as usize)?)];

@@ -4,6 +4,7 @@ export interface Input {
         doc: Y.Doc
         id: string
         base?: string
+        hidden?: string[]
         send: (op: object) => Promise<any>
 }
 
@@ -14,6 +15,8 @@ export interface Edit {
         stop: number
         row?: number
         col?: string
+        wide?: number
+        tall?: number
 }
 
 export interface Menu {

@@ -8,7 +8,7 @@ const TEXTS = ['x', '予定', 'a\tb', '"q"', '12', 'line\nline', '2026/9/1', '20
 
 const LOOKS = [{ by: '', desc: false, search: '' }, { by: 'a', desc: false, search: '' }, { by: 'b', desc: true, search: '' }, { by: '', desc: false, search: '1' }]
 
-const FLOW = ['key', 'key', 'key', 'key', 'click', 'click', 'wheel', 'type', 'type', 'ink', 'ink', 'copy', 'wipe', 'paste', 'down', 'across', 'undo', 'look', 'whole', 'menu', 'menu', 'name', 'title', 'blank', 'race', 'held']
+const FLOW = ['key', 'key', 'key', 'key', 'click', 'click', 'wheel', 'type', 'type', 'ink', 'ink', 'copy', 'wipe', 'paste', 'down', 'across', 'undo', 'look', 'shown', 'whole', 'menu', 'menu', 'name', 'title', 'blank', 'race', 'held', 'long']
 
 const wedged = <T>(all: T[], at: number, more: T[], gone = 0) => [...all.slice(0, at), ...more, ...all.slice(at + gone)]
 
@@ -312,6 +312,24 @@ export const sim = ({ title }: { title: string }) => {
                                         if (isMade && !isFlat()) model.cur!.row = model.ids.indexOf(table().ids.at(-1)!)
                                         isVague ||= !isFlat() && !isUnder && cells.length > 1
                                 },
+                                async long() {
+                                        const slot = (model.cur?.row ?? -1) - first()
+                                        if (isBare() || model.far || isMore() || slot < 0 || slot >= snap().rows.length) return
+                                        const [{ row, col }, held, fit] = [model.cur!, aimed(), { type: 'fit', wide: 30, tall: 12 }]
+                                        const cell = table().rows[table().ids.indexOf(model.ids[row])][col]
+                                        const [was, at] = [textOf(cell), below(textOf(cell).length + 1)]
+                                        await act('long', key('F2'), { ...fit, tall: pick([12, 12, below(6) + 1]) }, { type: 'size', wide: below(40) + 1, tall: below(30) + 1 })
+                                        const { edit, sel, lefts, left, wide, tall } = snap()
+                                        if (!edit || !sel) return
+                                        const right = lefts[sel[1]] + Math.max(edit.wide!, lefts[sel[1] + 1] - lefts[sel[1]])
+                                        check('fit', sel[0] + edit.tall! <= tall && lefts[sel[1]] >= left && right <= left + wide, () => ['box', sel, edit.wide, edit.tall, left, wide, tall, lefts])
+                                        const text = `${was.slice(0, at)}\n${was.slice(at)}`
+                                        const how = pick([{ alt: true }, { shift: true }, ...(was.includes('\n') ? [{}] : [])])
+                                        const line = !inkOf(cell).bold && below(2) ? [key('Enter', how)] : [key('Enter', { soft: true }), { type: 'type', text, start: at + 1, stop: at + 1 }]
+                                        desk.hold([held])
+                                        await written('long', put(table(), [[model.ids[row], col, text]]), [{ type: 'select', text: was, start: at, stop: at }, ...line, { type: 'select', text: `${was}?`, start: 0, stop: 0 }, key('Enter', { meta: true }), fit])
+                                        model.start = col
+                                },
                                 async ink() {
                                         if (isBare()) return
                                         const [{ row, col }, fill] = [model.cur!, pick(['', '#fde68a', '#bfdbfe'])]
@@ -401,6 +419,9 @@ export const sim = ({ title }: { title: string }) => {
                                         await act('look', { type: 'look', ...next })
                                         await read()
                                         if (plain(next) !== was) Object.assign(model, { cur: null, far: null })
+                                },
+                                async shown() {
+                                        for (const shown of [table().cols, []]) await act('look', { type: 'look', shown }).then(seen)
                                 },
                                 async whole() {
                                         const [kind, last, { cur }] = [pick(['page', 'row', 'col']), model.ids.length - 1, model]

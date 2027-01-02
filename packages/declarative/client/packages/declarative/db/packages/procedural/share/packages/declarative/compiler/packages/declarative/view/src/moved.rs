@@ -1,5 +1,5 @@
-use crate::land::{found, last};
-use ai_ax_client_db_share_compiler_share::{Json, Snap, fresh, state};
+use crate::land::{found, last, left, seen_from};
+use ai_ax_client_db_share_compiler_share::{Json, Snap, fresh, one, state};
 use alloc::vec::Vec;
 
 struct Held {
@@ -116,4 +116,15 @@ pub(crate) fn popped(snap: &Snap) -> Json {
         let index = col.map_or(menu.part("index").num(), |it| snap.index_of(it));
         let found = slot.zip(index).filter(|_| menu.is_true());
         found.map_or(Json::Null, |it| menu.clone().with("slot", it.0).with("index", it.1))
+}
+
+pub(crate) fn sized(event: &Json, snap: &Snap) -> Vec<Json> {
+        let (edit, key, was) = (snap.facts.part("edit"), snap.key(), snap.num(snap.key()));
+        let Some((place, index)) = snap.at().filter(|_| edit.is_true()) else { return Vec::new() };
+        let [wide, tall] = ["wide", "tall"].map(|it| event.part(it).num().unwrap_or(1.0).min(snap.num(it)).max(1.0));
+        let from = seen_from(if place < 0.0 { was } else { place }, was, tall, snap);
+        let next = Json::map([("edit", edit.clone().with("wide", wide).with("tall", tall))]);
+        let next = next.with("left", left(index, wide, snap)).with(key, from);
+        let is_same = ["edit", "left", key].iter().all(|it| next.part(it) == snap.facts.part(it));
+        if is_same { Vec::new() } else { one(["state".into(), next].into()) }
 }

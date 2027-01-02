@@ -2,7 +2,7 @@ use crate::land::{last, lefts, to_plain, walk};
 use ai_ax_client_db_share_compiler_share::{Json, NEW, Snap, WAIT, one, rested, said, send, shifted, state, told};
 use alloc::vec::Vec;
 
-const _FIT: (f64, f64) = (4.0, 190.0);
+const _FIT: [(&str, f64, f64); 2] = [("wide", 4.0, 190.0), ("tall", 1.0, 190.0)];
 
 pub(crate) fn clamp(value: &Json, low: f64, high: f64) -> f64 {
         let value = value.num().unwrap_or(0.0);
@@ -62,7 +62,7 @@ pub(crate) fn freed(snap: &Snap, next: Option<Json>) -> Vec<Json> {
 }
 
 pub(crate) fn fit(event: &Json, snap: &Snap) -> Vec<Json> {
-        let [wide, tall] = ["wide", "tall"].map(|it| clamp(event.part(it), _FIT.0, _FIT.1));
+        let [wide, tall] = _FIT.map(|(it, low, high)| clamp(event.part(it), low, high));
         let is_same = wide == snap.num("wide") && tall == snap.num("tall");
         if is_same { Vec::new() } else { one(state([("wide", wide.into()), ("tall", tall.into())])) }
 }
@@ -92,7 +92,9 @@ fn _stayed(look: &Json, snap: &Snap) -> Option<Json> {
 }
 
 fn _looked(look: Json, snap: &Snap) -> Vec<Json> {
-        if let Some(it) = _stayed(&look, snap) {
+        let was = snap.facts.part("look").clone().with("shown", look.part("shown").clone());
+        let wide = (was == look).then(|| Json::map([("look", look.clone())]));
+        if let Some(it) = wide.or_else(|| _stayed(&look, snap)) {
                 return one(["state".into(), it].into());
         }
         let next = rested([("look", look), ("top", 1.0.into()), ("skip", 0.0.into()), ("keep", Json::Null)]);

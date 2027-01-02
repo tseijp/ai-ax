@@ -133,7 +133,7 @@ export const laid = ({ ids, cols, rows }: Table, cells: [id: number, col: number
 export const looksOf = (cells: string[][]): any[][] =>
         cells.flatMap((row, at) => row.flatMap((cell, col) => {
                 const { bold, fill } = inkOf(cell)
-                return [...(fill ? [[at, col, 'fill', fill]] : []), ...(bold ? [[at, col, 0, textOf(cell).length, 'bold', '1']] : [])]
+                return [...(fill ? [[at, col, 'fill', fill]] : []), ...(bold ? [[at, col, 0, textOf(cell).length + Number(textOf(cell).endsWith('\n')), 'bold', '1']] : [])]
         }))
 
 export const painted = ({ ids, cols, rows }: Table, area: number[][], ink: Ink): Table => {

@@ -5,7 +5,8 @@ type Laid = Pick<Snap, 'lefts'>
 
 const _LETTERS = 26
 
-export const labelBox = (left: number, top: number, width: number) => ({ position: 'absolute' as const, left: left * SQUARE, top: top * SQUARE, width: width * SQUARE, height: SQUARE })
+// @MEMO 指の drag で table を scroll する部品は、labelBox を通して touch-action: none を持つこと。View 全体には付けない (子の要素では外せないので、行番号の上の drag を画面全体の scroll に渡せなくなる)
+export const labelBox = (left: number, top: number, width: number) => ({ position: 'absolute' as const, left: left * SQUARE, top: top * SQUARE, width: width * SQUARE, height: SQUARE, touchAction: 'none' as const })
 
 export const boxOf = ({ lefts, left }: Laid & Pick<Snap, 'left'>, slot: number, index: number) => labelBox(lefts[index] - left + GUTTER, slot + 2, (lefts[index + 1] ?? lefts[index]) - lefts[index])
 
@@ -25,6 +26,13 @@ export const spotAt = (snap: Snap, root: Element, { clientX, clientY }: { client
         const [x, y] = [(clientX - left) / SQUARE - GUTTER, (clientY - top) / SQUARE - 2]
         const index = colAt(snap, snap.left + x)
         return [Math.floor(y), index, index < 0 ? _overOf(x, 0) : _overOf(x, snap.wide), _overOf(y, Math.min(snap.tall, snap.rows.length))]
+}
+
+// @MEMO 画面に keyboard が出ている間、表示できる高さは keyboard の上に見えている行までにすること (keyboard は layout を変えず visualViewport だけを縮める)。header などの高さは持たず、table の今の位置から求める (位置は画面が動くたびに変わるので、画面の scroll でも fit を送る)
+export const tallOf = (root: Element) => {
+        const [view, tall] = [visualViewport, root.clientHeight]
+        if (!view || innerHeight - view.height * view.scale < SQUARE) return tall
+        return Math.min(tall, view.height, view.offsetTop + view.height - root.getBoundingClientRect().top)
 }
 
 export const letterOf = (index: number): string => (index < 0 ? '' : letterOf(Math.floor(index / _LETTERS) - 1) + String.fromCharCode(65 + (index % _LETTERS)))

@@ -51,6 +51,7 @@ const DEEDS: [name: string, events: object[]][] = [
         ...kinds('add', ['col'], { as: 'date' }),
         ...['q', 'q\tw', 'q\nw', 'q\tw\ne\tr', 'q\tw\te\tr\tt\ty', ''].map((text): [string, object[]] => [`paste ${plain(text)}`, [{ type: 'paste', text, looks: null }]]),
         ...[[], [key('Escape')], [key('Enter')], [key('Tab')], [key('Enter', { meta: true })]].map((rest): [string, object[]] => [`type ${rest.map((it) => it.key).join()}`, [key('q'), ...rest]]),
+        ...[[key('Enter', { shift: true }), key('Enter'), key('Tab')], [key('Enter', { soft: true }), key('Tab')], [{ type: 'size', wide: 40, tall: 40 }, key('Enter')], [{ type: 'select', text: 'q', start: 0, stop: 0 }, key('Enter', { alt: true }), { type: 'select', text: 'z', start: 1, stop: 1 }, key('Enter', { meta: true })]].map((rest, at): [string, object[]] => [`edit ${['line', 'soft', 'size', 'select'][at]}`, [key('q'), ...rest]]),
         ...['Enter', 'F2', 'F4', 'Tab', 'Delete', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Escape'].map((it): [string, object[]] => [`key ${it}`, [key(it)]]),
         ...['a', ' ', 'c', 'x', 'd', 'r', 'Enter', 'b', 'i', 'u', ';', ':', '\\'].map((it): [string, object[]] => [`meta ${it}`, [key(it, { meta: true })]]),
         ...['=', '≠'].map((it): [string, object[]] => [`alt ${it}`, [key(it, { meta: true, alt: true })]]),
@@ -60,11 +61,13 @@ const DEEDS: [name: string, events: object[]][] = [
 
 const CASES = Object.keys(ROWS).flatMap((size) => Object.keys(LOOKS).flatMap((look) => Object.keys(PICKS).flatMap((at) => DEEDS.map((deed) => [size, look, at, ...deed] as const))))
 
+const ALL = [...CASES.map((one) => [[] as string[], ...one] as const), ...CASES.filter(([size, look]) => size === 'many' && look === 'flat').map((one) => [['d'], ...one] as const)]
+
 export const sim = ({ title }: { title: string }) => {
         let [desk, region]: [ReturnType<typeof createDesk>, any] = [{} as any, null]
         const t = start(title, { tab: () => ({ apply: desk.apply, nap: desk.nap }) })
         const check = (axis: string, isKept: boolean, seen: () => any) => t.check(axis, isKept, undefined, isKept || seen())
-        const played = async ([size, look, at, name, events]: (typeof CASES)[number]) => {
+        const played = async ([hidden, size, look, at, name, events]: (typeof ALL)[number]) => {
                 const query = (text: string) => desk.run({ type: 'query', text })
                 const drawn = async () => {
                         const cols = ['_id', ...desk.snap().fields.map(([col]) => col)]
@@ -84,6 +87,7 @@ export const sim = ({ title }: { title: string }) => {
                 const bodies = now.rows.map((row) => bodyOf(now, row))
                 const lost = was.rows.filter((row) => !isSeen(row) && !bodies.includes(bodyOf(was, row)))
                 check('taken', !desk.snap().note, () => desk.snap().note)
+                check('aside', !desk.snap().cols.some(([col]) => hidden.includes(col)), () => desk.snap().cols)
                 check('hidden', lost.length === 0, () => lost)
                 if (plain(was) === plain(now)) return
                 await desk.act('undo', { type: 'undo' })
@@ -97,11 +101,11 @@ export const sim = ({ title }: { title: string }) => {
                 ...t,
                 async explore({ seed, turns }: { seed: number; turns: number }) {
                         region = { seed, turns, use: 'calm', event: 'small', text: 'plain' }
-                        for (const one of CASES.filter((_, at) => at % PARTS === seed % PARTS)) {
+                        for (const one of ALL.filter((_, at) => at % PARTS === seed % PARTS)) {
                                 const node = t.node('tab', 'tab')
-                                desk = createDesk(() => 1, node, check, t.browser().clip)
+                                desk = createDesk(() => 1, node, check, t.browser().clip, one[0])
                                 await node.boot()
-                                t.note(one.slice(0, 4).join(' / '))
+                                t.note(one.slice(0, 5).join(' / '))
                                 await played(one)
                                 await node.kill()
                         }

@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { dropEvent } from '@ai-ax/client-share'
 import { GUTTER, SQUARE } from '@ai-ax/client-db-share'
 import { createRoll, givenOf, pressed, readText } from '@ai-ax/client-db-executor-dom-touch'
-import { grownOf, spotAt } from './box.ts'
+import { grownOf, labelBox, spotAt, tallOf } from './box.ts'
 import { Scope } from './cell.tsx'
+import { isTouch } from './edit.tsx'
 import { aim, linked } from './text.tsx'
 import type { KeyboardEvent, ReactNode } from 'react'
 import type { Dispatch, Snap } from '@ai-ax/client-db-share'
@@ -55,13 +56,15 @@ export const View = ({ snap, dispatch, className, paper, children }: ViewProps) 
                 if (press.meta && !press.shift && press.key === 'k') return (e.preventDefault(), mark('link'))
                 const isMoved = !press.composing && (e.key === 'Enter' || e.key === 'Tab' || (!snap.edit && /^(Arrow|Page|Home|End)/.test(e.key)))
                 if (isMoved) setKeyed(true)
-                if (dispatch({ type: 'key', ...press })) e.preventDefault()
+                if (dispatch({ type: 'key', ...press, soft: isTouch() })) e.preventDefault()
         }
         const onPaste = (e: any) => {
-                const isTyped = !!e.target.closest('input:not([data-part="idle"]), textarea')
+                const isTyped = !!e.target.closest(':is(input, textarea):not([data-part="idle"])')
                 if (!isTyped && dispatch({ type: 'paste', ...givenOf(e) })) e.preventDefault()
         }
+        // @MEMO 編集欄の上の wheel と指の drag は table に渡さないこと (長い文字列を scroll しようとして table が動くと、編集が確定して閉じる)。行番号の上の指の drag も渡さない
         const onWheel = (e: WheelEvent) => {
+                if ((e.target as Element).closest('[data-part="editor"]')) return
                 e.preventDefault()
                 const event = roll.turn(e.deltaX, e.deltaY, e.shiftKey)
                 if (event) dispatch(event)
@@ -70,7 +73,7 @@ export const View = ({ snap, dispatch, className, paper, children }: ViewProps) 
         const onDown = (e: any) => {
                 setKeyed(false)
                 const isMoving = roll.start(e.timeStamp)
-                touch.current = e.pointerType === 'touch' ? [e.clientX, e.clientY, Number(isMoving)] : null
+                touch.current = e.pointerType === 'touch' && !e.target.closest('[data-part="editor"], [data-part="number"]') ? [e.clientX, e.clientY, Number(isMoving)] : null
                 const part = e.target.closest('[data-part="cell"], [data-part="number"], [data-part="letter"]')?.dataset.part
                 const isHeld = e.pointerType !== 'touch' && e.button === 0 && part
                 grip.current = isHeld ? { spot: spotAt(snap, root.current!, e), kind: ({ number: 'row', letter: 'col' } as any)[part] } : null
@@ -100,25 +103,24 @@ export const View = ({ snap, dispatch, className, paper, children }: ViewProps) 
                 if ((event.dx || event.dy) && !dispatch(event)) roll.start(now)
                 requestAnimationFrame(coast)
         }
-        const fit = () => void dispatch({ type: 'fit', wide: root.current!.clientWidth / SQUARE - GUTTER, tall: root.current!.clientHeight / SQUARE - 2 })
+        const fit = () => void dispatch({ type: 'fit', wide: root.current!.clientWidth / SQUARE - GUTTER, tall: tallOf(root.current!) / SQUARE - 2 })
         useEffect(() => (drop.ref(root.current), () => drop.ref(null)), [])
-        useEffect(() => {
-                const leave = (e: MouseEvent) => void (e.defaultPrevented || e.composedPath().includes(root.current!) || dispatch({ type: 'leave' }))
-                window.addEventListener('mousedown', leave)
-                return () => window.removeEventListener('mousedown', leave)
-        }, [])
         const onFocus = (e: any) => void (e.target === root.current && root.current?.querySelector<HTMLElement>('[data-part="idle"]')?.focus({ preventScroll: true }))
         useEffect(() => void (snap.edit || root.current?.focus({ preventScroll: true })), [!snap.edit])
         useEffect(() => void (document.activeElement === document.body && root.current?.focus({ preventScroll: true })), [!snap.sel, !snap.menu])
         useEffect(() => {
-                const box = new ResizeObserver(fit)
+                const [box, end] = [new ResizeObserver(fit), new AbortController()]
+                const leave = (e: MouseEvent) => void (e.defaultPrevented || e.composedPath().includes(root.current!) || dispatch({ type: 'leave' }))
                 box.observe(root.current!)
-                root.current!.addEventListener('wheel', onWheel, { passive: false })
-                return () => (box.disconnect(), root.current?.removeEventListener('wheel', onWheel))
+                for (const it of [visualViewport, window] as (EventTarget | null)[]) for (const name of ['resize', 'scroll']) it?.addEventListener(name, fit, { capture: true, signal: end.signal })
+                addEventListener('mousedown', leave, { signal: end.signal })
+                root.current!.addEventListener('wheel', onWheel, { passive: false, signal: end.signal })
+                return () => (box.disconnect(), end.abort())
         }, [])
         return (
-                <div ref={root} tabIndex={0} data-part="grid" onPointerDownCapture={() => aim(mark)} onPointerDown={onDown} onClick={(e) => void (touch.current?.[2] === 0 && press(e))} onPointerMove={onMove} onPointerUp={() => void (touch.current?.[2] && requestAnimationFrame(coast))} onKeyDown={onKey} onFocus={onFocus} onPaste={onPaste} className={className} style={{ overflow: 'hidden', outline: 'none', touchAction: 'none' }}>
+                <div ref={root} tabIndex={0} data-part="grid" onPointerDownCapture={() => aim(mark)} onPointerDown={onDown} onClick={(e) => void (touch.current?.[2] === 0 && press(e))} onPointerMove={onMove} onPointerUp={() => void (touch.current?.[2] && requestAnimationFrame(coast))} onKeyDown={onKey} onFocus={onFocus} onPaste={onPaste} className={className} style={{ overflow: 'clip', outline: 'none' }}>
                         <div data-part="paper" className={paper} style={{ position: 'relative', userSelect: 'none', width: (snap.wide + GUTTER) * SQUARE, height: (snap.tall + 2) * SQUARE }}>
+                                <div style={{ ...labelBox(GUTTER, 0, snap.wide + 1), height: (snap.tall + 3) * SQUARE }} />
                                 <Scope.Provider value={{ snap: grownOf(snap), dispatch, touch, isKeyed: isKeyed && !snap.edit }}>{children}</Scope.Provider>
                         </div>
                 </div>

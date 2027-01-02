@@ -1,5 +1,5 @@
 use crate::ink::inked;
-use ai_ax_client_db_share_compiler_share::{FAR, Json, Snap};
+use ai_ax_client_db_share_compiler_share::{FAR, Json, Snap, pasted};
 
 const _ARROWS: [(&str, f64, f64); 4] =
         [("ArrowUp", 0.0, -1.0), ("ArrowDown", 0.0, 1.0), ("ArrowLeft", -1.0, 0.0), ("ArrowRight", 1.0, 0.0)];
@@ -91,12 +91,14 @@ pub(crate) fn key(event: &Json, snap: &Snap) -> Option<Json> {
                 return None;
         }
         let (edit, is_one) = (snap.facts.part("edit"), key.encode_utf16().count() == 1);
+        let is_span = edit.part("span").part("1").is_true();
         if edit.is_true() && is("meta") && key == "Enter" {
-                return if edit.part("span").part("1").is_true() {
-                        made("spread", [])
-                } else {
-                        _step("commit", 0.0, 0.0)
-                };
+                return if is_span { made("spread", []) } else { _step("commit", 0.0, 0.0) };
+        }
+        let is_line = is("alt") || is("shift") || is("soft") || edit.str("text").contains('\n');
+        if edit.is_true() && key == "Enter" && is_line {
+                let found = Json::map([("text", "\n".into()), ("marks", Json::List([].into()))]);
+                return (!is("soft")).then(|| pasted(&edit.clone().with("found", found)).with("type", "type"));
         }
         if edit.is_true() {
                 return _editing(key, side).or_else(|| _inked(event).filter(|it| it.str("type") == "mark"));

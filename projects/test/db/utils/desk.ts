@@ -17,6 +17,8 @@ export const RULES: Record<string, string> = {
         undo: 'undo すると編集の前と、redo すると編集の後と一致する',
         taken: '表の画面から送信した操作は、行数、filter、選択のどの組合せでも reject されない',
         hidden: 'filter で非表示の行は、どの操作でも変わらない',
+        aside: '出さないと指定した列は、どの操作の後も表に出ない',
+        fit: '編集中の枠は、報告された幅と高さで、表の表示範囲に収まる',
 }
 
 const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite.wasm')))
@@ -30,7 +32,7 @@ export const plain = (value: any) => JSON.stringify(value)
 export const { world, start } = worldOf(RULES)
 
 // @NOTE node は表を開いた 1 つの tab と、その先の database。form は操作の名前で、入力の events を順に画面へ dispatch する (null は tick を 1 回待つ)。clip は framework の browser の clipboard
-export const createDesk = (below: (count: number) => number, node: any, check: (axis: string, isKept: boolean, seen: () => any) => boolean, clip: { text: string; looks: any[][] }) => {
+export const createDesk = (below: (count: number) => number, node: any, check: (axis: string, isKept: boolean, seen: () => any) => boolean, clip: { text: string; looks: any[][] }, hidden: string[] = []) => {
         const [store, near] = [memStore(), new Y.Doc()]
         const model: Model = { ids: [], cols: [], cur: null, far: null, start: 0 }
         const lag = async (count: number) => count > 0 && (await tick(), await lag(count - 1))
@@ -48,7 +50,7 @@ export const createDesk = (below: (count: number) => number, node: any, check: (
         const nap = async () => void (await db.run({ type: 'save' }), (isAsleep = true))
         const run = (op: any) => lag(below(3)).then(woken).then((db) => db.run(op)).then((value: any) => lag(1).then(() => reached(near, clockOf(far))).then(() => value))
         const query = (text: string): Promise<any[][]> => woken().then((db) => db.run({ type: 'query', text }))
-        const grid = createGrid({ doc: near, id: 'me', send: run })
+        const grid = createGrid({ doc: near, id: 'me', hidden, send: run })
         let turns = 0
         let isLost = false
         grid.subscribe(() => void (turns++, (isLost ||= !!grid.snap().more?.col && grid.snap().at?.[3] != null)))
@@ -89,7 +91,7 @@ export const createDesk = (below: (count: number) => number, node: any, check: (
                         const inks = Object.fromEntries((await query(`select "row" || '/' || "col", json_group_object("name", "value") from (select "row", "col", "name", "value" from _style where "page" = 'p' and "row" > 0 and "name" = 'fill' union all select m."row", m."col", m."name", m."stop" from _mark m where "page" = 'p') group by 1`)).map(([at, ink]) => [at, JSON.parse(ink)]))
                         const dyed = (id: number, col: string, text: string) => {
                                 const { bold, fill } = inks[`${id}/${col}`] ?? {}
-                                check('ink', bold === undefined || Number(bold) === text.length, () => ['bold', id, col, bold, text])
+                                check('ink', bold === undefined || Number(bold) === text.length + Number(text.endsWith('\n')), () => ['bold', id, col, bold, text])
                                 return inked(text, { bold: bold !== undefined, fill })
                         }
                         const where = look.search ? `where "_id" in (${keep.join()}) or ${cols.map((col) => `instr(lower(${quoted(col)}), '${look.search}') > 0`).join(' or ')}` : ''
