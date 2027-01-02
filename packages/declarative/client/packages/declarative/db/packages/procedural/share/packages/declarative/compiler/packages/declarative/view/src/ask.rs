@@ -71,7 +71,7 @@ pub(crate) fn sought(snap: &Snap) -> Option<Vec<Json>> {
                 (snap.facts.part("at").part("4"), snap.facts.part("seat"), snap.facts.str("lost") == "at");
         if let Some(place) = seat.num() {
                 let next = if is_lost { _found(place, snap) } else { Json::map([("seat", Json::Null)]) };
-                let from = (is_lost && place >= 0.0).then(|| seen_from(place, snap.num("skip"), snap));
+                let from = (is_lost && place >= 0.0).then(|| seen_from(place, snap.num("skip"), 1.0, snap));
                 let next = from.map_or(next.clone(), |it| next.with("skip", it));
                 return Some([["state".into(), next].into()].into());
         }

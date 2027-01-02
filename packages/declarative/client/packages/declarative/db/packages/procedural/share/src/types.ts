@@ -15,6 +15,8 @@ export interface Edit {
         stop: number
         row?: number
         col?: string
+        wide?: number
+        tall?: number
 }
 
 export interface Menu {

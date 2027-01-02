@@ -18,6 +18,7 @@ export const RULES: Record<string, string> = {
         taken: '表の画面から送信した操作は、行数、filter、選択のどの組合せでも reject されない',
         hidden: 'filter で非表示の行は、どの操作でも変わらない',
         aside: '出さないと指定した列は、どの操作の後も表に出ない',
+        fit: '編集中の枠は、報告された幅と高さで、表の表示範囲に収まる',
 }
 
 const wasm = new WebAssembly.Module(readFileSync(createRequire(import.meta.url).resolve('wa-sqlite/dist/wa-sqlite.wasm')))
@@ -90,7 +91,7 @@ export const createDesk = (below: (count: number) => number, node: any, check: (
                         const inks = Object.fromEntries((await query(`select "row" || '/' || "col", json_group_object("name", "value") from (select "row", "col", "name", "value" from _style where "page" = 'p' and "row" > 0 and "name" = 'fill' union all select m."row", m."col", m."name", m."stop" from _mark m where "page" = 'p') group by 1`)).map(([at, ink]) => [at, JSON.parse(ink)]))
                         const dyed = (id: number, col: string, text: string) => {
                                 const { bold, fill } = inks[`${id}/${col}`] ?? {}
-                                check('ink', bold === undefined || Number(bold) === text.length, () => ['bold', id, col, bold, text])
+                                check('ink', bold === undefined || Number(bold) === text.length + Number(text.endsWith('\n')), () => ['bold', id, col, bold, text])
                                 return inked(text, { bold: bold !== undefined, fill })
                         }
                         const where = look.search ? `where "_id" in (${keep.join()}) or ${cols.map((col) => `instr(lower(${quoted(col)}), '${look.search}') > 0`).join(' or ')}` : ''

@@ -111,7 +111,7 @@ const Paper = () => (
                 <Sheet.Edges className="[&>*]:invisible hover:[&>*]:visible data-[on=true]:[&>*]:visible">{() => <span className="flex size-full cursor-pointer items-center justify-center rounded border border-[#d9d9d9] bg-white text-[#5f6368]">+</span>}</Sheet.Edges>
                 <Sheet.Numbers className={`${LABEL} bg-[#f7f7f7]`} />
                 <Sheet.Select className="z-10 border-2 border-black" />
-                <Sheet.Editor className="z-20 border-2 border-[#4185f4] bg-white px-1 outline-none" />
+                <Sheet.Editor scale={0.8125} className="z-20 bg-white px-1 text-[16px] shadow-[inset_0_0_0_2px_#4185f4] outline-none" />
                 {['row', 'col', 'head', 'cell'].map((kind) => (
                         <Popup key={kind} kind={kind} />
                 ))}
@@ -149,7 +149,9 @@ const Console = () => {
                                         </tbody>
                                 </table>
                         )}
-                        <input placeholder="select name from sqlite_master" onKeyDown={onKey} className="h-9 shrink-0 rounded-md border border-[#d9d9d9] px-3 font-mono outline-none focus:border-[#4185f4]" />
+                        <label className="flex h-9 shrink-0 items-center overflow-hidden rounded-md border border-[#d9d9d9] px-3 focus-within:border-[#4185f4]">
+                                <input placeholder="select name from sqlite_master" onKeyDown={onKey} className="w-[calc(100%/0.8125)] shrink-0 origin-left scale-[0.8125] bg-transparent font-mono text-[16px] outline-none" />
+                        </label>
                 </div>
         )
 }

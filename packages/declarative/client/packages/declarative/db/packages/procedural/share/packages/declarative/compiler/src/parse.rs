@@ -64,6 +64,10 @@ pub(crate) fn parse(event: Json, snap: &Snap) -> Option<Json> {
                 "press" if event.part("isCell").is_true() => None,
                 "press" => made("leave", []),
                 "tap" => _tap(&event, snap),
+                "select" if event.part("text") == snap.facts.part("edit").part("text") => {
+                        Some(event.with("type", "type"))
+                }
+                "select" => None,
                 "file" => _file(&event),
                 "bold" => made("mark", [("name", "bold".into())]),
                 "fill" => Some(asked(&event, "paint", &["value"]).with("name", "fill")),

@@ -78,13 +78,12 @@ fn _blocked(text: &str, marks: &[Json], start: f64, stop: f64, name: &str, value
         near.fold(marks.to_vec(), |marks, (from, to)| painted(&marks, from, to.max(from + 1.0), name, value))
 }
 
-fn _cleared(marks: &[Json], start: f64, stop: f64) -> Vec<Json> {
-        tidy(_cut(marks, start, stop, |it| !is_block(it)))
-}
-
+// @MEMO 末尾が改行の文字列は、末尾まで届く範囲を文字数 + 1 まで広げること (server は末尾の空の行の分まで mark を保存する。文字数までで切ると、解除した後に末尾の 1 文字分が残る)
 pub fn made(text: &str, marks: &[Json], (start, stop): (f64, f64), name: &str, value: Option<&Json>) -> Json {
+        let size = text.encode_utf16().count() as f64;
+        let stop = if stop >= size && text.ends_with('\n') { size + 1.0 } else { stop };
         if name == "clear" {
-                return _cleared(marks, start, stop).into();
+                return tidy(_cut(marks, start, stop, |it| !is_block(it))).into();
         }
         let given = value.filter(|it| **it != Json::Null).cloned().unwrap_or("".into());
         if is_block(name) {

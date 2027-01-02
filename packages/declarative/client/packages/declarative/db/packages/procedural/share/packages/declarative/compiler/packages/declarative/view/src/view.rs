@@ -2,7 +2,7 @@ use crate::aim::{commit, edit, moved, picked, whole};
 use crate::ask::{ended, sought, want_of};
 use crate::laid::is_over;
 use crate::land::{first, found, last, walk};
-use crate::moved::followed;
+use crate::moved::{followed, sized};
 use crate::roll::{clamp, committed, fit, freed, look, scroll, slide, sort, typed};
 use ai_ax_client_db_share_compiler_share::{Json, Snap, WIDE, asked, fresh, kept, one, print, send, shut, state, told};
 use alloc::format;
@@ -106,6 +106,7 @@ pub fn view(event: &Json, snap: &Snap) -> Option<Vec<Json>> {
                 "scroll" => scroll(event, snap),
                 "slide" => slide(event, snap),
                 "fit" => fit(event, snap),
+                "size" => sized(event, snap),
                 "look" => look(event, snap),
                 "sort" => sort(event, snap),
                 "menu" => _menu(event, snap),

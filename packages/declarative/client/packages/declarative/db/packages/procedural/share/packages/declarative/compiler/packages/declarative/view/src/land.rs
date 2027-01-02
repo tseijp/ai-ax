@@ -22,13 +22,14 @@ pub(crate) fn lefts(snap: &Snap) -> Vec<f64> {
         snap.facts.part("lefts").list().iter().filter_map(Json::num).collect()
 }
 
-pub(crate) fn left(index: f64, snap: &Snap) -> f64 {
+pub(crate) fn left(index: f64, wide: f64, snap: &Snap) -> f64 {
         let (mut ends, left, at) = (lefts(snap), snap.num("left"), index as usize);
         ends.push(ends.last().unwrap_or(&0.0) + WIDTH);
         if index < 0.0 || at + 1 >= ends.len() {
                 return left;
         }
-        if ends[at] < left { ends[at] } else { left.max((ends[at + 1] - snap.num("wide")).min(ends[at])) }
+        let end = ends[at + 1].max(ends[at] + wide);
+        if ends[at] < left { ends[at] } else { left.max((end - snap.num("wide")).min(ends[at])) }
 }
 
 pub(crate) fn first(snap: &Snap) -> f64 {
@@ -96,8 +97,8 @@ pub(crate) fn is_past(place: f64, by: f64, snap: &Snap) -> bool {
         snap.is_flat() && _reached(place, by, snap) > last(snap)
 }
 
-pub(crate) fn seen_from(place: f64, from: f64, snap: &Snap) -> f64 {
-        let tall = snap.num("tall") - 1.0;
+pub(crate) fn seen_from(place: f64, from: f64, tall: f64, snap: &Snap) -> f64 {
+        let tall = snap.num("tall") - tall;
         if place < from {
                 place
         } else if place > walk(from, tall, snap) {
@@ -119,5 +120,5 @@ pub(crate) fn landed(place: f64, dy: f64, is_reach: bool, snap: &Snap) -> Land {
         }
         let most = walk(last(snap), 1.0 - snap.num("tall"), snap).max(from);
         let paged = if dy.abs() > 1.0 { walk(from, dy, snap).min(most) } else { from };
-        (next, Some(seen_from(next, paged, snap)).filter(|it| *it != from))
+        (next, Some(seen_from(next, paged, 1.0, snap)).filter(|it| *it != from))
 }

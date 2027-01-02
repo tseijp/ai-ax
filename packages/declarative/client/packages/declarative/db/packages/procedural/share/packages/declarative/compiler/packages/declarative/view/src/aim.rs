@@ -4,7 +4,7 @@ use ai_ax_client_db_share_compiler_share::{Json, NEW, Snap, Target, one, said, s
 use alloc::vec::Vec;
 
 fn _shown(from: f64, index: f64, snap: &Snap) -> Json {
-        Json::map([(snap.key(), from.into()), ("left", left(index, snap).into()), ("far", Json::Null)])
+        Json::map([(snap.key(), from.into()), ("left", left(index, 0.0, snap).into()), ("far", Json::Null)])
 }
 
 pub(crate) fn moved(event: &Json, snap: &Snap) -> Vec<Json> {
@@ -30,7 +30,7 @@ pub(crate) fn moved(event: &Json, snap: &Snap) -> Vec<Json> {
                 let col = snap.col(index).cloned().unwrap_or_default();
                 let at = [place.into(), index.into(), start.unwrap_or(index).into(), col, Json::Null, over.into()];
                 let was = snap.num(snap.key());
-                let from = if seen_from(place + over, was, snap) == was { was } else { place };
+                let from = if seen_from(place + over, was, 1.0, snap) == was { was } else { place };
                 return one(["state".into(), _shown(from, index, snap).with("at", at)].into());
         }
         let is_under = snap.is_open() && !snap.rows.is_empty();
@@ -41,7 +41,7 @@ pub(crate) fn moved(event: &Json, snap: &Snap) -> Vec<Json> {
         let rest = if dy == 0.0 { was.span(4, if is_reach { 5 } else { 6 }) } else { aim.span(4, 5) };
         let aim: Json = [aim.span(0, 4), rest, line.map(|it| it.0.into()).as_slice()].concat().into();
         let aims = if is_reach { Json::map([("far", aim)]) } else { Json::map([("at", aim), ("far", Json::Null)]) };
-        let aims = from.map_or(aims.clone(), |it| aims.with(snap.key(), it)).with("left", left(index, snap));
+        let aims = from.map_or(aims.clone(), |it| aims.with(snap.key(), it)).with("left", left(index, 0.0, snap));
         one(["state".into(), aims].into())
 }
 
@@ -60,7 +60,7 @@ pub(crate) fn picked(event: &Json, snap: &Snap) -> Vec<Json> {
         }
         let aim = snap.aimed(snap.place(slot), index, index);
         let [at, far] = if is_reach { [snap.facts.part("at").clone(), aim] } else { [aim, Json::Null] };
-        let left = if index < snap.cols.len() as f64 { snap.num("left") } else { left(index, snap) };
+        let left = if index < snap.cols.len() as f64 { snap.num("left") } else { left(index, 0.0, snap) };
         let next = [("at", at), ("far", far), ("edit", Json::Null), ("menu", Json::Null), ("note", "".into())];
         [committed(snap), one(["state".into(), Json::map(next).with("left", left)].into())].concat()
 }
@@ -96,8 +96,11 @@ fn _brought(event: &Json, snap: &Snap) -> Option<Vec<Json>> {
         let row = if place < 0.0 { 0.0.into() } else { row };
         let col = snap.col(index).or(more)?.clone();
         let at = [("row", row), ("over", over), ("place", place.into()), ("col", col), ("more", more.is_some().into())];
-        let edit = |it: &Json| Json::map(at).with("text", it.clone()).with("start", 0.0).with("stop", 0.0);
-        let from = if is_open { below(snap) } else { seen_from(if place < 0.0 { was } else { place }, was, snap) };
+        let edit = |it: &Json| {
+                let end = said(it).encode_utf16().count() as f64;
+                Json::map(at).with("text", it.clone()).with("start", end).with("stop", end)
+        };
+        let from = if is_open { below(snap) } else { seen_from(if place < 0.0 { was } else { place }, was, 1.0, snap) };
         let next = _shown(from, index, snap).with("edit", text.as_ref().map_or(Json::Null, edit));
         let is_on = is_new || snap.facts.part("at").part("4").is_true() || !snap.rows.is_empty();
         is_on.then(|| one(["state".into(), next.with("menu", Json::Null)].into()))
@@ -119,8 +122,9 @@ pub(crate) fn edit(event: &Json, snap: &Snap) -> Vec<Json> {
         let marks = if text.is_some() { _worn(marks.list(), &was) } else { marks };
         let text = text.cloned().unwrap_or_else(|| Json::word(&to_plain(was.clone(), kind)));
         let span = ["at", "far"].map(|it| snap.facts.part(it).clone());
-        let edit = Json::map([("text", text), ("marks", marks), ("start", 0.0.into()), ("stop", 0.0.into())]);
+        let end: Json = (said(&text).encode_utf16().count() as f64).into();
+        let edit = Json::map([("text", text), ("marks", marks), ("start", end.clone()), ("stop", end)]);
         let edit = edit.with("row", on.row).with("col", on.col.clone()).with("span", span);
-        let left = ("left", left(on.index as f64, snap).into());
+        let left = ("left", left(on.index as f64, 0.0, snap).into());
         one(state([("menu", Json::Null), ("far", Json::Null), ("edit", edit), left]))
 }

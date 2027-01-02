@@ -51,6 +51,7 @@ const DEEDS: [name: string, events: object[]][] = [
         ...kinds('add', ['col'], { as: 'date' }),
         ...['q', 'q\tw', 'q\nw', 'q\tw\ne\tr', 'q\tw\te\tr\tt\ty', ''].map((text): [string, object[]] => [`paste ${plain(text)}`, [{ type: 'paste', text, looks: null }]]),
         ...[[], [key('Escape')], [key('Enter')], [key('Tab')], [key('Enter', { meta: true })]].map((rest): [string, object[]] => [`type ${rest.map((it) => it.key).join()}`, [key('q'), ...rest]]),
+        ...[[key('Enter', { shift: true }), key('Enter'), key('Tab')], [key('Enter', { soft: true }), key('Tab')], [{ type: 'size', wide: 40, tall: 40 }, key('Enter')], [{ type: 'select', text: 'q', start: 0, stop: 0 }, key('Enter', { alt: true }), { type: 'select', text: 'z', start: 1, stop: 1 }, key('Enter', { meta: true })]].map((rest, at): [string, object[]] => [`edit ${['line', 'soft', 'size', 'select'][at]}`, [key('q'), ...rest]]),
         ...['Enter', 'F2', 'F4', 'Tab', 'Delete', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Escape'].map((it): [string, object[]] => [`key ${it}`, [key(it)]]),
         ...['a', ' ', 'c', 'x', 'd', 'r', 'Enter', 'b', 'i', 'u', ';', ':', '\\'].map((it): [string, object[]] => [`meta ${it}`, [key(it, { meta: true })]]),
         ...['=', '≠'].map((it): [string, object[]] => [`alt ${it}`, [key(it, { meta: true, alt: true })]]),

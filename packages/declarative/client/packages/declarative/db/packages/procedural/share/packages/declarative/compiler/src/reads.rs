@@ -21,7 +21,7 @@ const _SETTLED: &[&str] = &[
         "head", "lefts", "count", "seat", "lost", "ends", "rows",
 ];
 
-pub(crate) const READS: [(&str, &[&str]); 51] = [
+pub(crate) const READS: [(&str, &[&str]); 53] = [
         ("boot", _WANT),
         ("settle", _SETTLED),
         ("sync", &[]),
@@ -31,12 +31,14 @@ pub(crate) const READS: [(&str, &[&str]); 51] = [
         ("leave", _HELD),
         ("edit", _HELD),
         ("type", &["edit"]),
+        ("select", &["edit"]),
         ("commit", _HELD),
         ("cancel", &[]),
         ("move", _HELD),
         ("scroll", _HELD),
         ("slide", _HELD),
         ("fit", &["wide", "tall"]),
+        ("size", _HELD),
         ("look", _HELD),
         ("sort", _HELD),
         ("menu", _HELD),

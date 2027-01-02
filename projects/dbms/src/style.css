@@ -1,2 +1,11 @@
 /* src/style.css */
 @import 'tailwindcss';
+
+/* @MEMO iOS は font-size が 16px 未満の入力欄を focus すると画面を自動で拡大する。iOS だけ 16px 以上にする (meta の user-scalable で止めないこと。android で user が拡大できなくなる)。小さく見せたい入力欄は 16px のまま transform: scale で縮める (13px に見せるので 13 / 16 = 0.8125) */
+@supports (-webkit-touch-callout: none) {
+        input,
+        select,
+        textarea {
+                font-size: max(16px, 1em) !important;
+        }
+}
